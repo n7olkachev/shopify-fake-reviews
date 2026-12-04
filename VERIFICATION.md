@@ -29,7 +29,7 @@ It reads `results/live_checks.json` and `results/ring_reviews.csv`, fetches the 
 | `[UNCHECKED]` | another HTTP status, for example 429 after too many requests |
 | `[MISMATCH]` | the review is up, not edited since, and differs from the published row |
 
-Only `[MISMATCH]` makes it exit with an error. Reviews are removed and edited all the time: at this snapshot 217 of the 4,699 reviews captured from the caught stores were already gone, and more will be by the time you run it. What a review said when it was captured is in `data/`.
+Only `[MISMATCH]` makes it exit with an error. Reviews are removed and edited all the time: at this snapshot 215 of the 4,701 reviews captured from the caught stores were already gone, and more will be by the time you run it. What a review said when it was captured is in `data/`.
 
 ### By hand
 
@@ -75,7 +75,7 @@ One store name under two countries; the country is shown under the name ([`resul
 - `ZEHVARA`: Pakistan on 2026-09-22 https://apps.shopify.com/reviews/2369283, United Arab Emirates on 2026-09-27 https://apps.shopify.com/reviews/2375188
 - `The Sunnah Store`: Bangladesh on 2025-09-13 https://apps.shopify.com/reviews/1877264, United Kingdom on 2026-08-01 https://apps.shopify.com/reviews/2306265
 
-Listings ([`results/ring_apps.csv`](results/ring_apps.csv) has all 815):
+Listings ([`results/ring_apps.csv`](results/ring_apps.csv) has all 819):
 
 - *MultiPixels: Meta Pixel & CAPI*: 46 of 56 reviews from Tier 1 stores: https://apps.shopify.com/multipixel/reviews
 - *BundleMax: Bundles & Upsells*, Built for Shopify: 5 of 5 reviews from Tier 1 stores: https://apps.shopify.com/bundlemax-bundles-upsells/reviews
@@ -111,7 +111,7 @@ print(con.execute(\"SELECT count(*) FROM read_csv('/tmp/shopify_csv/reviews_*.cs
 "
 ```
 
-That prints 968679, the number of live reviews. The groups of rule 1 can be rebuilt without any of our code: load the 2,701 pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of 5 or more. There are 9, with 519 core stores.
+That prints 968731, the number of live reviews. The raw connected components of rule 1 can be rebuilt without any of our code: load the 2,698 pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of 5 or more. There are 9 raw components holding all 519 core stores (merging components that share >= 50% of their core developers gives the 7 final groups).
 
 ## 3. Collect the data again
 

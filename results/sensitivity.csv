@@ -1,15 +1,16 @@
 scenario,description,min_shared_devs,core_surprise_min,group_min,follow_min_devs,follow_surprise_min,since,counts_removed_reviews,edges,core_rings,core_stores,synced_stores,total_stores,reviews,reviews_seen_removed,apps,pct_five_star,pct_since_crackdown,bfs_2026_leaning,bfs_2026_apps,new_2026_leaning,new_2026_apps
-baseline,"Baseline (published: S>=7.5 core, S>=6.0 follow)",3,7.5,5,2,6.0,2025-01-01,False,2701,9,519,87,606,4628,0,815,99.11,75.1,28,144,79,283
-core_only,Rule 1 only (no Rule 2 synced stores),3,7.5,5,,,2025-01-01,False,2701,9,519,0,519,4305,0,793,99.07,76.2,26,144,74,283
-core_70,Looser core odds: < 1 in 10 million (S>=7.0),3,7.0,5,2,6.0,2025-01-01,False,3016,10,532,86,618,4696,0,831,99.11,74.7,28,144,79,283
-core_80,Stricter core odds: < 1 in 100 million (S>=8.0),3,8.0,5,2,6.0,2025-01-01,False,2394,10,500,98,598,4574,0,795,99.13,75.9,27,144,78,283
-core_90,Strictest core odds: < 1 in 1 billion (S>=9.0),3,9.0,5,2,6.0,2025-01-01,False,1726,10,416,131,547,4280,0,751,99.18,79.2,26,144,76,283
-devs_4,Stricter overlap: >= 4 shared developers,4,7.5,5,2,6.0,2025-01-01,False,1201,7,273,188,461,3866,0,698,99.22,81.2,22,144,68,283
-strict_core_4_80,Strictest core only: >= 4 devs & S>=8.0 (no Rule 2),4,8.0,5,,,2025-01-01,False,1122,7,269,0,269,2957,0,613,99.19,84.1,19,144,60,283
-follow_55,Looser Rule 2: < 1 in 300k (S>=5.5),3,7.5,5,2,5.5,2025-01-01,False,2701,9,519,133,652,4780,0,829,99.06,73.9,28,144,79,283
-follow_65,Stricter Rule 2: < 1 in 3 million (S>=6.5),3,7.5,5,2,6.5,2025-01-01,False,2701,9,519,46,565,4502,0,809,99.09,75.3,28,144,79,283
-follow_3devs,Stricter Rule 2: >= 3 target developers,3,7.5,5,3,6.0,2025-01-01,False,2701,9,519,31,550,4462,0,809,99.08,74.9,26,144,74,283
-group_min_8,Larger minimum group: >= 8 stores,3,7.5,8,2,6.0,2025-01-01,False,2701,7,508,71,579,4517,0,799,99.11,75.5,27,144,76,283
-since_2026,2026 reviews only (since 2026-01-01),3,7.5,5,2,6.0,2026-01-01,False,2165,10,453,48,501,4047,0,719,99.14,83.2,27,144,77,283
-all_years,All years (2012-2026),3,7.5,5,2,6.0,2012-01-01,False,3613,19,634,187,821,6044,0,1296,98.54,59.7,28,144,79,283
-with_removed,Also counting reviews that have since been removed,3,7.5,5,2,6.0,2025-01-01,True,3087,9,560,94,654,5031,352,842,98.87,76.4,32,149,83,294
+baseline,"Baseline (published: S>=7.5 core, 50% target-dev merge, S>=6.0 follow)",3,7.5,5,2,6.0,2025-01-01,False,2698,7,519,86,605,4632,0,819,99.11,75.0,28,144,79,283
+no_merge,Without target-developer group merging,3,7.5,5,2,6.0,2025-01-01,False,2698,9,519,87,606,4629,0,816,99.11,75.1,28,144,79,283
+core_only,Rule 1 only (no Rule 2 synced stores),3,7.5,5,,,2025-01-01,False,2698,7,519,0,519,4306,0,794,99.07,76.2,26,144,74,283
+core_70,Looser core odds: < 1 in 10 million (S>=7.0),3,7.0,5,2,6.0,2025-01-01,False,3016,8,532,85,617,4700,0,835,99.11,74.5,28,144,79,283
+core_80,Stricter core odds: < 1 in 100 million (S>=8.0),3,8.0,5,2,6.0,2025-01-01,False,2393,7,500,97,597,4573,0,798,99.13,75.8,27,144,78,283
+core_90,Strictest core odds: < 1 in 1 billion (S>=9.0),3,9.0,5,2,6.0,2025-01-01,False,1725,6,416,134,550,4308,0,753,99.19,78.7,26,144,76,283
+devs_4,Stricter overlap: >= 4 shared developers,4,7.5,5,2,6.0,2025-01-01,False,1201,5,273,193,466,3895,0,701,99.23,80.7,22,144,68,283
+strict_core_4_80,Strictest core only: >= 4 devs & S>=8.0 (no Rule 2),4,8.0,5,,,2025-01-01,False,1121,5,269,0,269,2958,0,614,99.19,84.1,19,144,60,283
+follow_55,Looser Rule 2: < 1 in 300k (S>=5.5),3,7.5,5,2,5.5,2025-01-01,False,2698,7,519,134,653,4791,0,833,99.06,73.8,28,144,79,283
+follow_65,Stricter Rule 2: < 1 in 3 million (S>=6.5),3,7.5,5,2,6.5,2025-01-01,False,2698,7,519,46,565,4506,0,812,99.09,75.2,28,144,79,283
+follow_3devs,Stricter Rule 2: >= 3 target developers,3,7.5,5,3,6.0,2025-01-01,False,2698,7,519,33,552,4475,0,813,99.08,74.8,26,144,74,283
+group_min_8,Larger minimum group: >= 8 stores,3,7.5,8,2,6.0,2025-01-01,False,2698,6,508,69,577,4512,0,800,99.11,75.5,27,144,76,283
+since_2026,2026 reviews only (since 2026-01-01),3,7.5,5,2,6.0,2026-01-01,False,2164,6,453,47,500,4055,0,718,99.16,83.0,27,144,77,283
+all_years,All years (2012-2026),3,7.5,5,2,6.0,2012-01-01,False,3608,17,634,188,822,6055,0,1299,98.55,59.7,28,144,79,283
+with_removed,Also counting reviews that have since been removed,3,7.5,5,2,6.0,2025-01-01,True,3086,8,560,95,655,5041,349,846,98.87,76.2,32,149,83,294

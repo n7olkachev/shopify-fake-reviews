@@ -54,7 +54,8 @@ This automatically builds in two common-sense checks:
 - **Hyper-active stores are penalized.** Two agencies that each reviewed 50 developers have millions of ways to overlap by chance and are not linked for sharing ordinary developers; two 5-review stores sharing the same rare developers are.
 
 1. Link two stores when they share at least **{{ P["min_shared_devs"] }}** developers and $S_{AB} \ge {{ P["core_surprise_min"] }}$ (**random-overlap odds less than 1 in 30 million**). This gives **{{ n(K["pairs"]) }} links** (`results/ring_edges.csv`). *(For speed, mega-developers with more than {{ n(P["max_dev_deg"]) }} stores are skipped in the pair join while still counted in $k_A$, $k_B$ and $M$.)*
-2. Take connected groups of **{{ P["group_min"] }} or more** stores: **{{ T["rings"] }} groups with {{ n(T["core_stores"]) }} core stores**, of sizes {{ ring_sizes }}.
+2. Take connected groups of **{{ P["group_min"] }} or more** stores ({{ S["all_groups"]["raw_groups"] }} raw components, {{ n(T["core_stores"]) }} core stores).
+3. Merge any two groups when at least **{{ round(100 * P["group_merge_overlap"]) }}%** of the smaller group's core developers (developers reviewed by 2+ stores in that group) are also core developers of the larger group. This folds weekly fringes of the same operation back into one ring and leaves **{{ T["rings"] }} groups with {{ n(T["core_stores"]) }} core stores**, of sizes {{ ring_sizes }}.
 
 ### Rule 2: synced stores that target the same group's developers
 

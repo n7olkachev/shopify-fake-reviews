@@ -54,6 +54,7 @@ import networkx as nx
 MIN_SHARED_DEVS = 3
 CORE_SURPRISE_MIN = 7.5        # -log10(p) >= 7.5  (< 1 in 30 million)
 GROUP_MIN = 5
+GROUP_MERGE_OVERLAP = 0.50     # merge two Rule-1 groups if >= 50% of the smaller group's core devs are in the larger
 FOLLOW_MIN_DEVS = 2
 FOLLOW_SURPRISE_MIN = 6.0      # -log10(p) >= 6.0  (< 1 in 1 million)
 TARGET_CORE_HITS = 4           # core stores in a group reviewing a developer for it to be a target
@@ -115,11 +116,15 @@ DISPUTE_APPS = {"decionis-checkout-gate", "glmall-sales-channel"}
 TOKEN_RE = re.compile(r"\[(PHONE-\d+):\s*([^\]]+)\]")
 RAW_PHONE_RE = re.compile(r"\+?\d[\d \-]{8,15}\d")
 
-# Transparent editorial annotations for Tier-1 groups (never used to drop or alter any group).
+# Transparent plain-English notes for Tier-1 groups (never used to drop or alter any group).
 GROUP_NOTES = [
-    ({"ecombe", "layout-hub", "omnise"}, "Three separate developer handles belonging to one Hanoi page-builder studio; kept by the unmodified rule and flagged here for transparency."),
-    ({"crazy-load", "innovation-works", "ph-group-limited"}, "Staggered, long-usage (1-6 month) cluster targeting one Hong Kong-linked portfolio across five developer handles."),
-    ({"seolab-apps", "orderediting", "loyal-subscriptions"}, "Cluster across five US-listed developer handles whose reviews repeatedly praise the same support reps minutes after install."),
+    ({"nerd-labs8", "dropsure-inc", "netprism-inc"}, "Main review-for-hire marketplace: hundreds of app makers, mostly 1-6 day installs, includes the stores that complained they were not paid."),
+    ({"crazy-load", "innovation-works", "ph-group-limited"}, "Stealth US-store farm targeting 5 Hong Kong-linked developer accounts; waits 1-6 months before posting 100% 5-star reviews."),
+    ({"ecombe", "layout-hub", "omnise"}, "Caution: 3 separate developer accounts belonging to one Hanoi page-builder company; kept by the unmodified rule and flagged here for transparency."),
+    ({"seolab-apps", "orderediting", "loyal-subscriptions"}, "Cluster across 5 US-listed developer accounts whose reviews repeatedly praise the same support reps minutes after install."),
+    ({"nextvence", "axilweb-limited", "twigapps"}, "Cluster across 3 Bangladesh-based developer accounts launching overlapping utility apps in 2026."),
+    ({"bify", "bony-ecommerce", "mirava"}, "Small US-focused group posting 100% 5-star reviews within days of install across dozens of app makers."),
+    ({"recte", "algocommerce", "denser"}, "Small group posting 5-star reviews within days of install across ~18 app makers."),
 ]
 
 
@@ -473,12 +478,60 @@ def score_bicm_follow(
     )
 
 
+def merge_overlapping_groups(
+    con: duckdb.DuckDBPyConnection,
+    raw_groups: list[set[str]],
+    *,
+    table: str = "sd",
+    min_overlap: float = GROUP_MERGE_OVERLAP,
+    max_dev_deg: int = MAX_DEV_DEG,
+) -> list[set[str]]:
+    """Merge two Rule-1 groups when >= min_overlap of the smaller group's core developers
+    (developers reviewed by >= 2 stores in that group) are also core developers of the other group."""
+    if len(raw_groups) <= 1 or min_overlap is None:
+        return raw_groups
+
+    con.execute("CREATE OR REPLACE TEMP TABLE _mg_map (gid INT, store VARCHAR)")
+    con.executemany("INSERT INTO _mg_map VALUES (?, ?)", [(i, s) for i, c in enumerate(raw_groups) for s in sorted(c)])
+    rows = con.execute(f"""
+        WITH ok_devs AS (SELECT dev_key FROM {table} GROUP BY 1 HAVING count(*) BETWEEN 2 AND {max_dev_deg})
+        SELECT m.gid, t.dev_key
+        FROM {table} t
+        JOIN _mg_map m ON m.store = t.store
+        JOIN ok_devs USING (dev_key)
+        GROUP BY 1, 2
+        HAVING count(DISTINCT t.store) >= 2
+    """).fetchall()
+
+    core_devs: dict[int, set[str]] = collections.defaultdict(set)
+    for gid, dk in rows:
+        core_devs[gid].add(dk)
+
+    mg = nx.Graph()
+    mg.add_nodes_from(range(len(raw_groups)))
+    for i in range(len(raw_groups)):
+        di = core_devs[i]
+        if not di:
+            continue
+        for j in range(i + 1, len(raw_groups)):
+            dj = core_devs[j]
+            if not dj:
+                continue
+            ov = len(di & dj) / min(len(di), len(dj))
+            if ov >= min_overlap:
+                mg.add_edge(i, j)
+
+    merged = [set().union(*(raw_groups[idx] for idx in comp)) for comp in nx.connected_components(mg)]
+    return sorted(merged, key=lambda c: (-len(c), sorted(c)[0]))
+
+
 def detect_rings(
     con: duckdb.DuckDBPyConnection,
     *,
     min_shared_devs: int = MIN_SHARED_DEVS,
     core_surprise_min: float = CORE_SURPRISE_MIN,
     group_min: int = GROUP_MIN,
+    group_merge_overlap: float | None = GROUP_MERGE_OVERLAP,
     follow_min_devs: int | None = FOLLOW_MIN_DEVS,
     follow_surprise_min: float | None = FOLLOW_SURPRISE_MIN,
     target_core_hits: int = TARGET_CORE_HITS,
@@ -486,7 +539,7 @@ def detect_rings(
     include_removed: bool = False,
     keep_as: str | None = None,
 ) -> dict:
-    """Run Tier 1 Rule 1 (+ optional Rule 2) under arbitrary parameter choices."""
+    """Run Tier 1 Rule 1 (+ group target-overlap merge + optional Rule 2) under arbitrary parameter choices."""
     custom_views = since != SINCE or include_removed
     if custom_views:
         setup_base_views(con, since=since, include_removed=include_removed)
@@ -494,7 +547,8 @@ def detect_rings(
     edges, M, store_k, dev_n = compute_bicm_core(
         con, "sd", min_shared_devs=min_shared_devs, surprise_min=core_surprise_min
     )
-    _, rings = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges], minimum=group_min)
+    _, raw_rings = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges], minimum=group_min)
+    rings = merge_overlapping_groups(con, raw_rings, table="sd", min_overlap=group_merge_overlap)
     core_set = set().union(*rings) if rings else set()
 
     target_lookup = build_cluster_targets(con, rings, dev_n, table="sd", min_core_hits=target_core_hits)
@@ -560,6 +614,7 @@ def detect_rings(
 
     return {
         "edges": edges,
+        "raw_rings": raw_rings,
         "rings": rings,
         "followers": followers,
         "target_lookup": target_lookup,
@@ -607,7 +662,8 @@ def run_null_simulations(
             "two": int(two_d),
             "three_raw": int(three_d),
             "pairs": len(edges_scored),
-            "groups": len(comps),
+            "raw_groups": len(comps),
+            "groups": len(real_rings),
             "group_stores": sum(len(c) for c in comps),
             "most": int(most_d),
         }
@@ -712,8 +768,10 @@ def run_null_simulations(
 
 def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
     """Evaluate sensitivity across parameter variations to verify Tier 1 results are stable."""
+    # Note: keep sensitivity baseline + no-merge comparison
     specs = [
-        ("baseline", "Baseline (published: S>=7.5 core, S>=6.0 follow)", dict()),
+        ("baseline", "Baseline (published: S>=7.5 core, 50% target-dev merge, S>=6.0 follow)", dict()),
+        ("no_merge", "Without target-developer group merging", dict(group_merge_overlap=None)),
         ("core_only", "Rule 1 only (no Rule 2 synced stores)", dict(follow_min_devs=None, follow_surprise_min=None)),
         ("core_70", "Looser core odds: < 1 in 10 million (S>=7.0)", dict(core_surprise_min=7.0)),
         ("core_80", "Stricter core odds: < 1 in 100 million (S>=8.0)", dict(core_surprise_min=8.0)),
@@ -1042,6 +1100,7 @@ def main() -> None:
     """)["n"]
 
     all_groups = {
+        "raw_groups": len(det["raw_rings"]),
         "groups": len(rings),
         "stores": sum(len(c) for c in rings),
         "reviews": query_one(con, "SELECT count(*) AS n FROM period JOIN core_mem USING (store)")["n"],
@@ -2070,6 +2129,7 @@ def main() -> None:
             "min_shared_devs": MIN_SHARED_DEVS,
             "core_surprise_min": CORE_SURPRISE_MIN,
             "group_min": GROUP_MIN,
+            "group_merge_overlap": GROUP_MERGE_OVERLAP,
             "follow_min_devs": FOLLOW_MIN_DEVS,
             "follow_surprise_min": FOLLOW_SURPRISE_MIN,
             "target_core_hits": TARGET_CORE_HITS,

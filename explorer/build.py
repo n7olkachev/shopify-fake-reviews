@@ -76,17 +76,38 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
 
     local: dict[int, dict[int, np.ndarray]] = {}
     for rid, nodes in by_ring.items():
+        node_set = set(nodes)
         g = nx.Graph()
         g.add_nodes_from(nodes)
         for a, b, w in ring_edges:
-            if a in g and b in g:
+            if a in node_set and b in node_set:
                 g.add_edge(a, b, weight=math.sqrt(w))
+        # Merged rings can contain 2+ Rule-1 components; bridge them via their real shared-developer pairs
+        # so spring_layout keeps the whole ring cohesive instead of pushing subcomponents apart.
+        if not nx.is_connected(g):
+            for a in nodes:
+                for b, w in partners.get(a, []):
+                    if b in node_set and not g.has_edge(a, b):
+                        g.add_edge(a, b, weight=0.35 * math.sqrt(w))
+            if not nx.is_connected(g):
+                hub = max(nodes, key=lambda v: g.degree(v))
+                for comp in nx.connected_components(g):
+                    if hub not in comp:
+                        rep = max(comp, key=lambda v: g.degree(v))
+                        g.add_edge(hub, rep, weight=0.15)
         n = len(nodes)
         pos = nx.spring_layout(g, k=1.15 / math.sqrt(n), iterations=900, seed=7 + rid, weight="weight")
         arr = np.array([pos[v] for v in nodes])
-        arr -= arr.mean(axis=0)
-        radius = np.sqrt((arr ** 2).sum(axis=1)).max() or 1.0
-        arr /= radius
+        arr -= np.median(arr, axis=0)
+        dists = np.sqrt((arr ** 2).sum(axis=1))
+        scale = float(np.percentile(dists, 96)) if n >= 20 else float(dists.max())
+        scale = scale or 1.0
+        arr /= scale
+        # Gently pull any extreme outlier inside 1.15 radius so it never shrinks the cluster visually
+        for k in range(len(arr)):
+            d = float(np.hypot(arr[k, 0], arr[k, 1]))
+            if d > 1.15:
+                arr[k] *= 1.15 / d
         local[rid] = {v: arr[k] for k, v in enumerate(nodes)}
 
     def cluster_radius(n: int) -> float:
@@ -95,11 +116,11 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
     centers: dict[int, np.ndarray] = {0: np.zeros(2)}
     r0 = cluster_radius(len(by_ring[0]))
     others = sorted(r for r in by_ring if r != 0)
-    orbit = r0 + 4.6
+    orbit = r0 + 6.8
     for k, rid in enumerate(others):
         ang = -math.pi / 2 + 2 * math.pi * k / len(others)
         # an ellipse, wider than tall, so the picture fills a page that is wider than tall
-        centers[rid] = np.array([math.cos(ang) * orbit * 1.55, math.sin(ang) * orbit * 0.92])
+        centers[rid] = np.array([math.cos(ang) * orbit * 1.48, math.sin(ang) * orbit * 1.05])
 
     pos: dict[int, np.ndarray] = {}
     for rid, nodes in by_ring.items():

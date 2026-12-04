@@ -142,6 +142,7 @@ launchguard,LaunchGuard ‑ Product Releases,https://apps.shopify.com/launchguar
 looked-after-returns-claims,Looked After: Returns & Claims,https://apps.shopify.com/looked-after-returns-claims/reviews,FlexiLay Pty Ltd,2026-10-12,False,True,1,1,1,100.0,5.0,2026-12-01,2026-12-01
 merchreel,MerchReel,https://apps.shopify.com/merchreel/reviews,Chris Castle,2026-07-20,False,True,1,1,1,100.0,5.0,2026-09-06,2026-09-06
 options-lab-storose,Product Options Lab,https://apps.shopify.com/options-lab-storose/reviews,StoreEase,2026-08-27,False,True,1,1,1,100.0,5.0,2026-09-13,2026-09-13
+popsmart-size-chart-fit-finder,PopSmart Size Chart Fit Finder,https://apps.shopify.com/popsmart-size-chart-fit-finder/reviews,popsmart.ai,2026-10-08,False,True,1,1,1,100.0,5.0,2026-12-04,2026-12-04
 popupgenius,PopupGenius,https://apps.shopify.com/popupgenius/reviews,Aleksan Aharonyan,2026-09-23,False,True,1,1,1,100.0,5.0,2026-09-30,2026-09-30
 pricepulse,PricePulse: AI Price Optimizer,https://apps.shopify.com/pricepulse/reviews,Matriks,2025-07-31,False,True,1,1,1,100.0,5.0,2026-07-28,2026-07-28
 prizebee,PrizeBee,https://apps.shopify.com/prizebee/reviews,PrizeBee,2026-06-19,False,True,1,1,1,100.0,5.0,2026-07-05,2026-07-05
@@ -204,7 +205,6 @@ genie-appointment-booking,Genie Appointment Booking App,https://apps.shopify.com
 buyscout,BuyScout AI Store Agent,https://apps.shopify.com/buyscout/reviews,NetPrism Inc.,2025-09-23,False,True,102,86,86,84.3,5.0,2026-03-30,2026-11-07
 section-monster,SectionMonster: Theme Sections,https://apps.shopify.com/section-monster/reviews,Monster Developer,2026-01-29,True,True,31,26,26,83.9,4.97,2026-06-03,2026-11-30
 push-down-and-hide-out-of-stock,Hide Out Of Stock & Push Down,https://apps.shopify.com/push-down-and-hide-out-of-stock/reviews,PH Group Limited,2023-12-05,False,True,43,36,36,83.7,4.91,2026-05-03,2026-11-30
-quickfiles,QuickFiles — File Uploads,https://apps.shopify.com/quickfiles/reviews,Nerd Labs,2026-04-06,True,True,42,35,35,83.3,4.9,2026-05-25,2026-09-02
 klify-package-protection,Klify ‑ Shipping Protection,https://apps.shopify.com/klify-package-protection/reviews,Keylogic Infotech PVT LTD,2026-09-30,False,True,18,15,15,83.3,5.0,2026-10-09,2026-11-26
 nileva-b2b-wholesale,Nileva B2B Wholesale Pricing,https://apps.shopify.com/nileva-b2b-wholesale/reviews,Nileva,,True,True,18,15,15,83.3,5.0,2026-06-03,2026-11-21
 guarantee-by-selluxe,GARAN & EU Legal Guarantee,https://apps.shopify.com/guarantee-by-selluxe/reviews,Selluxe,,False,False,12,10,10,83.3,5.0,2026-10-16,2026-11-02
@@ -230,7 +230,9 @@ multipixel,MultiPixels: Meta Pixel & CAPI,https://apps.shopify.com/multipixel/re
 smart-product-sorter-1,Collection & Product Sort SMRT,https://apps.shopify.com/smart-product-sorter-1/reviews,AccessibilityWay,2025-10-29,True,True,55,45,45,81.8,4.89,2026-01-03,2026-12-04
 ai-autocomplete,"AI Search, by Intent‑1",https://apps.shopify.com/ai-autocomplete/reviews,MagicX,2026-09-02,False,True,11,9,9,81.8,3.91,2026-09-16,2026-11-02
 datora-share-cart-link,Datora | Share Cart Link,https://apps.shopify.com/datora-share-cart-link/reviews,Datora WebSystems,2025-06-24,False,True,11,9,9,81.8,5.0,2026-04-08,2026-07-24
+quickfiles,QuickFiles — File Uploads,https://apps.shopify.com/quickfiles/reviews,Nerd Labs,2026-04-06,True,True,42,34,34,81.0,4.9,2026-05-25,2026-09-02
 idenfy-id-verification,iDenfy ID Verification,https://apps.shopify.com/idenfy-id-verification/reviews,iDenfy,2025-05-02,True,True,15,12,12,80.0,4.8,2026-08-15,2026-11-10
+loyalty-rewards-ai-agent,Stabile: AI Shopper Loyalty,https://apps.shopify.com/loyalty-rewards-ai-agent/reviews,StabileRewards,2025-11-05,False,True,15,12,12,80.0,5.0,2026-03-28,2026-11-29
 quali8,OneApp: Delivery & Bundles,https://apps.shopify.com/quali8/reviews,8instruments,,False,False,15,12,12,80.0,5.0,2026-09-28,2026-10-20
 jsonld-for-seo-by-dmb,JSON‑LD for SEO & AI Schema,https://apps.shopify.com/jsonld-for-seo-by-dmb/reviews,DiscoverMyBusiness,2025-10-15,False,True,10,8,8,80.0,5.0,2026-10-16,2026-11-27
 pa-ai-image-generator,PA Ai image generator,https://apps.shopify.com/pa-ai-image-generator/reviews,PeakApps,2026-10-01,False,False,5,4,4,80.0,5.0,2026-11-24,2026-11-25
@@ -268,7 +270,6 @@ wezy-tax-exempt,Wezy EU VAT Tax Exemption,https://apps.shopify.com/wezy-tax-exem
 accessibilityspark,Accessibility Spark ADA & WCAG,https://apps.shopify.com/accessibilityspark/reviews,Innovation Works,2021-08-03,False,True,71,53,53,74.6,4.99,2026-04-07,2026-12-04
 eu-withdrawal-button-form-wixpa,WP: EU Withdrawal Button &Form,https://apps.shopify.com/eu-withdrawal-button-form-wixpa/reviews,Wixpa Ai 🤖,2026-07-14,False,True,19,14,14,73.7,5.0,2026-08-15,2026-11-13
 dondo-ai,"Dondo: SEO, AI Search & Photos",https://apps.shopify.com/dondo-ai/reviews,Dondo,2024-10-09,False,True,105,77,76,73.3,4.76,2025-09-28,2026-11-26
-loyalty-rewards-ai-agent,Stabile: AI Shopper Loyalty,https://apps.shopify.com/loyalty-rewards-ai-agent/reviews,StabileRewards,2025-11-05,False,True,15,11,11,73.3,5.0,2026-06-12,2026-11-29
 paypal-palsync,PalSync ‑ PayPal Tracking Sync,https://apps.shopify.com/paypal-palsync/reviews,PalSync,,False,True,15,11,11,73.3,4.73,2026-03-14,2026-11-29
 sl-auto-add-to-cart-free-gift,SL Auto Add to Cart Free Gift,https://apps.shopify.com/sl-auto-add-to-cart-free-gift/reviews,Slurvo FZ-LLC,2026-10-13,False,True,15,11,11,73.3,4.73,2026-11-21,2026-12-04
 smartrestock,Smart Restock: PDF Invoices,https://apps.shopify.com/smartrestock/reviews,DCODE Solutions,2026-04-02,False,True,11,8,8,72.7,5.0,2026-07-02,2026-08-28
@@ -283,12 +284,11 @@ holdout-a-b-testing-cro,Holdout ‐ A/B Testing & CRO,https://apps.shopify.com/h
 manexys-inventory-planner,Manexys Inventory Planner,https://apps.shopify.com/manexys-inventory-planner/reviews,Manexys B.V.,2026-05-08,False,True,7,5,5,71.4,5.0,2026-10-01,2026-10-21
 scalewin-boost,ScaleWin Boost,https://apps.shopify.com/scalewin-boost/reviews,ScaleWin,2026-10-14,False,True,7,5,5,71.4,4.86,2026-11-26,2026-12-04
 virtualtryon,TryOn Virtual: AR & AI Try‑On,https://apps.shopify.com/virtualtryon/reviews,Dimenso,2026-02-04,True,True,7,5,5,71.4,5.0,2026-10-09,2026-10-12
-datora-influencer-provisions,Datora | Influencer Provisions,https://apps.shopify.com/datora-influencer-provisions/reviews,Datora WebSystems,2026-02-04,False,True,10,7,7,70.0,5.0,2026-03-03,2026-06-06
 sectionkit,Section Kit: Theme Sections,https://apps.shopify.com/sectionkit/reviews,SectionKit,2026-03-02,False,True,10,7,7,70.0,5.0,2026-03-30,2026-11-21
 chatifai,Chatifai AI Chatbot & Support,https://apps.shopify.com/chatifai/reviews,Chatifai,2026-04-13,False,True,23,16,16,69.6,4.3,2026-07-27,2026-10-20
 checkmate,CheckMate Terms and Conditions,https://apps.shopify.com/checkmate/reviews,Nerd Labs,2026-03-18,True,True,32,22,22,68.8,4.88,2026-05-28,2026-12-04
 stitchfast,StitchFast,https://apps.shopify.com/stitchfast/reviews,DADLINK TECHNOLOGIES LIMITED,2026-09-21,False,True,16,11,11,68.8,5.0,2026-09-26,2026-10-22
-dropsure,DropSure ‑ Dropshipping & POD,https://apps.shopify.com/dropsure/reviews,DropSure Inc.,2023-09-12,False,True,192,131,130,68.2,4.93,2025-07-28,2026-11-30
+dropsure,DropSure ‑ Dropshipping & POD,https://apps.shopify.com/dropsure/reviews,DropSure Inc.,2023-09-12,False,True,194,131,130,67.5,4.93,2025-07-28,2026-11-30
 uptonica,Uptonica ‑ AI Chat & WhatsApp,https://apps.shopify.com/uptonica/reviews,Webgas.net,2025-05-30,False,True,40,27,27,67.5,5.0,2026-11-13,2026-12-03
 ycdrop-dropshipping-fulfill,Ycdrop ‑ Dropshipping Fulfill,https://apps.shopify.com/ycdrop-dropshipping-fulfill/reviews,Ycdrop-Dropshipping Fulfill,2026-05-14,False,True,12,8,8,66.7,4.67,2026-08-27,2026-11-27
 tryyou,Try You : AI Virtual Try On,https://apps.shopify.com/tryyou/reviews,Swicelso OÜ,2026-05-13,False,True,9,6,6,66.7,5.0,2026-08-10,2026-11-30
@@ -322,13 +322,14 @@ spinx,SpinX: Spin to Win Wheel Popup,https://apps.shopify.com/spinx/reviews,ePlu
 syncport,SyncPort: Import Export & Copy,https://apps.shopify.com/syncport/reviews,FANHOLICS LLC,2026-05-07,False,True,3,2,2,66.7,5.0,2026-10-12,2026-10-18
 wheelluckai,Wheelluck AI Powered Popups,https://apps.shopify.com/wheelluckai/reviews,Shopspro,2025-11-03,False,True,3,2,2,66.7,5.0,2026-11-18,2026-11-19
 win-win-badges,Product Badges by Win‑Win Apps,https://apps.shopify.com/win-win-badges/reviews,Win-Win Apps,2026-04-21,False,True,3,2,2,66.7,5.0,2026-06-25,2026-06-25
-sup-dropshipping-2,Sup Dropshipping,https://apps.shopify.com/sup-dropshipping-2/reviews,Sup Dropshipping,2021-06-28,False,True,125,82,82,65.6,4.9,2025-03-16,2026-12-01
 catalogace,Catalog PDF Maker ‑ AceCatalog,https://apps.shopify.com/catalogace/reviews,PH Group Limited,2023-08-17,False,True,46,30,30,65.2,4.3,2025-09-29,2026-12-01
 datora-multi-discounts,Datora | Multi Discounts,https://apps.shopify.com/datora-multi-discounts/reviews,Datora WebSystems,2024-09-27,False,True,14,9,9,64.3,5.0,2026-02-12,2026-03-30
+sup-dropshipping-2,Sup Dropshipping,https://apps.shopify.com/sup-dropshipping-2/reviews,Sup Dropshipping,2021-06-28,False,True,125,80,80,64.0,4.9,2025-03-16,2026-12-01
 aurevia-io,Aurevia: AI Sales Agent & Chat,https://apps.shopify.com/aurevia-io/reviews,Aurevia Artificial Intelligence Ltd.,2025-08-29,False,True,11,7,7,63.6,5.0,2026-05-15,2026-12-01
 altseo-ai-alt-text-generator,ALT SEO: AI Alt Text Generator,https://apps.shopify.com/altseo-ai-alt-text-generator/reviews,Yassine Malti,2025-05-16,True,True,62,38,38,61.3,4.82,2025-11-27,2026-10-07
 valider,VL: Checkout Address Validator,https://apps.shopify.com/valider/reviews,Valider,,True,True,20,12,12,60.0,4.45,2025-08-30,2026-11-09
 bulk-product-editor-airo,Ai Bulk Product Editor & Price,https://apps.shopify.com/bulk-product-editor-airo/reviews,Airo Apps,2026-01-15,False,True,10,6,6,60.0,5.0,2026-05-08,2026-08-22
+datora-influencer-provisions,Datora | Influencer Provisions,https://apps.shopify.com/datora-influencer-provisions/reviews,Datora WebSystems,2026-02-04,False,True,10,6,6,60.0,5.0,2026-03-03,2026-06-06
 ai-bundles-quantity-breaks,Kivoly Bundles Quantity Breaks,https://apps.shopify.com/ai-bundles-quantity-breaks/reviews,Kivolyn App,2025-10-13,False,True,5,3,3,60.0,5.0,2026-09-12,2026-09-17
 ainfluencer,Ainfluencer: Affiliate Program,https://apps.shopify.com/ainfluencer/reviews,Ainf,2024-10-29,False,True,5,3,3,60.0,3.4,2026-11-12,2026-11-12
 appify-popup-upsell,AB Email Popup & Upsell Pop Up,https://apps.shopify.com/appify-popup-upsell/reviews,AB Apps,2026-04-24,True,True,5,3,3,60.0,5.0,2026-11-26,2026-11-27
@@ -345,7 +346,7 @@ terms-due,Terms Due,https://apps.shopify.com/terms-due/reviews,DADLINK TECHNOLOG
 ticketflow-v2,Ticket Flow - Better support,https://apps.shopify.com/ticketflow-v2/reviews,South tech,,False,False,5,3,3,60.0,5.0,2026-07-28,2026-09-11
 upsell-cross-sell-booster,AI Growth Kits: CRO & Upsell,https://apps.shopify.com/upsell-cross-sell-booster/reviews,BeLuxurious,2025-09-08,False,True,5,3,3,60.0,5.0,2025-09-13,2026-10-09
 winback-3,WinBack: WhatsApp Chat Button,https://apps.shopify.com/winback-3/reviews,The Meno Lab,2026-05-11,False,True,5,3,3,60.0,5.0,2026-10-08,2026-10-09
-pro-upsells-cross-sell,Pro Upsells: FBT & Upsell,https://apps.shopify.com/pro-upsells-cross-sell/reviews,Selo,2026-05-01,True,True,107,64,64,59.8,5.0,2026-09-11,2026-12-02
+pro-upsells-cross-sell,Pro Upsells: FBT & Upsell,https://apps.shopify.com/pro-upsells-cross-sell/reviews,Selo,2026-05-01,True,True,108,64,64,59.3,5.0,2026-09-11,2026-12-02
 qorix-popup,Qorix Popup & Spin Wheel,https://apps.shopify.com/qorix-popup/reviews,Backbencher Studio,2026-05-07,False,True,22,13,13,59.1,4.86,2026-05-10,2026-08-17
 copiwin-support,Copiwin: AI Email Helpdesk,https://apps.shopify.com/copiwin-support/reviews,COPIWIN ECOM LTD,2026-08-13,False,True,17,10,10,58.8,5.0,2026-09-22,2026-11-19
 scrollytelling,Scrollytelling Page Builder,https://apps.shopify.com/scrollytelling/reviews,Longterm Solutions,2026-06-18,False,True,17,10,10,58.8,5.0,2026-07-15,2026-10-02
@@ -356,19 +357,19 @@ printright,PrintRight: Order Printer,https://apps.shopify.com/printright/reviews
 ultimate-zip-post-code-blocker,Ultimate Postal Code Blocker,https://apps.shopify.com/ultimate-zip-post-code-blocker/reviews,MSM TECHNOLOGIES,2024-11-25,False,True,12,7,7,58.3,4.67,2026-09-18,2026-09-28
 upsell-cross-sell-bundles,"VOL Product Upsell, Cross Sell",https://apps.shopify.com/upsell-cross-sell-bundles/reviews,VOL Apps,2026-03-24,True,True,12,7,7,58.3,5.0,2026-09-14,2026-11-08
 visibility-mesh,Visibility Mesh: AI SEO & GEO,https://apps.shopify.com/visibility-mesh/reviews,Amaretta LLC,2026-07-10,False,True,12,7,7,58.3,5.0,2026-08-03,2026-08-28
-ca-chat-order-button-widget,CA: WhatsApp Chat Order Button,https://apps.shopify.com/ca-chat-order-button-widget/reviews,Conversion Apps,2025-07-25,True,True,96,55,55,57.3,4.99,2026-07-10,2026-12-03
 abra-sections,Abra: Premium Theme Sections,https://apps.shopify.com/abra-sections/reviews,Abra,2026-01-12,True,True,7,4,4,57.1,5.0,2026-07-25,2026-09-16
 appify-post-purchase-upsell,AB Upsell,https://apps.shopify.com/appify-post-purchase-upsell/reviews,AB Apps,2026-04-22,True,True,7,4,4,57.1,5.0,2026-11-26,2026-11-27
 booking-slot,Booking Slot Appointments,https://apps.shopify.com/booking-slot/reviews,DADLINK TECHNOLOGIES LIMITED,2026-10-12,False,True,7,4,4,57.1,5.0,2026-10-16,2026-10-24
 promptit-ai-bulk-images-editor,PROMPTit AI Bulk Images Editor,https://apps.shopify.com/promptit-ai-bulk-images-editor/reviews,Yassine Malti,2025-12-05,False,True,7,4,4,57.1,5.0,2025-12-10,2026-01-08
+ca-chat-order-button-widget,CA: WhatsApp Chat Order Button,https://apps.shopify.com/ca-chat-order-button-widget/reviews,Conversion Apps,2025-07-25,True,True,96,54,54,56.3,4.99,2026-07-10,2026-12-03
 otp-plus-social-login,"OTP+ Phone, SMS & Social Login",https://apps.shopify.com/otp-plus-social-login/reviews,siimple.ai,2024-10-22,True,True,34,19,19,55.9,4.91,2026-03-14,2026-10-28
 looksy,Looksy AI Virtual Try-On,https://apps.shopify.com/looksy/reviews,Looksy,,False,False,9,5,5,55.6,4.0,2026-06-21,2026-09-15
 rich-quantity-breaks,Rich Quantity Breaks,https://apps.shopify.com/rich-quantity-breaks/reviews,North JS Tech,2026-08-06,False,True,9,5,5,55.6,5.0,2026-10-27,2026-11-04
+clonefy,Clonefy: Copy & SEO Edit + AI,https://apps.shopify.com/clonefy/reviews,EcommercIA,2025-08-15,False,True,13,7,7,53.8,4.08,2025-11-26,2026-11-10
 report-fetcher,Profit Analytics & Ai Reports,https://apps.shopify.com/report-fetcher/reviews,Report Fetcher,2025-10-13,True,True,13,7,7,53.8,5.0,2026-01-17,2026-05-12
-deeplumen-ai-seo-optimizer,"DeepLumen: AI Sales, AEO & SEO",https://apps.shopify.com/deeplumen-ai-seo-optimizer/reviews,Deeplumen,2026-05-06,True,True,87,46,46,52.9,4.68,2026-08-12,2026-11-27
 beez,Beez ‑ Subscriptions & Bundles,https://apps.shopify.com/beez/reviews,Beez Subscription and Bundle App,2026-03-18,True,True,68,35,35,51.5,5.0,2026-07-08,2026-10-22
 orange-popup,Popup Conversion Wizard,https://apps.shopify.com/orange-popup/reviews,Vector Technologies,,False,False,35,18,18,51.4,5.0,2025-08-26,2026-10-13
-link-gpt,LinkGPT–Get Found on AI Search,https://apps.shopify.com/link-gpt/reviews,Gemcy,2026-01-01,True,True,26,13,13,50.0,4.85,2026-03-15,2026-08-21
+deeplumen-ai-seo-optimizer,"DeepLumen: AI Sales, AEO & SEO",https://apps.shopify.com/deeplumen-ai-seo-optimizer/reviews,Deeplumen,2026-05-06,True,True,87,44,44,50.6,4.68,2026-08-12,2026-11-27
 fraud-judge,Fraud Judge Fraud Prevention,https://apps.shopify.com/fraud-judge/reviews,Pluginhost B.V.,2021-09-30,True,True,14,7,7,50.0,4.71,2025-08-12,2026-03-30
 orin-ai-universal-chatbot,Smart: ChatGPT Chat & Writer,https://apps.shopify.com/orin-ai-universal-chatbot/reviews,Apporia,2026-06-04,False,True,14,7,7,50.0,3.64,2026-06-14,2026-09-28
 age-verification-age-verifier,AgeCheck 18+: Age verification,https://apps.shopify.com/age-verification-age-verifier/reviews,Tupple Application,2025-07-21,True,True,12,6,6,50.0,4.58,2026-04-04,2026-06-11
@@ -420,14 +421,16 @@ zbot-whatsapp-official-api,ZBOT WHATSAPP OFFICIAL API,https://apps.shopify.com/z
 nihao-dropshipping,Dropshipping AI ‑ Fulfillment,https://apps.shopify.com/nihao-dropshipping/reviews,Nihaojewelry,2024-01-08,False,True,21,10,10,47.6,4.24,2025-09-24,2026-07-19
 bony-product-fees-surcharges,Bony Surcharge & Tariff Fees,https://apps.shopify.com/bony-product-fees-surcharges/reviews,Bony,2026-07-06,True,True,15,7,7,46.7,5.0,2026-07-10,2026-07-22
 fast-subscriptions,Fast Subscriptions App,https://apps.shopify.com/fast-subscriptions/reviews,Fast Subscriptions,2026-06-23,True,True,15,7,7,46.7,5.0,2026-09-05,2026-11-04
+link-gpt,LinkGPT–Get Found on AI Search,https://apps.shopify.com/link-gpt/reviews,Gemcy,2026-01-01,True,True,26,12,12,46.2,4.85,2026-03-15,2026-08-21
 ask-bosco,ASK BOSCO Marketing Analytics,https://apps.shopify.com/ask-bosco/reviews,ASK BOSCO®,2026-03-06,True,True,13,6,6,46.2,5.0,2026-04-22,2026-05-25
 bagel-preorder-public,Bagel Pre Order | Back Order,https://apps.shopify.com/bagel-preorder-public/reviews,Bagel Ai,2026-05-21,False,True,13,6,6,46.2,5.0,2026-06-30,2026-09-25
-clonefy,Clonefy: Copy & SEO Edit + AI,https://apps.shopify.com/clonefy/reviews,EcommercIA,2025-08-15,False,True,13,6,6,46.2,4.08,2026-06-16,2026-11-10
 connily-social-media-agent,Connily Social Media Agent,https://apps.shopify.com/connily-social-media-agent/reviews,Connily,2026-03-04,False,True,13,6,6,46.2,5.0,2026-04-28,2026-12-02
 no-po-box-2,PO Box Blocker by Rondeletia,https://apps.shopify.com/no-po-box-2/reviews,Rondeletia Solutions,2024-03-20,False,True,13,6,6,46.2,4.38,2025-11-14,2026-01-16
 pagevo,Pagevo AI Product Page Builder,https://apps.shopify.com/pagevo/reviews,Pagevo,,True,True,13,6,6,46.2,4.77,2026-09-25,2026-11-26
+donation-app,Nexus Donations & Charity,https://apps.shopify.com/donation-app/reviews,Nexus,2025-05-26,True,True,11,5,5,45.5,4.82,2025-07-12,2026-01-11
 rankengine-ai-seo-autopilot,RankEngine AI SEO + AEO,https://apps.shopify.com/rankengine-ai-seo-autopilot/reviews,BOUMZOUD LLC,2026-07-02,True,True,11,5,5,45.5,5.0,2026-08-22,2026-12-04
 airo-sku-barcode-generator,Airo Barcode Labels Generator,https://apps.shopify.com/airo-sku-barcode-generator/reviews,Airo Apps,2026-01-12,True,True,38,17,17,44.7,4.89,2026-05-05,2026-11-14
+ecomsolo,Ecomsolo Multi‑Store,https://apps.shopify.com/ecomsolo/reviews,Ecomsolo,,False,True,9,4,4,44.4,5.0,2025-10-25,2025-12-08
 juicysuite-platform,Juicysuite: Loyalty & Rewards,https://apps.shopify.com/juicysuite-platform/reviews,JuicySuite,2025-02-07,False,True,9,4,4,44.4,5.0,2026-10-03,2026-10-04
 icona,Icona: AI Virtual Try On,https://apps.shopify.com/icona/reviews,Icona,,True,True,34,15,15,44.1,4.88,2026-01-06,2026-11-20
 suplify,Suplify: Dropship Supplements,https://apps.shopify.com/suplify/reviews,Suplify UG (haftungsbeschränkt),2025-08-29,False,True,16,7,7,43.8,4.0,2026-09-26,2026-11-21
@@ -438,6 +441,7 @@ bl-country-blocker,BL Country Blocker,https://apps.shopify.com/bl-country-blocke
 ez-affiliate-referral,EZ Affiliate Referral Loyalty,https://apps.shopify.com/ez-affiliate-referral/reviews,Casual Ecommerce Apps,2026-05-29,True,True,7,3,3,42.9,5.0,2026-09-15,2026-10-21
 hagl,Hagl: AI Price Negotiation,https://apps.shopify.com/hagl/reviews,Number 1 Ventures d/b/a Hagl,2025-10-24,False,True,7,3,3,42.9,5.0,2026-07-20,2026-07-28
 lurk,Lurk ‑ Dynamic Pricing,https://apps.shopify.com/lurk/reviews,AppToScale,2025-03-28,False,True,7,3,3,42.9,4.57,2026-02-26,2026-07-18
+premium-product-options,Custom Product Options,https://apps.shopify.com/premium-product-options/reviews,one8 commerce,2025-04-28,True,True,7,3,3,42.9,5.0,2025-11-08,2026-10-22
 recurx-subscriptions,RecurX Subscriptions,https://apps.shopify.com/recurx-subscriptions/reviews,BOUMZOUD LLC,2026-05-28,False,True,7,3,3,42.9,5.0,2026-08-22,2026-09-06
 startstorez-ai-chatbot,SS: AI Chatbot & Live Chat,https://apps.shopify.com/startstorez-ai-chatbot/reviews,Startstorez,2026-04-30,True,True,7,3,3,42.9,5.0,2026-07-02,2026-07-22
 antibot,Anti Bot: Spam Bot Blocker,https://apps.shopify.com/antibot/reviews,Algo Commerce,2025-03-03,True,True,40,17,17,42.5,4.72,2026-06-17,2026-11-16
@@ -465,12 +469,10 @@ ecoprice-analytics,AI Dynamic Pricing by Intelis,https://apps.shopify.com/ecopri
 bundlesapp-bundles-upsells,AB Bundles App & Bundle Upsell,https://apps.shopify.com/bundlesapp-bundles-upsells/reviews,AB Apps,2026-04-09,True,True,8,3,3,37.5,5.0,2026-11-26,2026-11-27
 intellect-ai,Intellect AI Chatbot Live Chat,https://apps.shopify.com/intellect-ai/reviews,Intellect AI,,False,True,8,3,3,37.5,5.0,2026-05-22,2026-06-14
 urlaudit,"URLAudit: SEO, AEO, GEO, LLMO",https://apps.shopify.com/urlaudit/reviews,"URLAudit, LLC",2025-09-29,False,True,8,3,3,37.5,5.0,2026-07-24,2026-07-25
-donation-app,Nexus Donations & Charity,https://apps.shopify.com/donation-app/reviews,Nexus,2025-05-26,True,True,11,4,4,36.4,4.82,2025-07-12,2026-01-11
 zapio-bundles-upsells,Zap Bundles Upsell Cross Sell,https://apps.shopify.com/zapio-bundles-upsells/reviews,Axilweb Limited,2026-01-07,True,True,43,15,15,34.9,4.98,2026-06-01,2026-11-19
 trueview,TrueView AI: Product Reviews,https://apps.shopify.com/trueview/reviews,Speroll Media LTD,2026-05-12,True,True,23,8,8,34.8,4.83,2026-10-06,2026-11-25
 codmonster,COD Form & Upsell ‑ CodMonster,https://apps.shopify.com/codmonster/reviews,AppStack,2021-06-16,False,True,29,10,10,34.5,4.31,2025-10-22,2026-11-14
 rich-product-options,Rich Custom Product Options,https://apps.shopify.com/rich-product-options/reviews,North JS Tech,2026-08-13,True,True,27,9,9,33.3,5.0,2026-09-21,2026-11-16
-ecomsolo,Ecomsolo Multi‑Store,https://apps.shopify.com/ecomsolo/reviews,Ecomsolo,,False,True,9,3,3,33.3,5.0,2025-10-25,2025-12-08
 bl-logo-showcase,BL Logo Showcase ‑ Logo Slider,https://apps.shopify.com/bl-logo-showcase/reviews,BACKLIP,2024-11-26,True,True,6,2,2,33.3,5.0,2026-10-07,2026-11-03
 bl-scrolling-announcement-bar,BL Scrolling Announcement Bar,https://apps.shopify.com/bl-scrolling-announcement-bar/reviews,BACKLIP,2024-10-10,True,True,6,2,2,33.3,5.0,2026-10-22,2026-10-24
 comparexpert,CompareXpert ‑ Product Compare,https://apps.shopify.com/comparexpert/reviews,HelpToChoose,2023-11-17,False,True,6,2,2,33.3,5.0,2025-04-07,2025-09-05
@@ -488,6 +490,7 @@ fyra-market-sales-and-discounts,SaleFly: Multi‑Market Pricing,https://apps.sho
 geoffy,Geoffy,https://apps.shopify.com/geoffy/reviews,Geoffy,2026-02-06,False,True,3,1,1,33.3,5.0,2026-09-20,2026-09-20
 passwordfree,PasswordFree Authenticator App,https://apps.shopify.com/passwordfree/reviews,"Identité®, Inc.",2024-11-14,False,True,3,1,1,33.3,5.0,2025-10-24,2025-10-24
 product-inquiry-on-whatsapp,Product Inquiry on WhatsApp,https://apps.shopify.com/product-inquiry-on-whatsapp/reviews,WPRobo,,False,True,3,1,1,33.3,3.67,2026-09-26,2026-09-26
+spo-product-advanced-options,SPO ‑ Smart Product Options,https://apps.shopify.com/spo-product-advanced-options/reviews,HukCommerce Agency,2025-06-12,False,True,3,1,1,33.3,5.0,2025-08-20,2025-08-20
 star-product-addons,Star Product Addons,https://apps.shopify.com/star-product-addons/reviews,Star Apps,2026-06-26,False,True,3,1,1,33.3,5.0,2026-08-25,2026-08-25
 whatsapp-wetarseel,WeTarseel,https://apps.shopify.com/whatsapp-wetarseel/reviews,Tech Inoviq Solutions,2025-12-08,False,True,3,1,1,33.3,5.0,2026-11-01,2026-11-01
 ecombe-page-builder,Ecombe ‑ Landing Page Builder,https://apps.shopify.com/ecombe-page-builder/reviews,Ecombe,2026-01-28,True,True,35,11,11,31.4,5.0,2026-01-30,2026-04-12
@@ -499,7 +502,6 @@ trabot-ai,Trabot: AI Sales Agent,https://apps.shopify.com/trabot-ai/reviews,Trab
 star-review,SS Product Reviews App & AI,https://apps.shopify.com/star-review/reviews,Startstorez,2026-02-27,True,True,37,11,11,29.7,5.0,2026-04-05,2026-07-22
 bundles-curator-ai,Bundles Curator AI Bundles App,https://apps.shopify.com/bundles-curator-ai/reviews,LightningLab Solutions,2026-06-01,False,True,7,2,2,28.6,5.0,2026-07-21,2026-11-07
 chaterimo,Chaterimo: GenAI‑powered chat,https://apps.shopify.com/chaterimo/reviews,David Langr,2024-10-31,False,True,7,2,2,28.6,3.71,2026-03-06,2026-03-25
-premium-product-options,Custom Product Options,https://apps.shopify.com/premium-product-options/reviews,one8 commerce,2025-04-28,True,True,7,2,2,28.6,5.0,2026-10-11,2026-10-22
 pineraffle,PineRaffle: Sweepstake Contest,https://apps.shopify.com/pineraffle/reviews,AppStack,2021-02-23,True,True,32,9,9,28.1,4.09,2025-10-22,2026-11-30
 popupsmart,Popupsmart: Email & SMS Popup,https://apps.shopify.com/popupsmart/reviews,Popupsmart,,False,True,72,20,20,27.8,4.82,2026-11-09,2026-11-30
 bestapper-mergify,"Mergify: Combine, Merge Orders",https://apps.shopify.com/bestapper-mergify/reviews,BestApper,2021-09-20,True,True,66,18,18,27.3,4.33,2025-09-01,2026-07-16
@@ -552,6 +554,7 @@ split-a-b-testing,"Split, A/B Testing Price Test",https://apps.shopify.com/split
 easy-block-customer-ip-country,Securify: IP & Country Blocker,https://apps.shopify.com/easy-block-customer-ip-country/reviews,siimple.ai,2023-04-21,True,True,109,19,19,17.4,4.5,2026-01-13,2026-11-17
 fiidomds,FD AliExpress Dropshipping POD,https://apps.shopify.com/fiidomds/reviews,Fiidom,,True,True,64,11,11,17.2,4.7,2025-08-22,2026-08-17
 tiktok-shop-connect-ecomzier,EZ: TikTok Shop Integration,https://apps.shopify.com/tiktok-shop-connect-ecomzier/reviews,ECOMZIER,2026-05-14,True,True,36,6,6,16.7,5.0,2026-05-22,2026-10-16
+ai-altgenius,Wixpa Ai Image Alt Text SEO,https://apps.shopify.com/ai-altgenius/reviews,Wixpa Ai 🤖,2025-05-30,False,True,12,2,2,16.7,4.92,2025-07-12,2025-08-25
 neuroads-chatbot,NeuroAds AI Chatbot Live Chat,https://apps.shopify.com/neuroads-chatbot/reviews,NeuroAd Ventures,2026-06-05,False,True,12,2,2,16.7,5.0,2026-07-28,2026-08-09
 product-options-builder,"Fast Product Options, Variants",https://apps.shopify.com/product-options-builder/reviews,Product Options Builder,2026-04-28,True,True,12,2,2,16.7,5.0,2026-05-14,2026-06-03
 ar-chatbot,AI Chatbot & Live Chat 24/7,https://apps.shopify.com/ar-chatbot/reviews,Approcx Technologies,2026-07-06,False,True,6,1,1,16.7,5.0,2026-07-19,2026-07-19
@@ -577,6 +580,7 @@ option-plus,Option Plus,https://apps.shopify.com/option-plus/reviews,Sourav,2024
 reframe,Reframe: AI Product Photos,https://apps.shopify.com/reframe/reviews,Comyoucom Ltd,2024-12-24,False,True,7,1,1,14.3,4.57,2026-07-28,2026-07-28
 wixpa-ebay-integration,eBay Integration & Importer,https://apps.shopify.com/wixpa-ebay-integration/reviews,Wixpa Ai 🤖,2026-06-02,False,True,7,1,1,14.3,5.0,2026-09-29,2026-09-29
 bulk-order-import-csv-import,BulkPro ‑ Order Import,https://apps.shopify.com/bulk-order-import-csv-import/reviews,Behelpme,2022-10-28,False,True,22,3,3,13.6,4.59,2026-01-19,2026-12-02
+pdf-catalog-print,Hukify ‑ PDF Catalog Printer,https://apps.shopify.com/pdf-catalog-print/reviews,HukCommerce Agency,2021-06-18,False,True,52,7,7,13.5,4.56,2026-01-28,2026-03-03
 fancy-product-design,Fancy Product Designer,https://apps.shopify.com/fancy-product-design/reviews,Ganymede Apps UG (haftungsbeschränkt),2018-09-26,True,True,60,8,8,13.3,4.77,2026-11-30,2026-12-03
 ship-to-the-moon,Ship To The Moon: Dropshipping,https://apps.shopify.com/ship-to-the-moon/reviews,Ship To The Moon,2021-03-10,False,True,23,3,3,13.0,4.52,2025-03-03,2025-03-16
 bl-external-links,BL External Links Button,https://apps.shopify.com/bl-external-links/reviews,BACKLIP,2024-10-17,True,True,16,2,2,12.5,5.0,2026-10-23,2026-10-26
@@ -588,7 +592,6 @@ stars-estimated-delivery,SS Estimated Delivery Date ETA,https://apps.shopify.com
 tracking-app22,Lexus‑Facebook Pixels,https://apps.shopify.com/tracking-app22/reviews,Lexus-Pixels,2024-02-15,False,True,8,1,1,12.5,5.0,2025-04-12,2025-04-12
 tada-pop-ups-game-emails,Tada Pop up Spin Wheel Popups,https://apps.shopify.com/tada-pop-ups-game-emails/reviews,Tada,2020-02-25,False,True,161,20,20,12.4,4.88,2025-08-21,2026-11-30
 quinn-shoppable-videos,Quinn Shoppable Videos & Reels,https://apps.shopify.com/quinn-shoppable-videos/reviews,Quinn,2024-07-08,True,True,120,14,14,11.7,4.92,2025-08-28,2026-11-28
-pdf-catalog-print,Hukify ‑ PDF Catalog Printer,https://apps.shopify.com/pdf-catalog-print/reviews,HukCommerce Agency,2021-06-18,False,True,52,6,6,11.5,4.56,2026-02-16,2026-03-03
 xb-wishlist,XB Wishlist,https://apps.shopify.com/xb-wishlist/reviews,XB,2024-09-04,True,True,63,7,7,11.1,4.84,2026-09-07,2026-09-15
 checkout-controller-1,EZ Checkout Rules & Controller,https://apps.shopify.com/checkout-controller-1/reviews,Piric Group,2024-07-04,True,True,18,2,2,11.1,4.61,2026-08-30,2026-09-03
 urgency-low-stock-counter,Urgency+ Low Stock Counter,https://apps.shopify.com/urgency-low-stock-counter/reviews,NextGen Software,2024-11-12,True,True,18,2,2,11.1,4.61,2025-09-09,2025-12-16
@@ -598,6 +601,7 @@ kraken-cart,Kraken Cart Drawer Cart Upsell,https://apps.shopify.com/kraken-cart/
 discountprime,Discount Prime: Bundles & BOGO,https://apps.shopify.com/discountprime/reviews,Aspedan,,True,True,20,2,2,10.0,5.0,2026-09-15,2026-10-01
 quoffer,Request a Quote & Make Offers,https://apps.shopify.com/quoffer/reviews,Dreamlify,2026-01-27,True,True,10,1,1,10.0,4.8,2026-04-07,2026-04-07
 wixpa-mega-menu,Wixpa Mega Menu,https://apps.shopify.com/wixpa-mega-menu/reviews,Wixpa Ai 🤖,2026-08-24,False,True,10,1,1,10.0,5.0,2026-10-28,2026-10-28
+zyga-bundles,Zyga Bundles | Mix and Match,https://apps.shopify.com/zyga-bundles/reviews,Objects,2025-11-12,True,True,10,1,1,10.0,5.0,2026-02-10,2026-02-10
 cart2cart-shopify-migration-module,Cart2Cart: Shop Data Migration,https://apps.shopify.com/cart2cart-shopify-migration-module/reviews,Cart2Cart,2014-11-12,False,True,194,19,19,9.8,4.31,2026-10-19,2026-12-01
 nexora-product-labels,Nexora Product Labels & Badges,https://apps.shopify.com/nexora-product-labels/reviews,Nexora,,True,True,31,3,3,9.7,4.81,2026-06-22,2026-06-22
 loyalty-palm,Palm Loyalty Rewards Program,https://apps.shopify.com/loyalty-palm/reviews,Loyalty Palm,2026-06-22,True,True,83,8,8,9.6,4.99,2026-09-16,2026-11-05
@@ -607,7 +611,6 @@ optimaconnector,Optima Tiktok Shop Integration,https://apps.shopify.com/optimaco
 meeripush-push-notifications,Meeri Abandoned Cart Recovery,https://apps.shopify.com/meeripush-push-notifications/reviews,MEERI TECH L.L.C-FZ,2024-02-23,False,True,11,1,1,9.1,4.64,2026-05-13,2026-05-13
 pricefy-io,Pricefy | A.I. Dynamic Pricing,https://apps.shopify.com/pricefy-io/reviews,Pricefy,2022-05-17,False,True,71,6,6,8.5,4.39,2026-06-02,2026-07-12
 plug-in-ai-seo-optimizer,Plug in AI ‑ AI SEO Optimizer,https://apps.shopify.com/plug-in-ai-seo-optimizer/reviews,Plug in Useful,2023-04-17,True,True,24,2,2,8.3,4.79,2026-09-30,2026-10-01
-ai-altgenius,Wixpa Ai Image Alt Text SEO,https://apps.shopify.com/ai-altgenius/reviews,Wixpa Ai 🤖,2025-05-30,False,True,12,1,1,8.3,4.92,2025-07-12,2025-07-12
 blogseo-ai,BlogSEO: AI Blog & AI SEO App,https://apps.shopify.com/blogseo-ai/reviews,BlogSEO,,False,True,12,1,1,8.3,2.67,2025-07-28,2025-07-28
 face-age,Face Age AI Skin Analysis Quiz,https://apps.shopify.com/face-age/reviews,Face Age,,False,True,12,1,1,8.3,4.67,2025-12-31,2025-12-31
 mega-animated-announcement-bar,MPA Announcement Bar,https://apps.shopify.com/mega-animated-announcement-bar/reviews,Mega Profit Apps,2023-06-29,True,True,12,1,1,8.3,4.0,2026-01-13,2026-01-13
@@ -644,7 +647,9 @@ fourty-ai,IQ: Agentic & AI shopping AEO,https://apps.shopify.com/fourty-ai/revie
 migratly,Migrate Go: Import & Export,https://apps.shopify.com/migratly/reviews,MigrateGO,2025-07-17,True,True,24,1,1,4.2,4.75,2026-01-19,2026-01-19
 eu-guarantee-warranty-label,Consentico EU Warranty & GARAN,https://apps.shopify.com/eu-guarantee-warranty-label/reviews,Consentico,2026-08-26,True,True,49,2,2,4.1,5.0,2026-09-18,2026-09-18
 dyno-bulk-discount-code-generator,Bulk Discount Codes Generator,https://apps.shopify.com/dyno-bulk-discount-code-generator/reviews,UAB Xantho,,True,True,74,3,3,4.1,4.99,2026-10-09,2026-11-08
+bony-subscriptions-app,Bony Subscriptions App,https://apps.shopify.com/bony-subscriptions-app/reviews,Bony,2025-10-23,False,True,25,1,1,4.0,5.0,2025-12-15,2025-12-15
 modulo-sections-bundles,Section Modulo: Theme Sections,https://apps.shopify.com/modulo-sections-bundles/reviews,Modulo,2026-05-29,True,True,25,1,1,4.0,5.0,2026-07-30,2026-07-30
+fd-product-groups,FD Combined Listings & Variant,https://apps.shopify.com/fd-product-groups/reviews,FittDesign,2023-11-22,True,True,76,3,3,3.9,4.99,2026-06-15,2026-07-25
 blumacawtech,BMT B2B Wholesale Pricing,https://apps.shopify.com/blumacawtech/reviews,BluMacawTech,2025-06-11,True,True,26,1,1,3.8,5.0,2025-09-20,2025-09-20
 nada-sort-hide-out-of-stock,Nada • Hide Out of Stock,https://apps.shopify.com/nada-sort-hide-out-of-stock/reviews,Digismoothie,,True,True,26,1,1,3.8,4.77,2026-09-06,2026-09-06
 nextcart-store-migration,Next‑Cart Store Migration,https://apps.shopify.com/nextcart-store-migration/reviews,Next-Cart,,False,True,26,1,1,3.8,4.69,2025-08-24,2025-08-24
@@ -658,13 +663,12 @@ courierify,Courierify: COD Confirm & Ship,https://apps.shopify.com/courierify/re
 product-upload,ProductUpload.ai Copy Products,https://apps.shopify.com/product-upload/reviews,Product Upload,2024-09-13,True,True,62,2,2,3.2,4.97,2026-08-25,2026-09-17
 ai-blog-post-generator-1,Swap Discovery: GEO & AEO,https://apps.shopify.com/ai-blog-post-generator-1/reviews,Vizby AI Ltd.,2025-10-23,True,True,31,1,1,3.2,5.0,2026-01-16,2026-01-16
 store-pickup-by-genie-apps,Genie Pickup Delivery Date,https://apps.shopify.com/store-pickup-by-genie-apps/reviews,Genie1214,2020-01-27,True,True,221,7,7,3.2,4.92,2025-03-06,2026-09-01
-quizify-product-quiz-feedback,Quizify ‑ Product Quiz Builder,https://apps.shopify.com/quizify-product-quiz-feedback/reviews,Arham Web Works,2019-09-10,True,True,98,3,3,3.1,4.57,2026-10-16,2026-10-22
+quizify-product-quiz-feedback,Quizify ‑ Product Quiz Builder,https://apps.shopify.com/quizify-product-quiz-feedback/reviews,Arham Web Works,2019-09-10,True,True,99,3,3,3.0,4.58,2026-10-16,2026-10-22
 terms-and-conditions-pro,Terms and Conditions Check Box,https://apps.shopify.com/terms-and-conditions-pro/reviews,CMG INFOTECH PVT LTD,2025-05-09,False,True,33,1,1,3.0,4.73,2026-02-15,2026-02-15
 under-construction-coming-soon,Coming soon ‑ cs,https://apps.shopify.com/under-construction-coming-soon/reviews,Gm infotech inc,2023-06-07,True,True,101,3,3,3.0,4.5,2025-12-29,2026-12-04
 delivery-pickup,Pickup : Delivery Date Picker,https://apps.shopify.com/delivery-pickup/reviews,one8 commerce,2025-12-22,True,True,68,2,2,2.9,4.96,2026-01-08,2026-01-09
 terms-and-condition-checkbox,TC Term and Condition Checkbox,https://apps.shopify.com/terms-and-condition-checkbox/reviews,Gm infotech inc,2025-07-08,True,True,140,4,4,2.9,4.78,2025-10-10,2026-12-04
 geolocation-country-redirection,Geolocation Country Redirect,https://apps.shopify.com/geolocation-country-redirection/reviews,Zoww Apps,2023-10-02,True,True,110,3,3,2.7,4.97,2026-09-18,2026-09-24
-fd-product-groups,FD Combined Listings & Variant,https://apps.shopify.com/fd-product-groups/reviews,FittDesign,2023-11-22,True,True,76,2,2,2.6,4.99,2026-07-10,2026-07-25
 kaktus-pop-up,K:Pop Up Discount+Coupon Codes,https://apps.shopify.com/kaktus-pop-up/reviews,Kaktus,2023-02-22,False,True,38,1,1,2.6,4.87,2026-07-06,2026-07-06
 easy-shipping-protection,Parcel Shipping Protection,https://apps.shopify.com/easy-shipping-protection/reviews,Easy Shipping Protection,,False,True,79,2,2,2.5,4.95,2026-04-06,2026-04-27
 ninja-pod,NinjaPOD: DTF Print on Demand,https://apps.shopify.com/ninja-pod/reviews,Printing & Blanks Dropshipping,,False,True,79,2,2,2.5,4.42,2026-09-12,2026-09-13
@@ -785,7 +789,7 @@ ali-reviews,Ali Reviews: AI Product Review,https://apps.shopify.com/ali-reviews/
 kite-free-gift,"Kite Discount, Free Gift, BOGO",https://apps.shopify.com/kite-free-gift/reviews,Skai Lama,,True,True,1456,1,1,0.1,4.94,2026-09-11,2026-09-11
 swym-relay,Swym Wishlist Plus,https://apps.shopify.com/swym-relay/reviews,Swym Corporation,2016-07-29,False,True,1477,1,1,0.1,4.82,2026-09-05,2026-09-05
 easify-product-options,Easify Custom Product Options,https://apps.shopify.com/easify-product-options/reviews,Easify,2023-04-20,True,True,3274,2,2,0.1,4.93,2025-05-13,2026-02-23
-shopify-messaging,Shopify Messaging,https://apps.shopify.com/shopify-messaging/reviews,Shopify,2020-04-14,False,True,4978,3,3,0.1,4.7,2025-08-03,2026-08-15
+shopify-messaging,Shopify Messaging,https://apps.shopify.com/shopify-messaging/reviews,Shopify,2020-04-14,False,True,4979,3,3,0.1,4.7,2025-08-03,2026-08-15
 rez-back-in-stock-notify-me,"REZ Preorder, Back In Stock",https://apps.shopify.com/rez-back-in-stock-notify-me/reviews,REZ Commerce,2025-05-26,True,True,1660,1,1,0.1,4.96,2026-01-06,2026-01-06
 globo-mega-menu,"Globo Mega Menu, Navigation",https://apps.shopify.com/globo-mega-menu/reviews,Globo.io,2017-08-11,True,True,1764,1,1,0.1,4.89,2026-03-16,2026-03-16
 shop,Shop,https://apps.shopify.com/shop/reviews,Shopify,2020-09-22,False,True,10651,6,6,0.1,4.82,2025-09-18,2026-10-12
@@ -794,23 +798,23 @@ trendsi,Trendsi: Fashion Dropshipping,https://apps.shopify.com/trendsi/reviews,"
 excel-export-import,Matrixify: Data Export Import,https://apps.shopify.com/excel-export-import/reviews,ITissible,,True,True,1959,1,1,0.1,4.89,2026-11-24,2026-11-24
 bon-loyalty-rewards,BON Loyalty Program & Rewards,https://apps.shopify.com/bon-loyalty-rewards/reviews,VEGAHUB Technology Inc.,,True,True,2014,1,1,0.0,4.95,2026-02-18,2026-02-18
 pushowl,"Brevo PushOwl: Email,Push,SMS",https://apps.shopify.com/pushowl/reviews,Brevo PushOwl,,False,True,2333,1,1,0.0,4.89,2026-08-17,2026-08-17
-microsoft-clarity,Microsoft Clarity: AI Insights,https://apps.shopify.com/microsoft-clarity/reviews,Microsoft Clarity,2025-07-17,False,True,2611,1,1,0.0,4.61,2026-04-02,2026-04-02
+microsoft-clarity,Microsoft Clarity: AI Insights,https://apps.shopify.com/microsoft-clarity/reviews,Microsoft Clarity,2025-07-17,False,True,2612,1,1,0.0,4.61,2026-04-02,2026-04-02
 vitals,"Vitals: Reviews, Bundles & 40+",https://apps.shopify.com/vitals/reviews,Vitals,2018-03-16,True,True,2990,1,1,0.0,4.94,2026-02-25,2026-02-25
 section-factory,Section Store & Cart Drawer,https://apps.shopify.com/section-factory/reviews,Section Store,2022-03-29,True,True,3069,1,1,0.0,4.88,2025-12-08,2025-12-08
 air-reviews,AG Product Reviews App & UGC,https://apps.shopify.com/air-reviews/reviews,Air Reviews by Avada,2022-09-30,False,True,3211,1,1,0.0,4.94,2025-09-27,2025-09-27
 variant-swatch-king,Color Swatch King: Variants,https://apps.shopify.com/variant-swatch-king/reviews,StarApps,2019-07-23,True,True,3240,1,1,0.0,4.95,2026-04-03,2026-04-03
-dsers,DSers: Dropship+AliExpress+AI,https://apps.shopify.com/dsers/reviews,DSers,,False,True,6495,2,2,0.0,4.95,2026-02-03,2026-11-09
+dsers,DSers: Dropship+AliExpress+AI,https://apps.shopify.com/dsers/reviews,DSers,,False,True,6497,2,2,0.0,4.95,2026-02-03,2026-11-09
 fast-bundle-product-bundles,FBP: Fast Bundles & Upsell App,https://apps.shopify.com/fast-bundle-product-bundles/reviews,Fast Bundle,,False,True,3726,1,1,0.0,4.96,2026-08-19,2026-08-19
 tiktok,TikTok,https://apps.shopify.com/tiktok/reviews,TikTok Inc.,2020-10-14,False,True,16058,4,4,0.0,4.78,2026-01-05,2026-06-08
 preorder-back-in-stock,Notify Me! Back in Stock Alert,https://apps.shopify.com/preorder-back-in-stock/reviews,Notify Me!,,True,True,4083,1,1,0.0,4.94,2026-05-19,2026-05-19
 gempages,GemPages Landing Page Builder,https://apps.shopify.com/gempages/reviews,"GEMCOMMERCE CO., LTD",,True,True,4286,1,1,0.0,4.91,2026-07-24,2026-07-24
 avada-seo-suite,Avada AI SEO Visibility,https://apps.shopify.com/avada-seo-suite/reviews,Avada SEO Suite,2020-04-21,True,True,4696,1,1,0.0,4.9,2026-01-29,2026-01-29
-judgeme,Judge.me Product Reviews App,https://apps.shopify.com/judgeme/reviews,Judge.me,,True,True,50710,9,9,0.0,4.97,2025-01-22,2026-10-04
+judgeme,Judge.me Product Reviews App,https://apps.shopify.com/judgeme/reviews,Judge.me,,True,True,50712,9,9,0.0,4.97,2025-01-22,2026-10-04
 google,Google & YouTube,https://apps.shopify.com/google/reviews,Google LLC,2017-11-28,False,True,5670,1,1,0.0,4.35,2026-05-10,2026-05-10
 inbox,Shopify Inbox,https://apps.shopify.com/inbox/reviews,Shopify,2019-08-14,False,True,5853,1,1,0.0,4.63,2026-06-14,2026-06-14
 facebook,Facebook & Instagram,https://apps.shopify.com/facebook/reviews,Meta,2018-10-04,False,True,5938,1,1,0.0,3.74,2026-09-26,2026-09-26
 pagefly,PageFly ✦ AI Page Builder,https://apps.shopify.com/pagefly/reviews,PageFly | AI Landing Page Builder & CRO,2017-09-28,True,True,5948,1,1,0.0,4.9,2025-03-13,2025-03-13
-bundle-deals,Kaching Bundles App & Upsells,https://apps.shopify.com/bundle-deals/reviews,Kaching Bundles & Upsells,,True,True,6869,1,1,0.0,4.96,2025-05-22,2025-05-22
+bundle-deals,Kaching Bundles App & Upsells,https://apps.shopify.com/bundle-deals/reviews,Kaching Bundles & Upsells,,True,True,6870,1,1,0.0,4.96,2025-05-22,2025-05-22
 ecomsend,CWILL Popup Email Marketing,https://apps.shopify.com/ecomsend/reviews,CWILL INC,,True,True,7673,1,1,0.0,4.96,2025-01-08,2025-01-08
 pop-convert,"Pop Convert ‑ Pop Ups, Banners",https://apps.shopify.com/pop-convert/reviews,Pop Convert,2021-02-22,True,True,8703,1,1,0.0,4.93,2026-01-26,2026-01-26
-flow,Shopify Flow,https://apps.shopify.com/flow/reviews,Shopify,,False,True,15882,1,1,0.0,4.74,2026-06-05,2026-06-05
+flow,Shopify Flow,https://apps.shopify.com/flow/reviews,Shopify,,False,True,15885,1,1,0.0,4.74,2026-06-05,2026-06-05

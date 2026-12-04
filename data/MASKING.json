@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-04T18:02Z",
+  "snapshot": "2026-12-04T18:49Z",
   "masked": true,
   "confession_reviews": 11,
   "confession_phone_tokens": 9,
@@ -13,7 +13,7 @@
   "app_names": 0,
   "rows": {
     "apps": 32700,
-    "reviews": 971518
+    "reviews": 971570
   },
   "rows_by_file": {
     "apps.csv.zip": 32700,
@@ -31,11 +31,11 @@
     "reviews_2023.csv.zip": 89830,
     "reviews_2024.csv.zip": 156923,
     "reviews_2025.csv.zip": 218789,
-    "reviews_2026.csv.zip": 289202
+    "reviews_2026.csv.zip": 289254
   },
   "files": {
     "SNAPSHOT": 18,
-    "apps.csv.zip": 1880824,
+    "apps.csv.zip": 1880826,
     "reviews_2012.csv.zip": 489,
     "reviews_2013.csv.zip": 78618,
     "reviews_2014.csv.zip": 173621,
@@ -49,7 +49,7 @@
     "reviews_2022.csv.zip": 8168780,
     "reviews_2023.csv.zip": 10956261,
     "reviews_2024.csv.zip": 15395805,
-    "reviews_2025.csv.zip": 19930186,
-    "reviews_2026.csv.zip": 25065729
+    "reviews_2025.csv.zip": 19930221,
+    "reviews_2026.csv.zip": 25072268
   }
 }

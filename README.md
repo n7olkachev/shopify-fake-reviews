@@ -3,36 +3,36 @@
 
 This repository holds the data and code behind one finding: groups of Shopify stores repeatedly review the same little-known developers, almost always with five stars. Every number below is recomputed from the files in `data/`, and the examples can be opened on apps.shopify.com.
 
-- **Snapshot:** `2026-12-04T18:02Z`. 971,518 reviews of 12,031 apps, captured from public pages. 506,217 of them are dated 2025-01-01 or later and were not seen removed.
-- **Tier 1 result (high confidence):** 606 stores in 9 groups wrote 4,628 reviews that were not seen removed, on 815 apps from 598 developers.
+- **Snapshot:** `2026-12-04T18:49Z`. 971,570 reviews of 12,032 apps, captured from public pages. 506,269 of them are dated 2025-01-01 or later and were not seen removed.
+- **Tier 1 result (high confidence):** 605 stores in 7 groups wrote 4,632 reviews that were not seen removed, on 819 apps from 599 developers.
 - **Tier 2 watchlists (lower confidence, excluded from Tier 1):** 7 single-developer multi-app clusters and 16 single-app weekly surges are published in separate tables with explicit caveats — legitimate cross-sell, agencies or promo campaigns can produce similar patterns, so they are never counted in the headline numbers.
-- **Rechecked:** the crawler requested every review by Tier 1 stores again between 2026-12-01 and the snapshot. Of 4,699 captured, 4,482 were up, 71 had been removed and 146 are on apps that have left the store.
-- **Stores drop out as their reviews are removed.** The stores are picked from reviews that are still up. Counting removed reviews too gives 654 stores and 5,031 reviews, of which 502 are gone.
+- **Rechecked:** the crawler requested every review by Tier 1 stores again between 2026-12-01 and the snapshot. Of 4,701 captured, 4,486 were up, 69 had been removed and 146 are on apps that have left the store.
+- **Stores drop out as their reviews are removed.** The stores are picked from reviews that are still up. Counting removed reviews too gives 655 stores and 5,041 reviews, of which 499 are gone.
 
 ## The numbers (Tier 1, high confidence)
 
 | | | Check in |
 | --- | --- | --- |
-| Tier 1 stores picked out (high confidence) | **606**: 519 core stores in 9 linked groups, plus 87 synced stores | `results/ring_stores.csv` |
-| Tier 1 group sizes (core + synced) | **9 groups**: 428, 96, 13, 12, 10, 12, 8, 22, 5 *(core: 397, 66, 10, 9, 9, 9, 8, 6, 5)* | `results/ring_groups.csv` |
-| Their reviews not seen removed | **4,628** on 815 apps from 598 developers; 99.1% are five stars. 146 of them are on 44 apps that have since left the store | `results/ring_reviews.csv` |
-| Posted after 2026-07-06 | 3,477 of 4,628 (75.1%) | `results/monthly_volume.csv` |
-| Built for Shopify apps launched in 2026 with 10+ reviews | **28 of 144** (19.4%) get 30% or more of their reviews from Tier 1 stores; 17 get half or more | `results/bfs_apps.csv` |
-| All Built for Shopify apps | **59** of 1,997 get 30% or more; 39 get half or more; 273 have at least one such review | `results/bfs_apps.csv` |
-| All apps launched in 2026 with 10+ reviews | **79 of 283** (27.9%) get 30% or more; 61 get half or more | `results/cohorts.csv` |
+| Tier 1 stores picked out (high confidence) | **605**: 519 core stores in 7 linked groups, plus 86 synced stores | `results/ring_stores.csv` |
+| Tier 1 group sizes (core + synced) | **7 groups**: 444, 96, 13, 12, 10, 8, 22 *(core: 411, 66, 10, 9, 9, 8, 6)* | `results/ring_groups.csv` |
+| Their reviews not seen removed | **4,632** on 819 apps from 599 developers; 99.1% are five stars. 146 of them are on 44 apps that have since left the store | `results/ring_reviews.csv` |
+| Posted after 2026-07-06 | 3,472 of 4,632 (75.0%) | `results/monthly_volume.csv` |
+| Built for Shopify apps launched in 2026 with 10+ reviews | **28 of 144** (19.4%) get 30% or more of their reviews from Tier 1 stores; 16 get half or more | `results/bfs_apps.csv` |
+| All Built for Shopify apps | **60** of 1,997 get 30% or more; 38 get half or more; 274 have at least one such review | `results/bfs_apps.csv` |
+| All apps launched in 2026 with 10+ reviews | **79 of 283** (27.9%) get 30% or more; 60 get half or more | `results/cohorts.csv` |
 | October and November 2026 reviews of apps launched in 2026 | 1,081 of 5,732 (18.9%) come from Tier 1 stores | `results/summary.json` |
-| Gone from Shopify | Of 4,699 reviews captured from Tier 1 stores, **217 are gone** (4.6%): 71 removed, 146 with their app | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
-| Same rules, counting removed reviews too | 654 stores, 5,031 reviews, of which **502 are gone** (10.0%) | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
-| Removed, on apps where every review was read again | 7.4% of Tier 1 stores' reviews, 1.8% of other stores' reviews on the same 701 apps | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
-| Could it be chance? Rule 1 linked groups of 5+ stores | **9 groups (519 stores, 2,701 links)** in the data. Across **400 reshuffled worlds** (100 each: global, same category, same country, same country+category): **5 of 400** produced a single group of 5+ stores | `results/null_simulations.json` |
-| Stores added by Rule 2 (synced) | **87** in the data; left to chance, **0.27** on average globally (max 3), **1.19** within the same country (max 6) | `results/null_simulations.json` |
-| Stores that say they are owed money for reviews | **7** of the 606 (8 reviews), and 3 stores outside them | `evidence/confessions.md` |
+| Gone from Shopify | Of 4,701 reviews captured from Tier 1 stores, **215 are gone** (4.6%): 69 removed, 146 with their app | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
+| Same rules, counting removed reviews too | 655 stores, 5,041 reviews, of which **499 are gone** (9.9%) | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
+| Removed, on apps where every review was read again | 7.3% of Tier 1 stores' reviews, 1.9% of other stores' reviews on the same 705 apps | [METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed) |
+| Could it be chance? Rule 1 linked groups of 5+ stores | **7 groups (519 stores, 2,698 links)** in the data. Across **400 reshuffled worlds** (100 each: global, same category, same country, same country+category): **4 of 400** produced a single group of 5+ stores | `results/null_simulations.json` |
+| Stores added by Rule 2 (synced) | **86** in the data; left to chance, **0.28** on average globally (max 2), **1.04** within the same country (max 5) | `results/null_simulations.json` |
+| Stores that say they are owed money for reviews | **7** of the 605 (8 reviews), and 3 stores outside them | `evidence/confessions.md` |
 | One-star reviews by Tier 1 stores | 29 in all: 8 payment complaints, 8 on apps hit by several of these stores at once or tied to such a complaint | `results/one_star_audit.csv` |
-| The same five-star text from two stores | 37 pairs still up (49 captured); shared wording 9.7× as often as among other stores | `results/verbatim_copies.csv` |
+| The same five-star text from two stores | 37 pairs still up (49 captured); shared wording 9.6× as often as among other stores | `results/verbatim_copies.csv` |
 | Store names under more than one country | 36 | `results/country_hops.csv` |
 | Tier 2 lower-confidence watchlists *(excluded from Tier 1)* | 7 single-developer multi-app clusters; 16 single-app weekly surges (9 BFS) — **ambiguous patterns, not counted as rings** | `results/watchlist_single_dev.csv`, `results/watchlist_surges.csv` |
 
-"Tier 1 stores" always means the 606. How they are picked — and why Tier 2 is kept separate — is in [METHODOLOGY.md](METHODOLOGY.md). What the figures cannot show is at the end of this page.
+"Tier 1 stores" always means the 605. How they are picked — and why Tier 2 is kept separate — is in [METHODOLOGY.md](METHODOLOGY.md). What the figures cannot show is at the end of this page.
 
 ## Check it without trusting us
 
@@ -64,7 +64,7 @@ python scripts/verify.py --full            # about six minutes: also redoes the 
 Only two facts per review are used: **which store** wrote it, and **which developer** made the app. Stars, text, time since install, review dates and removals are never used, so they can serve as independent checks afterwards.
 
 1. Take live reviews dated 2025-01-01 or later, leaving out generic default store names such as "My Store". Collapse multiple apps by the same developer into one `(store, developer)` review — so a developer sending real customers across its own apps can never link two stores together.
-2. **Rule 1 (core groups).** Link two stores when they reviewed at least 3 of the same developers, and the chance of that exact overlap happening at random — given how many developers each store reviewed and how popular each developer is — is less than 1 in 30 million (`-log10(p) >= 7.5`). Keep connected groups of 5 or more stores.
+2. **Rule 1 (core groups).** Link two stores when they reviewed at least 3 of the same developers, and the chance of that exact overlap happening at random — given how many developers each store reviewed and how popular each developer is — is less than 1 in 30 million (`-log10(p) >= 7.5`). Keep connected groups of 5 or more stores, and merge any two groups that share at least 50% of the smaller group's core developers (so weekly waves of the same operation stay in one ring).
 3. **Rule 2 (synced stores).** Add any store outside the groups that reviewed at least 2 developers targeted by a core group (developers reviewed by 4+ core stores in that group), at random-overlap odds worse than 1 in 1 million (`-log10(p) >= 6.0`).
 
 No small-app size cliff, no 7-day window, and no single-developer percentage cutoff are needed: giant developers like Judge.me or Klaviyo carry almost no surprise automatically, hyper-active stores are penalized automatically, and staggered/long-usage operations are caught by the exact same rule as bursty ones.

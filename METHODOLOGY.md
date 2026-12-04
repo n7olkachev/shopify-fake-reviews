@@ -5,10 +5,10 @@ How the data was collected, how Tier 1 stores are picked, how we tested whether 
 
 ## 1. The data
 
-- **Snapshot:** `2026-12-04T18:02Z` (`data/SNAPSHOT`).
+- **Snapshot:** `2026-12-04T18:49Z` (`data/SNAPSHOT`).
 - **Source:** public pages of the Shopify App Store, collected by our crawler since 2026-11-06 (the first full pass ended 2026-11-15). App handles come from `https://apps.shopify.com/sitemap_apps_en.xml`, listings from `/<handle>`, reviews from `/<handle>/reviews?sort_by=newest&page=N`, and new reviews from walking the review-id counter (`/reviews/<id>`), which is shared by the whole store.
-- **Size:** 971,518 reviews captured, dated 2012-09-25 to 2026-12-04. 968,679 were not seen removed (called "live" below); 2,839 were. They are on 12,031 apps, written by 545,815 stores (a store is a name plus a country, see 3.1). The catalogue holds 32,700 apps, 26,617 of them listed, 1,997 of those with the Built for Shopify badge.
-- **Period analysed:** live reviews dated 2025-01-01 or later: 506,217 reviews from 332,880 stores, collapsing to 488,649 unique `(store, developer)` pairs across 7,003 developers.
+- **Size:** 971,570 reviews captured, dated 2012-09-25 to 2026-12-04. 968,731 were not seen removed (called "live" below); 2,839 were. They are on 12,032 apps, written by 545,843 stores (a store is a name plus a country, see 3.1). The catalogue holds 32,700 apps, 26,617 of them listed, 1,997 of those with the Built for Shopify badge.
+- **Period analysed:** live reviews dated 2025-01-01 or later: 506,269 reviews from 332,910 stores, collapsing to 488,700 unique `(store, developer)` pairs across 7,003 developers.
 - **What "live" means.** A removal is recorded when the crawler requests a review it already holds and gets HTTP 404. Most reviews are never requested a second time, so "live" means "captured and not seen removed", and text and rating are as last captured. The exception is the reviews this page is about: every review by Tier 1 stores was requested again between 2026-12-01 and the snapshot (see [7.6](#76-what-has-been-removed)).
 - **Apps that leave the store take their reviews with them.** The review pages of such an app return 404, but the crawler records the app as removed, not each review. Those reviews therefore still count as live: 2,927 reviews of the period, on 647 apps.
 - **Masking.** The published data has phone numbers, email addresses and two names masked ([`data/README.md`](data/README.md)). No field the rules use is touched. Two kinds of figures can differ slightly from the same analysis on unmasked data: those that depend on review text, because a masked text can fall under a length threshold, and the reshuffling tests of section 5, because they take their random order from a hash of the store name and 28 store names are masked.
@@ -46,7 +46,7 @@ Instead of an arbitrary small-app cutoff and a fixed 7-day window — which frag
 
 ### Rule 1: linked core groups
 
-Suppose store A reviewed $k_A$ developers, store B reviewed $k_B$ developers, total `(store, developer)` reviews in the period is $M$ (488,649), and A and B share at least **3** developers. Sorting their shared developers from smallest to largest ($n_1 \le n_2 \le \dots \le n_m$), the random-overlap probability upper bound for the rarest $r$ shared developers ($r \ge 3$) is:
+Suppose store A reviewed $k_A$ developers, store B reviewed $k_B$ developers, total `(store, developer)` reviews in the period is $M$ (488,700), and A and B share at least **3** developers. Sorting their shared developers from smallest to largest ($n_1 \le n_2 \le \dots \le n_m$), the random-overlap probability upper bound for the rarest $r$ shared developers ($r \ge 3$) is:
 
 $$p_{AB}(r) = \frac{1}{r!}\,\frac{k_A!}{(k_A - r)!}\,\frac{k_B!}{(k_B - r)!}\prod_{t=1}^{r}\frac{n_t - 1}{M}, \qquad S_{AB} = \max_{r \ge 3} -\log_{10} p_{AB}(r)$$
 
@@ -54,8 +54,9 @@ This automatically builds in two common-sense checks:
 - **Giant developers barely count.** Sharing Judge.me or Klaviyo ($n_t \sim 10^4$) gives almost no surprise; sharing three 40-store developers ($n_t = 40$) multiplies the odds by $(39/M)^3 \approx 10^{-12}$.
 - **Hyper-active stores are penalized.** Two agencies that each reviewed 50 developers have millions of ways to overlap by chance and are not linked for sharing ordinary developers; two 5-review stores sharing the same rare developers are.
 
-1. Link two stores when they share at least **3** developers and $S_{AB} \ge 7.5$ (**random-overlap odds less than 1 in 30 million**). This gives **2,701 links** (`results/ring_edges.csv`). *(For speed, mega-developers with more than 2,000 stores are skipped in the pair join while still counted in $k_A$, $k_B$ and $M$.)*
-2. Take connected groups of **5 or more** stores: **9 groups with 519 core stores**, of sizes 397, 66, 10, 9, 9, 9, 8, 6, 5.
+1. Link two stores when they share at least **3** developers and $S_{AB} \ge 7.5$ (**random-overlap odds less than 1 in 30 million**). This gives **2,698 links** (`results/ring_edges.csv`). *(For speed, mega-developers with more than 2,000 stores are skipped in the pair join while still counted in $k_A$, $k_B$ and $M$.)*
+2. Take connected groups of **5 or more** stores (9 raw components, 519 core stores).
+3. Merge any two groups when at least **50%** of the smaller group's core developers (developers reviewed by 2+ stores in that group) are also core developers of the larger group. This folds weekly fringes of the same operation back into one ring and leaves **7 groups with 519 core stores**, of sizes 411, 66, 10, 9, 9, 8, 6.
 
 ### Rule 2: synced stores that target the same group's developers
 
@@ -67,23 +68,21 @@ $$p_{\text{follow}}(s, C; r) = \binom{k_s}{r}\,\big(q_C(n_r)\big)^r, \qquad S_{\
 
 Rule 2 adds any non-core store with $S_{\text{follow}} \ge 6.0$ (**odds less than 1 in 1 million**), assigning it to its highest-scoring group.
 
-This adds **87 synced stores**. Together: **606 Tier 1 stores, 4,628 live reviews, 815 apps, 598 developers, 41 countries**. 146 of the reviews are on 44 apps that have since left the store. 502 of the stores posted their first review in 2026.
+This adds **86 synced stores**. Together: **605 Tier 1 stores, 4,632 live reviews, 819 apps, 599 developers, 41 countries**. 146 of the reviews are on 44 apps that have since left the store. 499 of the stores posted their first review in 2026.
 
-### The 9 Tier 1 groups (`results/ring_groups.csv`)
+### The 7 Tier 1 groups (`results/ring_groups.csv`)
 
 Every group returned by the unmodified rule is shown below — none were manually dropped, and any known multi-handle corporate studio is flagged transparently in the Note column:
 
 | Group | Core + Synced | Reviews | Devs | 5★ | ≤7d | ≥4w | Brochure | Top developers | Top countries | Note |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| 1 | **428** (397+31) | 3,603 | 451 | 98.9% | 85.1% | 4.2% | 9.8% | Nerd Labs (4%), DropSure Inc. (4%), NetPrism Inc. (2%) | United States (157), Pakistan (71), United Kingdom (62) |  |
-| 2 | **96** (66+30) | 535 | 84 | 100.0% | 6.2% | 89.7% | 7.9% | AccessibilityWay (47%), PH Group Limited (12%), Innovation Works (10%) | United States (94), Canada (1), Morocco (1) | Staggered, long-usage (1-6 month) cluster targeting one Hong Kong-linked portfolio across five developer handles. |
-| 3 | **13** (10+3) | 134 | 39 | 100.0% | 95.5% | 1.5% | 11.6% | Bify (9%), Bony (7%), Mirava (7%) | United States (12), United Kingdom (1) |  |
-| 4 | **12** (9+3) | 56 | 18 | 98.2% | 66.1% | 26.8% | 0.0% | Ecombe (30%), LayoutHub (21%), Omnise.com (18%) | United States (3), Czechia (2), Australia (1) | Three separate developer handles belonging to one Hanoi page-builder studio; kept by the unmodified rule and flagged here for transparency. |
-| 5 | **10** (9+1) | 72 | 18 | 98.6% | 86.1% | 11.1% | 0.0% | Recte (29%), Algo Commerce (12%), Denser (12%) | United States (5), United Kingdom (3), Mexico (1) |  |
-| 6 | **12** (9+3) | 59 | 15 | 100.0% | 93.2% | 1.7% | 11.9% | Sup Dropshipping (17%), StabileRewards (15%), Deeplumen (12%) | Canada (2), Saudi Arabia (2), United Kingdom (2) |  |
-| 7 | **8** (8+0) | 58 | 16 | 100.0% | 74.1% | 17.2% | 2.7% | Commerce Plus (21%), Retail Force (14%), Fast Subscriptions (12%) | United States (6), Pakistan (1), Philippines (1) | Cluster across five US-listed developer handles whose reviews repeatedly praise the same support reps minutes after install. |
-| 8 | **22** (6+16) | 85 | 7 | 100.0% | 62.4% | 2.4% | 2.4% | Backbencher Studio (41%), Axilweb Limited (40%), Twig Apps (13%) | United States (8), United Kingdom (7), Canada (1) |  |
-| 9 | **5** (5+0) | 26 | 10 | 96.2% | 84.6% | 0.0% | 8.0% | HukCommerce Agency (19%), Titan International (19%), Sup Dropshipping (15%) | Germany (2), Canada (1), United Arab Emirates (1) |  |
+| 1 | **444** (411+33) | 3,691 | 457 | 98.9% | 85.1% | 4.1% | 9.8% | Nerd Labs (4%), DropSure Inc. (4%), NetPrism Inc. (2%) | United States (160), Pakistan (72), United Kingdom (65) | Main review-for-hire marketplace: hundreds of app makers, mostly 1-6 day installs, includes the stores that complained they were not paid. |
+| 2 | **96** (66+30) | 535 | 84 | 100.0% | 6.2% | 89.7% | 7.9% | AccessibilityWay (47%), PH Group Limited (12%), Innovation Works (10%) | United States (94), Canada (1), Morocco (1) | Stealth US-store farm targeting 5 Hong Kong-linked developer accounts; waits 1-6 months before posting 100% 5-star reviews. |
+| 3 | **13** (10+3) | 135 | 40 | 100.0% | 95.6% | 1.5% | 11.5% | Bify (9%), Bony (7%), Mirava (7%) | United States (12), United Kingdom (1) | Small US-focused group posting 100% 5-star reviews within days of install across dozens of app makers. |
+| 4 | **12** (9+3) | 56 | 18 | 98.2% | 66.1% | 26.8% | 0.0% | Ecombe (30%), LayoutHub (21%), Omnise.com (18%) | United States (3), Czechia (2), Australia (1) | Caution: 3 separate developer accounts belonging to one Hanoi page-builder company; kept by the unmodified rule and flagged here for transparency. |
+| 5 | **10** (9+1) | 72 | 18 | 98.6% | 86.1% | 11.1% | 0.0% | Recte (29%), Algo Commerce (12%), Denser (12%) | United States (5), United Kingdom (3), Mexico (1) | Small group posting 5-star reviews within days of install across ~18 app makers. |
+| 6 | **8** (8+0) | 58 | 16 | 100.0% | 74.1% | 17.2% | 2.7% | Commerce Plus (21%), Retail Force (14%), Fast Subscriptions (12%) | United States (6), Pakistan (1), Philippines (1) | Cluster across 5 US-listed developer accounts whose reviews repeatedly praise the same support reps minutes after install. |
+| 7 | **22** (6+16) | 85 | 7 | 100.0% | 62.4% | 2.4% | 2.4% | Backbencher Studio (41%), Axilweb Limited (40%), Twig Apps (13%) | United States (8), United Kingdom (7), Canada (1) | Cluster across 3 Bangladesh-based developer accounts launching overlapping utility apps in 2026. |
 
 ## 5. Could it be chance? (400 reshuffles across four null models)
 
@@ -98,13 +97,13 @@ In each reshuffled world we run the exact same Rule 1 and Rule 2 code:
 
 | Reshuffle test | Runs | Edges moved | Rule 1 pairs: mean (max) | **Rule 1 groups of 5+: runs with any (max stores)** | Rule 2 synced added: mean (max) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Real Shopify data** | — | — | **2,701** | **9 groups (519 stores)** | **87** |
-| 1. Global shuffle | 100 | 98.8% | 0.39 (3) | **0/100 (max 0)** | 0.27 (3) |
-| 2. Same app category | 100 | 79.4% | 0.96 (4) | **0/100 (max 0)** | 0.35 (3) |
-| 3. Same store country | 100 | 98.4% | 3.56 (11) | **2/100 (max 6)** | 1.19 (6) |
-| 4. Same country + category | 100 | 73.7% | 6.72 (15) | **3/100 (max 5)** | 2.06 (6) |
+| **Real Shopify data** | — | — | **2,698** | **7 groups (519 stores)** | **86** |
+| 1. Global shuffle | 100 | 98.8% | 0.39 (3) | **0/100 (max 0)** | 0.28 (2) |
+| 2. Same app category | 100 | 79.4% | 0.90 (4) | **0/100 (max 0)** | 0.29 (2) |
+| 3. Same store country | 100 | 98.4% | 3.52 (10) | **1/100 (max 5)** | 1.04 (5) |
+| 4. Same country + category | 100 | 73.7% | 6.63 (16) | **3/100 (max 5)** | 1.62 (4) |
 
-Across all 400 reshuffled worlds — including same-country and same-country+category shuffles — Rule 1 produced **5** groups of 5 or more stores.
+Across all 400 reshuffled worlds — including same-country and same-country+category shuffles — Rule 1 produced **4** groups of 5 or more stores.
 
 ## 6. Other thresholds
 
@@ -112,20 +111,21 @@ The same Tier 1 analysis with one setting changed at a time (`results/sensitivit
 
 | Variant | Groups | Core stores | Synced | Stores | Reviews | Apps | Five stars | After Jul 6 | New BFS apps at 30%+ | New apps at 30%+ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Baseline (published: S>=7.5 core, S>=6.0 follow)** | 9 | 519 | 87 | **606** | 4,628 | 815 | 99.1% | 75.1% | 28 of 144 | 79 of 283 |
-| Rule 1 only (no Rule 2 synced stores) | 9 | 519 | 0 | 519 | 4,305 | 793 | 99.1% | 76.2% | 26 of 144 | 74 of 283 |
-| Looser core odds: < 1 in 10 million (S>=7.0) | 10 | 532 | 86 | 618 | 4,696 | 831 | 99.1% | 74.7% | 28 of 144 | 79 of 283 |
-| Stricter core odds: < 1 in 100 million (S>=8.0) | 10 | 500 | 98 | 598 | 4,574 | 795 | 99.1% | 75.9% | 27 of 144 | 78 of 283 |
-| Strictest core odds: < 1 in 1 billion (S>=9.0) | 10 | 416 | 131 | 547 | 4,280 | 751 | 99.2% | 79.2% | 26 of 144 | 76 of 283 |
-| Stricter overlap: >= 4 shared developers | 7 | 273 | 188 | 461 | 3,866 | 698 | 99.2% | 81.2% | 22 of 144 | 68 of 283 |
-| Strictest core only: >= 4 devs & S>=8.0 (no Rule 2) | 7 | 269 | 0 | 269 | 2,957 | 613 | 99.2% | 84.1% | 19 of 144 | 60 of 283 |
-| Looser Rule 2: < 1 in 300k (S>=5.5) | 9 | 519 | 133 | 652 | 4,780 | 829 | 99.1% | 73.9% | 28 of 144 | 79 of 283 |
-| Stricter Rule 2: < 1 in 3 million (S>=6.5) | 9 | 519 | 46 | 565 | 4,502 | 809 | 99.1% | 75.3% | 28 of 144 | 79 of 283 |
-| Stricter Rule 2: >= 3 target developers | 9 | 519 | 31 | 550 | 4,462 | 809 | 99.1% | 74.9% | 26 of 144 | 74 of 283 |
-| Larger minimum group: >= 8 stores | 7 | 508 | 71 | 579 | 4,517 | 799 | 99.1% | 75.5% | 27 of 144 | 76 of 283 |
-| 2026 reviews only (since 2026-01-01) | 10 | 453 | 48 | 501 | 4,047 | 719 | 99.1% | 83.2% | 27 of 144 | 77 of 283 |
-| All years (2012-2026) | 19 | 634 | 187 | 821 | 6,044 | 1296 | 98.5% | 59.7% | 28 of 144 | 79 of 283 |
-| Also counting reviews that have since been removed | 9 | 560 | 94 | 654 | 5,031 | 842 | 98.9% | 76.4% | 32 of 149 | 83 of 294 |
+| **Baseline (published: S>=7.5 core, 50% target-dev merge, S>=6.0 follow)** | 7 | 519 | 86 | **605** | 4,632 | 819 | 99.1% | 75.0% | 28 of 144 | 79 of 283 |
+| Without target-developer group merging | 9 | 519 | 87 | 606 | 4,629 | 816 | 99.1% | 75.1% | 28 of 144 | 79 of 283 |
+| Rule 1 only (no Rule 2 synced stores) | 7 | 519 | 0 | 519 | 4,306 | 794 | 99.1% | 76.2% | 26 of 144 | 74 of 283 |
+| Looser core odds: < 1 in 10 million (S>=7.0) | 8 | 532 | 85 | 617 | 4,700 | 835 | 99.1% | 74.5% | 28 of 144 | 79 of 283 |
+| Stricter core odds: < 1 in 100 million (S>=8.0) | 7 | 500 | 97 | 597 | 4,573 | 798 | 99.1% | 75.8% | 27 of 144 | 78 of 283 |
+| Strictest core odds: < 1 in 1 billion (S>=9.0) | 6 | 416 | 134 | 550 | 4,308 | 753 | 99.2% | 78.7% | 26 of 144 | 76 of 283 |
+| Stricter overlap: >= 4 shared developers | 5 | 273 | 193 | 466 | 3,895 | 701 | 99.2% | 80.7% | 22 of 144 | 68 of 283 |
+| Strictest core only: >= 4 devs & S>=8.0 (no Rule 2) | 5 | 269 | 0 | 269 | 2,958 | 614 | 99.2% | 84.1% | 19 of 144 | 60 of 283 |
+| Looser Rule 2: < 1 in 300k (S>=5.5) | 7 | 519 | 134 | 653 | 4,791 | 833 | 99.1% | 73.8% | 28 of 144 | 79 of 283 |
+| Stricter Rule 2: < 1 in 3 million (S>=6.5) | 7 | 519 | 46 | 565 | 4,506 | 812 | 99.1% | 75.2% | 28 of 144 | 79 of 283 |
+| Stricter Rule 2: >= 3 target developers | 7 | 519 | 33 | 552 | 4,475 | 813 | 99.1% | 74.8% | 26 of 144 | 74 of 283 |
+| Larger minimum group: >= 8 stores | 6 | 508 | 69 | 577 | 4,512 | 800 | 99.1% | 75.5% | 27 of 144 | 76 of 283 |
+| 2026 reviews only (since 2026-01-01) | 6 | 453 | 47 | 500 | 4,055 | 718 | 99.2% | 83.0% | 27 of 144 | 77 of 283 |
+| All years (2012-2026) | 17 | 634 | 188 | 822 | 6,055 | 1299 | 98.5% | 59.7% | 28 of 144 | 79 of 283 |
+| Also counting reviews that have since been removed | 8 | 560 | 95 | 655 | 5,041 | 846 | 98.9% | 76.2% | 32 of 149 | 83 of 294 |
 
 Across all variants the share of five-star reviews stays between 98.5% and 99.2%, and the share posted after 2026-07-06 between 59.7% and 84.1%.
 
@@ -135,12 +135,12 @@ Across all variants the share of five-star reviews stays between 98.5% and 99.2%
 
 Five-star reviews with at least 40 characters of text, dated 2025-01-01 or later:
 
-| | Tier 1 stores (4,361 reviews) | All other stores (262,108) |
+| | Tier 1 stores (4,365 reviews) | All other stores (262,134) |
 | --- | ---: | ---: |
 | Brochure phrasing ("for Shopify stores", "useful option", "looks like a" ...) | 9.2% | 0.7% |
 | Written 1 to 6 days after installing | 51.3% | 12.6% |
 | Written under 30 days after installing | 86.1% | 50.7% |
-| Mentions support, customer service or the team | 20.4% | 52.8% |
+| Mentions support, customer service or the team | 20.5% | 52.8% |
 | Contains "thank" | 2.8% | 15.9% |
 | Contains an exclamation mark | 19.4% | 44.2% |
 
@@ -150,9 +150,9 @@ Note that Tier 1 catches two very different operating styles: Group 1 (the large
 
 For five-star reviews of at least 90 characters, every two stores that reviewed the same app within 14 days of each other are compared on runs of four words. A pair "shares wording" when it has at least five such runs in common and they make up a quarter of the shorter review.
 
-- Among Tier 1 stores: 97 of 11,859 pairs share wording (0.82%); 37 are the same text word for word, 37 of them on apps still in the store.
-- Among all other stores: 335 of 398,254 (0.08%); 95 word for word.
-- The rate among Tier 1 stores is 9.7× that of the others.
+- Among Tier 1 stores: 95 of 11,769 pairs share wording (0.81%); 37 are the same text word for word, 37 of them on apps still in the store.
+- Among all other stores: 335 of 398,364 (0.08%); 95 word for word.
+- The rate among Tier 1 stores is 9.6× that of the others.
 
 These counts are of live reviews, with their text as last captured. Counting removed reviews too, 49 identical pairs were captured; in 12 of them one side has since been removed. A review whose text was later edited no longer counts as a copy.
 
@@ -184,12 +184,12 @@ The classes for the second and third line are ours, set by app.
 
 Between 2026-12-01 and the snapshot the crawler requested Tier 1 stores' reviews again: apps with 300 reviews or fewer were read again in full, and reviews on larger apps one by one.
 
-- **Tier 1 stores.** Of 4,699 reviews captured from them in the period, 4,482 were up when last requested, 71 had been removed, and 146 are on apps that have left the store: **217 gone (4.6%)**. Not requested again: 0.
-- **Counting removed reviews when picking the stores.** The stores are picked from reviews that are still up, so a store drops out once enough of its reviews are removed. Running the same rules on every captured review gives 654 stores (54 more) and 5,031 reviews. 352 of them had been removed and 150 are on apps that have left the store: **502 gone (10.0%)**.
-- **Apps that left the store.** Of the 842 apps this wider set of stores reviewed in the period, 45 are no longer listed (5.3%), with 3.0% of the stores' reviews. For all other stores it is 627 of 10,287 apps (6.1%) and 0.6% of reviews.
-- **Like for like.** On the 701 listed apps where every review of the period has been requested again, 349 of 4,704 reviews by these stores are gone (7.4%), against 293 of 15,881 by all other stores on the same apps (1.8%). "These stores" here means the wider set from the line above. The other stores on these apps are not a clean comparison group: stores below the thresholds of the two rules are among them.
+- **Tier 1 stores.** Of 4,701 reviews captured from them in the period, 4,486 were up when last requested, 69 had been removed, and 146 are on apps that have left the store: **215 gone (4.6%)**. Not requested again: 0.
+- **Counting removed reviews when picking the stores.** The stores are picked from reviews that are still up, so a store drops out once enough of its reviews are removed. Running the same rules on every captured review gives 655 stores (54 more) and 5,041 reviews. 349 of them had been removed and 150 are on apps that have left the store: **499 gone (9.9%)**.
+- **Apps that left the store.** Of the 846 apps this wider set of stores reviewed in the period, 45 are no longer listed (5.3%), with 3.0% of the stores' reviews. For all other stores it is 627 of 10,288 apps (6.1%) and 0.6% of reviews.
+- **Like for like.** On the 705 listed apps where every review of the period has been requested again, 346 of 4,714 reviews by these stores are gone (7.3%), against 297 of 15,915 by all other stores on the same apps (1.9%). "These stores" here means the wider set from the line above. The other stores on these apps are not a clean comparison group: stores below the thresholds of the two rules are among them.
 
-A 404 does not say who removed a review. And removal counts for the rest of the store (1,703 of 503,292 reviews in the period) cannot be compared with these: most of those reviews were never requested again.
+A 404 does not say who removed a review. And removal counts for the rest of the store (1,705 of 503,342 reviews in the period) cannot be compared with these: most of those reviews were never requested again.
 
 ## 8. Lower-confidence watchlists (Tier 2)
 
@@ -253,15 +253,15 @@ Counting 2026 reviews only, 27.9% of apps launched in 2026 get 30% or more of th
 
 Built for Shopify apps (`results/bfs_apps.csv`); "30% or more" here also requires at least five reviews from Tier 1 stores:
 
-- 1,997 listed apps carry the badge. 273 apps with the badge have a review from Tier 1 stores, **59** get 30% or more of their reviews from them, 39 get half or more. 0 of the 59 have since left the store;
-- of the 144 launched in 2026 with 10 or more reviews: **28 (19.4%)** get 30% or more, 17 get half or more.
+- 1,997 listed apps carry the badge. 274 apps with the badge have a review from Tier 1 stores, **60** get 30% or more of their reviews from them, 38 get half or more. 0 of the 60 have since left the store;
+- of the 144 launched in 2026 with 10 or more reviews: **28 (19.4%)** get 30% or more, 16 get half or more.
 
 1,883 of the 26,617 listed apps have no launch date on their page and are in no launch-year group.
 
 ## 10. What this does not show
 
 1. **Who paid whom.** That an app received Tier 1 reviews does not show its developer ordered them. An agency, a reseller or a competitor could have. Some of the payment complaints blame a middleman.
-2. **That every review by Tier 1 stores is paid for.** 7 of the 606 stores say they are. The others are tied to them statistically across unrelated developers and share anomalous traits as a group.
+2. **That every review by Tier 1 stores is paid for.** 7 of the 605 stores say they are. The others are tied to them statistically across unrelated developers and share anomalous traits as a group.
 3. **Multi-handle corporate studios.** If one legitimate company splits its apps across three or more distinct Shopify developer handles, cross-promoted real merchants can form a small Tier 1 group. Any known case is flagged in `results/ring_groups.csv` rather than silently hidden.
 4. **That Tier 2 entries are fake.** Tier 2A and Tier 2B are explicitly lower-confidence watchlists where legitimate agencies, promos or onboarding popups can mimic manipulation.
 5. **The size of the whole trade.** Tier 1 is a floor. Left out are single-developer self-farms, single-app burner dumps, stores with fewer than two matching developers, stores with default names, and stores whose reviews have been removed.

@@ -189,16 +189,19 @@ def check_tables() -> list[str]:
     expect(sum(r["is_50pct_plus_5p"] == "True" for r in bfs) == counts["majority_bfs"], "bfs_apps.csv: 50% rows")
     expect(sum(r["in_2026_10p_cohort"] == "True" and r["is_30pct_plus_5p"] == "True" for r in bfs) == summary["bfs_2026"]["leaning"], "bfs_apps.csv: 2026 cohort")
 
-    # Rebuild the groups of rule 1 from the published pairs, without analyze.py.
+    # Rebuild the raw connected components of rule 1 from the published pairs, without analyze.py.
     edges = rows("ring_edges.csv")
     expect(len(edges) == summary["checks"]["pairs"], "ring_edges.csv: row count")
     graph = nx.Graph()
     graph.add_edges_from((e["store_1"], e["store_2"]) for e in edges)
-    groups = [g for g in nx.connected_components(graph) if len(g) >= summary["params"]["group_min"]]
-    expect(len(groups) == totals["rings"], "groups rebuilt from ring_edges.csv: number")
-    expect(sum(len(g) for g in groups) == totals["core_stores"], "groups rebuilt from ring_edges.csv: stores")
+    raw_groups = [g for g in nx.connected_components(graph) if len(g) >= summary["params"]["group_min"]]
+    expect(len(raw_groups) == summary["all_groups"]["raw_groups"], "raw groups rebuilt from ring_edges.csv: number")
+    expect(sum(len(g) for g in raw_groups) == totals["core_stores"], "raw groups rebuilt from ring_edges.csv: stores")
     core = {r["store"] for r in stores if r["membership"] == "core"}
-    expect(core == (set().union(*groups) if groups else set()), "core stores are not exactly the rebuilt groups")
+    expect(core == (set().union(*raw_groups) if raw_groups else set()), "core stores are not exactly the rebuilt groups")
+    # Every raw component must sit completely inside one merged ring (never split).
+    store_to_ring = {r["store"]: r["ring_id"] for r in stores if r["membership"] == "core"}
+    expect(all(len({store_to_ring[s] for s in g}) == 1 for g in raw_groups), "a raw connected component was split across rings")
 
     ring_groups = rows("ring_groups.csv")
     expect(len(ring_groups) == totals["rings"], "ring_groups.csv: row count")

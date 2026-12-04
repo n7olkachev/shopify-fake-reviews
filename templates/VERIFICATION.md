@@ -81,7 +81,7 @@ print(con.execute(\"SELECT count(*) FROM read_csv('/tmp/shopify_csv/reviews_*.cs
 "
 ```
 
-That prints {{ C["reviews"] }}, the number of live reviews. The groups of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of {{ P["group_min"] }} or more. There are {{ T["rings"] }}, with {{ n(T["core_stores"]) }} core stores.
+That prints {{ C["reviews"] }}, the number of live reviews. The raw connected components of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of {{ P["group_min"] }} or more. There are {{ S["all_groups"]["raw_groups"] }} raw components holding all {{ n(T["core_stores"]) }} core stores (merging components that share >= {{ round(100 * P["group_merge_overlap"]) }}% of their core developers gives the {{ T["rings"] }} final groups).
 
 ## 3. Collect the data again
 
