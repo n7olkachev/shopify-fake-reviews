@@ -1,4 +1,4 @@
-store,store_name,country,membership,ring_id,synced_ring_id,follow_surprise_log10,reviews_2025_plus,apps_2025_plus,devs_2025_plus,five_star_reviews,pct_five_star,one_star_reviews,removed_reviews,first_review_ever,first_review_2025_plus,last_review,core_edges,synced_core_partners,synced_shared_devs
+store,store_name,country,membership,network_id,synced_network_id,follow_surprise_log10,reviews_2025_plus,apps_2025_plus,devs_2025_plus,five_star_reviews,pct_five_star,one_star_reviews,removed_reviews,first_review_ever,first_review_2025_plus,last_review,core_edges,synced_core_partners,synced_shared_devs
 The Sunnah Store @ Bangladesh,The Sunnah Store,Bangladesh,core,0,,,62,62,51,58,93.5,4,1,2025-09-13,2025-09-13,2026-12-02,53,334,46
 Keebs with Marianne @ United States,Keebs with Marianne,United States,core,0,,,53,53,42,53,100.0,0,0,2026-07-30,2026-07-30,2026-11-30,70,354,42
 Luxora Deals @ United States,Luxora Deals,United States,core,0,,,53,53,45,53,100.0,0,1,2026-07-29,2026-07-29,2026-12-02,74,355,44

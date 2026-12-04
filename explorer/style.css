@@ -157,6 +157,49 @@ svg text { font-family: var(--sans); }
 .callout-bar a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
 .callout-bar a:hover { text-decoration-color: var(--ink); }
 
+/* peer-reviewed graph paper banner */
+.paper-banner {
+  margin-top: 28px;
+  display: grid; grid-template-columns: 60px 1fr; gap: 0 22px; align-items: start;
+  padding: 22px 26px 22px 24px;
+  background: linear-gradient(180deg, #faf9f5 0%, #f5f4ee 100%);
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--ink);
+  border-radius: 0 0 12px 12px;
+}
+.pb-icon {
+  width: 60px; height: 60px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line);
+  display: grid; place-items: center; flex: none; margin-top: 2px;
+}
+.pb-icon svg { width: 40px; height: 40px; display: block; }
+.pb-kicker {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted);
+}
+.pb-kicker b { color: var(--red); font-weight: 700; }
+.pb-kicker .sep { color: var(--line-2); }
+.pb-title {
+  margin: 6px 0 0; font-size: 18px; line-height: 1.28; letter-spacing: -0.018em;
+  font-weight: 650; color: var(--ink); text-wrap: balance;
+}
+.pb-desc {
+  margin: 8px 0 0; font-size: 14.5px; line-height: 1.56; color: var(--body); text-wrap: pretty;
+}
+.pb-desc b { color: var(--ink); font-weight: 600; }
+.pb-desc em { font-style: italic; color: var(--ink); }
+.pb-links {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
+  font-size: 13px;
+}
+.pb-links a {
+  color: var(--ink); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px;
+}
+.pb-links a:hover { color: var(--red); text-decoration-color: var(--red); }
+
 .strip3 {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
   border-top: 1.5px solid var(--ink); padding-top: 18px; margin-top: 28px;
@@ -282,8 +325,8 @@ svg text { font-family: var(--sans); }
 .sw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: inline-block; flex: none; }
 .sw-dot.gray { background: var(--gray); }
 .sw-dot.ink { background: #2b2b29; }
-.sw-dot.ring { background: #fff; box-shadow: inset 0 0 0 1.5px #2b2b29; }
-.sw-dot.ringred { background: #fff; box-shadow: inset 0 0 0 1.6px var(--red); }
+.sw-dot.sync { background: #fff; box-shadow: inset 0 0 0 1.5px #2b2b29; }
+.sw-dot.syncred { background: #fff; box-shadow: inset 0 0 0 1.6px var(--red); }
 .sw-dot.hollow { background: #fff; box-shadow: inset 0 0 0 1.5px #7c7b75; }
 .sw-sq { width: 11px; height: 11px; display: inline-block; background: var(--gray-light); border-radius: 2px; flex: none; }
 .sw-sq.m { background: var(--red); }
@@ -595,8 +638,8 @@ svg text { font-family: var(--sans); }
 .rev-foot a:hover { text-decoration-color: var(--ink); }
 .rev-foot .red { color: var(--red); font-weight: 500; }
 
-/* ring page */
-.ring-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; margin-top: 52px; }
+/* network page */
+.net-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; margin-top: 52px; }
 .mx { overflow-x: auto; }
 .mx svg { display: block; }
 .mx .cell-bg { fill: #f6f5f2; }
@@ -684,7 +727,7 @@ svg text { font-family: var(--sans); }
   .sec { margin-top: 84px; }
   .sec-h h2 { font-size: 28px; }
   .figs { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
-  .rm-list, .cols, .cols-31, .ring-top, .quotes, .limits, .same3, .strip3, .strip2, .copy-sides, .phones {
+  .rm-list, .cols, .cols-31, .net-top, .quotes, .limits, .same3, .strip3, .strip2, .copy-sides, .phones {
     grid-template-columns: 1fr; gap: 28px;
   }
   .copy-side + .copy-side { border-left: 0; border-top: 1px solid var(--line); }
@@ -704,4 +747,6 @@ svg text { font-family: var(--sans); }
   .figs { grid-template-columns: 1fr; }
   .pull-t { font-size: 20px; }
   .pull-card { padding: 18px 20px; }
+  .paper-banner { grid-template-columns: 1fr; gap: 14px; padding: 18px 18px; }
+  .pb-icon { width: 48px; height: 48px; }
 }

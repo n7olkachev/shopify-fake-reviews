@@ -89,7 +89,7 @@ def check_masking() -> list[str]:
 
     texts = sorted((ROOT / "results").glob("*.csv")) + sorted((ROOT / "results").glob("*.json")) + sorted((ROOT / "evidence").glob("*.md"))
     texts += [ROOT / "README.md", ROOT / "METHODOLOGY.md", ROOT / "VERIFICATION.md", ROOT / "data" / "README.md", ROOT / "results" / "README.md"]
-    texts += [p for p in (ROOT / "explorer" / "README.md", ROOT / "explorer" / "data.js", ROOT / "explorer" / "slides" / "review-rings-slides.html") if p.exists()]
+    texts += [p for p in (ROOT / "explorer" / "README.md", ROOT / "explorer" / "data.js", ROOT / "explorer" / "slides" / "shopify-fake-reviews-slides.html") if p.exists()]
     for path in texts:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             found = contact_details(line)
@@ -121,7 +121,7 @@ def differences(a, b, path: str) -> list[str]:
 def check_recomputation(full: bool) -> list[str]:
     errors = []
     results = ROOT / "results"
-    tmp = Path(tempfile.mkdtemp(prefix="sfrr_verify_"))
+    tmp = Path(tempfile.mkdtemp(prefix="sfr_verify_"))
     try:
         command = [sys.executable, str(ROOT / "scripts" / "analyze.py"), "--out-dir", str(tmp)] + ([] if full else ["--skip-shuffles"])
         print(f"       recomputing results/ from data/ ({'with' if full else 'without'} the reshuffles) ...", flush=True)
@@ -166,22 +166,22 @@ def check_tables() -> list[str]:
             errors.append(what)
 
     expect(totals["core_stores"] + totals["synced_stores"] == totals["stores"], "core + synced stores != stores")
-    expect(sum(totals["ring_sizes"]) == totals["core_stores"] and len(totals["ring_sizes"]) == totals["rings"], "group sizes do not add up")
+    expect(sum(totals["network_sizes"]) == totals["core_stores"] and len(totals["network_sizes"]) == totals["networks"], "network sizes do not add up")
     expect(summary["unreviewed_confession_candidates"] == 0, "there are payment-complaint candidates nobody has read")
 
-    stores = rows("ring_stores.csv")
-    expect(len(stores) == totals["stores"], "ring_stores.csv: row count")
-    expect(sum(r["membership"] == "core" for r in stores) == totals["core_stores"], "ring_stores.csv: core rows")
+    stores = rows("network_stores.csv")
+    expect(len(stores) == totals["stores"], "network_stores.csv: row count")
+    expect(sum(r["membership"] == "core" for r in stores) == totals["core_stores"], "network_stores.csv: core rows")
 
-    reviews = rows("ring_reviews.csv")
-    expect(sum(not r["deleted_at"] for r in reviews) == totals["reviews"], "ring_reviews.csv: live rows")
-    expect(sum(bool(r["deleted_at"]) for r in reviews) == captured["published_set"]["seen_removed"], "ring_reviews.csv: removed rows")
-    expect(len(reviews) == captured["published_set"]["reviews"], "ring_reviews.csv: all rows")
+    reviews = rows("network_reviews.csv")
+    expect(sum(not r["deleted_at"] for r in reviews) == totals["reviews"], "network_reviews.csv: live rows")
+    expect(sum(bool(r["deleted_at"]) for r in reviews) == captured["published_set"]["seen_removed"], "network_reviews.csv: removed rows")
+    expect(len(reviews) == captured["published_set"]["reviews"], "network_reviews.csv: all rows")
     published = captured["published_set"]
     expect(published["seen_removed"] + published["app_removed"] + published["seen_up"] + published["not_requested_again"] == published["reviews"], "captured.published_set does not add up")
-    expect(sum(not r["deleted_at"] and r["app_listed"] == "False" for r in reviews) == published["app_removed"] == totals["reviews_on_removed_apps"], "ring_reviews.csv: rows on removed apps")
+    expect(sum(not r["deleted_at"] and r["app_listed"] == "False" for r in reviews) == published["app_removed"] == totals["reviews_on_removed_apps"], "network_reviews.csv: rows on removed apps")
 
-    expect(len(rows("ring_apps.csv")) == totals["apps"], "ring_apps.csv: row count")
+    expect(len(rows("network_apps.csv")) == totals["apps"], "network_apps.csv: row count")
     bfs = rows("bfs_apps.csv")
     counts = summary["apps_counts"]
     expect(len(bfs) == counts["bfs_any"], "bfs_apps.csv: row count")
@@ -190,24 +190,24 @@ def check_tables() -> list[str]:
     expect(sum(r["in_2026_10p_cohort"] == "True" and r["is_30pct_plus_5p"] == "True" for r in bfs) == summary["bfs_2026"]["leaning"], "bfs_apps.csv: 2026 cohort")
 
     # Rebuild the raw connected components of rule 1 from the published pairs, without analyze.py.
-    edges = rows("ring_edges.csv")
-    expect(len(edges) == summary["checks"]["pairs"], "ring_edges.csv: row count")
+    edges = rows("network_edges.csv")
+    expect(len(edges) == summary["checks"]["pairs"], "network_edges.csv: row count")
     graph = nx.Graph()
     graph.add_edges_from((e["store_1"], e["store_2"]) for e in edges)
     raw_groups = [g for g in nx.connected_components(graph) if len(g) >= summary["params"]["group_min"]]
-    expect(len(raw_groups) == summary["all_groups"]["raw_groups"], "raw groups rebuilt from ring_edges.csv: number")
-    expect(sum(len(g) for g in raw_groups) == totals["core_stores"], "raw groups rebuilt from ring_edges.csv: stores")
+    expect(len(raw_groups) == summary["all_groups"]["raw_groups"], "raw groups rebuilt from network_edges.csv: number")
+    expect(sum(len(g) for g in raw_groups) == totals["core_stores"], "raw groups rebuilt from network_edges.csv: stores")
     core = {r["store"] for r in stores if r["membership"] == "core"}
     expect(core == (set().union(*raw_groups) if raw_groups else set()), "core stores are not exactly the rebuilt groups")
-    # Every raw component must sit completely inside one merged ring (never split).
-    store_to_ring = {r["store"]: r["ring_id"] for r in stores if r["membership"] == "core"}
-    expect(all(len({store_to_ring[s] for s in g}) == 1 for g in raw_groups), "a raw connected component was split across rings")
+    # Every raw component must sit completely inside one merged network (never split).
+    store_to_network = {r["store"]: r["network_id"] for r in stores if r["membership"] == "core"}
+    expect(all(len({store_to_network[s] for s in g}) == 1 for g in raw_groups), "a raw connected component was split across networks")
 
-    ring_groups = rows("ring_groups.csv")
-    expect(len(ring_groups) == totals["rings"], "ring_groups.csv: row count")
-    expect(sum(int(r["core_stores"]) for r in ring_groups) == totals["core_stores"], "ring_groups.csv: core_stores sum")
-    expect(sum(int(r["synced_stores"]) for r in ring_groups) == totals["synced_stores"], "ring_groups.csv: synced_stores sum")
-    expect(sum(int(r["total_stores"]) for r in ring_groups) == totals["stores"], "ring_groups.csv: total_stores sum")
+    network_groups = rows("network_groups.csv")
+    expect(len(network_groups) == totals["networks"], "network_groups.csv: row count")
+    expect(sum(int(r["core_stores"]) for r in network_groups) == totals["core_stores"], "network_groups.csv: core_stores sum")
+    expect(sum(int(r["synced_stores"]) for r in network_groups) == totals["synced_stores"], "network_groups.csv: synced_stores sum")
+    expect(sum(int(r["total_stores"]) for r in network_groups) == totals["stores"], "network_groups.csv: total_stores sum")
 
     tiers = summary["tiers"]
     expect(len(rows("watchlist_single_dev.csv")) == tiers["tier2a_single_dev"]["developers"], "watchlist_single_dev.csv: row count")
@@ -220,8 +220,8 @@ def check_tables() -> list[str]:
     expect(sum(r["category"] in ("coordinated_1star_raid", "related_dispute") for r in audit) == star["raid_or_dispute"], "one_star_audit.csv: raids and disputes")
 
     copies = rows("verbatim_copies.csv")
-    expect(len(copies) == summary["copies"]["ring"]["shared"], "verbatim_copies.csv: row count")
-    expect(sum(r["identical"] == "True" for r in copies) == summary["copies"]["ring"]["identical"], "verbatim_copies.csv: identical rows")
+    expect(len(copies) == summary["copies"]["network"]["shared"], "verbatim_copies.csv: row count")
+    expect(sum(r["identical"] == "True" for r in copies) == summary["copies"]["network"]["identical"], "verbatim_copies.csv: identical rows")
 
     base = next((r for r in rows("sensitivity.csv") if r["scenario"] == "baseline"), None)
     expect(base is not None and int(base["total_stores"]) == totals["stores"] and int(base["reviews"]) == totals["reviews"], "sensitivity.csv: baseline row")

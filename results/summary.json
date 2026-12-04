@@ -46,9 +46,9 @@
     "since_crackdown": 3472,
     "in_2026": 4297,
     "bfs_apps_touched": 274,
-    "rings": 7,
-    "largest_ring": 411,
-    "ring_sizes": [
+    "networks": 7,
+    "largest_network": 411,
+    "network_sizes": [
       411,
       66,
       10,
@@ -57,7 +57,7 @@
       8,
       6
     ],
-    "ring_total_sizes": [
+    "network_total_sizes": [
       444,
       96,
       13,
@@ -96,7 +96,7 @@
     }
   },
   "apps_counts": {
-    "any_ring": 819,
+    "any_network": 819,
     "five_plus": 275,
     "leaning": 217,
     "majority": 182,
@@ -107,13 +107,13 @@
   },
   "bfs_2026": {
     "total_10p": 144,
-    "any_ring": 47,
+    "any_network": 47,
     "leaning": 28,
     "majority": 16
   },
   "new_app_share": {
     "total": 5732,
-    "ring": 1081
+    "network": 1081
   },
   "cohort": [
     {
@@ -192,7 +192,7 @@
     }
   ],
   "writing": {
-    "ring": {
+    "network": {
       "n": 4365,
       "pct_brochure": 9.209621993127147,
       "pct_support": 20.458190148911797,
@@ -212,7 +212,7 @@
     }
   },
   "copies": {
-    "ring": {
+    "network": {
       "pairs_compared": 11769,
       "shared": 95,
       "identical": 37,
@@ -226,7 +226,7 @@
   },
   "country_hops_count": 36,
   "removed": {
-    "ring": {
+    "network": {
       "n": 4701,
       "removed": 69
     },
@@ -235,7 +235,7 @@
       "removed": 1705
     },
     "watching_since": "2026-11-09T20:05:47.989000Z",
-    "ring_live_never_seen_again": 319
+    "network_live_never_seen_again": 319
   },
   "captured": {
     "rechecked_since": "2026-12-01 01:26:00+00",
@@ -256,7 +256,7 @@
       "not_requested_again": 0,
       "core_stores": 560,
       "synced_stores": 95,
-      "rings": 8,
+      "networks": 8,
       "stores_not_in_published_set": 54,
       "published_stores_not_in_it": 4
     },
@@ -276,8 +276,8 @@
     },
     "same_apps": {
       "apps": 705,
-      "ring_reviews": 4714,
-      "ring_removed": 346,
+      "network_reviews": 4714,
+      "network_removed": 346,
       "other_reviews": 15915,
       "other_removed": 297
     },
@@ -311,8 +311,8 @@
   ],
   "said": {
     "total_reviews": 11,
-    "ring_reviews": 8,
-    "ring_stores": 7,
+    "network_reviews": 8,
+    "network_stores": 7,
     "other_reviews": 3,
     "other_stores": 3,
     "removed_at_snapshot": 2,
@@ -390,8 +390,8 @@
     "reviews_before_2026": 5,
     "one_star_before_2026": 2,
     "reviews_in_2026_11": 45,
-    "ring_reviews_in_2026_11": 42,
-    "total_ring_reviews": 46
+    "network_reviews_in_2026_11": 42,
+    "total_network_reviews": 46
   },
   "checks": {
     "snapshot": "2026-12-04T18:49Z",

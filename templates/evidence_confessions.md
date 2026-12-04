@@ -6,7 +6,7 @@ Shopify removes reviews and their authors edit them, so the texts are kept here 
 - In one review the name of the person accused is replaced by `[NAME]`.
 - That an app owner or a middleman made the deal is what the reviewer says. We have not checked it.
 
-## From the caught stores: {{ S["said"]["ring_reviews"] }} reviews, {{ S["said"]["ring_stores"] }} stores
+## From the caught stores: {{ S["said"]["network_reviews"] }} reviews, {{ S["said"]["network_stores"] }} stores
 
 {{ confession_blocks(True) }}
 

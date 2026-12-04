@@ -1,4 +1,4 @@
-/* Review rings slides: 1080×1350 (4:5), matching the light editorial design of explorer/index.html. */
+/* Fake review networks slides: 1080×1350 (4:5), matching the light editorial design of explorer/index.html. */
 :root {
   --bg: #ffffff;
   --soft: #f6f6f3;
@@ -149,7 +149,7 @@ svg text { font-family: var(--sans); }
 .sw-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); display: inline-block; flex: none; }
 .sw-dot.ink { background: var(--text); }
 .sw-dot.gray { background: var(--gray); }
-.sw-dot.ring { background: #fff; box-shadow: inset 0 0 0 2px var(--text); }
+.sw-dot.sync { background: #fff; box-shadow: inset 0 0 0 2px var(--text); }
 .sw-dot.hollow { background: #fff; box-shadow: inset 0 0 0 2px #7c7b75; }
 .sw-line { width: 22px; height: 0; border-top: 2px solid var(--red); opacity: 0.72; display: inline-block; flex: none; }
 .sw-line.bold { border-top: 5.5px solid var(--red); opacity: 1; }
@@ -285,11 +285,11 @@ svg text { font-family: var(--sans); }
 
 /* ---------- 2 method ---------- */
 .schem-box {
-  margin-top: 26px;
+  margin-top: 16px;
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 20px 24px 18px;
+  padding: 14px 22px 12px;
 }
 .schem .wk { stroke: var(--line); stroke-width: 1.5; }
 .schem .wkl { font-size: 17.5px; fill: var(--faint); font-weight: 500; }
@@ -314,19 +314,46 @@ svg text { font-family: var(--sans); }
 .schem-cap b { font-weight: 650; }
 
 .steps {
-  margin: 24px 0 18px;
+  margin: 16px 0 12px;
   padding: 0;
   list-style: none;
   border-top: 1.5px solid var(--ink);
 }
 .steps li {
   display: grid;
-  grid-template-columns: 44px 236px 1fr;
-  gap: 18px;
-  padding: 22px 0;
+  grid-template-columns: 40px 224px 1fr;
+  gap: 16px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   align-items: baseline;
 }
+.paper-banner {
+  margin: 4px 0 12px;
+  padding: 13px 20px;
+  background: linear-gradient(180deg, #faf9f5 0%, #f5f4ee 100%);
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--ink);
+  border-radius: 0 0 10px 10px;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.paper-banner .pb-k {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 3px;
+}
+.paper-banner b { color: var(--ink); font-weight: 650; }
+.paper-banner em { font-style: italic; color: var(--ink); }
+#s2 .dek { font-size: 23px; line-height: 1.4; margin-top: 14px; }
+#s2 .step-t { font-size: 20.5px; }
+#s2 .step-d { font-size: 19.5px; line-height: 1.36; }
+#s2 .callout-bar { margin: 0 0 18px; padding: 13px 20px; font-size: 18.5px; line-height: 1.38; }
 .steps li:last-child { border-bottom: 0; }
 .step-n {
   width: 34px;

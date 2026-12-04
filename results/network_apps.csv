@@ -1,4 +1,4 @@
-app_handle,app_name,app_url,developer_name,launched_on,built_for_shopify,listed,total_live_reviews,ring_reviews,ring_stores,pct_ring,avg_rating,first_ring_review,last_ring_review
+app_handle,app_name,app_url,developer_name,launched_on,built_for_shopify,listed,total_live_reviews,network_reviews,network_stores,pct_network,avg_rating,first_network_review,last_network_review
 skurai,Skurai,https://apps.shopify.com/skurai/reviews,E Design Hub,2026-09-11,False,True,14,14,14,100.0,5.0,2026-10-13,2026-11-24
 questly-smart-quiz,Questly: Smart Quiz,https://apps.shopify.com/questly-smart-quiz/reviews,BrainFleck Solutions,2026-07-02,False,True,12,12,12,100.0,5.0,2026-09-16,2026-10-10
 priceboostai,PriceBoostAI: AI Pricing,https://apps.shopify.com/priceboostai/reviews,PriceBoostAi,2026-06-16,False,True,10,10,10,100.0,4.8,2026-10-08,2026-10-19

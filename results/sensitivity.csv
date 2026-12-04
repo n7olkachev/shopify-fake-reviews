@@ -1,4 +1,4 @@
-scenario,description,min_shared_devs,core_surprise_min,group_min,follow_min_devs,follow_surprise_min,since,counts_removed_reviews,edges,core_rings,core_stores,synced_stores,total_stores,reviews,reviews_seen_removed,apps,pct_five_star,pct_since_crackdown,bfs_2026_leaning,bfs_2026_apps,new_2026_leaning,new_2026_apps
+scenario,description,min_shared_devs,core_surprise_min,group_min,follow_min_devs,follow_surprise_min,since,counts_removed_reviews,edges,core_networks,core_stores,synced_stores,total_stores,reviews,reviews_seen_removed,apps,pct_five_star,pct_since_crackdown,bfs_2026_leaning,bfs_2026_apps,new_2026_leaning,new_2026_apps
 baseline,"Baseline (published: S>=7.5 core, 50% target-dev merge, S>=6.0 follow)",3,7.5,5,2,6.0,2025-01-01,False,2698,7,519,86,605,4632,0,819,99.11,75.0,28,144,79,283
 no_merge,Without target-developer group merging,3,7.5,5,2,6.0,2025-01-01,False,2698,9,519,87,606,4629,0,816,99.11,75.1,28,144,79,283
 core_only,Rule 1 only (no Rule 2 synced stores),3,7.5,5,,,2025-01-01,False,2698,7,519,0,519,4306,0,794,99.07,76.2,26,144,74,283

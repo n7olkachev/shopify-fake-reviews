@@ -42,9 +42,16 @@ This removes the need for a post-hoc single-developer share cutoff: a company wh
 
 ## 4. The two rules (Tier 1, high confidence)
 
-Instead of an arbitrary small-app cutoff and a fixed 7-day window — which fragment a large ring into weekly batches and miss staggered/aged operations — both rules use the exact **bipartite configuration-model (BiCM) overlap probability**: how unlikely a pair's developer overlap is if each store kept its review count and each developer kept its total number of reviewers, but pairings were drawn at random.
+> **Graph-science foundation:** Treating stores and developers as a bipartite graph and keeping only store pairs whose shared-developer overlap is far too unlikely under a degree-preserving null model is the framework of **statistically validated bipartite projections** under the **Bipartite Configuration Model (BiCM)**:
+> - Fabio Saracco, Mika J. Straka, Riccardo Di Clemente, Andrea Gabrielli, Guido Caldarelli & Tiziano Squartini (2017), *"Inferring monopartite projections of bipartite networks: an entropy-based approach"*, **New Journal of Physics** 19(5), 053022 — [doi:10.1088/1367-2630/aa6b38](https://doi.org/10.1088/1367-2630/aa6b38) · [arXiv:1607.02481](https://arxiv.org/abs/1607.02481)
+> - Fabio Saracco, Riccardo Di Clemente, Andrea Gabrielli & Tiziano Squartini (2015), *"Randomizing bipartite networks: the case of the World Trade Web"*, **Scientific Reports** 5, 10595 — [doi:10.1038/srep10595](https://doi.org/10.1038/srep10595) · [arXiv:1503.05098](https://arxiv.org/abs/1503.05098)
+> - Michele Tumminello, Salvatore Miccichè, Fabrizio Lillo, Jyrki Piilo & Rosario N. Mantegna (2011), *"Statistically Validated Networks in Bipartite Complex Systems"*, **PLOS ONE** 6(3), e17994 — [doi:10.1371/journal.pone.0017994](https://doi.org/10.1371/journal.pone.0017994)
+>
+> Because our store–developer graph is extremely sparse (~0.02% edge density), we score pairs using the closed-form sparse configuration-model overlap upper bound below and validate the resulting thresholds directly against **400 exact degree-preserving bipartite permutation shuffles** (section 5).
 
-### Rule 1: linked core groups
+Instead of an arbitrary small-app cutoff and a fixed 7-day window — which fragment a large network into weekly batches and miss staggered/aged operations — both rules use the **bipartite configuration-model (BiCM) overlap probability**: how unlikely a pair's developer overlap is if each store kept its review count and each developer kept its total number of reviewers, but pairings were drawn at random.
+
+### Rule 1: linked core networks
 
 Suppose store A reviewed $k_A$ developers, store B reviewed $k_B$ developers, total `(store, developer)` reviews in the period is $M$ (488,700), and A and B share at least **3** developers. Sorting their shared developers from smallest to largest ($n_1 \le n_2 \le \dots \le n_m$), the random-overlap probability upper bound for the rarest $r$ shared developers ($r \ge 3$) is:
 
@@ -54,33 +61,33 @@ This automatically builds in two common-sense checks:
 - **Giant developers barely count.** Sharing Judge.me or Klaviyo ($n_t \sim 10^4$) gives almost no surprise; sharing three 40-store developers ($n_t = 40$) multiplies the odds by $(39/M)^3 \approx 10^{-12}$.
 - **Hyper-active stores are penalized.** Two agencies that each reviewed 50 developers have millions of ways to overlap by chance and are not linked for sharing ordinary developers; two 5-review stores sharing the same rare developers are.
 
-1. Link two stores when they share at least **3** developers and $S_{AB} \ge 7.5$ (**random-overlap odds less than 1 in 30 million**). This gives **2,698 links** (`results/ring_edges.csv`). *(For speed, mega-developers with more than 2,000 stores are skipped in the pair join while still counted in $k_A$, $k_B$ and $M$.)*
-2. Take connected groups of **5 or more** stores (9 raw components, 519 core stores).
-3. Merge any two groups when at least **50%** of the smaller group's core developers (developers reviewed by 2+ stores in that group) are also core developers of the larger group. This folds weekly fringes of the same operation back into one ring and leaves **7 groups with 519 core stores**, of sizes 411, 66, 10, 9, 9, 8, 6.
+1. Link two stores when they share at least **3** developers and $S_{AB} \ge 7.5$ (**random-overlap odds less than 1 in 30 million**). This gives **2,698 links** (`results/network_edges.csv`). *(For speed, mega-developers with more than 2,000 stores are skipped in the pair join while still counted in $k_A$, $k_B$ and $M$.)*
+2. Take connected networks of **5 or more** stores (9 raw components, 519 core stores).
+3. Merge any two networks when at least **50%** of the smaller network's core developers (developers reviewed by 2+ stores in that network) are also core developers of the larger network. This folds weekly fringes of the same operation back into one network and leaves **7 networks with 519 core stores**, of sizes 411, 66, 10, 9, 9, 8, 6.
 
-### Rule 2: synced stores that target the same group's developers
+### Rule 2: synced stores that target the same network's developers
 
-A store can take part in the same ring without sharing three developers with one specific core partner (for example, a newer or quieter store that only reviewed two or three of the ring's target developers).
+A store can take part in the same network without sharing three developers with one specific core partner (for example, a newer or quieter store that only reviewed two or three of the network's target developers).
 
-For each core group $C$, let $T_C$ be its **target developers**: developers reviewed by at least **4** core stores in $C$. For any store $s$ outside the core groups (with $k_s$ total developers reviewed) that hits $m \ge 2$ developers in $T_C$, sort those hits smallest-first and let $q_C(n_r) = \sum_{d \in T_C,\, n_d \le n_r} n_d / M$ be the combined probability mass of all target developers in $C$ of size at most $n_r$. The binomial upper bound for hitting at least $r$ target developers of size $\le n_r$ by chance is:
+For each core network $C$, let $T_C$ be its **target developers**: developers reviewed by at least **4** core stores in $C$. For any store $s$ outside the core networks (with $k_s$ total developers reviewed) that hits $m \ge 2$ developers in $T_C$, sort those hits smallest-first and let $q_C(n_r) = \sum_{d \in T_C,\, n_d \le n_r} n_d / M$ be the combined probability mass of all target developers in $C$ of size at most $n_r$. The binomial upper bound for hitting at least $r$ target developers of size $\le n_r$ by chance is:
 
 $$p_{\text{follow}}(s, C; r) = \binom{k_s}{r}\,\big(q_C(n_r)\big)^r, \qquad S_{\text{follow}}(s, C) = \max_{r \ge 2} -\log_{10} p_{\text{follow}}(s, C; r)$$
 
-Rule 2 adds any non-core store with $S_{\text{follow}} \ge 6.0$ (**odds less than 1 in 1 million**), assigning it to its highest-scoring group.
+Rule 2 adds any non-core store with $S_{\text{follow}} \ge 6.0$ (**odds less than 1 in 1 million**), assigning it to its highest-scoring network.
 
 This adds **86 synced stores**. Together: **605 Tier 1 stores, 4,632 live reviews, 819 apps, 599 developers, 41 countries**. 146 of the reviews are on 44 apps that have since left the store. 499 of the stores posted their first review in 2026.
 
-### The 7 Tier 1 groups (`results/ring_groups.csv`)
+### The 7 Tier 1 networks (`results/network_groups.csv`)
 
-Every group returned by the unmodified rule is shown below — none were manually dropped, and any known multi-handle corporate studio is flagged transparently in the Note column:
+Every network returned by the unmodified rule is shown below — none were manually dropped, and any known multi-handle corporate studio is flagged transparently in the Note column:
 
-| Group | Core + Synced | Reviews | Devs | 5★ | ≤7d | ≥4w | Brochure | Top developers | Top countries | Note |
+| Network | Core + Synced | Reviews | Devs | 5★ | ≤7d | ≥4w | Brochure | Top developers | Top countries | Note |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| 1 | **444** (411+33) | 3,691 | 457 | 98.9% | 85.1% | 4.1% | 9.8% | Nerd Labs (4%), DropSure Inc. (4%), NetPrism Inc. (2%) | United States (160), Pakistan (72), United Kingdom (65) | Main review-for-hire marketplace: hundreds of app makers, mostly 1-6 day installs, includes the stores that complained they were not paid. |
+| 1 | **444** (411+33) | 3,691 | 457 | 98.9% | 85.1% | 4.1% | 9.8% | Nerd Labs (4%), DropSure Inc. (4%), NetPrism Inc. (2%) | United States (160), Pakistan (72), United Kingdom (65) | Main review-for-hire marketplace: hundreds of developers, mostly 1-6 day installs, includes the stores that complained they were not paid. |
 | 2 | **96** (66+30) | 535 | 84 | 100.0% | 6.2% | 89.7% | 7.9% | AccessibilityWay (47%), PH Group Limited (12%), Innovation Works (10%) | United States (94), Canada (1), Morocco (1) | Stealth US-store farm targeting 5 Hong Kong-linked developer accounts; waits 1-6 months before posting 100% 5-star reviews. |
-| 3 | **13** (10+3) | 135 | 40 | 100.0% | 95.6% | 1.5% | 11.5% | Bify (9%), Bony (7%), Mirava (7%) | United States (12), United Kingdom (1) | Small US-focused group posting 100% 5-star reviews within days of install across dozens of app makers. |
+| 3 | **13** (10+3) | 135 | 40 | 100.0% | 95.6% | 1.5% | 11.5% | Bify (9%), Bony (7%), Mirava (7%) | United States (12), United Kingdom (1) | Small US-focused group posting 100% 5-star reviews within days of install across dozens of developers. |
 | 4 | **12** (9+3) | 56 | 18 | 98.2% | 66.1% | 26.8% | 0.0% | Ecombe (30%), LayoutHub (21%), Omnise.com (18%) | United States (3), Czechia (2), Australia (1) | Caution: 3 separate developer accounts belonging to one Hanoi page-builder company; kept by the unmodified rule and flagged here for transparency. |
-| 5 | **10** (9+1) | 72 | 18 | 98.6% | 86.1% | 11.1% | 0.0% | Recte (29%), Algo Commerce (12%), Denser (12%) | United States (5), United Kingdom (3), Mexico (1) | Small group posting 5-star reviews within days of install across ~18 app makers. |
+| 5 | **10** (9+1) | 72 | 18 | 98.6% | 86.1% | 11.1% | 0.0% | Recte (29%), Algo Commerce (12%), Denser (12%) | United States (5), United Kingdom (3), Mexico (1) | Small group posting 5-star reviews within days of install across ~18 developers. |
 | 6 | **8** (8+0) | 58 | 16 | 100.0% | 74.1% | 17.2% | 2.7% | Commerce Plus (21%), Retail Force (14%), Fast Subscriptions (12%) | United States (6), Pakistan (1), Philippines (1) | Cluster across 5 US-listed developer accounts whose reviews repeatedly praise the same support reps minutes after install. |
 | 7 | **22** (6+16) | 85 | 7 | 100.0% | 62.4% | 2.4% | 2.4% | Backbencher Studio (41%), Axilweb Limited (40%), Twig Apps (13%) | United States (8), United Kingdom (7), Canada (1) | Cluster across 3 Bangladesh-based developer accounts launching overlapping utility apps in 2026. |
 
@@ -109,7 +116,7 @@ Across all 400 reshuffled worlds — including same-country and same-country+cat
 
 The same Tier 1 analysis with one setting changed at a time (`results/sensitivity.csv`):
 
-| Variant | Groups | Core stores | Synced | Stores | Reviews | Apps | Five stars | After Jul 6 | New BFS apps at 30%+ | New apps at 30%+ |
+| Variant | Networks | Core stores | Synced | Stores | Reviews | Apps | Five stars | After Jul 6 | New BFS apps at 30%+ | New apps at 30%+ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Baseline (published: S>=7.5 core, 50% target-dev merge, S>=6.0 follow)** | 7 | 519 | 86 | **605** | 4,632 | 819 | 99.1% | 75.0% | 28 of 144 | 79 of 283 |
 | Without target-developer group merging | 9 | 519 | 87 | 606 | 4,629 | 816 | 99.1% | 75.1% | 28 of 144 | 79 of 283 |
@@ -144,7 +151,7 @@ Five-star reviews with at least 40 characters of text, dated 2025-01-01 or later
 | Contains "thank" | 2.8% | 15.9% |
 | Contains an exclamation mark | 19.4% | 44.2% |
 
-Note that Tier 1 catches two very different operating styles: Group 1 (the large open broker ring) posts mostly 1–6 days after install, while Group 2 (the Hong Kong-linked portfolio cluster) deliberately ages installs for 1–6 months before reviewing (see `results/ring_groups.csv`).
+Note that Tier 1 catches two very different operating styles: Network 1 (the large open review-for-hire marketplace) posts mostly 1–6 days after install, while Network 2 (the Hong Kong-linked portfolio cluster) deliberately ages installs for 1–6 months before reviewing (see `results/network_groups.csv`).
 
 ### 7.2 The same words
 
@@ -193,7 +200,7 @@ A 404 does not say who removed a review. And removal counts for the rest of the 
 
 ## 8. Lower-confidence watchlists (Tier 2)
 
-> **Important disclaimer:** Unlike Tier 1, the two tables below **cannot** be proved to be fake-review rings from public review structure alone. Legitimate multi-store agencies, cross-promoted app suites, real community launches, email blasts and aggressive onboarding review popups can produce the exact same patterns. These tables are published strictly as separate inspection watchlists and are **never included** in any Tier 1 store, review, cohort or Built for Shopify headline figure.
+> **Important disclaimer:** Unlike Tier 1, the two tables below **cannot** be proved to be fake review networks from public review structure alone. Legitimate multi-store agencies, cross-promoted app suites, real community launches, email blasts and aggressive onboarding review popups can produce the exact same patterns. These tables are published strictly as separate inspection watchlists and are **never included** in any Tier 1 store, review, cohort or Built for Shopify headline figure.
 
 ### 8.1 Tier 2A: Single-developer multi-app clusters (`results/watchlist_single_dev.csv`)
 
@@ -213,7 +220,7 @@ Legitimate multi-app studios normally convert ~1–4% of single-app reviewers in
 
 ### 8.2 Tier 2B: Single-app weekly surges (`results/watchlist_surges.csv`)
 
-A pure single-app review dump (stores that review only one app) is a star graph and is mathematically invisible to any co-review ring algorithm. To surface candidate bursts for manual inspection, we list live apps (2025+ total `<= 2,000`) whose peak week had at least 12 reviews, `>= 7×` their baseline weekly rate, `>= 95%` five stars, `<= 3` Tier 1 reviews in that week, and either short install age (`>= 60%` within 7 days or `>= 20%` within 30 minutes) or `>= 70%` non-US single-country concentration.
+A pure single-app review dump (stores that review only one app) is a star graph and is mathematically invisible to any co-review network algorithm. To surface candidate bursts for manual inspection, we list live apps (2025+ total `<= 2,000`) whose peak week had at least 12 reviews, `>= 7×` their baseline weekly rate, `>= 95%` five stars, `<= 3` Tier 1 reviews in that week, and either short install age (`>= 60%` within 7 days or `>= 20%` within 30 minutes) or `>= 70%` non-US single-country concentration.
 
 Because holiday/seasonal apps, aggressive onboarding review prompts, and coordinated community launches also spike here, raw indicators are shown side by side without calling any app fraudulent:
 
@@ -262,7 +269,7 @@ Built for Shopify apps (`results/bfs_apps.csv`); "30% or more" here also require
 
 1. **Who paid whom.** That an app received Tier 1 reviews does not show its developer ordered them. An agency, a reseller or a competitor could have. Some of the payment complaints blame a middleman.
 2. **That every review by Tier 1 stores is paid for.** 7 of the 605 stores say they are. The others are tied to them statistically across unrelated developers and share anomalous traits as a group.
-3. **Multi-handle corporate studios.** If one legitimate company splits its apps across three or more distinct Shopify developer handles, cross-promoted real merchants can form a small Tier 1 group. Any known case is flagged in `results/ring_groups.csv` rather than silently hidden.
+3. **Multi-handle corporate studios.** If one legitimate company splits its apps across three or more distinct Shopify developer handles, cross-promoted real merchants can form a small Tier 1 network. Any known case is flagged in `results/network_groups.csv` rather than silently hidden.
 4. **That Tier 2 entries are fake.** Tier 2A and Tier 2B are explicitly lower-confidence watchlists where legitimate agencies, promos or onboarding popups can mimic manipulation.
 5. **The size of the whole trade.** Tier 1 is a floor. Left out are single-developer self-farms, single-app burner dumps, stores with fewer than two matching developers, stores with default names, and stores whose reviews have been removed.
 6. **A fixed picture.** Listings were read between 2026-11-07 and the snapshot; a badge or rating can have changed since. Reviews are as last captured, and reviews keep being removed and edited.

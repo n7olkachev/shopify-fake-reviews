@@ -7,7 +7,7 @@ checked without trusting the dataset in data/.
 
 Usage:
     python3 scripts/verify_live.py                       # the examples in results/live_checks.json
-    python3 scripts/verify_live.py --sample 15           # plus 15 random rows of results/ring_reviews.csv
+    python3 scripts/verify_live.py --sample 15           # plus 15 random rows of results/network_reviews.csv
     python3 scripts/verify_live.py --only copies --all-copies   # every identical pair, not only five
     python3 scripts/verify_live.py --only sample --sample 20 --seed 42
 
@@ -329,8 +329,8 @@ def check_apps(checks: dict, delay: float) -> collections.Counter:
 
 
 def check_random_sample(res_dir: Path, n: int, seed: int | None, delay: float) -> collections.Counter:
-    print(f"\n=== 6. {n} random rows of results/ring_reviews.csv: reviews not seen removed, on apps still listed (seed={seed}) ===")
-    rows = [r for r in csv.DictReader((res_dir / "ring_reviews.csv").open(encoding="utf-8")) if not r["deleted_at"] and r["app_listed"] == "True"]
+    print(f"\n=== 6. {n} random rows of results/network_reviews.csv: reviews not seen removed, on apps still listed (seed={seed}) ===")
+    rows = [r for r in csv.DictReader((res_dir / "network_reviews.csv").open(encoding="utf-8")) if not r["deleted_at"] and r["app_listed"] == "True"]
     picks = random.Random(seed).sample(rows, min(n, len(rows)))
     c: collections.Counter = collections.Counter()
     for r in picks:
@@ -373,7 +373,7 @@ def main() -> None:
         default=None,
         help="Run only these checks",
     )
-    parser.add_argument("--sample", type=int, default=0, help="Also check this many random rows of results/ring_reviews.csv")
+    parser.add_argument("--sample", type=int, default=0, help="Also check this many random rows of results/network_reviews.csv")
     parser.add_argument("--seed", type=int, default=None, help="Seed for --sample")
     parser.add_argument("--all-copies", action="store_true", help="Check every identical pair, not only the first five")
     parser.add_argument("--delay", type=float, default=2.5, help="Seconds to wait between requests (default 2.5)")

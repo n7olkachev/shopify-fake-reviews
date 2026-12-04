@@ -1,9 +1,9 @@
-# Shopify App Store review rings: data, method and checks
+# Fake reviews on the Shopify App Store: data, method and checks
 
-This repository holds the data and code behind one finding: groups of Shopify stores repeatedly review the same little-known developers, almost always with five stars. Every number below is recomputed from the files in `data/`, and the examples can be opened on apps.shopify.com.
+This repository holds the data and code behind one finding: coordinated networks of Shopify stores repeatedly review the same little-known developers, almost always with five stars. Every number below is recomputed from the files in `data/`, and the examples can be opened on apps.shopify.com.
 
 - **Snapshot:** `{{ S["snapshot"] }}`. {{ n(C["total_reviews_incl_removed"]) }} reviews of {{ n(C["apps"]) }} apps, captured from public pages. {{ n(C["period_reviews"]) }} of them are dated {{ P["since"] }} or later and were not seen removed.
-- **Tier 1 result (high confidence):** {{ n(T["stores"]) }} stores in {{ T["rings"] }} groups wrote {{ n(T["reviews"]) }} reviews that were not seen removed, on {{ n(T["apps"]) }} apps from {{ n(T["developers"]) }} developers.
+- **Tier 1 result (high confidence):** {{ n(T["stores"]) }} stores across {{ T["networks"] }} linked networks wrote {{ n(T["reviews"]) }} reviews that were not seen removed, on {{ n(T["apps"]) }} apps from {{ n(T["developers"]) }} developers.
 - **Tier 2 watchlists (lower confidence, excluded from Tier 1):** {{ TIERS["tier2a_single_dev"]["developers"] }} single-developer multi-app clusters and {{ TIERS["tier2b_surges"]["apps"] }} single-app weekly surges are published in separate tables with explicit caveats — legitimate cross-sell, agencies or promo campaigns can produce similar patterns, so they are never counted in the headline numbers.
 - **Rechecked:** the crawler requested {{ recheck_scope }} by Tier 1 stores again between {{ CAP["rechecked_since"][:10] }} and the snapshot. Of {{ n(PUB["reviews"]) }} captured, {{ n(PUB["seen_up"]) }} were up, {{ n(PUB["seen_removed"]) }} had been removed and {{ n(PUB["app_removed"]) }} are on apps that have left the store.
 - **Stores drop out as their reviews are removed.** The stores are picked from reviews that are still up. Counting removed reviews too gives {{ n(ALL["stores"]) }} stores and {{ n(ALL["reviews"]) }} reviews, of which {{ n(gone(ALL)) }} are gone.
@@ -39,13 +39,15 @@ python scripts/verify.py --full            # about six minutes: also redoes the 
 
 ## How the stores are picked
 
-### Tier 1 — High-confidence multi-developer rings
+### Tier 1 — High-confidence fake review networks
+
+> **Based on peer-reviewed network science:** Rather than inventing a text heuristic, this detector adapts **statistically validated bipartite projections** under the **Bipartite Configuration Model (BiCM)** — introduced by [Saracco et al. (2017, *New Journal of Physics*)](https://doi.org/10.1088/1367-2630/aa6b38) ([arXiv:1607.02481](https://arxiv.org/abs/1607.02481)), building on [Saracco et al. (2015, *Scientific Reports*)](https://doi.org/10.1038/srep10595) and [Tumminello et al. (2011, *PLOS ONE*)](https://doi.org/10.1371/journal.pone.0017994) — and validates every threshold empirically against 400 degree-preserving random shuffles.
 
 Only two facts per review are used: **which store** wrote it, and **which developer** made the app. Stars, text, time since install, review dates and removals are never used, so they can serve as independent checks afterwards.
 
 1. Take live reviews dated {{ P["since"] }} or later, leaving out generic default store names such as "My Store". Collapse multiple apps by the same developer into one `(store, developer)` review — so a developer sending real customers across its own apps can never link two stores together.
-2. **Rule 1 (core groups).** Link two stores when they reviewed at least {{ P["min_shared_devs"] }} of the same developers, and the chance of that exact overlap happening at random — given how many developers each store reviewed and how popular each developer is — is less than 1 in 30 million (`-log10(p) >= {{ P["core_surprise_min"] }}`). Keep connected groups of {{ P["group_min"] }} or more stores, and merge any two groups that share at least {{ round(100 * P["group_merge_overlap"]) }}% of the smaller group's core developers (so weekly waves of the same operation stay in one ring).
-3. **Rule 2 (synced stores).** Add any store outside the groups that reviewed at least {{ P["follow_min_devs"] }} developers targeted by a core group (developers reviewed by {{ P["target_core_hits"] }}+ core stores in that group), at random-overlap odds worse than 1 in 1 million (`-log10(p) >= {{ P["follow_surprise_min"] }}`).
+2. **Rule 1 (core networks).** Link two stores when they reviewed at least {{ P["min_shared_devs"] }} of the same developers, and the chance of that exact overlap happening at random — given how many developers each store reviewed and how popular each developer is — is less than 1 in 30 million (`-log10(p) >= {{ P["core_surprise_min"] }}`). Keep connected networks of {{ P["group_min"] }} or more stores, and merge any two networks that share at least {{ round(100 * P["group_merge_overlap"]) }}% of the smaller network's core developers (so weekly waves of the same operation stay in one network).
+3. **Rule 2 (synced stores).** Add any store outside the core networks that reviewed at least {{ P["follow_min_devs"] }} developers targeted by a core network (developers reviewed by {{ P["target_core_hits"] }}+ core stores in that network), at random-overlap odds worse than 1 in 1 million (`-log10(p) >= {{ P["follow_surprise_min"] }}`).
 
 No small-app size cliff, no 7-day window, and no single-developer percentage cutoff are needed: giant developers like Judge.me or Klaviyo carry almost no surprise automatically, hyper-active stores are penalized automatically, and staggered/long-usage operations are caught by the exact same rule as bursty ones.
 
@@ -61,7 +63,7 @@ Two other patterns are published separately in `results/` and [METHODOLOGY.md §
 ```text
 README.md, METHODOLOGY.md, VERIFICATION.md   generated from templates/ by scripts/render_docs.py
 data/        the snapshot: one zipped CSV of apps, one of reviews per year, checksums, masking record
-results/     everything computed from data/: summary.json, Tier 1 ring tables and Tier 2 watchlists
+results/     everything computed from data/: summary.json, Tier 1 network tables and Tier 2 watchlists
 evidence/    the reviews in which stores say they are owed money for reviews
 scripts/
   analyze.py          data/ -> results/
@@ -80,8 +82,8 @@ explorer/    a dashboard of the results (open explorer/index.html) and the slide
 ## What this does not show
 
 - **Who paid whom.** An app can receive these reviews without having ordered them. Where a review names an app owner or a middleman, that is the reviewer's claim.
-- **That every one of these stores is paid.** {{ S["said"]["ring_stores"] }} say so themselves. The rest are tied to them by the pattern.
-- **Multi-handle studios.** Collapsing by `developer_handle` prevents single-account cross-sell, but if one company runs three or more separate developer handles, its cross-promoted customers can still form a small group (annotated transparently in `results/ring_groups.csv`).
+- **That every one of these stores is paid.** {{ S["said"]["network_stores"] }} say so themselves. The rest are tied to them by the pattern.
+- **Multi-handle studios.** Collapsing by `developer_handle` prevents single-account cross-sell, but if one company runs three or more separate developer handles, its cross-promoted customers can still form a small network (annotated transparently in `results/network_groups.csv`).
 - **How many there are in all.** Tier 1 is a floor. Left out are single-developer self-farms and single-app surges (moved to Tier 2), stores with fewer than two matching developers, stores with default names, and stores whose reviews have been removed ({{ ALL["stores_not_in_published_set"] }} more appear when removed reviews are counted too).
 - **Who removed a review.** A review that is gone returns 404. That does not say whether Shopify or its author took it down.
 - **"Still up" is as of the last request.** Each review is held as the crawler last saw it. For Tier 1 stores that was after {{ CAP["rechecked_since"][:10] }}; for most other reviews it was when they were first captured.

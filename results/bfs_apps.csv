@@ -1,4 +1,4 @@
-app_handle,app_name,app_url,developer_name,launched_on,listed,total_live_reviews,ring_reviews,ring_stores,pct_ring,avg_rating,is_30pct_plus_5p,is_50pct_plus_5p,in_2026_10p_cohort
+app_handle,app_name,app_url,developer_name,launched_on,listed,total_live_reviews,network_reviews,network_stores,pct_network,avg_rating,is_30pct_plus_5p,is_50pct_plus_5p,in_2026_10p_cohort
 bundlemax-bundles-upsells,BundleMax: Bundles & Upsells,https://apps.shopify.com/bundlemax-bundles-upsells/reviews,The Meno Lab,2026-05-01,True,5,5,5,100.0,5.0,True,True,False
 bundlesync-bundles-upsells,Bundlesync: Bundles & Discount,https://apps.shopify.com/bundlesync-bundles-upsells/reviews,Vexa Studio,2026-05-04,True,5,5,5,100.0,5.0,True,True,False
 shopwa-1,ShopWa: WhatsApp Chat Button,https://apps.shopify.com/shopwa-1/reviews,Vexa Studio,2026-05-08,True,5,5,5,100.0,5.0,True,True,False

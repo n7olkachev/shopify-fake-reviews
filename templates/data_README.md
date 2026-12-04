@@ -76,4 +76,4 @@ Left out: developers' replies to reviews.
 - The numbered tokens keep things apart that were apart: the same phone number in two confession reviews gets the same token, and two store names that differed still differ.
 - Masking goes by pattern (`scripts/masking.py`) and is best effort. It looks for email addresses and for what is written like a phone number: an international number starting with `+`, the usual grouped formats, or a run of 9 to 15 digits right after a word such as "WhatsApp" or "contact". Order numbers, tracking codes and business registration numbers are left alone.
 - Not masked: postal addresses and registration numbers that some merchants put in their store name, names of support staff and other people in review texts, and links.
-- No field used to pick the stores is affected. Caught stores with a masked name: {{ masked_ring_stores }}.
+- No field used to pick the stores is affected. Caught stores with a masked name: {{ masked_network_stores }}.

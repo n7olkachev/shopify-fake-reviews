@@ -1,5 +1,5 @@
 /* Slide viewer for slides.html and for the one-file copy that slides.mjs writes
-   (slides/review-rings-slides.html). One slide at a time, scaled to the window.
+   (slides/shopify-fake-reviews-slides.html). One slide at a time, scaled to the window.
      → ← (or click, or swipe)   next / previous        G   all slides
      F                          full screen            #3  in the address opens slide 3
    With ?export it does nothing: the exporter wants the slides stacked at full size. No dependencies. */

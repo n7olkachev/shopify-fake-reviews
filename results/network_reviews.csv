@@ -1,4 +1,4 @@
-review_id,url,app_handle,app_name,developer_name,built_for_shopify,app_listed,store,store_name,country,membership,ring_id,synced_ring_id,rating,reviewed_on,edited,usage_text,usage_hours,body_chars,deleted_at
+review_id,url,app_handle,app_name,developer_name,built_for_shopify,app_listed,store,store_name,country,membership,network_id,synced_network_id,rating,reviewed_on,edited,usage_text,usage_hours,body_chars,deleted_at
 2451735,https://apps.shopify.com/reviews/2451735,popsmart-size-chart-fit-finder,PopSmart Size Chart Fit Finder,popsmart.ai,False,True,Shop Fitness Metrics @ United States,Shop Fitness Metrics,United States,core,2,,5,2026-12-04,False,About 3 hours using the app,3.0,102,
 2451660,https://apps.shopify.com/reviews/2451660,vastefy-ai-try-on,Vastefy ‑ AI Try On,Vastefy,False,True,Khalis Organo @ Pakistan,Khalis Organo,Pakistan,core,0,,5,2026-12-04,False,3 days using the app,72.0,217,
 2451657,https://apps.shopify.com/reviews/2451657,vastefy-ai-try-on,Vastefy ‑ AI Try On,Vastefy,False,True,THE BED STORE UK @ United Kingdom,THE BED STORE UK,United Kingdom,core,0,,5,2026-12-04,False,3 days using the app,72.0,195,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce every number and table in the Shopify App Store fake-review-rings investigation.
+"""Reproduce every number and table in the Shopify App Store fake-reviews investigation.
 
 Reads the per-year zipped CSV snapshot in ``data/`` directly into DuckDB (no external
 database or network access required) and writes deterministic CSV/JSON outputs to ``results/``.
@@ -9,7 +9,7 @@ Usage:
     python scripts/analyze.py --skip-shuffles  # fast run (~10 s; skips permutation tests)
     python scripts/analyze.py --out-dir /tmp/r # write outputs to an alternate directory
 
-Tier 1 — High-confidence multi-developer review rings (two facts per review: store & developer;
+Tier 1 — High-confidence multi-developer review networks (two facts per review: store & developer;
 ratings, text, install age, dates, and removals are never used to pick anyone):
   - Period:      public (non-deleted) reviews dated on or after 2025-01-01.
   - Store:       ``store_name @ country`` (excluding generic default names like "My Store").
@@ -118,13 +118,13 @@ RAW_PHONE_RE = re.compile(r"\+?\d[\d \-]{8,15}\d")
 
 # Transparent plain-English notes for Tier-1 groups (never used to drop or alter any group).
 GROUP_NOTES = [
-    ({"nerd-labs8", "dropsure-inc", "netprism-inc"}, "Main review-for-hire marketplace: hundreds of app makers, mostly 1-6 day installs, includes the stores that complained they were not paid."),
+    ({"nerd-labs8", "dropsure-inc", "netprism-inc"}, "Main review-for-hire marketplace: hundreds of developers, mostly 1-6 day installs, includes the stores that complained they were not paid."),
     ({"crazy-load", "innovation-works", "ph-group-limited"}, "Stealth US-store farm targeting 5 Hong Kong-linked developer accounts; waits 1-6 months before posting 100% 5-star reviews."),
     ({"ecombe", "layout-hub", "omnise"}, "Caution: 3 separate developer accounts belonging to one Hanoi page-builder company; kept by the unmodified rule and flagged here for transparency."),
     ({"seolab-apps", "orderediting", "loyal-subscriptions"}, "Cluster across 5 US-listed developer accounts whose reviews repeatedly praise the same support reps minutes after install."),
     ({"nextvence", "axilweb-limited", "twigapps"}, "Cluster across 3 Bangladesh-based developer accounts launching overlapping utility apps in 2026."),
-    ({"bify", "bony-ecommerce", "mirava"}, "Small US-focused group posting 100% 5-star reviews within days of install across dozens of app makers."),
-    ({"recte", "algocommerce", "denser"}, "Small group posting 5-star reviews within days of install across ~18 app makers."),
+    ({"bify", "bony-ecommerce", "mirava"}, "Small US-focused group posting 100% 5-star reviews within days of install across dozens of developers."),
+    ({"recte", "algocommerce", "denser"}, "Small group posting 5-star reviews within days of install across ~18 developers."),
 ]
 
 
@@ -148,7 +148,7 @@ def load_data_into_duckdb(data_dir: Path, db_path: str | None = None, threads: i
     con.execute("SET TimeZone = 'UTC'")
     con.execute(f"SET threads = {int(threads)}")
 
-    tmp_dir = Path(tempfile.mkdtemp(prefix="sfrr_load_"))
+    tmp_dir = Path(tempfile.mkdtemp(prefix="sfr_load_"))
     try:
         with zipfile.ZipFile(apps_zip) as zf:
             zf.extractall(tmp_dir)
@@ -375,19 +375,19 @@ def compute_bicm_core(
 
 def build_cluster_targets(
     con: duckdb.DuckDBPyConnection,
-    rings: list[set[str]],
+    networks: list[set[str]],
     dev_n: dict[str, int],
     *,
     table: str = "sd",
     min_core_hits: int = TARGET_CORE_HITS,
     max_dev_deg: int = MAX_DEV_DEG,
 ) -> dict[int, dict[str, tuple[int, int, int]]]:
-    """For each core ring, return {dev_key: (global_nd, cum_n_le_nd, core_hits)} for developers
-    reviewed by >= min_core_hits core stores in that ring."""
-    if not rings:
+    """For each core network, return {dev_key: (global_nd, cum_n_le_nd, core_hits)} for developers
+    reviewed by >= min_core_hits core stores in that network."""
+    if not networks:
         return {}
     con.execute("CREATE OR REPLACE TEMP TABLE _ct_map (cid INT, store VARCHAR)")
-    con.executemany("INSERT INTO _ct_map VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in c])
+    con.executemany("INSERT INTO _ct_map VALUES (?, ?)", [(i, s) for i, c in enumerate(networks) for s in c])
     rows = con.execute(f"""
         SELECT m.cid, t.dev_key, count(DISTINCT t.store) AS core_hits
         FROM {table} t
@@ -428,7 +428,7 @@ def score_bicm_follow(
     min_shared_devs: int = FOLLOW_MIN_DEVS,
     surprise_min: float = FOLLOW_SURPRISE_MIN,
 ) -> list[tuple[str, int, float, int]]:
-    """Return sorted list of (store, ring_id, surprise_log10, best_r) for non-core stores
+    """Return sorted list of (store, network_id, surprise_log10, best_r) for non-core stores
     clearing the Rule-2 BiCM store->cluster surprise threshold."""
     t_rows = [(cid, dk) for cid, lu in target_lookup.items() for dk in lu]
     if not t_rows or not core_set:
@@ -525,7 +525,7 @@ def merge_overlapping_groups(
     return sorted(merged, key=lambda c: (-len(c), sorted(c)[0]))
 
 
-def detect_rings(
+def detect_networks(
     con: duckdb.DuckDBPyConnection,
     *,
     min_shared_devs: int = MIN_SHARED_DEVS,
@@ -547,23 +547,23 @@ def detect_rings(
     edges, M, store_k, dev_n = compute_bicm_core(
         con, "sd", min_shared_devs=min_shared_devs, surprise_min=core_surprise_min
     )
-    _, raw_rings = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges], minimum=group_min)
-    rings = merge_overlapping_groups(con, raw_rings, table="sd", min_overlap=group_merge_overlap)
-    core_set = set().union(*rings) if rings else set()
+    _, raw_networks = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges], minimum=group_min)
+    networks = merge_overlapping_groups(con, raw_networks, table="sd", min_overlap=group_merge_overlap)
+    core_set = set().union(*networks) if networks else set()
 
-    target_lookup = build_cluster_targets(con, rings, dev_n, table="sd", min_core_hits=target_core_hits)
+    target_lookup = build_cluster_targets(con, networks, dev_n, table="sd", min_core_hits=target_core_hits)
     followers: list[tuple[str, int, float, int]] = []
-    if follow_min_devs is not None and follow_surprise_min is not None and rings:
+    if follow_min_devs is not None and follow_surprise_min is not None and networks:
         followers = score_bicm_follow(
             con, "sd", core_set, target_lookup, M, store_k,
             min_shared_devs=follow_min_devs, surprise_min=follow_surprise_min,
         )
 
-    con.execute("CREATE OR REPLACE TEMP TABLE _mem (ring INT, synced_ring INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
-    if rings:
+    con.execute("CREATE OR REPLACE TEMP TABLE _mem (network INT, synced_network INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
+    if networks:
         con.executemany(
             "INSERT INTO _mem VALUES (?, NULL, ?, true, NULL, NULL)",
-            [(i, s) for i, c in enumerate(rings) for s in sorted(c)],
+            [(i, s) for i, c in enumerate(networks) for s in sorted(c)],
         )
     if followers:
         con.executemany(
@@ -573,14 +573,14 @@ def detect_rings(
 
     stats = query_one(con, f"""
         WITH rv AS (
-            SELECT m.ring, m.is_core, l.*, a.launched_on, a.built_for_shopify
+            SELECT m.network, m.is_core, l.*, a.launched_on, a.built_for_shopify
             FROM period l
             JOIN _mem m USING (store)
             JOIN apps a ON a.handle = l.app_handle
         ),
         ar AS (
             SELECT l.app_handle, count(*) AS total,
-                   (SELECT count(*) FROM rv WHERE rv.app_handle = l.app_handle) AS ring
+                   (SELECT count(*) FROM rv WHERE rv.app_handle = l.app_handle) AS net
             FROM live l
             GROUP BY 1
         )
@@ -599,12 +599,12 @@ def detect_rings(
             (SELECT round(100.0 * count(*) FILTER (WHERE reviewed_on >= '{CRACKDOWN}') / NULLIF(count(*), 0), 1) FROM rv) AS pct_since_crackdown,
             (SELECT count(*) FROM ar JOIN apps a ON a.handle = ar.app_handle
               WHERE a.built_for_shopify AND ar.total >= 10 AND a.launched_on >= '2026-01-01'
-                AND ar.ring >= 5 AND ar.ring >= 0.3 * ar.total) AS bfs_2026_leaning,
+                AND ar.net >= 5 AND ar.net >= 0.3 * ar.total) AS bfs_2026_leaning,
             (SELECT count(*) FROM ar JOIN apps a ON a.handle = ar.app_handle
               WHERE ar.total >= 10 AND a.launched_on >= '2026-01-01'
-                AND ar.ring >= 0.3 * ar.total) AS new_2026_leaning
+                AND ar.net >= 0.3 * ar.total) AS new_2026_leaning
     """)
-    stats["core_rings"] = len(rings)
+    stats["core_networks"] = len(networks)
     stats["edges"] = len(edges)
 
     if keep_as:
@@ -614,8 +614,8 @@ def detect_rings(
 
     return {
         "edges": edges,
-        "raw_rings": raw_rings,
-        "rings": rings,
+        "raw_networks": raw_networks,
+        "networks": networks,
         "followers": followers,
         "target_lookup": target_lookup,
         "M": M,
@@ -631,7 +631,7 @@ def run_null_simulations(
     con: duckdb.DuckDBPyConnection,
     *,
     real_edges: list[tuple[str, str, float, int, int]],
-    real_rings: list[set[str]],
+    real_networks: list[set[str]],
     real_core_set: set[str],
     real_target_lookup: dict[int, dict[str, tuple[int, int, int]]],
 ) -> dict:
@@ -663,7 +663,7 @@ def run_null_simulations(
             "three_raw": int(three_d),
             "pairs": len(edges_scored),
             "raw_groups": len(comps),
-            "groups": len(real_rings),
+            "groups": len(real_networks),
             "group_stores": sum(len(c) for c in comps),
             "most": int(most_d),
         }
@@ -788,7 +788,7 @@ def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
     ]
     results = []
     for key, label, kw in specs:
-        res = detect_rings(con, **kw)
+        res = detect_networks(con, **kw)
         st = res["stats"]
         results.append({
             "scenario": key,
@@ -801,7 +801,7 @@ def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
             "since": kw.get("since", SINCE),
             "counts_removed_reviews": bool(kw.get("include_removed", False)),
             "edges": st["edges"],
-            "core_rings": st["core_rings"],
+            "core_networks": st["core_networks"],
             "core_stores": st["core_stores"],
             "synced_stores": st["synced_stores"],
             "total_stores": st["total_stores"],
@@ -1012,22 +1012,22 @@ def main() -> None:
     setup_base_views(con, since=SINCE)
 
     # ---- Tier 1 detection (Rule 1 + Rule 2 BiCM) ------------------------------------------------
-    det = detect_rings(con)
+    det = detect_networks(con)
     edges = det["edges"]
-    rings = det["rings"]
+    networks = det["networks"]
     followers = det["followers"]
-    core_set = set().union(*rings) if rings else set()
+    core_set = set().union(*networks) if networks else set()
 
-    con.execute("CREATE OR REPLACE TEMP TABLE core_mem (ring INT, store VARCHAR)")
-    con.executemany("INSERT INTO core_mem VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in sorted(c)])
+    con.execute("CREATE OR REPLACE TEMP TABLE core_mem (network INT, store VARCHAR)")
+    con.executemany("INSERT INTO core_mem VALUES (?, ?)", [(i, s) for i, c in enumerate(networks) for s in sorted(c)])
 
     con.execute("CREATE OR REPLACE TEMP TABLE edge (s1 VARCHAR, s2 VARCHAR, surprise DOUBLE, best_r INT, shared_devs INT)")
     con.executemany("INSERT INTO edge VALUES (?, ?, ?, ?, ?)", edges)
 
-    con.execute("CREATE OR REPLACE TEMP TABLE mem (ring INT, synced_ring INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
+    con.execute("CREATE OR REPLACE TEMP TABLE mem (network INT, synced_network INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
     con.executemany(
         "INSERT INTO mem VALUES (?, NULL, ?, true, NULL, NULL)",
-        [(i, s) for i, c in enumerate(rings) for s in sorted(c)],
+        [(i, s) for i, c in enumerate(networks) for s in sorted(c)],
     )
     con.executemany(
         "INSERT INTO mem VALUES (-1, ?, ?, false, ?, ?)",
@@ -1036,7 +1036,7 @@ def main() -> None:
 
     con.execute("""
         CREATE OR REPLACE TEMP TABLE rv AS
-        SELECT m.ring, m.synced_ring, m.is_core, l.*, a.name AS app_name, a.developer_name,
+        SELECT m.network, m.synced_network, m.is_core, l.*, a.name AS app_name, a.developer_name,
                COALESCE(ad.dev_key, '?' || l.app_handle) AS dev_key,
                a.launched_on, a.built_for_shopify
         FROM period l
@@ -1083,12 +1083,12 @@ def main() -> None:
                count(DISTINCT app_handle) FILTER (WHERE built_for_shopify) AS bfs_apps_touched
         FROM rv
     """)
-    totals["rings"] = len(rings)
-    totals["largest_ring"] = len(rings[0]) if rings else 0
-    totals["ring_sizes"] = [len(c) for c in rings]
-    # Also total sizes including each ring's Rule-2 followers
+    totals["networks"] = len(networks)
+    totals["largest_network"] = len(networks[0]) if networks else 0
+    totals["network_sizes"] = [len(c) for c in networks]
+    # Also total sizes including each network's Rule-2 followers
     fol_counts = collections.Counter(cid for _, cid, _, _ in followers)
-    totals["ring_total_sizes"] = [len(rings[i]) + fol_counts.get(i, 0) for i in range(len(rings))]
+    totals["network_total_sizes"] = [len(networks[i]) + fol_counts.get(i, 0) for i in range(len(networks))]
     on_removed_apps = query_one(con, "SELECT count(*) AS reviews, count(DISTINCT app_handle) AS apps FROM rv WHERE app_handle IN (SELECT app_handle FROM gone_apps)")
     totals["reviews_on_removed_apps"] = on_removed_apps["reviews"]
     totals["removed_apps"] = on_removed_apps["apps"]
@@ -1100,15 +1100,15 @@ def main() -> None:
     """)["n"]
 
     all_groups = {
-        "raw_groups": len(det["raw_rings"]),
-        "groups": len(rings),
-        "stores": sum(len(c) for c in rings),
+        "raw_groups": len(det["raw_networks"]),
+        "groups": len(networks),
+        "stores": sum(len(c) for c in networks),
         "reviews": query_one(con, "SELECT count(*) AS n FROM period JOIN core_mem USING (store)")["n"],
     }
 
-    # ---- Per-group Tier 1 breakdown (ring_groups.csv) -------------------------------------------
+    # ---- Per-group Tier 1 breakdown (network_groups.csv) ----------------------------------------
     group_rows = []
-    for rid in range(len(rings)):
+    for nid in range(len(networks)):
         info = query_one(con, f"""
             SELECT count(DISTINCT store) FILTER (WHERE is_core) AS core_stores,
                    count(DISTINCT store) FILTER (WHERE NOT is_core) AS synced_stores,
@@ -1125,37 +1125,37 @@ def main() -> None:
                    min(reviewed_on) AS first_review,
                    max(reviewed_on) AS last_review
             FROM rv
-            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
-        """, [rid, rid])
+            WHERE (is_core AND network = ?) OR (NOT is_core AND synced_network = ?)
+        """, [nid, nid])
         top_devs = con.execute("""
             SELECT COALESCE(developer_name, dev_key) AS dn, dev_key, count(*) AS n
             FROM rv
-            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
+            WHERE (is_core AND network = ?) OR (NOT is_core AND synced_network = ?)
             GROUP BY 1, 2
             ORDER BY 3 DESC, 1 ASC
             LIMIT 3
-        """, [rid, rid]).fetchall()
+        """, [nid, nid]).fetchall()
         top_ctry = con.execute("""
             SELECT COALESCE(country, '?'), count(DISTINCT store) AS n
             FROM rv
-            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
+            WHERE (is_core AND network = ?) OR (NOT is_core AND synced_network = ?)
             GROUP BY 1
             ORDER BY 2 DESC, 1 ASC
             LIMIT 3
-        """, [rid, rid]).fetchall()
+        """, [nid, nid]).fetchall()
         revs_n = info["reviews"] or 1
         top_handles = {dk for _, dk, _ in top_devs}
         group_rows.append({
-            "ring_id": rid,
+            "network_id": nid,
             **info,
             "top_developers": ", ".join(f"{dn} ({round(100 * cnt / revs_n)}%)" for dn, _, cnt in top_devs),
             "top_countries": ", ".join(f"{c} ({cnt})" for c, cnt in top_ctry),
             "note": group_note(top_handles),
         })
     write_csv(
-        args.out_dir / "ring_groups.csv",
+        args.out_dir / "network_groups.csv",
         [
-            "ring_id", "core_stores", "synced_stores", "total_stores", "reviews", "apps",
+            "network_id", "core_stores", "synced_stores", "total_stores", "reviews", "apps",
             "developers", "countries", "pct_five_star", "pct_le_7d", "pct_ge_4w", "pct_brochure",
             "first_review", "last_review", "top_developers", "top_countries", "note",
         ],
@@ -1188,8 +1188,8 @@ def main() -> None:
         monthly,
     )
 
-    # ---- Ring stores table (every Tier 1 store) -------------------------------------------------
-    ring_stores_rows = query_rows(con, f"""
+    # ---- Network stores table (every Tier 1 store) ----------------------------------------------
+    network_stores_rows = query_rows(con, f"""
         WITH core_deg AS (
             SELECT store, count(*) AS core_edges FROM (
                 SELECT s1 AS store FROM edge WHERE s1 IN (SELECT store FROM core_mem) AND s2 IN (SELECT store FROM core_mem)
@@ -1210,7 +1210,7 @@ def main() -> None:
             JOIN x b ON a.dev_key = b.dev_key AND a.store <> b.store
             JOIN core_mem cm ON cm.store = a.store
             JOIN mem bm ON bm.store = b.store
-            WHERE (bm.is_core AND cm.ring = bm.ring) OR (NOT bm.is_core AND cm.ring = bm.synced_ring)
+            WHERE (bm.is_core AND cm.network = bm.network) OR (NOT bm.is_core AND cm.network = bm.synced_network)
             GROUP BY 1
         ),
         ever AS (
@@ -1227,8 +1227,8 @@ def main() -> None:
             split_part(m.store, ' @ ', 1) AS store_name,
             split_part(m.store, ' @ ', 2) AS country,
             CASE WHEN m.is_core THEN 'core' ELSE 'synced' END AS membership,
-            CASE WHEN m.is_core THEN m.ring ELSE NULL END AS ring_id,
-            m.synced_ring AS synced_ring_id,
+            CASE WHEN m.is_core THEN m.network ELSE NULL END AS network_id,
+            m.synced_network AS synced_network_id,
             m.follow_surprise AS follow_surprise_log10,
             count(rv.id) AS reviews_2025_plus,
             count(DISTINCT rv.app_handle) AS apps_2025_plus,
@@ -1249,46 +1249,46 @@ def main() -> None:
         LEFT JOIN sync_stats ss ON ss.store = m.store
         LEFT JOIN ever ON ever.store = m.store
         LEFT JOIN rem ON rem.store = m.store
-        GROUP BY m.store, m.is_core, m.ring, m.synced_ring, m.follow_surprise
-        ORDER BY m.is_core DESC, COALESCE(m.ring, -1) ASC, COALESCE(m.synced_ring, 999) ASC, reviews_2025_plus DESC, m.store ASC
+        GROUP BY m.store, m.is_core, m.network, m.synced_network, m.follow_surprise
+        ORDER BY m.is_core DESC, COALESCE(m.network, -1) ASC, COALESCE(m.synced_network, 999) ASC, reviews_2025_plus DESC, m.store ASC
     """)
     write_csv(
-        args.out_dir / "ring_stores.csv",
+        args.out_dir / "network_stores.csv",
         [
-            "store", "store_name", "country", "membership", "ring_id", "synced_ring_id",
+            "store", "store_name", "country", "membership", "network_id", "synced_network_id",
             "follow_surprise_log10", "reviews_2025_plus", "apps_2025_plus", "devs_2025_plus",
             "five_star_reviews", "pct_five_star", "one_star_reviews", "removed_reviews",
             "first_review_ever", "first_review_2025_plus", "last_review", "core_edges",
             "synced_core_partners", "synced_shared_devs",
         ],
-        ring_stores_rows,
+        network_stores_rows,
     )
 
     # ---- Pairwise edges (every linked pair passing Rule 1) --------------------------------------
-    ring_lookup = {s: i for i, c in enumerate(rings) for s in c}
-    all_set = set(ring_lookup) | {s for s, _, _, _ in followers}
+    network_lookup = {s: i for i, c in enumerate(networks) for s in c}
+    all_set = set(network_lookup) | {s for s, _, _, _ in followers}
     edge_rows = []
     for s1, s2, surp, best_r, sh_devs in edges:
-        r1 = ring_lookup.get(s1)
-        r2 = ring_lookup.get(s2)
+        n1 = network_lookup.get(s1)
+        n2 = network_lookup.get(s2)
         edge_rows.append({
             "store_1": s1,
             "store_2": s2,
             "shared_devs": sh_devs,
             "best_r": best_r,
             "surprise_log10": round(surp, 3),
-            "both_in_core_rings": (r1 is not None and r2 is not None),
-            "core_ring_id": r1 if (r1 is not None and r1 == r2) else "",
+            "both_in_core_networks": (n1 is not None and n2 is not None),
+            "core_network_id": n1 if (n1 is not None and n1 == n2) else "",
             "both_in_set": (s1 in all_set and s2 in all_set),
         })
     write_csv(
-        args.out_dir / "ring_edges.csv",
-        ["store_1", "store_2", "shared_devs", "best_r", "surprise_log10", "both_in_core_rings", "core_ring_id", "both_in_set"],
+        args.out_dir / "network_edges.csv",
+        ["store_1", "store_2", "shared_devs", "best_r", "surprise_log10", "both_in_core_networks", "core_network_id", "both_in_set"],
         edge_rows,
     )
 
-    # ---- Ring reviews (live and seen removed) ---------------------------------------------------
-    ring_reviews_rows = query_rows(con, f"""
+    # ---- Network reviews (live and seen removed) ------------------------------------------------
+    network_reviews_rows = query_rows(con, f"""
         SELECT
             r.id AS review_id,
             'https://apps.shopify.com/reviews/' || r.id AS url,
@@ -1301,8 +1301,8 @@ def main() -> None:
             r.store_name,
             r.country,
             CASE WHEN m.is_core THEN 'core' ELSE 'synced' END AS membership,
-            CASE WHEN m.is_core THEN m.ring ELSE NULL END AS ring_id,
-            m.synced_ring AS synced_ring_id,
+            CASE WHEN m.is_core THEN m.network ELSE NULL END AS network_id,
+            m.synced_network AS synced_network_id,
             r.rating,
             r.reviewed_on,
             r.edited,
@@ -1317,31 +1317,31 @@ def main() -> None:
         ORDER BY r.reviewed_on DESC, r.id DESC
     """)
     write_csv(
-        args.out_dir / "ring_reviews.csv",
+        args.out_dir / "network_reviews.csv",
         [
             "review_id", "url", "app_handle", "app_name", "developer_name",
             "built_for_shopify", "app_listed", "store", "store_name", "country",
-            "membership", "ring_id", "synced_ring_id", "rating", "reviewed_on", "edited",
+            "membership", "network_id", "synced_network_id", "rating", "reviewed_on", "edited",
             "usage_text", "usage_hours", "body_chars", "deleted_at",
         ],
-        ring_reviews_rows,
+        network_reviews_rows,
     )
 
     # ---- App-level impact & Built for Shopify ---------------------------------------------------
     con.execute("""
-        CREATE OR REPLACE TEMP TABLE app_ring AS
+        CREATE OR REPLACE TEMP TABLE app_net AS
         SELECT l.app_handle,
                count(*) AS total,
-               (SELECT count(*) FROM rv WHERE rv.app_handle = l.app_handle) AS ring,
-               (SELECT count(DISTINCT store) FROM rv WHERE rv.app_handle = l.app_handle) AS ring_stores,
-               (SELECT min(reviewed_on) FROM rv WHERE rv.app_handle = l.app_handle) AS first_ring_review,
-               (SELECT max(reviewed_on) FROM rv WHERE rv.app_handle = l.app_handle) AS last_ring_review,
+               (SELECT count(*) FROM rv WHERE rv.app_handle = l.app_handle) AS net,
+               (SELECT count(DISTINCT store) FROM rv WHERE rv.app_handle = l.app_handle) AS network_stores,
+               (SELECT min(reviewed_on) FROM rv WHERE rv.app_handle = l.app_handle) AS first_network_review,
+               (SELECT max(reviewed_on) FROM rv WHERE rv.app_handle = l.app_handle) AS last_network_review,
                avg(l.rating) AS avg_rating
         FROM live l
         GROUP BY 1
     """)
 
-    ring_apps_rows = query_rows(con, """
+    network_apps_rows = query_rows(con, """
         SELECT
             a.handle AS app_handle,
             a.name AS app_name,
@@ -1351,25 +1351,25 @@ def main() -> None:
             a.built_for_shopify,
             a.handle NOT IN (SELECT app_handle FROM gone_apps) AS listed,
             t.total AS total_live_reviews,
-            t.ring AS ring_reviews,
-            t.ring_stores,
-            round(100.0 * t.ring / t.total, 1) AS pct_ring,
+            t.net AS network_reviews,
+            t.network_stores,
+            round(100.0 * t.net / t.total, 1) AS pct_network,
             round(t.avg_rating, 2) AS avg_rating,
-            t.first_ring_review,
-            t.last_ring_review
-        FROM app_ring t
+            t.first_network_review,
+            t.last_network_review
+        FROM app_net t
         JOIN apps a ON a.handle = t.app_handle
-        WHERE t.ring >= 1
-        ORDER BY t.ring * 1.0 / t.total DESC, t.ring DESC, a.handle ASC
+        WHERE t.net >= 1
+        ORDER BY t.net * 1.0 / t.total DESC, t.net DESC, a.handle ASC
     """)
     write_csv(
-        args.out_dir / "ring_apps.csv",
+        args.out_dir / "network_apps.csv",
         [
             "app_handle", "app_name", "app_url", "developer_name", "launched_on",
-            "built_for_shopify", "listed", "total_live_reviews", "ring_reviews", "ring_stores",
-            "pct_ring", "avg_rating", "first_ring_review", "last_ring_review",
+            "built_for_shopify", "listed", "total_live_reviews", "network_reviews", "network_stores",
+            "pct_network", "avg_rating", "first_network_review", "last_network_review",
         ],
-        ring_apps_rows,
+        network_apps_rows,
     )
 
     bfs_apps_rows = query_rows(con, """
@@ -1381,23 +1381,23 @@ def main() -> None:
             a.launched_on,
             a.handle NOT IN (SELECT app_handle FROM gone_apps) AS listed,
             t.total AS total_live_reviews,
-            t.ring AS ring_reviews,
-            t.ring_stores,
-            round(100.0 * t.ring / t.total, 1) AS pct_ring,
+            t.net AS network_reviews,
+            t.network_stores,
+            round(100.0 * t.net / t.total, 1) AS pct_network,
             round(t.avg_rating, 2) AS avg_rating,
-            (t.ring >= 5 AND t.ring >= 0.3 * t.total) AS is_30pct_plus_5p,
-            (t.ring >= 5 AND t.ring >= 0.5 * t.total) AS is_50pct_plus_5p,
+            (t.net >= 5 AND t.net >= 0.3 * t.total) AS is_30pct_plus_5p,
+            (t.net >= 5 AND t.net >= 0.5 * t.total) AS is_50pct_plus_5p,
             COALESCE(a.launched_on >= '2026-01-01' AND t.total >= 10, false) AS in_2026_10p_cohort
-        FROM app_ring t
+        FROM app_net t
         JOIN apps a ON a.handle = t.app_handle
-        WHERE a.built_for_shopify AND t.ring >= 1
-        ORDER BY is_30pct_plus_5p DESC, t.ring * 1.0 / t.total DESC, t.ring DESC, a.handle ASC
+        WHERE a.built_for_shopify AND t.net >= 1
+        ORDER BY is_30pct_plus_5p DESC, t.net * 1.0 / t.total DESC, t.net DESC, a.handle ASC
     """)
     write_csv(
         args.out_dir / "bfs_apps.csv",
         [
             "app_handle", "app_name", "app_url", "developer_name", "launched_on",
-            "listed", "total_live_reviews", "ring_reviews", "ring_stores", "pct_ring",
+            "listed", "total_live_reviews", "network_reviews", "network_stores", "pct_network",
             "avg_rating", "is_30pct_plus_5p", "is_50pct_plus_5p", "in_2026_10p_cohort",
         ],
         bfs_apps_rows,
@@ -1405,31 +1405,31 @@ def main() -> None:
 
     apps_counts = query_one(con, """
         SELECT
-            count(*) FILTER (WHERE ring >= 1) AS any_ring,
-            count(*) FILTER (WHERE ring >= 5) AS five_plus,
-            count(*) FILTER (WHERE ring >= 5 AND ring >= 0.3 * total) AS leaning,
-            count(*) FILTER (WHERE ring >= 5 AND ring >= 0.5 * total) AS majority,
-            count(*) FILTER (WHERE ring >= 1 AND a.built_for_shopify) AS bfs_any,
-            count(*) FILTER (WHERE ring >= 5 AND ring >= 0.3 * total AND a.built_for_shopify) AS leaning_bfs,
-            count(*) FILTER (WHERE ring >= 5 AND ring >= 0.5 * total AND a.built_for_shopify) AS majority_bfs,
+            count(*) FILTER (WHERE net >= 1) AS any_network,
+            count(*) FILTER (WHERE net >= 5) AS five_plus,
+            count(*) FILTER (WHERE net >= 5 AND net >= 0.3 * total) AS leaning,
+            count(*) FILTER (WHERE net >= 5 AND net >= 0.5 * total) AS majority,
+            count(*) FILTER (WHERE net >= 1 AND a.built_for_shopify) AS bfs_any,
+            count(*) FILTER (WHERE net >= 5 AND net >= 0.3 * total AND a.built_for_shopify) AS leaning_bfs,
+            count(*) FILTER (WHERE net >= 5 AND net >= 0.5 * total AND a.built_for_shopify) AS majority_bfs,
             (SELECT count(*) FROM apps WHERE built_for_shopify AND listing_status = 200) AS bfs_total
-        FROM app_ring t
+        FROM app_net t
         JOIN apps a ON a.handle = t.app_handle
     """)
 
     bfs_2026 = query_one(con, """
         SELECT count(*) AS total_10p,
-               count(*) FILTER (WHERE t.ring >= 1) AS any_ring,
-               count(*) FILTER (WHERE t.ring >= 5 AND t.ring >= 0.3 * t.total) AS leaning,
-               count(*) FILTER (WHERE t.ring >= 5 AND t.ring >= 0.5 * t.total) AS majority
-        FROM app_ring t
+               count(*) FILTER (WHERE t.net >= 1) AS any_network,
+               count(*) FILTER (WHERE t.net >= 5 AND t.net >= 0.3 * t.total) AS leaning,
+               count(*) FILTER (WHERE t.net >= 5 AND t.net >= 0.5 * t.total) AS majority
+        FROM app_net t
         JOIN apps a ON a.handle = t.app_handle
         WHERE a.built_for_shopify AND t.total >= 10 AND a.launched_on >= '2026-01-01'
     """)
 
     new_app_share = query_one(con, """
         SELECT count(*) AS total,
-               count(*) FILTER (WHERE l.store IN (SELECT store FROM mem)) AS ring
+               count(*) FILTER (WHERE l.store IN (SELECT store FROM mem)) AS network
         FROM live l
         JOIN apps a ON a.handle = l.app_handle
         WHERE a.launched_on >= '2026-01-01'
@@ -1440,9 +1440,9 @@ def main() -> None:
     cohort_all = query_rows(con, """
         SELECT year(a.launched_on) AS year,
                count(*) AS apps,
-               count(*) FILTER (WHERE t.ring >= 0.3 * t.total) AS leaning,
-               count(*) FILTER (WHERE t.ring >= 0.5 * t.total) AS majority
-        FROM app_ring t
+               count(*) FILTER (WHERE t.net >= 0.3 * t.total) AS leaning,
+               count(*) FILTER (WHERE t.net >= 0.5 * t.total) AS majority
+        FROM app_net t
         JOIN apps a ON a.handle = t.app_handle
         WHERE t.total >= 10 AND a.launched_on >= '2021-01-01'
         GROUP BY 1
@@ -1452,15 +1452,15 @@ def main() -> None:
         WITH y AS (
             SELECT app_handle,
                    count(*) AS total,
-                   count(*) FILTER (WHERE store IN (SELECT store FROM mem)) AS ring
+                   count(*) FILTER (WHERE store IN (SELECT store FROM mem)) AS net
             FROM live
             WHERE reviewed_on >= '2026-01-01'
             GROUP BY 1
         )
         SELECT year(a.launched_on) AS year,
                count(*) AS apps,
-               count(*) FILTER (WHERE y.ring >= 0.3 * y.total) AS leaning,
-               count(*) FILTER (WHERE y.ring >= 0.5 * y.total) AS majority
+               count(*) FILTER (WHERE y.net >= 0.3 * y.total) AS leaning,
+               count(*) FILTER (WHERE y.net >= 0.5 * y.total) AS majority
         FROM y
         JOIN apps a ON a.handle = y.app_handle
         WHERE y.total >= 10 AND a.launched_on >= '2021-01-01'
@@ -1560,7 +1560,7 @@ def main() -> None:
     """, [EXAMPLE_APP])
     ex_reviews = query_rows(con, """
         SELECT r.id, r.reviewed_on AS d, r.rating, r.store_name, r.country, r.usage_text,
-               r.store IN (SELECT store FROM mem) AS in_ring,
+               r.store IN (SELECT store FROM mem) AS in_network,
                r.store IN (SELECT store FROM core_mem) AS in_core
         FROM live r
         WHERE r.app_handle = ?
@@ -1574,8 +1574,8 @@ def main() -> None:
         "reviews_before_2026": len(ex_before_2026),
         "one_star_before_2026": sum(1 for r in ex_before_2026 if r["rating"] <= 2),
         "reviews_in_2026_11": len(ex_nov_2026),
-        "ring_reviews_in_2026_11": sum(1 for r in ex_nov_2026 if r["in_ring"]),
-        "total_ring_reviews": sum(1 for r in ex_reviews if r["in_ring"]),
+        "network_reviews_in_2026_11": sum(1 for r in ex_nov_2026 if r["in_network"]),
+        "total_network_reviews": sum(1 for r in ex_reviews if r["in_network"]),
     }
 
     # ---- 5-star writing forensics ---------------------------------------------------------------
@@ -1593,7 +1593,7 @@ def main() -> None:
         """)
 
     writing = {
-        "ring": writing_profile("store IN (SELECT store FROM mem)"),
+        "network": writing_profile("store IN (SELECT store FROM mem)"),
         "everyone": writing_profile("store NOT IN (SELECT store FROM mem)"),
     }
 
@@ -1603,7 +1603,7 @@ def main() -> None:
             SELECT store_name, count(DISTINCT country) AS countries
             FROM period WHERE NOT default_name GROUP BY 1
         ),
-        ring_names AS (
+        network_names AS (
             SELECT DISTINCT split_part(store, ' @ ', 1) AS store_name FROM mem
         ),
         per_c AS (
@@ -1613,7 +1613,7 @@ def main() -> None:
                    first(p.reviewed_on ORDER BY (g.app_handle IS NOT NULL), p.reviewed_on, p.id) AS sample_date
             FROM period p
             LEFT JOIN gone_apps g ON g.app_handle = p.app_handle
-            JOIN ring_names rn USING (store_name)
+            JOIN network_names nn USING (store_name)
             JOIN all_names an USING (store_name)
             WHERE an.countries BETWEEN 2 AND 5
             GROUP BY 1, 2
@@ -1665,7 +1665,7 @@ def main() -> None:
     for r in query_rows(con, """
         SELECT l.id, l.app_handle, a.name AS app_name, l.store, l.store_name, l.country,
                l.reviewed_on AS d, l.usage_text, l.usage_hours, l.body,
-               l.store IN (SELECT store FROM mem) AS in_ring
+               l.store IN (SELECT store FROM mem) AS in_network
         FROM period l
         JOIN apps a ON a.handle = l.app_handle
         WHERE l.rating = 5 AND length(l.body) >= 90
@@ -1674,11 +1674,11 @@ def main() -> None:
         r["runs"] = four_word_runs(r["body"])
         by_app_c[r["app_handle"]].append(r)
 
-    def shared_wording(by_app: dict[str, list[dict]], in_ring: bool):
+    def shared_wording(by_app: dict[str, list[dict]], in_network: bool):
         tested, found, seen = 0, [], set()
         norm = lambda t: re.sub(r"\W+", " ", t).strip().lower()
         for group in by_app.values():
-            sel = [r for r in group if r["in_ring"] == in_ring]
+            sel = [r for r in group if r["in_network"] == in_network]
             if not 2 <= len(sel) <= 400:
                 continue
             for a, b in itertools.combinations(sel, 2):
@@ -1704,12 +1704,12 @@ def main() -> None:
                     })
         return tested, found
 
-    ring_tested, ring_found = shared_wording(by_app_c, True)
+    net_tested, net_found = shared_wording(by_app_c, True)
     rest_tested, rest_found = shared_wording(by_app_c, False)
 
     copy_csv_rows = []
     for f in sorted(
-        ring_found,
+        net_found,
         key=lambda x: (-x["identical"], -x["overlap"], -len(x["pair"][0]["body"]), x["pair"][0]["id"]),
     ):
         a, b = f["pair"]
@@ -1745,10 +1745,10 @@ def main() -> None:
     )
 
     copies_summary = {
-        "ring": {
-            "pairs_compared": ring_tested,
-            "shared": len(ring_found),
-            "identical": sum(1 for f in ring_found if f["identical"]),
+        "network": {
+            "pairs_compared": net_tested,
+            "shared": len(net_found),
+            "identical": sum(1 for f in net_found if f["identical"]),
             "identical_on_listed_apps": sum(1 for r in copy_csv_rows if r["identical"] and r["app_listed"]),
         },
         "everyone": {
@@ -1760,17 +1760,17 @@ def main() -> None:
 
     # ---- Removals, coordinated 1-star raids, and unpaid-review confessions ----------------------
     removed = {
-        "ring": query_one(con, f"SELECT count(*) AS n, count(*) FILTER (WHERE deleted_at IS NOT NULL) AS removed FROM rs WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem)"),
+        "network": query_one(con, f"SELECT count(*) AS n, count(*) FILTER (WHERE deleted_at IS NOT NULL) AS removed FROM rs WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem)"),
         "everyone": query_one(con, f"SELECT count(*) AS n, count(*) FILTER (WHERE deleted_at IS NOT NULL) AS removed FROM rs WHERE reviewed_on >= '{SINCE}' AND store NOT IN (SELECT store FROM mem)"),
         "watching_since": query_one(con, "SELECT min(deleted_at) AS d FROM rs")["d"],
     }
-    totals["removed"] = removed["ring"]["removed"]
-    removed["ring_live_never_seen_again"] = query_one(con, f"""
+    totals["removed"] = removed["network"]["removed"]
+    removed["network_live_never_seen_again"] = query_one(con, f"""
         SELECT count(*) AS n FROM live
         WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem) AND last_seen_at = first_seen_at
     """)["n"]
 
-    det_all = detect_rings(con, include_removed=True, keep_as="mem_all")
+    det_all = detect_networks(con, include_removed=True, keep_as="mem_all")
     gone = "app_handle IN (SELECT app_handle FROM gone_apps)"
     status_sql = f"""
         count(*) AS reviews,
@@ -1786,7 +1786,7 @@ def main() -> None:
             **query_one(con, f"SELECT count(DISTINCT store) AS stores, {status_sql} FROM rs WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem_all)"),
             "core_stores": det_all["stats"]["core_stores"],
             "synced_stores": det_all["stats"]["synced_stores"],
-            "rings": det_all["stats"]["core_rings"],
+            "networks": det_all["stats"]["core_networks"],
             "stores_not_in_published_set": query_one(con, "SELECT count(*) AS n FROM mem_all WHERE store NOT IN (SELECT store FROM mem)")["n"],
             "published_stores_not_in_it": query_one(con, "SELECT count(*) AS n FROM mem WHERE store NOT IN (SELECT store FROM mem_all)")["n"],
         },
@@ -1805,20 +1805,20 @@ def main() -> None:
         WITH app_status AS (
             SELECT app_handle,
                    count(*) FILTER (WHERE deleted_at IS NULL AND last_seen_at < TIMESTAMPTZ '{RECHECKED_SINCE}') AS unknown,
-                   count(*) FILTER (WHERE store IN (SELECT store FROM mem_all)) AS ring_n
+                   count(*) FILTER (WHERE store IN (SELECT store FROM mem_all)) AS net_n
             FROM rs WHERE reviewed_on >= '{SINCE}' AND NOT {gone} GROUP BY 1
         )
         SELECT count(DISTINCT r.app_handle) AS apps,
-               count(*) FILTER (WHERE r.store IN (SELECT store FROM mem_all)) AS ring_reviews,
-               count(*) FILTER (WHERE r.store IN (SELECT store FROM mem_all) AND r.deleted_at IS NOT NULL) AS ring_removed,
+               count(*) FILTER (WHERE r.store IN (SELECT store FROM mem_all)) AS network_reviews,
+               count(*) FILTER (WHERE r.store IN (SELECT store FROM mem_all) AND r.deleted_at IS NOT NULL) AS network_removed,
                count(*) FILTER (WHERE r.store NOT IN (SELECT store FROM mem_all)) AS other_reviews,
                count(*) FILTER (WHERE r.store NOT IN (SELECT store FROM mem_all) AND r.deleted_at IS NOT NULL) AS other_removed
         FROM rs r JOIN app_status s USING (app_handle)
-        WHERE r.reviewed_on >= '{SINCE}' AND s.unknown = 0 AND s.ring_n > 0
+        WHERE r.reviewed_on >= '{SINCE}' AND s.unknown = 0 AND s.net_n > 0
     """)
     cap_rows: dict[str, list[dict]] = collections.defaultdict(list)
     for r in query_rows(con, f"""
-        SELECT l.id, l.app_handle, l.store, l.reviewed_on AS d, l.body, true AS in_ring, l.deleted_at IS NOT NULL AS removed
+        SELECT l.id, l.app_handle, l.store, l.reviewed_on AS d, l.body, true AS in_network, l.deleted_at IS NOT NULL AS removed
         FROM rs l
         WHERE l.reviewed_on >= '{SINCE}' AND l.rating = 5 AND length(l.body) >= 90 AND l.store IN (SELECT store FROM mem_all)
         ORDER BY l.app_handle, l.id
@@ -1918,12 +1918,12 @@ def main() -> None:
         confessions_csv,
     )
 
-    ring_said = [s for s in confessions_csv if s["in_set"]]
-    confessors = sorted({s["store"] for s in ring_said})
+    network_said = [s for s in confessions_csv if s["in_set"]]
+    confessors = sorted({s["store"] for s in network_said})
     said_summary = {
         "total_reviews": len(confessions_csv),
-        "ring_reviews": len(ring_said),
-        "ring_stores": len(confessors),
+        "network_reviews": len(network_said),
+        "network_stores": len(confessors),
         "other_reviews": sum(1 for s in confessions_csv if not s["in_set"]),
         "other_stores": len({s["store"] for s in confessions_csv if not s["in_set"]}),
         "removed_at_snapshot": sum(1 for s in confessions_csv if s["removed_at_snapshot"] is not None),
@@ -2014,7 +2014,7 @@ def main() -> None:
     )
     tiers_summary = {
         "tier1": {
-            "groups": totals["rings"],
+            "groups": totals["networks"],
             "core_stores": totals["core_stores"],
             "synced_stores": totals["synced_stores"],
             "stores": totals["stores"],
@@ -2063,7 +2063,7 @@ def main() -> None:
             **run_null_simulations(
                 con,
                 real_edges=edges,
-                real_rings=rings,
+                real_networks=networks,
                 real_core_set=core_set,
                 real_target_lookup=det["target_lookup"],
             ),
@@ -2079,7 +2079,7 @@ def main() -> None:
             [
                 "scenario", "description", "min_shared_devs", "core_surprise_min", "group_min",
                 "follow_min_devs", "follow_surprise_min", "since", "counts_removed_reviews",
-                "edges", "core_rings", "core_stores", "synced_stores", "total_stores",
+                "edges", "core_networks", "core_stores", "synced_stores", "total_stores",
                 "reviews", "reviews_seen_removed", "apps", "pct_five_star", "pct_since_crackdown",
                 "bfs_2026_leaning", "bfs_2026_apps", "new_2026_leaning", "new_2026_apps",
             ],
@@ -2171,7 +2171,7 @@ def main() -> None:
     elapsed = time.time() - t_start
     print(f"\nDone in {elapsed:.1f}s -> wrote outputs to {args.out_dir}")
     print(
-        f"TIER 1 HEADLINE: {totals['stores']} stores ({totals['core_stores']} core in {totals['rings']} groups + "
+        f"TIER 1 HEADLINE: {totals['stores']} stores ({totals['core_stores']} core in {totals['networks']} networks + "
         f"{totals['synced_stores']} synced) | {totals['reviews']:,} reviews ({100 * totals['five_star'] / totals['reviews']:.1f}% 5★) | "
         f"{totals['apps']} apps | {totals['developers']} developers | {totals['since_crackdown']:,} after {CRACKDOWN}"
     )
@@ -2185,7 +2185,7 @@ def main() -> None:
     )
     print(
         f"NEW 2026: {cohort_all[-1]['leaning']}/{cohort_all[-1]['apps']} ({100 * cohort_all[-1]['leaning'] / cohort_all[-1]['apps']:.1f}%) at 30%+ | "
-        f"Oct-Nov share: {new_app_share['ring']:,}/{new_app_share['total']:,} ({100 * new_app_share['ring'] / new_app_share['total']:.1f}%)"
+        f"Oct-Nov share: {new_app_share['network']:,}/{new_app_share['total']:,} ({100 * new_app_share['network'] / new_app_share['total']:.1f}%)"
     )
     cp, cw, sa_ = captured["published_set"], captured["with_removed"], captured["same_apps"]
     print(

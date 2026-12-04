@@ -18,7 +18,7 @@ python3 scripts/verify_live.py --sample 20            # plus 20 random reviews b
 python3 scripts/verify_live.py --only copies --all-copies
 ```
 
-It reads `results/live_checks.json` and `results/ring_reviews.csv`, fetches the pages and prints one line per check:
+It reads `results/live_checks.json` and `results/network_reviews.csv`, fetches the pages and prints one line per check:
 
 | Label | Meaning |
 | --- | --- |
@@ -48,7 +48,7 @@ One store name under two countries; the country is shown under the name ([`resul
 
 {{ click_hops() }}
 
-Listings ([`results/ring_apps.csv`](results/ring_apps.csv) has all {{ n(T["apps"]) }}):
+Listings ([`results/network_apps.csv`](results/network_apps.csv) has all {{ n(T["apps"]) }}):
 
 {{ click_listings() }}
 
@@ -67,7 +67,7 @@ python scripts/verify.py --full
 1. the files in `data/` match `data/SHA256SUMS.txt`;
 2. nothing that `scripts/masking.py` recognises as an email address or phone number is left in `data/`, `results/`, `evidence/` or `explorer/`, and the reviews that carry tokens still carry them;
 3. `scripts/analyze.py`, run on `data/`, reproduces every CSV in `results/` byte for byte and every number in `summary.json`. Without `--full` the 400 reshuffles of the chance test are skipped; with it they are redone and compared too;
-4. the tables agree with each other: the groups rebuilt from `ring_edges.csv` with networkx, row counts against `summary.json`, and so on;
+4. the tables agree with each other: the networks rebuilt from `network_edges.csv` with networkx, row counts against `summary.json`, and so on;
 5. the documents, this one included, are exactly what `scripts/render_docs.py` produces from `results/`.
 
 To look for yourself instead, unzip `data/*.csv.zip` anywhere and query the CSVs:
@@ -81,7 +81,7 @@ print(con.execute(\"SELECT count(*) FROM read_csv('/tmp/shopify_csv/reviews_*.cs
 "
 ```
 
-That prints {{ C["reviews"] }}, the number of live reviews. The raw connected components of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of {{ P["group_min"] }} or more. There are {{ S["all_groups"]["raw_groups"] }} raw components holding all {{ n(T["core_stores"]) }} core stores (merging components that share >= {{ round(100 * P["group_merge_overlap"]) }}% of their core developers gives the {{ T["rings"] }} final groups).
+That prints {{ C["reviews"] }}, the number of live reviews. The raw connected components of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/network_edges.csv` into a graph tool and take the connected components of {{ P["group_min"] }} or more. There are {{ S["all_groups"]["raw_groups"] }} raw components holding all {{ n(T["core_stores"]) }} core stores (merging components that share >= {{ round(100 * P["group_merge_overlap"]) }}% of their core developers gives the {{ T["networks"] }} final networks).
 
 ## 3. Collect the data again
 

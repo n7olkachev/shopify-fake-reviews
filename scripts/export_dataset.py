@@ -280,7 +280,7 @@ def main() -> None:
         if left:
             raise SystemExit(f"masking left {len(left)} values that still match: {sorted(set(left))}")
 
-    tmp = Path(tempfile.mkdtemp(prefix="sfrr_export_"))
+    tmp = Path(tempfile.mkdtemp(prefix="sfr_export_"))
     try:
         files = ["SNAPSHOT"]
         (out_dir / "SNAPSHOT").write_text(snapshot + "\n", encoding="utf-8")

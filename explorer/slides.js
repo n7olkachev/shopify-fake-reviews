@@ -1,17 +1,17 @@
-/* Review rings: post & presentation slides (slides.html). 1080×1350 each (4:5), matching the
+/* Fake review networks: post & presentation slides (slides.html). 1080×1350 each (4:5), matching the
    light editorial design of the dashboard (index.html), written for a first-time reader with zero
-   prior context. Every number and quote comes from window.RR (data.js, built by explorer/build.py).
+   prior context. Every number and quote comes from window.SFR (data.js, built by explorer/build.py).
    No dependencies. Export: node explorer/slides.mjs */
 (() => {
   'use strict';
 
-  const RR = window.RR;
+  const SFR = window.SFR;
   const deck = document.getElementById('deck');
-  if (!RR) {
+  if (!SFR) {
     deck.innerHTML = '<p style="color:#141414;padding:80px">data.js is missing. From the repository root, run <code>python explorer/build.py</code>.</p>';
     return;
   }
-  const S = RR.stores, A = RR.apps, R = RR.reviews, SUM = RR.summary, T = SUM.totals, P = SUM.params;
+  const S = SFR.stores, A = SFR.apps, R = SFR.reviews, SUM = SFR.summary, T = SUM.totals, P = SUM.params;
   const CREDIT = new URLSearchParams(location.search).get('credit') || '';
 
   // ------------------------------------------------------------------ helpers
@@ -19,7 +19,7 @@
   const fmt = n => NF.format(n);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const EP = Date.parse(RR.epoch + 'T00:00:00Z');
+  const EP = Date.parse(SFR.epoch + 'T00:00:00Z');
   const dayOf = iso => Math.round((Date.parse(iso.slice(0, 10) + 'T00:00:00Z') - EP) / 864e5);
   const isoOf = d => new Date(EP + d * 864e5).toISOString().slice(0, 10);
   const dShop = iso => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}, ${iso.slice(0, 4)}`;
@@ -99,16 +99,16 @@
 
   // ------------------------------------------------------------------ SVGs & charts
 
-  // Slide 2: Store A / Store B schematic — giant apps ignored, 3 small app makers connect them.
+  // Slide 2: Store A / Store B schematic — giant apps ignored, 3 small developers connect them.
   function schematicSVG(W, H) {
     const x0 = 132, x1 = W - 44;
     const xs = [0, 1, 2, 3, 4].map(k => x0 + ((x1 - x0) * k) / 4);
-    const yA = 50, yB = 144;
+    const yA = 38, yB = 118;
     const cols = [
       { label: 'Giant app', sub: '50,000 stores · ignored', hit: false },
-      { label: 'Small maker #1', sub: '40 stores', hit: true },
-      { label: 'Small maker #2', sub: '55 stores', hit: true },
-      { label: 'Small maker #3', sub: '30 stores', hit: true },
+      { label: 'Developer #1', sub: '40 stores', hit: true },
+      { label: 'Developer #2', sub: '55 stores', hit: true },
+      { label: 'Developer #3', sub: '30 stores', hit: true },
       { label: 'Other app', sub: 'not shared', hit: false },
     ];
     let s = `<svg class="schem" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
@@ -128,18 +128,18 @@
         s += `<text class="wkl" x="${x}" y="${(yA + yB) / 2 + 14}" text-anchor="middle">ignored</text>`;
         s += `<circle class="off" cx="${x}" cy="${yA}" r="9"/><circle class="off" cx="${x}" cy="${yB}" r="9"/>`;
       } else {
-        s += `<text class="wkl" x="${x}" y="${H - 9}" text-anchor="middle">${c.label}</text>`;
+        s += `<text class="wkl" x="${x}" y="${H - 8}" text-anchor="middle">${c.label}</text>`;
         s += `<circle class="off" cx="${x}" cy="${yA}" r="9"/>`;
       }
     });
     return s + '</svg>';
   }
 
-  // Slide 4: 13 review rings network, light editorial style with clean ring labels.
+  // Slide 4: 7 review networks, light editorial style with clean labels.
   function networkSVG(W, H) {
     const xs = S.map(s => s.x), ys = S.map(s => s.y);
     const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
-    const padX = 122, padY = 56;
+    const padX = 138, padY = 56;
     const sc = Math.min((W - 2 * padX) / (maxx - minx), (H - 2 * padY) / (maxy - miny));
     const ox = (W - sc * (maxx - minx)) / 2 - sc * minx;
     const oy = (H - sc * (maxy - miny)) / 2 - sc * miny;
@@ -148,7 +148,7 @@
     const rad = i => 2.5 + Math.sqrt(S[i].reviews) * 0.72;
 
     let s = `<svg class="net" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
-    s += RR.edges
+    s += SFR.edges
       .map(([a, b, n]) => `<line class="e" x1="${px(a).toFixed(1)}" y1="${py(a).toFixed(1)}" x2="${px(b).toFixed(1)}" y2="${py(b).toFixed(1)}" stroke-width="${(0.65 + 0.14 * Math.min(n - 3, 10)).toFixed(2)}"/>`)
       .join('');
     const order = S.map(x => x.i).sort((p, q) => S[p].core - S[q].core || S[p].paid - S[q].paid);
@@ -158,21 +158,21 @@
       s += `<circle class="${cls}" cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${r.toFixed(2)}"/>`;
     }
 
-    const ringIds = [...new Set(S.filter(x => x.core).map(x => x.ring))].sort((a, b) => a - b);
-    const rgMap = Object.fromEntries((RR.ringGroups || []).map(g => [+g.ring_id, g]));
+    const netIds = [...new Set(S.filter(x => x.core).map(x => x.net))].sort((a, b) => a - b);
+    const ngMap = Object.fromEntries((SFR.networkGroups || []).map(g => [+g.network_id, g]));
     const cx0 = W / 2, cy0 = H / 2;
-    for (const id of ringIds) {
-      const m = S.filter(x => x.core && x.ring === id).map(x => x.i);
-      const allM = S.filter(t => (t.core ? t.ring === id : t.syncedRing === id)).map(t => t.i);
+    for (const id of netIds) {
+      const m = S.filter(x => x.core && x.net === id).map(x => x.i);
+      const allM = S.filter(t => (t.core ? t.net === id : t.syncedNet === id)).map(t => t.i);
       const cx = sum(m.map(px)) / m.length;
       const cy = sum(m.map(py)) / m.length;
       const r = Math.max(...allM.map(i => Math.hypot(px(i) - cx, py(i) - cy) + rad(i)));
-      const totStores = rgMap[id] ? +rgMap[id].total_stores : allM.length;
+      const totStores = ngMap[id] ? +ngMap[id].total_stores : allM.length;
       if (id === 0) {
         const near = allM.filter(i => Math.abs(py(i) - cy) < 55);
         const lx = Math.min(...(near.length ? near : allM).map(i => px(i) - rad(i))) - 18;
-        const countries = rgMap[id] ? +rgMap[id].countries : new Set(allM.map(i => S[i].country)).size;
-        s += `<g class="rl big"><text class="t" x="${lx.toFixed(1)}" y="${(cy - 10).toFixed(1)}" text-anchor="end">Ring 1</text><text x="${lx.toFixed(1)}" y="${(cy + 14).toFixed(1)}" text-anchor="end">${totStores} stores,</text><text x="${lx.toFixed(1)}" y="${(cy + 36).toFixed(1)}" text-anchor="end">${countries} countries</text></g>`;
+        const countries = ngMap[id] ? +ngMap[id].countries : new Set(allM.map(i => S[i].country)).size;
+        s += `<g class="rl big"><text class="t" x="${lx.toFixed(1)}" y="${(cy - 10).toFixed(1)}" text-anchor="end">Network 1</text><text x="${lx.toFixed(1)}" y="${(cy + 14).toFixed(1)}" text-anchor="end">${totStores} stores,</text><text x="${lx.toFixed(1)}" y="${(cy + 36).toFixed(1)}" text-anchor="end">${countries} countries</text></g>`;
       } else {
         const dx = cx - cx0, dy = cy - cy0, dd = Math.hypot(dx, dy) || 1;
         let lx = cx + (dx / dd) * (r + 16);
@@ -180,7 +180,7 @@
         const anchor = dx / dd > 0.35 ? 'start' : dx / dd < -0.35 ? 'end' : 'middle';
         if (dy / dd > 0.6) ly += 12;
         if (dy / dd < -0.6) ly -= 14;
-        s += `<g class="rl"><text class="t" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">Ring ${id + 1}</text><text x="${lx.toFixed(1)}" y="${(ly + 20).toFixed(1)}" text-anchor="${anchor}">${totStores} stores</text></g>`;
+        s += `<g class="rl"><text class="t" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">Network ${id + 1}</text><text x="${lx.toFixed(1)}" y="${(ly + 20).toFixed(1)}" text-anchor="${anchor}">${totStores} stores</text></g>`;
       }
     }
     return s + '</svg>';
@@ -188,8 +188,8 @@
 
   // Slide 7: Trio swimlane timeline, light editorial style.
   function trioSVG(W, H) {
-    const keys = RR.trioKeys;
-    const all = RR.trio.flatMap(t => t.cells.filter(Boolean).map(c => dayOf(c[0])));
+    const keys = SFR.trioKeys;
+    const all = SFR.trio.flatMap(t => t.cells.filter(Boolean).map(c => dayOf(c[0])));
     const d0 = Math.min(...all) - 4, d1 = Math.max(...all) + 4;
     const top = 74, gap = 148;
     const X = d => (W * (d - d0)) / (d1 - d0);
@@ -208,7 +208,7 @@
       s += `<line class="lane" x1="0" x2="${W}" y1="${Y(k)}" y2="${Y(k)}"/>`;
       s += `<text class="nm" x="0" y="${Y(k) - 24}">${esc(sN(si))}</text>`;
     });
-    const ord = RR.trio.slice().sort((p, q) => p.w7 - q.w7 || p.same - q.same);
+    const ord = SFR.trio.slice().sort((p, q) => p.w7 - q.w7 || p.same - q.same);
     for (const t of ord) {
       if (!t.all3 || !t.w7) continue;
       const pts = t.cells.map((c, k) => `${X(dayOf(c[0])).toFixed(1)},${Y(k)}`).join(' ');
@@ -219,7 +219,7 @@
         if (c) s += `<circle class="d${t.all3 && t.w7 ? ' on' : ''}" cx="${X(dayOf(c[0])).toFixed(1)}" cy="${Y(k)}" r="${t.all3 && t.w7 ? 7.5 : 6}"/>`;
       });
     }
-    const same = RR.trio.filter(t => t.same).map(t => X(dayOf(t.cells[0][0])));
+    const same = SFR.trio.filter(t => t.same).map(t => X(dayOf(t.cells[0][0])));
     if (same.length) {
       const xa = Math.min(...same) - 10, xb = Math.max(...same) + 10, yb = top - 38;
       s += `<path class="bk" d="M${xa},${yb + 10}V${yb}H${xb}V${yb + 10}"/><text class="ann" x="${(xa + xb) / 2}" y="${yb - 12}" text-anchor="middle">${same.length} apps: same day, same install time</text>`;
@@ -289,20 +289,20 @@
     });
 
     const pList = buckets[peakK];
-    const pRing = sum(pList.map(p => p[2]));
+    const pNet = sum(pList.map(p => p[2]));
     const px = cxOf(peakK);
     const pyTop = base - pList.length * pitch;
     const tx = px - 34;
     s += `<line class="ptr" x1="${(tx + 10).toFixed(1)}" y1="${(pyTop + 32).toFixed(1)}" x2="${(px - r - 5).toFixed(1)}" y2="${(pyTop + 32).toFixed(1)}"/>`;
     s += `<text class="peak" x="${tx.toFixed(1)}" y="${(pyTop + 8).toFixed(1)}" text-anchor="end">${MONL[+months[peakK].slice(5, 7) - 1]} ${months[peakK].slice(0, 4)}</text>`;
     s += `<text class="peakb" x="${tx.toFixed(1)}" y="${(pyTop + 42).toFixed(1)}" text-anchor="end">${pList.length} reviews</text>`;
-    s += `<text class="peakr" x="${tx.toFixed(1)}" y="${(pyTop + 72).toFixed(1)}" text-anchor="end">${pRing} from these stores</text>`;
+    s += `<text class="peakr" x="${tx.toFixed(1)}" y="${(pyTop + 72).toFixed(1)}" text-anchor="end">${pNet} from these stores</text>`;
     return s + '</svg>';
   }
 
   // Slide 11: Launch-year cohort bar chart (2021–2026).
   function cohortSVG(W, H) {
-    const rows = RR.cohorts.filter(c => c.basis === 'reviews_2026_only_10p').sort((a, b) => a.year - b.year);
+    const rows = SFR.cohorts.filter(c => c.basis === 'reviews_in_2026' || c.basis === 'reviews_2026_only_10p').sort((a, b) => a.year - b.year);
     const top = 44, base = H - 68, left = 46;
     const vals = rows.map(c => pct(c.lean, c.apps));
     const ymax = Math.max(25, Math.ceil(Math.max(...vals) / 5) * 5);
@@ -326,7 +326,7 @@
   // Slide 12: Monthly reviews bar chart with crisp gridlines and non-colliding labels.
   function monthlySVG(W, H) {
     const last = SUM.corpus.last.slice(0, 7);
-    const m = RR.monthly.filter(x => x.m < last);
+    const m = SFR.monthly.filter(x => x.m < last);
     const top = 56, base = H - 52, left = 64, right = 18;
     const max = Math.max(...m.map(x => x.n));
     const step = max > 600 ? 250 : max > 200 ? 100 : 50;
@@ -366,7 +366,7 @@
     `<div class="waffle" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: n }, (_, k) => `<i${k < major ? ' class="m"' : k < lean ? ' class="l"' : ''}></i>`).join('')}</div>`;
 
   // ------------------------------------------------------------------ computed data for slides
-  const N = RR.nulls;
+  const N = SFR.nulls;
   const Wr = SUM.writing;
   const ex = SUM.example_app;
   const exApp = A.find(a => a.h === ex.handle);
@@ -374,62 +374,62 @@
   const exYears = (dayOf('2026-01-01') - dayOf(exApp.launched)) / 365.25;
   const cap = SUM.captured.published_set;
   const tr = SUM.trio;
-  const trioStores = RR.trioKeys.map(i => S[i]);
+  const trioStores = SFR.trioKeys.map(i => S[i]);
   const trioCountries = new Set(trioStores.map(s => s.country));
-  const months = Object.fromEntries(RR.monthly.map(x => [x.m, x.n]));
+  const months = Object.fromEntries(SFR.monthly.map(x => [x.m, x.n]));
   const bfs = SUM.bfs_2026;
   const c26 = SUM.cohort.find(c => c.year === 2026);
-  const n26 = RR.new2026 || { listed: 0, listedZero: 0, apps10p: c26.apps, lean10p: c26.leaning, maj10p: c26.majority };
+  const n26 = SFR.new2026 || { listed: 0, listedZero: 0, apps10p: c26.apps, lean10p: c26.leaning, maj10p: c26.majority };
   const n26ZeroPct = n26.listed ? p0(pct(n26.listedZero, n26.listed)) : '';
   const nas = SUM.new_app_share;
   const sameApps = SUM.captured.same_apps;
-  const ring1Countries = new Set(S.filter(s => s.core && s.ring === 0).map(s => s.country)).size;
-  const otherRingSizes = T.ring_sizes.slice(1);
+  const net1Countries = new Set(S.filter(s => s.core && s.net === 0).map(s => s.country)).size;
+  const otherNetSizes = T.network_sizes.slice(1);
   const growthX = Math.round(months['2026-11'] / months['2026-01']);
   const bfsOneIn = Math.round(bfs.total_10p / bfs.leaning);
 
   // Slide 5: 4 plain-English comparison metrics
-  const delRing = pct(sameApps.ring_removed, sameApps.ring_reviews);
+  const delNet = pct(sameApps.network_removed, sameApps.network_reviews);
   const delOther = pct(sameApps.other_removed, sameApps.other_reviews);
   const cmpRows = [
     {
       lab: 'Reviewed just 1–6 days after installing',
-      a: Wr.ring.pct_1_7_days,
+      a: Wr.network.pct_1_7_days,
       b: Wr.everyone.pct_1_7_days,
       dec: false,
-      badge: `${(Wr.ring.pct_1_7_days / Wr.everyone.pct_1_7_days).toFixed(1)}× higher`,
+      badge: `${(Wr.network.pct_1_7_days / Wr.everyone.pct_1_7_days).toFixed(1)}× higher`,
       why: 'Real merchants usually try an app longer — almost half wait a month or more before reviewing.',
     },
     {
       lab: 'Reads like an ad (“useful option”, “for Shopify stores”…)',
-      a: Wr.ring.pct_brochure,
+      a: Wr.network.pct_brochure,
       b: Wr.everyone.pct_brochure,
       dec: true,
-      badge: `${Math.round(Wr.ring.pct_brochure / Wr.everyone.pct_brochure)}× higher`,
+      badge: `${Math.round(Wr.network.pct_brochure / Wr.everyone.pct_brochure)}× higher`,
       why: 'Generic marketing phrases instead of talking about an actual store problem.',
     },
     {
       lab: 'Mentions customer support or the team',
-      a: Wr.ring.pct_support,
+      a: Wr.network.pct_support,
       b: Wr.everyone.pct_support,
       dec: false,
-      badge: `${(Wr.everyone.pct_support / Wr.ring.pct_support).toFixed(1)}× lower`,
+      badge: `${(Wr.everyone.pct_support / Wr.network.pct_support).toFixed(1)}× lower`,
       why: 'Over half of normal reviews mention talking to support. Fake reviewers rarely need help.',
     },
     {
       lab: 'Later deleted from Shopify',
-      a: delRing,
+      a: delNet,
       b: delOther,
       dec: true,
-      badge: `${Math.round(delRing / delOther)}× higher`,
+      badge: `${Math.round(delNet / delOther)}× higher`,
       why: `Same ${sameApps.apps} apps, including stores that dropped out after deletions (${SUM.captured.with_removed.stores} stores).`,
     },
   ];
   const cmpMax = Math.max(...cmpRows.flatMap(r => [r.a, r.b]));
 
   // Slide 6: Confessions & shared phone numbers
-  const conf = id => RR.confessions.find(c => c.id === id);
-  const LEAD = conf(2313613) || RR.confessions.find(c => c.s >= 0);
+  const conf = id => SFR.confessions.find(c => c.id === id);
+  const LEAD = conf(2313613) || SFR.confessions.find(c => c.s >= 0);
   const LEAD_PHONE = phoneShown(LEAD.b, LEAD.phones[LEAD.phones.length - 1]);
   const LEAD_CLEAN = LEAD.b.replace(/\s*Contact:.*$/s, '').trim();
   const MORE = [
@@ -446,7 +446,7 @@
   const sharedPhonesInSet = SUM.said.shared_phone_tokens
     .filter(p => p.stores.some(k => storeKeySet.has(k)))
     .map(p => {
-      const sample = RR.confessions.find(c => c.phones.includes(p.token));
+      const sample = SFR.confessions.find(c => c.phones.includes(p.token));
       const shown = sample ? phoneShown(sample.b, p.token) : p.token;
       const stores = p.stores.map(k => {
         const [nm, ct] = k.split(' @ ');
@@ -457,7 +457,7 @@
 
   // Slide 8: Reworded trio reviews
   const reword = (() => {
-    const cands = RR.trio.filter(t => t.all3 && t.span != null && t.span <= 1);
+    const cands = SFR.trio.filter(t => t.all3 && t.span != null && t.span <= 1);
     let best = null;
     for (const t of cands) {
       const rv = t.cells.map(c => reviewOf(c[2]));
@@ -479,7 +479,7 @@
   })();
 
   // Slide 9: Word-for-word cross-country pairs
-  const exactCross = RR.copies
+  const exactCross = SFR.copies
     .filter(c => c.same && c.sides[0].country !== c.sides[1].country && c.sides[0].b && c.sides[1].b)
     .sort((p, q) => {
       const fp = /\b(I |I've|We |our )\b/.test(p.sides[0].b) ? 1 : 0;
@@ -496,7 +496,7 @@
     const pick = [paras[0], paras.find(p => /spreadsheet I/.test(p)) || paras[1], paras[paras.length - 1]].filter((p, k, arr) => p && arr.indexOf(p) === k);
     return pick.map(esc).join(' <span class="cut">[…]</span> ');
   };
-  const copyRatio = (SUM.copies.ring.shared / SUM.copies.ring.pairs_compared / (SUM.copies.everyone.shared / SUM.copies.everyone.pairs_compared)).toFixed(1);
+  const copyRatio = (SUM.copies.network.shared / SUM.copies.network.pairs_compared / (SUM.copies.everyone.shared / SUM.copies.everyone.pairs_compared)).toFixed(1);
 
   // ------------------------------------------------------------------ slides
   const slides = [
@@ -505,18 +505,18 @@
       kicker: `<b>Shopify App Store</b><span class="sep">·</span>Public reviews, Jan 2025 – ${MON[+SUM.corpus.last.slice(5, 7) - 1]} ${SUM.corpus.last.slice(0, 4)}`,
       next: 'How we found them',
       html: `
-        <h1 class="h cover-h">Over 1 in 4 new Shopify apps gets flooded by review rings</h1>
+        <h1 class="h cover-h">Over 1 in 4 new Shopify apps gets flooded by fake review networks</h1>
         <p class="dek cover-dek">${fmt(n26.listed)} apps launched on Shopify in 2026 — ${n26ZeroPct} still have zero reviews. Only ${fmt(c26.apps)} reached 10+ reviews, and ${c26.leaning} (${p1(pct(c26.leaning, c26.apps))}) got 30%+ from just ${fmt(T.stores)} coordinated stores — including 1 in ${bfsOneIn} with Shopify’s official “Built for Shopify” badge.</p>
         <div class="kpis">
-          <div class="kpi"><b class="red">${p1(pct(c26.leaning, c26.apps))}</b><span>of new 2026 apps with 10+ reviews got 30%+ from these rings (${c26.majority} got half or more)</span></div>
+          <div class="kpi"><b class="red">${p1(pct(c26.leaning, c26.apps))}</b><span>of new 2026 apps with 10+ reviews got 30%+ from these networks (${c26.majority} got half or more)</span></div>
           <div class="kpi"><b class="red">1 in ${bfsOneIn}</b><span>new apps with Shopify’s “Built for Shopify” quality badge did too (${bfs.leaning} of ${bfs.total_10p})</span></div>
           <div class="kpi"><b>${growthX}×</b><span>surge in 10 months — and ${p0(pct(cap.seen_up, cap.reviews))} of their reviews are still live on Shopify</span></div>
-          <div class="kpi"><b>${SUM.said.ring_stores}</b><span>of the ${T.stores} stores publicly complained they weren’t paid for reviews</span></div>
+          <div class="kpi"><b>${SUM.said.network_stores}</b><span>of the ${T.stores} stores publicly complained they weren’t paid for reviews</span></div>
         </div>
         <div class="roadmap">
           <div class="rm-title">In the next few slides</div>
           <div class="rm-list">
-            <div class="rm-col"><span class="rm-num">01</span><b>How we found them</b><p>Just from who reviewed which app maker — without reading a word.</p></div>
+            <div class="rm-col"><span class="rm-num">01</span><b>How we found them</b><p>Just from who reviewed which developer — without reading a word.</p></div>
             <div class="rm-col"><span class="rm-num">02</span><b>Why we know it’s real</b><p>Coincidence test, confessions &amp; copied reviews.</p></div>
             <div class="rm-col"><span class="rm-num">03</span><b>See it up close</b><p>Real stores, real apps &amp; what it doesn’t prove.</p></div>
           </div>
@@ -527,63 +527,64 @@
       kicker: `<b>How we found the ${T.stores} stores</b><span class="sep">·</span>Plain English, step by step`,
       next: 'Could it be coincidence?',
       html: `
-        <h1 class="h">We only looked at who reviewed which app maker — never the stars, text, or dates</h1>
-        <p class="dek">We checked ${fmt(SUM.corpus.period_reviews)} public Shopify app reviews from 2025–2026 without reading a word. Multiple apps from the same company count once, so loyal customers never get flagged.</p>
+        <h1 class="h">We only looked at who reviewed which developer — never the stars, text, or dates</h1>
+        <p class="dek">We checked ${fmt(SUM.corpus.period_reviews)} public Shopify app reviews (2025–2026) without reading a word. Multiple apps by the same developer count once, so loyal fans never get flagged.</p>
         <div class="schem-box">
-          ${schematicSVG(880, 198)}
+          ${schematicSVG(880, 156)}
           <div class="schem-cap">
-            <div class="legend"><span><i class="sw-dot"></i>Same small app maker</span><span><i class="sw-dot gray"></i>Giant or unrelated app</span></div>
+            <div class="legend"><span><i class="sw-dot"></i>Same small developer</span><span><i class="sw-dot gray"></i>Giant or unrelated app</span></div>
             <span><b>3+ rare matches</b> (odds &lt; 1 in 30M) → connected</span>
           </div>
         </div>
         <ol class="steps">
-          <li><span class="step-n">1</span><span class="step-t">Count once per app company</span><span class="step-d">Two facts only: which store and which app company. Generic names like “My Store” are ignored, and reviewing several apps from one company counts once.</span></li>
-          <li><span class="step-n">2</span><span class="step-t">Weigh how unlikely the match is</span><span class="step-d">Giant apps prove nothing. We connect two stores only when they share <b>${P.min_shared_devs}+ app makers</b> at random-luck odds <b>worse than 1 in 30 million</b>.</span></li>
-          <li><span class="step-n">3</span><span class="step-t">Group them into rings</span><span class="step-d"><b>${P.group_min}+ connected stores</b> form a ring (merging fragments hitting the same makers), plus quieter stores landing on that ring’s makers at odds <b>worse than 1 in 1 million</b>.</span></li>
+          <li><span class="step-n">1</span><span class="step-t">Count once per developer</span><span class="step-d">Two facts only: which store and which developer. Generic names like “My Store” are ignored, and multiple apps from one developer count once.</span></li>
+          <li><span class="step-n">2</span><span class="step-t">Weigh how unlikely the match is</span><span class="step-d">Giant apps prove nothing. We connect two stores only when they share <b>${P.min_shared_devs}+ developers</b> at random-luck odds <b>worse than 1 in 30 million</b>.</span></li>
+          <li><span class="step-n">3</span><span class="step-t">Group them into networks</span><span class="step-d"><b>${P.group_min}+ connected stores</b> form a network (merging pieces hitting the same developers), plus quieter stores landing on that network’s developers at odds <b>&lt; 1 in 1 million</b>.</span></li>
         </ol>
-        <div class="callout-bar red-edge"><b>High confidence (counted here):</b> ${T.rings} rings (${T.core_stores} core stores + ${T.synced_stores} moving with them = <b>${T.stores} stores</b>). Less certain single-company suites &amp; 1-week app spikes are kept separate on our watchlists.</div>`,
+        <div class="paper-banner"><span class="pb-k">Based on peer-reviewed network science · Bipartite Configuration Model (BiCM)</span>Adapts <b>Saracco et al. (2017)</b>, <em>New Journal of Physics</em> (building on Tumminello et al., <em>PLOS ONE</em> 2011) — statistically validated bipartite projections built to separate hidden links from popularity coincidence.</div>
+        <div class="callout-bar red-edge"><b>High confidence (counted here):</b> ${T.networks} networks (${T.core_stores} core + ${T.synced_stores} moving with them = <b>${T.stores} stores</b>). Less certain single-developer suites &amp; 1-week app spikes stay on separate watchlists.</div>`,
     },
     // 3 · COULD THIS BE COINCIDENCE? (100% NON-TECHNICAL) ----------------------------------------
     {
       kicker: `<b>Could this be coincidence?</b>`,
-      next: `The map of all ${T.rings} rings`,
+      next: `The map of all ${T.networks} networks`,
       html: `
         <h1 class="h">What happens if you scramble the reviews at random?</h1>
-        <p class="dek">Maybe stores just review the same app makers by luck — or by country or niche. We kept every store’s review count and every app maker’s popularity, scrambled who reviewed whom <b>${fmt(N.shuffled.runs + N.shuffled_same_kind.runs + N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs)} times</b>, and ran the exact same check.</p>
+        <p class="dek">Maybe stores just review the same developers by luck — or by country or niche. We kept every store’s review count and every developer’s popularity, scrambled who reviewed whom <b>${fmt(N.shuffled.runs + N.shuffled_same_kind.runs + N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs)} times</b>, and ran the exact same check.</p>
         <div class="viz">
-          <div class="chance-q">How many rings of ${P.group_min}+ connected stores appear?</div>
+          <div class="chance-q">How many networks of ${P.group_min}+ connected stores appear?</div>
           <div class="chance-rows">
             <div class="crow hot">
-              <div class="crow-h"><span class="crow-lbl">Real Shopify reviews</span><span class="crow-val">${T.rings}<small>rings (${fmt(T.core_stores)} core stores, ${fmt(N.real.pairs)} links)</small></span></div>
+              <div class="crow-h"><span class="crow-lbl">Real Shopify reviews</span><span class="crow-val">${T.networks}<small>networks (${fmt(T.core_stores)} core stores, ${fmt(N.real.pairs)} links)</small></span></div>
               <div class="ctrack"><i style="width:100%"></i></div>
               <p class="crow-note">This is what actually happened in the public Shopify reviews.</p>
             </div>
             <div class="crow">
-              <div class="crow-h"><span class="crow-lbl">Scrambled globally or within the same app type<small>${N.shuffled.runs + N.shuffled_same_kind.runs} tries</small></span><span class="crow-val">${N.shuffled.groups_runs_with_any + N.shuffled_same_kind.groups_runs_with_any}<small>rings</small></span></div>
+              <div class="crow-h"><span class="crow-lbl">Scrambled globally or within the same app type<small>${N.shuffled.runs + N.shuffled_same_kind.runs} tries</small></span><span class="crow-val">${N.shuffled.groups_runs_with_any + N.shuffled_same_kind.groups_runs_with_any}<small>networks</small></span></div>
               <div class="ctrack"><i style="width:0%"></i></div>
-              <p class="crow-note">Not a single ring appeared in <b>${N.shuffled.runs + N.shuffled_same_kind.runs} tries</b> — random scrambles averaged less than 1 linked pair (vs <b>${fmt(N.real.pairs)}</b> in real life).</p>
+              <p class="crow-note">Not a single network appeared in <b>${N.shuffled.runs + N.shuffled_same_kind.runs} tries</b> — random scrambles averaged less than 1 linked pair (vs <b>${fmt(N.real.pairs)}</b> in real life).</p>
             </div>
             <div class="crow">
-              <div class="crow-h"><span class="crow-lbl">Scrambled inside the exact same country &amp; app type<small>${N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs} tries</small></span><span class="crow-val">${N.shuffled_same_country.groups_runs_with_any + N.shuffled_same_country_cat.groups_runs_with_any}<small>tiny rings in 200 tries</small></span></div>
+              <div class="crow-h"><span class="crow-lbl">Scrambled inside the same country &amp; app type<small>${N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs}&nbsp;tries</small></span><span class="crow-val">${N.shuffled_same_country.groups_runs_with_any + N.shuffled_same_country_cat.groups_runs_with_any}<small>tiny networks in 200 tries</small></span></div>
               <div class="ctrack"><i style="width:${N.shuffled_same_country.groups_runs_with_any + N.shuffled_same_country_cat.groups_runs_with_any ? 1.5 : 0}%"></i></div>
               <p class="crow-note">Even forcing every swap inside the same country and app type averaged only <b>${N.shuffled_same_country_cat.group_stores_mean.toFixed(2)} stores per try</b> — over 3,000× smaller than real life (<b>${fmt(T.core_stores)}</b> core stores).</p>
             </div>
           </div>
         </div>
-        <div class="callout-bar"><b>What if we change the rules?</b> Whether we tighten the odds to 1 in 100 million or 1 in 1 billion, require 4 shared app makers instead of 3, or drop moving-alongside stores completely, the same rings still show up — and <b>99%</b> of their reviews are still 5 stars.</div>`,
+        <div class="callout-bar"><b>What if we change the rules?</b> Whether we tighten the odds to 1 in 100 million or 1 in 1 billion, require 4 shared developers instead of 3, or drop moving-alongside stores completely, the same networks still show up — and <b>99%</b> of their reviews are still 5 stars.</div>`,
     },
     // 4 · WHAT THE MAP LOOKS LIKE ----------------------------------------------------------------
     {
-      kicker: `<b>The map</b><span class="sep">·</span>High-confidence rings`,
+      kicker: `<b>The map</b><span class="sep">·</span>High-confidence networks`,
       next: 'Double-checking our work',
       html: `
-        <h1 class="h">${T.rings} review rings — ${p0(pct(((RR.ringGroups?.[0]?.total_stores|0) + (RR.ringGroups?.[1]?.total_stores|0)), T.stores))} of all stores sit in just two giant operations</h1>
-        <p class="dek">Every dot is a Shopify store. A line connects two stores whose overlap across ${P.min_shared_devs}+ app makers has less than a 1-in-30-million chance by luck. Red dots are stores that later complained they weren’t paid.</p>
-        <div class="legend" style="margin-top:20px"><span><i class="sw-dot ink"></i>Core ring store</span><span><i class="sw-dot ring"></i>Moves with that ring</span><span><i class="sw-dot"></i>Complained it wasn’t paid</span></div>
+        <h1 class="h">${T.networks} review networks — ${p0(pct(((SFR.networkGroups?.[0]?.total_stores|0) + (SFR.networkGroups?.[1]?.total_stores|0)), T.stores))} of all stores sit in just two giant operations</h1>
+        <p class="dek">Every dot is a Shopify store. A line connects two stores whose overlap across ${P.min_shared_devs}+ developers has less than a 1-in-30-million chance by luck. Red dots are stores that later complained they weren’t paid.</p>
+        <div class="legend" style="margin-top:20px"><span><i class="sw-dot ink"></i>Core network store</span><span><i class="sw-dot sync"></i>Moves with that network</span><span><i class="sw-dot"></i>Complained it wasn’t paid</span></div>
         <div class="viz net-viz">${networkSVG(928, 608)}</div>
         <div class="strip3">
-          <div><b>${RR.ringGroups?.[0]?.total_stores || T.largest_ring}</b><span>stores in Ring 1 — a giant review-for-hire marketplace claiming ${RR.ringGroups?.[0]?.countries || ring1Countries} countries</span></div>
-          <div><b>${RR.ringGroups?.[1]?.total_stores || otherRingSizes[0]}</b><span>stores in Ring 2 — a stealth US farm targeting 5 Hong Kong-linked developer accounts</span></div>
+          <div><b>${SFR.networkGroups?.[0]?.total_stores || T.largest_network}</b><span>stores in Network 1 — a giant review-for-hire marketplace claiming ${SFR.networkGroups?.[0]?.countries || net1Countries} countries</span></div>
+          <div><b>${SFR.networkGroups?.[1]?.total_stores || otherNetSizes[0]}</b><span>stores in Network 2 — a stealth US farm targeting 5 Hong Kong-linked developer accounts</span></div>
           <div><b class="red">${T.stores_started_2026} of ${T.stores}</b><span>stores only started leaving reviews in 2026</span></div>
         </div>`,
     },
@@ -593,7 +594,7 @@
       next: 'In their own words',
       html: `
         <h1 class="h">We never read their reviews to find them. When we did, they stood out.</h1>
-        <p class="dek">Because we never read a word, checked stars, or looked at install times to find these ${T.stores} stores, checking what they wrote is an honest blind test of whether we caught real fake‑review rings.</p>
+        <p class="dek">Because we never read a word, checked stars, or looked at install times to find these ${T.stores} stores, checking what they wrote is an honest blind test of whether we caught real fake review networks.</p>
         <div class="viz top" style="padding-top:18px">
           <div class="legend"><span><i class="sw-sq m"></i>These ${T.stores} stores</span><span><i class="sw-sq g"></i>Normal Shopify stores</span></div>
           <div class="cmp-list">${cmpRows
@@ -616,7 +617,7 @@
       kicker: `<b>In their own words</b>`,
       next: 'Three stores, one schedule',
       html: `
-        <h1 class="h">${SUM.said.ring_stores} of these stores literally complained they weren’t paid</h1>
+        <h1 class="h">${SUM.said.network_stores} of these stores literally complained they weren’t paid</h1>
         <p class="dek">When deals fell through, they changed their 5‑star reviews to 1 star and demanded money. Every single one left a Pakistani phone number — even when the store claimed to be in the US, UK, or UAE.</p>
         <div class="viz top">
           <figure class="pull-card">
@@ -704,7 +705,7 @@
           )
           .join('')}</div>
         <div class="strip2">
-          <div><b>${SUM.copies.ring.identical} times</b><span>two of these stores posted the exact same review word for word (${SUM.captured.copies.identical} including deleted ones)</span></div>
+          <div><b>${SUM.copies.network.identical} times</b><span>two of these stores posted the exact same review word for word (${SUM.captured.copies.identical} including deleted ones)</span></div>
           <div><b class="red">${copyRatio}×</b><span>more likely to reuse the same sentences than normal Shopify stores</span></div>
         </div>`,
     },
@@ -714,14 +715,14 @@
       next: 'Why it matters',
       html: `
         <h1 class="h">${exBefore} reviews in ${exYears % 1 >= 0.5 ? 'nearly ' + Math.ceil(exYears) : Math.floor(exYears)} years. Then ${ex.reviews_in_2026_11} in one month.</h1>
-        <p class="dek">${esc(ex.name.split(':')[0])} launched in ${ex.launched_on.slice(0, 4)} and barely got any reviews — two of its first five were 1 star. Then in November 2026, ${ex.reviews_in_2026_11} new reviews poured in. ${ex.ring_reviews_in_2026_11} came from these stores.</p>
+        <p class="dek">${esc(ex.name.split(':')[0])} launched in ${ex.launched_on.slice(0, 4)} and barely got any reviews — two of its first five were 1 star. Then in November 2026, ${ex.reviews_in_2026_11} new reviews poured in. ${ex.network_reviews_in_2026_11} came from these stores.</p>
         <div class="viz">
           ${appSVG(exApp, 928, 438)}
           <div class="legend" style="margin-top:14px"><span><i class="sw-dot"></i>From these ${T.stores} stores</span><span><i class="sw-dot gray"></i>From normal stores</span><span><i class="sw-dot hollow"></i>1 or 2 stars</span></div>
         </div>
         <div class="strip3">
           <div><b>${exBefore}</b><span>reviews before 2026 (${ex.one_star_before_2026}&nbsp;were 1&nbsp;star)</span></div>
-          <div><b class="red">${ex.ring_reviews_in_2026_11} of ${ex.reviews_in_2026_11}</b><span>reviews in Nov 2026 came from these stores</span></div>
+          <div><b class="red">${ex.network_reviews_in_2026_11} of ${ex.reviews_in_2026_11}</b><span>reviews in Nov 2026 came from these stores</span></div>
           <div><b>${ex.rating.toFixed(1)}<svg class="star-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg></b><span>rating shown on Shopify (${ex.held_live_reviews} reviews)</span></div>
         </div>
         <p class="foot" style="margin-top:-10px">Each dot is one review. Getting these reviews doesn’t prove the app owner paid for them.</p>`,
@@ -758,7 +759,7 @@
         <div class="viz">${monthlySVG(928, 470)}</div>
         <div class="strip2">
           <div><b>${p0(pct(cap.seen_up, cap.reviews))}</b><span>were still live when we re‑checked all ${fmt(cap.reviews)} reviews in early December (only ${fmt(cap.seen_removed)} were deleted; ${fmt(cap.app_removed)} vanished with removed apps).</span></div>
-          <div><b class="red">${p0(pct(nas.ring, nas.total))}</b><span>of every review posted on new 2026 apps in Oct–Nov came from just these ${T.stores} stores (${fmt(nas.ring)} of ${fmt(nas.total)}).</span></div>
+          <div><b class="red">${p0(pct(nas.network, nas.total))}</b><span>of every review posted on new 2026 apps in Oct–Nov came from just these ${T.stores} stores (${fmt(nas.network)} of ${fmt(nas.total)}).</span></div>
         </div>`,
     },
     // 13 · TO BE FAIR: LIMITS & VERIFY IT YOURSELF -----------------------------------------------
@@ -770,8 +771,8 @@
         <h1 class="h">What this doesn’t prove</h1>
         <ul class="limits">
           <li><b>Who paid.</b> Just because an app got these reviews doesn’t prove the app owner ordered them — an agency, marketer, or competitor could have.</li>
-          <li><b>Every single store.</b> ${SUM.said.ring_stores} stores admitted in public that they were paid. The rest move on the exact same pattern — strong evidence as a group, not individual proof for every store.</li>
-          <li><b>The full size of the problem.</b> ${T.stores} stores is a conservative minimum. We only counted high-confidence rings spanning 3+ different app makers — single-company app suites and 1-week app spikes are kept on separate lower-confidence watchlists.</li>
+          <li><b>Every single store.</b> ${SUM.said.network_stores} stores admitted in public that they were paid. The rest move on the exact same pattern — strong evidence as a group, not individual proof for every store.</li>
+          <li><b>The full size of the problem.</b> ${T.stores} stores is a conservative minimum. We only counted high-confidence networks spanning 3+ different developers — single-developer app suites and 1-week app spikes are kept on separate lower-confidence watchlists.</li>
           <li><b>Who deleted a review.</b> When a review disappears from Shopify, we can’t tell whether Shopify removed it or the store did.</li>
         </ul>
         <div class="verify-box">
@@ -794,7 +795,7 @@
       (sl, k) => `<section class="slide${sl.cls ? ' ' + sl.cls : ''}" id="s${k + 1}">
         <header class="hd"><span class="k">${sl.kicker}</span><span class="n">${pad2(k + 1)} / ${pad2(total)}</span></header>
         <div class="bd">${nb(sl.html)}</div>
-        <footer class="ft"><span class="brand">${brandMark()}<b>Review rings</b><span>Shopify App Store · Jan 2025 – ${MON[+SUM.corpus.last.slice(5, 7) - 1]} ${SUM.corpus.last.slice(0, 4)}</span></span><span class="go">${CREDIT ? `<span class="credit">${esc(CREDIT)}</span>` : ''}${sl.next ? `<span class="next">Next: <b>${esc(sl.next)}</b> →</span>` : ''}</span></footer>
+        <footer class="ft"><span class="brand">${brandMark()}<b>Fake reviews</b><span>Shopify App Store · Jan 2025 – ${MON[+SUM.corpus.last.slice(5, 7) - 1]} ${SUM.corpus.last.slice(0, 4)}</span></span><span class="go">${CREDIT ? `<span class="credit">${esc(CREDIT)}</span>` : ''}${sl.next ? `<span class="next">Next: <b>${esc(sl.next)}</b> →</span>` : ''}</span></footer>
       </section>`
     )
     .join('');

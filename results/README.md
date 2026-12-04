@@ -6,11 +6,11 @@ Everything here is written by `scripts/analyze.py` from `data/` (snapshot `2026-
 | File | Rows | What it holds |
 | --- | ---: | --- |
 | `summary.json` |  | Every figure used in the documents, in one file |
-| `ring_groups.csv` | 7 | Tier 1 (high confidence): one row per linked group, with developer/country summary, independent checks and transparency notes |
-| `ring_stores.csv` | 605 | Tier 1: one row per caught store (core or synced), review/developer counts, share of five stars, removals and dates |
-| `ring_edges.csv` | 2,698 | Tier 1: every pair of stores sharing 3+ developers at random-overlap odds < 1 in 30 million, so groups can be rebuilt with any graph tool |
-| `ring_reviews.csv` | 4,701 | Tier 1: every review captured from the caught stores since 2025, with its Shopify link and whether it was seen removed |
-| `ring_apps.csv` | 819 | Tier 1: every app those stores reviewed, with the share of the app's reviews that comes from them |
+| `network_groups.csv` | 7 | Tier 1 (high confidence): one row per linked network, with developer/country summary, independent checks and transparency notes |
+| `network_stores.csv` | 605 | Tier 1: one row per caught store (core or synced), review/developer counts, share of five stars, removals and dates |
+| `network_edges.csv` | 2,698 | Tier 1: every pair of stores sharing 3+ developers at random-overlap odds < 1 in 30 million, so networks can be rebuilt with any graph tool |
+| `network_reviews.csv` | 4,701 | Tier 1: every review captured from the caught stores since 2025, with its Shopify link and whether it was seen removed |
+| `network_apps.csv` | 819 | Tier 1: every app those stores reviewed, with the share of the app's reviews that comes from them |
 | `bfs_apps.csv` | 274 | Tier 1: the Built for Shopify apps among them, with the 30% and 50% flags |
 | `watchlist_single_dev.csv` | 7 | Tier 2A (lower confidence, excluded from Tier 1): single-developer multi-app clusters ranked by 3+-app to 1-app store ratio |
 | `watchlist_surges.csv` | 16 | Tier 2B (lower confidence, excluded from Tier 1): single-app weekly review surges (>= 7x baseline) with raw anomaly indicators |
@@ -27,4 +27,4 @@ Everything here is written by `scripts/analyze.py` from `data/` (snapshot `2026-
 
 In the tables, `store` is the store's name and country joined by ` @ `. A review is "live" when it was not seen removed, and `deleted_at` or `removed_at_snapshot` is the time a request for it first returned 404. `app_listed` and `listed` say whether the app was still in the store when its listing was last read; the reviews of an app that has left are gone from Shopify even where `deleted_at` is empty.
 
-An app listed in `ring_apps.csv` or `bfs_apps.csv` received reviews from Tier 1 stores. That alone does not show its developer asked for them: see [METHODOLOGY.md §10](../METHODOLOGY.md#10-what-this-does-not-show). Entries in `watchlist_single_dev.csv` and `watchlist_surges.csv` are lower-confidence Tier 2 watchlists and are never included in Tier 1 counts: see [METHODOLOGY.md §8](../METHODOLOGY.md#8-lower-confidence-watchlists-tier-2).
+An app listed in `network_apps.csv` or `bfs_apps.csv` received reviews from Tier 1 stores. That alone does not show its developer asked for them: see [METHODOLOGY.md §10](../METHODOLOGY.md#10-what-this-does-not-show). Entries in `watchlist_single_dev.csv` and `watchlist_surges.csv` are lower-confidence Tier 2 watchlists and are never included in Tier 1 counts: see [METHODOLOGY.md §8](../METHODOLOGY.md#8-lower-confidence-watchlists-tier-2).

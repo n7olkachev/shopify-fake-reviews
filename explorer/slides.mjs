@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Export the post slides (explorer/slides.html):
-//   review-rings-slides.html   the slides in one file, nothing else needed: open it, send it, host it
+//   shopify-fake-reviews-slides.html  the slides in one file, nothing else needed: open it, send it, host it
 //   slide-01.png …             2160×2700 (the 1080×1350 slides at 2×), for X
 //   slides.pdf                 one slide per page, for a LinkedIn document (carousel) post
 //
@@ -39,7 +39,7 @@ if (typeof WebSocket === 'undefined') {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const port = 9300 + Math.floor(Math.random() * 600);
-const profile = mkdtempSync(join(tmpdir(), 'review-rings-slides-'));
+const profile = mkdtempSync(join(tmpdir(), 'shopify-fake-reviews-slides-'));
 const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 
 let ws;
@@ -111,13 +111,13 @@ try {
     return text;
   };
   writeFileSync(
-    join(out, 'review-rings-slides.html'),
+    join(out, 'shopify-fake-reviews-slides.html'),
     `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review rings on the Shopify App Store</title>
+<title>Fake review networks on the Shopify App Store</title>
 <!-- Written by explorer/slides.mjs from explorer/slides.html. → ← or click to move, G for all slides, F for full screen. -->
 <style>
 ${inline('slides.css', 'style')}
@@ -133,7 +133,7 @@ ${inline('slides-viewer.js', 'script')}
 `
   );
   const n = String(rects.length).padStart(2, '0');
-  console.log(`Wrote ${rects.length} slides to ${out}:\n  review-rings-slides.html  (open it: one file, nothing else needed)\n  slide-01.png … slide-${n}.png  (2160×2700, for X)\n  slides.pdf  (for a LinkedIn document post)`);
+  console.log(`Wrote ${rects.length} slides to ${out}:\n  shopify-fake-reviews-slides.html  (open it: one file, nothing else needed)\n  slide-01.png … slide-${n}.png  (2160×2700, for X)\n  slides.pdf  (for a LinkedIn document post)`);
 } catch (e) {
   console.error(e.message || e);
   process.exitCode = 1;

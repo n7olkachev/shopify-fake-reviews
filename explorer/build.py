@@ -66,24 +66,24 @@ def check(label: str, got, want) -> None:
     print(f"  ok  {label}: {got}")
 
 
-def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], partners: dict[int, list[tuple[int, int]]]) -> dict[int, tuple[float, float]]:
-    """Ring 0 in the middle, the twelve smaller rings around it, rule-2 stores settled next to the
-    ring stores they reviewed alongside. Deterministic (fixed seeds)."""
-    by_ring: dict[int, list[int]] = collections.defaultdict(list)
+def layout_network(stores: list[dict], net_edges: list[tuple[int, int, int]], partners: dict[int, list[tuple[int, int]]]) -> dict[int, tuple[float, float]]:
+    """Network 0 in the middle, the smaller networks around it, rule-2 stores settled next to the
+    network stores they reviewed alongside. Deterministic (fixed seeds)."""
+    by_net: dict[int, list[int]] = collections.defaultdict(list)
     for s in stores:
         if s["core"]:
-            by_ring[s["ring"]].append(s["i"])
+            by_net[s["net"]].append(s["i"])
 
     local: dict[int, dict[int, np.ndarray]] = {}
-    for rid, nodes in by_ring.items():
+    for nid, nodes in by_net.items():
         node_set = set(nodes)
         g = nx.Graph()
         g.add_nodes_from(nodes)
-        for a, b, w in ring_edges:
+        for a, b, w in net_edges:
             if a in node_set and b in node_set:
                 g.add_edge(a, b, weight=math.sqrt(w))
-        # Merged rings can contain 2+ Rule-1 components; bridge them via their real shared-developer pairs
-        # so spring_layout keeps the whole ring cohesive instead of pushing subcomponents apart.
+        # Merged networks can contain 2+ Rule-1 components; bridge them via their real shared-developer pairs
+        # so spring_layout keeps the whole network cohesive instead of pushing subcomponents apart.
         if not nx.is_connected(g):
             for a in nodes:
                 for b, w in partners.get(a, []):
@@ -96,7 +96,7 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
                         rep = max(comp, key=lambda v: g.degree(v))
                         g.add_edge(hub, rep, weight=0.15)
         n = len(nodes)
-        pos = nx.spring_layout(g, k=1.15 / math.sqrt(n), iterations=900, seed=7 + rid, weight="weight")
+        pos = nx.spring_layout(g, k=1.15 / math.sqrt(n), iterations=900, seed=7 + nid, weight="weight")
         arr = np.array([pos[v] for v in nodes])
         arr -= np.median(arr, axis=0)
         dists = np.sqrt((arr ** 2).sum(axis=1))
@@ -108,33 +108,33 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
             d = float(np.hypot(arr[k, 0], arr[k, 1]))
             if d > 1.15:
                 arr[k] *= 1.15 / d
-        local[rid] = {v: arr[k] for k, v in enumerate(nodes)}
+        local[nid] = {v: arr[k] for k, v in enumerate(nodes)}
 
     def cluster_radius(n: int) -> float:
         return 0.95 * math.sqrt(n)
 
     centers: dict[int, np.ndarray] = {0: np.zeros(2)}
-    r0 = cluster_radius(len(by_ring[0]))
-    others = sorted(r for r in by_ring if r != 0)
+    r0 = cluster_radius(len(by_net[0]))
+    others = sorted(r for r in by_net if r != 0)
     orbit = r0 + 6.8
-    for k, rid in enumerate(others):
+    for k, nid in enumerate(others):
         ang = -math.pi / 2 + 2 * math.pi * k / len(others)
         # an ellipse, wider than tall, so the picture fills a page that is wider than tall
-        centers[rid] = np.array([math.cos(ang) * orbit * 1.48, math.sin(ang) * orbit * 1.05])
+        centers[nid] = np.array([math.cos(ang) * orbit * 1.48, math.sin(ang) * orbit * 1.05])
 
     pos: dict[int, np.ndarray] = {}
-    for rid, nodes in by_ring.items():
+    for nid, nodes in by_net.items():
         rad = cluster_radius(len(nodes))
         for v in nodes:
-            pos[v] = centers[rid] + local[rid][v] * rad
+            pos[v] = centers[nid] + local[nid][v] * rad
 
     # Rule-2 stores: start at the weighted centre of their partners, then a small force simulation
-    # with the ring stores held still (pull towards partners, push away from every other dot).
+    # with the core network stores held still (pull towards partners, push away from every other dot).
     synced = [s["i"] for s in stores if not s["core"]]
     rng = np.random.default_rng(11)
     for v in synced:
-        sr = stores[v].get("syncedRing", -1)
-        ps = [(p, w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sr < 0 or stores[p]["ring"] == sr)][:6]
+        sn = stores[v].get("syncedNet", -1)
+        ps = [(p, w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sn < 0 or stores[p]["net"] == sn)][:6]
         if not ps:
             ps = [(p, w) for p, w in partners.get(v, []) if p in pos][:6]
         if ps:
@@ -147,8 +147,8 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
     mov = np.array([pos[v] for v in synced])
     tgt = []
     for v in synced:
-        sr = stores[v].get("syncedRing", -1)
-        t = [(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sr < 0 or stores[p]["ring"] == sr)][:6]
+        sn = stores[v].get("syncedNet", -1)
+        t = [(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sn < 0 or stores[p]["net"] == sn)][:6]
         if not t:
             t = [(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"]][:6]
         tgt.append(t)
@@ -181,13 +181,13 @@ def main() -> None:
     check("snapshot", snapshot, summary["snapshot"])
 
     # ---- Stores and membership -------------------------------------------------------------------
-    store_rows = read_csv("ring_stores.csv")
-    store_rows.sort(key=lambda s: (s["membership"] != "core", int(s["ring_id"]) if s["ring_id"] else 99, -int(s["reviews_2025_plus"]), s["store"]))
+    store_rows = read_csv("network_stores.csv")
+    store_rows.sort(key=lambda s: (s["membership"] != "core", int(s["network_id"]) if s["network_id"] else 99, -int(s["reviews_2025_plus"]), s["store"]))
     sidx = {s["store"]: i for i, s in enumerate(store_rows)}
-    con.execute("CREATE OR REPLACE TEMP TABLE mem (store VARCHAR, ring INT, synced_ring INT, is_core BOOLEAN)")
+    con.execute("CREATE OR REPLACE TEMP TABLE mem (store VARCHAR, network INT, synced_network INT, is_core BOOLEAN)")
     con.executemany(
         "INSERT INTO mem VALUES (?, ?, ?, ?)",
-        [(s["store"], int(s["ring_id"]) if s["ring_id"] else -1, int(s["synced_ring_id"]) if s.get("synced_ring_id") else -1, s["membership"] == "core") for s in store_rows],
+        [(s["store"], int(s["network_id"]) if s["network_id"] else -1, int(s["synced_network_id"]) if s.get("synced_network_id") else -1, s["membership"] == "core") for s in store_rows],
     )
     con.execute("CREATE OR REPLACE TEMP TABLE rv AS SELECT l.* FROM period l JOIN mem USING (store)")
     check("live reviews by these stores", con.execute("SELECT count(*) FROM rv").fetchone()[0], summary["totals"]["reviews"])
@@ -204,8 +204,8 @@ def main() -> None:
             "name": s["store_name"],
             "country": s["country"],
             "core": s["membership"] == "core",
-            "ring": int(s["ring_id"]) if s["ring_id"] else -1,
-            "syncedRing": int(s["synced_ring_id"]) if s.get("synced_ring_id") else -1,
+            "net": int(s["network_id"]) if s["network_id"] else -1,
+            "syncedNet": int(s["synced_network_id"]) if s.get("synced_network_id") else -1,
             "reviews": int(s["reviews_2025_plus"]),
             "apps": int(s["apps_2025_plus"]),
             "devs": int(s["devs_2025_plus"]),
@@ -221,11 +221,11 @@ def main() -> None:
         })
 
     # ---- Links: rule 1 pairs, and every pair of Tier-1 stores sharing >=1 developer (deg <= MAX_DEV_DEG)
-    edge_rows = read_csv("ring_edges.csv")
-    ring_edges = []
+    edge_rows = read_csv("network_edges.csv")
+    net_edges = []
     for e in edge_rows:
         if e["both_in_set"] == "True":
-            ring_edges.append((sidx[e["store_1"]], sidx[e["store_2"]], int(e["shared_devs"])))
+            net_edges.append((sidx[e["store_1"]], sidx[e["store_2"]], int(e["shared_devs"])))
     pair_rows = con.execute(f"""
         WITH x AS (
             SELECT sd.store, sd.dev_key
@@ -247,31 +247,31 @@ def main() -> None:
         partners[v].sort(key=lambda t: (-t[1], t[0]))
     # Every rule-1 link must reappear with the same shared-developer count.
     tmap = {(min(a, b), max(a, b)): n for a, b, n in together}
-    bad = [(a, b, w) for a, b, w in ring_edges if tmap.get((min(a, b), max(a, b))) != w]
-    check("rule-1 links reproduced", len(ring_edges) - len(bad), len(ring_edges))
-    # Rule-2 partner counts within each synced store's followed ring must match ring_stores.csv.
+    bad = [(a, b, w) for a, b, w in net_edges if tmap.get((min(a, b), max(a, b))) != w]
+    check("rule-1 links reproduced", len(net_edges) - len(bad), len(net_edges))
+    # Rule-2 partner counts within each synced store's followed network must match network_stores.csv.
     mism = 0
     for s, row in zip(stores, store_rows):
         if not s["core"]:
-            sr = s["syncedRing"]
-            n_core = sum(1 for p, _ in partners[s["i"]] if stores[p]["core"] and stores[p]["ring"] == sr)
+            sn = s["syncedNet"]
+            n_core = sum(1 for p, _ in partners[s["i"]] if stores[p]["core"] and stores[p]["net"] == sn)
             if n_core != int(row["synced_core_partners"]):
                 mism += 1
     check("rule-2 partner counts reproduced", mism, 0)
 
     print("Laying out the network ...")
-    pos = layout_network(stores, [(a, b, w) for a, b, w in ring_edges if stores[a]["core"] and stores[b]["core"]], partners)
+    pos = layout_network(stores, [(a, b, w) for a, b, w in net_edges if stores[a]["core"] and stores[b]["core"]], partners)
     for s in stores:
         s["x"], s["y"] = pos[s["i"]]
 
     # ---- Apps ------------------------------------------------------------------------------------
-    app_rows = read_csv("ring_apps.csv")
+    app_rows = read_csv("network_apps.csv")
     bfs_rows = {b["app_handle"]: b for b in read_csv("bfs_apps.csv")}
     aidx = {a["app_handle"]: i for i, a in enumerate(app_rows)}
     con.execute("CREATE OR REPLACE TEMP TABLE ah (h VARCHAR)")
     con.executemany("INSERT INTO ah VALUES (?)", [(h,) for h in aidx])
     tl_rows = con.execute("""
-        SELECT l.app_handle, l.reviewed_on, l.rating, (rv.id IS NOT NULL) AS ring
+        SELECT l.app_handle, l.reviewed_on, l.rating, (rv.id IS NOT NULL) AS net
         FROM live l
         JOIN ah ON ah.h = l.app_handle
         LEFT JOIN rv ON rv.id = l.id
@@ -285,7 +285,7 @@ def main() -> None:
     for i, a in enumerate(app_rows):
         h = a["app_handle"]
         pts = per_app[h]
-        if len(pts) != int(a["total_live_reviews"]) or sum(p[2] for p in pts) != int(a["ring_reviews"]):
+        if len(pts) != int(a["total_live_reviews"]) or sum(p[2] for p in pts) != int(a["network_reviews"]):
             bad_totals += 1
         if len(pts) <= BIG_APP:
             series = {"kind": "points", "v": [[day(d), r, g] for d, r, g in pts]}
@@ -307,20 +307,20 @@ def main() -> None:
             "bfs": a["built_for_shopify"] == "True",
             "listed": a["listed"] == "True",
             "total": int(a["total_live_reviews"]),
-            "ring": int(a["ring_reviews"]),
-            "ringStores": int(a["ring_stores"]),
-            "pct": float(a["pct_ring"]),
-            "first": a["first_ring_review"],
-            "last": a["last_ring_review"],
+            "net": int(a["network_reviews"]),
+            "netStores": int(a["network_stores"]),
+            "pct": float(a["pct_network"]),
+            "first": a["first_network_review"],
+            "last": a["last_network_review"],
             "bfs30": bool(b and b["is_30pct_plus_5p"] == "True"),
             "bfs50": bool(b and b["is_50pct_plus_5p"] == "True"),
             "new10": bool(a["launched_on"] and a["launched_on"] >= "2026-01-01" and int(a["total_live_reviews"]) >= 10),
             "series": series,
         })
-    check("app timelines match ring_apps.csv", bad_totals, 0)
+    check("app timelines match network_apps.csv", bad_totals, 0)
 
     # ---- Reviews by these stores (live and removed), with their masked text -----------------------
-    review_rows = read_csv("ring_reviews.csv")
+    review_rows = read_csv("network_reviews.csv")
     bodies = dict(con.execute("""
         SELECT r.id, COALESCE(r.body, '')
         FROM reviews r
@@ -353,8 +353,8 @@ def main() -> None:
             "b": bodies.get(rid, ""),
         })
     missing_app = sum(1 for r in reviews if r["a"] < 0 and not r["x"])
-    check("live reviews whose app is in ring_apps.csv", missing_app, 0)
-    # removed reviews can be on apps that only have removed ring reviews; keep them with their names
+    check("live reviews whose app is in network_apps.csv", missing_app, 0)
+    # removed reviews can be on apps that only have removed network reviews; keep them with their names
     extra_apps = {}
     for r, row in zip(reviews, review_rows):
         if r["a"] < 0:
@@ -364,7 +364,7 @@ def main() -> None:
                 apps.append({
                     "i": len(apps), "h": h, "name": row["app_name"], "dev": row["developer_name"] or "",
                     "launched": "", "bfs": row["built_for_shopify"] == "True", "listed": row["app_listed"] == "True",
-                    "total": 0, "ring": 0, "ringStores": 0, "pct": 0.0, "first": "", "last": "",
+                    "total": 0, "net": 0, "netStores": 0, "pct": 0.0, "first": "", "last": "",
                     "bfs30": False, "bfs50": False, "new10": False, "series": {"kind": "points", "v": []}, "onlyRemoved": True,
                 })
             r["a"] = extra_apps[h]
@@ -386,7 +386,7 @@ def main() -> None:
     """).fetchall():
         hist[bool(g)][b] = n
     w = summary["writing"]
-    check("install-time histogram, these stores, 1–6 days %", round(100 * hist[True][2] / sum(hist[True]), 6), round(w["ring"]["pct_1_7_days"], 6))
+    check("install-time histogram, these stores, 1–6 days %", round(100 * hist[True][2] / sum(hist[True]), 6), round(w["network"]["pct_1_7_days"], 6))
     check("install-time histogram, other stores, 1–6 days %", round(100 * hist[False][2] / sum(hist[False]), 6), round(w["everyone"]["pct_1_7_days"], 6))
 
     monthly_all = dict(con.execute("SELECT strftime(reviewed_on, '%Y-%m'), count(*) FROM period GROUP BY 1").fetchall())
@@ -397,7 +397,7 @@ def main() -> None:
             SELECT a.handle,
                    a.listing_status = 200 AS listed,
                    count(l.id) AS total,
-                   count(l.id) FILTER (WHERE l.store IN (SELECT store FROM mem)) AS ring
+                   count(l.id) FILTER (WHERE l.store IN (SELECT store FROM mem)) AS net
             FROM apps a
             LEFT JOIN live l ON l.app_handle = a.handle
             WHERE a.launched_on >= '2026-01-01'
@@ -407,8 +407,8 @@ def main() -> None:
             count(*) FILTER (WHERE listed) AS listed,
             count(*) FILTER (WHERE listed AND total = 0) AS listed_zero,
             count(*) FILTER (WHERE total >= 10) AS apps_10p,
-            count(*) FILTER (WHERE total >= 10 AND ring >= 0.3 * total) AS lean_10p,
-            count(*) FILTER (WHERE total >= 10 AND ring >= 0.5 * total) AS maj_10p
+            count(*) FILTER (WHERE total >= 10 AND net >= 0.3 * total) AS lean_10p,
+            count(*) FILTER (WHERE total >= 10 AND net >= 0.5 * total) AS maj_10p
         FROM a26
     """).fetchone()
     c26_pub = next(c for c in summary["cohort"] if c["year"] == 2026)
@@ -495,18 +495,18 @@ def main() -> None:
         "summary": summary,
         "nulls": nulls,
         "stores": stores,
-        "edges": ring_edges,
+        "edges": net_edges,
         "together": [[a, b, n] for a, b, n in together],
         "apps": apps,
         "reviews": reviews,
-        "five": {"ring": five[True], "others": five[False]},
-        "install": {"labels": [b[0] for b in INSTALL_BUCKETS], "ring": hist[True], "others": hist[False]},
+        "five": {"net": five[True], "others": five[False]},
+        "install": {"labels": [b[0] for b in INSTALL_BUCKETS], "net": hist[True], "others": hist[False]},
         "monthlyAll": monthly_all,
         "new2026": new2026,
         "monthly": [{"m": m["month"], "n": int(m["reviews"]), "stores": int(m["active_stores"]), "apps": int(m["apps_reviewed"])} for m in read_csv("monthly_volume.csv")],
         "cohorts": [{"basis": c["denominator"], "year": int(c["launch_year"]), "apps": int(c["apps"]), "lean": int(c["leaning_30pct"]), "major": int(c["majority_50pct"])} for c in read_csv("cohorts.csv")],
         "sensitivity": read_csv("sensitivity.csv"),
-        "ringGroups": read_csv("ring_groups.csv"),
+        "networkGroups": read_csv("network_groups.csv"),
         "watchlistSingleDev": read_csv("watchlist_single_dev.csv"),
         "watchlistSurges": read_csv("watchlist_surges.csv"),
         "trio": trio,
@@ -525,8 +525,8 @@ def main() -> None:
     check("unmasked emails or phone numbers", len(leaks), 0)
 
     out = HERE / "data.js"
-    out.write_text("window.RR = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str) + ";\n", encoding="utf-8")
-    print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB): {len(stores)} stores, {len(ring_edges)} links, "
+    out.write_text("window.SFR = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str) + ";\n", encoding="utf-8")
+    print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB): {len(stores)} stores, {len(net_edges)} links, "
           f"{len(together)} co-review pairs, {len(apps)} apps, {len(reviews)} reviews")
 
 
