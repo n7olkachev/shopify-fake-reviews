@@ -1,0 +1,68 @@
+{
+  "snapshot": "2026-12-03T06:08Z",
+  "real": {
+    "one": 220482,
+    "two": 3737,
+    "pairs": 1191,
+    "most": 33
+  },
+  "pairs": 1191,
+  "shuffled": {
+    "runs": 1000,
+    "mean": 0.006,
+    "max": 1,
+    "runs_with_none": 994,
+    "runs_with_any": 6,
+    "mean_one": 220634.581,
+    "mean_two": 1.316,
+    "max_two": 6,
+    "most": 3,
+    "pairs_distribution": {
+      "0": 994,
+      "1": 6
+    }
+  },
+  "shuffled_same_kind": {
+    "runs": 200,
+    "mean": 10.495,
+    "max": 21,
+    "runs_with_none": 0,
+    "runs_with_any": 200,
+    "mean_one": 221801.825,
+    "mean_two": 82.115,
+    "max_two": 113,
+    "most": 8,
+    "pairs_distribution": {
+      "3": 2,
+      "4": 4,
+      "5": 10,
+      "6": 8,
+      "7": 14,
+      "8": 14,
+      "9": 28,
+      "10": 24,
+      "11": 27,
+      "12": 19,
+      "13": 15,
+      "14": 10,
+      "15": 10,
+      "16": 5,
+      "17": 3,
+      "18": 2,
+      "19": 2,
+      "20": 1,
+      "21": 2
+    }
+  },
+  "shuffled_follow": {
+    "runs": 100,
+    "mean": 0.16,
+    "max": 2,
+    "runs_with_none": 87,
+    "hits_distribution": {
+      "0": 87,
+      "1": 10,
+      "2": 3
+    }
+  }
+}

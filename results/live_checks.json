@@ -1,0 +1,427 @@
+{
+  "snapshot": "2026-12-03T06:08Z",
+  "confessions": [
+    {
+      "review_id": 2047258,
+      "app_handle": "blogseo-ai",
+      "app_name": "BlogSEO: AI Blog & AI SEO App",
+      "store_name": "Souk Gulf",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-01-21",
+      "in_set": false,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2047273,
+      "app_handle": "blogseo-ai",
+      "app_name": "BlogSEO: AI Blog & AI SEO App",
+      "store_name": "IVORYSOUQ",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-01-21",
+      "in_set": false,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2152241,
+      "app_handle": "sp-recovery-monkey",
+      "app_name": "CartKeeper: AI Cart Recovery",
+      "store_name": "Net and Nine",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-04-12",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2261957,
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Buddy AI: Agentic Commerce",
+      "store_name": "Woody Paper",
+      "country": "United Kingdom",
+      "rating": 1,
+      "reviewed_on": "2026-07-26",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2313613,
+      "app_handle": "chatifai",
+      "app_name": "Chatifai AI Chatbot & Support",
+      "store_name": "Elitesouq",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-08-10",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2351015,
+      "app_handle": "dropsure",
+      "app_name": "DropSure ‑ Dropshipping & POD",
+      "store_name": "Voydwear",
+      "country": "Pakistan",
+      "rating": 1,
+      "reviewed_on": "2026-09-10",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2382014,
+      "app_handle": "decionis-checkout-gate",
+      "app_name": "Decionis Checkout Gate",
+      "store_name": "Nexvora Edge",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-16",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2388812,
+      "app_handle": "klify-package-protection",
+      "app_name": "Klify ‑ Shipping Protection",
+      "store_name": "Bowlz",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-22",
+      "in_set": true,
+      "seen_removed": true
+    },
+    {
+      "review_id": 2407872,
+      "app_handle": "thunder-upsells",
+      "app_name": "Thunder Sliding Cart Upsell",
+      "store_name": "Michael Shoes",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-30",
+      "in_set": true,
+      "seen_removed": false
+    },
+    {
+      "review_id": 2414158,
+      "app_handle": "klify-verify-age-terms",
+      "app_name": "Klify ‑ Age Verification Popup",
+      "store_name": "Michael Shoes",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-31",
+      "in_set": true,
+      "seen_removed": true
+    },
+    {
+      "review_id": 2430766,
+      "app_handle": "klify-shipping-bar-deals",
+      "app_name": "Klify ‑ BFCM & Bulk Discounts",
+      "store_name": "Thrift store",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-11-17",
+      "in_set": true,
+      "seen_removed": false
+    }
+  ],
+  "identical_pairs": [
+    {
+      "app_handle": "truecogs",
+      "app_name": "True COGS: Cost of Goods Sold",
+      "days_apart": 2,
+      "review_id_1": 2341910,
+      "store_1": "Thrift store @ United States",
+      "date_1": "2026-09-02",
+      "usage_1": "3 days using the app",
+      "review_id_2": 2348517,
+      "store_2": "Nusqah.pk @ Pakistan",
+      "date_2": "2026-09-04",
+      "usage_2": "About 23 hours using the app"
+    },
+    {
+      "app_handle": "nihao-dropshipping",
+      "app_name": "Dropshipping AI ‑ Fulfillment",
+      "days_apart": 6,
+      "review_id_1": 1926175,
+      "store_1": "Label By Mohita @ India",
+      "date_1": "2025-10-22",
+      "usage_1": "About 9 hours using the app",
+      "review_id_2": 1934931,
+      "store_2": "Luxurify Jewellery @ India",
+      "date_2": "2025-10-28",
+      "usage_2": "7 days using the app"
+    },
+    {
+      "app_handle": "rich-quantity-breaks",
+      "app_name": "Rich Quantity Breaks",
+      "days_apart": 1,
+      "review_id_1": 2409656,
+      "store_1": "pavortyy @ United Kingdom",
+      "date_1": "2026-10-27",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2411126,
+      "store_2": "Zatachron @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "4 days using the app"
+    },
+    {
+      "app_handle": "otp-plus-social-login",
+      "app_name": "OTP+ Phone, SMS & Social Login",
+      "days_apart": 2,
+      "review_id_1": 2343859,
+      "store_1": "Cuddleshield @ United Kingdom",
+      "date_1": "2026-09-01",
+      "usage_1": "2 days using the app",
+      "review_id_2": 2347711,
+      "store_2": "veloriaespaña @ Spain",
+      "date_2": "2026-09-03",
+      "usage_2": "3 days using the app"
+    },
+    {
+      "app_handle": "ss-store-builder",
+      "app_name": "AIStartStore: AI Store Builder",
+      "days_apart": 3,
+      "review_id_1": 2417413,
+      "store_1": "PUREBRONZE_TANNING @ United Kingdom",
+      "date_1": "2026-11-03",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2420981,
+      "store_2": "Dandanaka @ Singapore",
+      "date_2": "2026-11-06",
+      "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "order-editing-post-upsell-pro",
+      "app_name": "Order Editing Post Upsell Pro",
+      "days_apart": 5,
+      "review_id_1": 2440209,
+      "store_1": "The Sunnah Store @ United Kingdom",
+      "date_1": "2026-11-24",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2445559,
+      "store_2": "Phajo.store @ Saudi Arabia",
+      "date_2": "2026-11-29",
+      "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Buddy AI: Agentic Commerce",
+      "days_apart": 4,
+      "review_id_1": 2416271,
+      "store_1": "Rugverse @ India",
+      "date_1": "2026-11-02",
+      "usage_1": "4 months using the app",
+      "review_id_2": 2421184,
+      "store_2": "Vibe & Variety @ United Arab Emirates",
+      "date_2": "2026-11-06",
+      "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "visibility-mesh",
+      "app_name": "Visibility Mesh: AI SEO & GEO",
+      "days_apart": 8,
+      "review_id_1": 2321783,
+      "store_1": "veloriaespaña @ Spain",
+      "date_1": "2026-08-13",
+      "usage_1": "24 days using the app",
+      "review_id_2": 2330850,
+      "store_2": "Ziyai Store @ United States",
+      "date_2": "2026-08-21",
+      "usage_2": "15 minutes using the app"
+    },
+    {
+      "app_handle": "aisalebot-1",
+      "app_name": "AISaleBot",
+      "days_apart": 3,
+      "review_id_1": 2239370,
+      "store_1": "VeloxLeather @ Pakistan",
+      "date_1": "2026-06-10",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2243617,
+      "store_2": "TinyBlues @ Pakistan",
+      "date_2": "2026-06-13",
+      "usage_2": "9 minutes using the app"
+    },
+    {
+      "app_handle": "vip-club",
+      "app_name": "VIP Club: Loyalty & Rewards",
+      "days_apart": 1,
+      "review_id_1": 2423349,
+      "store_1": "orizenhub.store @ United Arab Emirates",
+      "date_1": "2026-11-09",
+      "usage_1": "About 20 hours using the app",
+      "review_id_2": 2424871,
+      "store_2": "BalloonsDecors @ United Arab Emirates",
+      "date_2": "2026-11-10",
+      "usage_2": "About 23 hours using the app"
+    },
+    {
+      "app_handle": "bipeye-orders-analytics",
+      "app_name": "BIPEYE AI Analytics & Reports",
+      "days_apart": 9,
+      "review_id_1": 2335649,
+      "store_1": "Dandanaka @ Singapore",
+      "date_1": "2026-08-25",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2347425,
+      "store_2": "Ambi @ India",
+      "date_2": "2026-09-03",
+      "usage_2": "6 days using the app"
+    },
+    {
+      "app_handle": "uptonica",
+      "app_name": "Uptonica ‑ AI Chat & WhatsApp",
+      "days_apart": 4,
+      "review_id_1": 2442681,
+      "store_1": "Style Maniacs @ Bangladesh",
+      "date_1": "2026-11-26",
+      "usage_1": "About 21 hours using the app",
+      "review_id_2": 2446909,
+      "store_2": "AVEMIX @ United States",
+      "date_2": "2026-11-30",
+      "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "thunder",
+      "app_name": "Thunder Page Speed Optimizer",
+      "days_apart": 5,
+      "review_id_1": 2366693,
+      "store_1": "Keebs with Marianne @ United States",
+      "date_1": "2026-09-20",
+      "usage_1": "11 days using the app",
+      "review_id_2": 2374122,
+      "store_2": "D’Duchess Vault @ United States",
+      "date_2": "2026-09-25",
+      "usage_2": "About 11 hours using the app"
+    }
+  ],
+  "same_day_trio": [
+    {
+      "app_handle": "supplykit",
+      "app_name": "SupplyKit: Purchase Orders",
+      "date": "2026-10-20",
+      "usage_text": "3 days using the app",
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2401695
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2401555
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2402193
+        }
+      ]
+    },
+    {
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Buddy AI: Agentic Commerce",
+      "date": "2026-10-24",
+      "usage_text": "4 days using the app",
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2406689
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2406619
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2406693
+        }
+      ]
+    },
+    {
+      "app_handle": "thunder-upsells",
+      "app_name": "Thunder Sliding Cart Upsell",
+      "date": "2026-10-30",
+      "usage_text": "7 days using the app",
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2406666
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2408241
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2407219
+        }
+      ]
+    }
+  ],
+  "country_hops": [
+    {
+      "store_name": "minimap.co",
+      "reviews": [
+        {
+          "review_id": 2381729,
+          "country": "Pakistan",
+          "date": "2026-10-02"
+        },
+        {
+          "review_id": 2383148,
+          "country": "United States",
+          "date": "2026-10-03"
+        }
+      ]
+    },
+    {
+      "store_name": "Ostrich Shoes",
+      "reviews": [
+        {
+          "review_id": 2379335,
+          "country": "Pakistan",
+          "date": "2026-09-30"
+        },
+        {
+          "review_id": 2381851,
+          "country": "United States",
+          "date": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "store_name": "ZEHVARA",
+      "reviews": [
+        {
+          "review_id": 2369283,
+          "country": "Pakistan",
+          "date": "2026-09-22"
+        },
+        {
+          "review_id": 2375188,
+          "country": "United Arab Emirates",
+          "date": "2026-09-27"
+        }
+      ]
+    },
+    {
+      "store_name": "The Sunnah Store",
+      "reviews": [
+        {
+          "review_id": 1877264,
+          "country": "Bangladesh",
+          "date": "2025-09-13"
+        },
+        {
+          "review_id": 2306265,
+          "country": "United Kingdom",
+          "date": "2026-08-01"
+        }
+      ]
+    }
+  ],
+  "listings": [
+    "multipixel",
+    "bundlemax-bundles-upsells",
+    "shopwa-1",
+    "neo-pdf-flipbook"
+  ]
+}

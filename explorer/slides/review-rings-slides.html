@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review rings on the Shopify App Store</title>
+<!-- Written by explorer/slides.mjs from explorer/slides.html. → ← or click to move, G for all slides, F for full screen. -->
+<style>
+/* Review rings slides: 1080×1350 (4:5), matching the light editorial design of explorer/index.html. */
+:root {
+  --bg: #ffffff;
+  --soft: #f6f6f3;
+  --soft-2: #efeee9;
+  --ink: #141414;
+  --text: #2b2b29;
+  --body: #4a4a45;
+  --muted: #6e6d67;
+  --faint: #9b9a94;
+  --line: #e7e6e0;
+  --line-2: #d2d1cb;
+  --red: #d03a2f;
+  --red-dark: #a8291f;
+  --red-light: #eba49c;
+  --red-soft: #fbeeec;
+  --amber-soft: #fdf0c2;
+  --gray: #b5b4ad;
+  --gray-light: #e3e2dd;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e8e7e2; }
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+svg text { font-family: var(--sans); }
+.deck { display: grid; justify-content: center; gap: 40px; padding: 40px 0; }
+
+/* ---------- slide frame ---------- */
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 54px 76px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 30px;
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+}
+.hd .k { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 500; }
+.hd .k b { color: var(--red); font-weight: 650; letter-spacing: -0.005em; }
+.hd .k .sep { color: var(--line-2); }
+.hd .n { color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+.bd { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.ft {
+  height: 76px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  color: var(--faint);
+}
+.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand b { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+.brand > span { color: var(--faint); }
+.logo { width: 17px; height: 17px; flex: none; }
+.go { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.credit { color: var(--muted); font-weight: 600; }
+.next { color: var(--muted); font-weight: 500; }
+.next b { color: var(--ink); font-weight: 600; }
+
+/* ---------- typography ---------- */
+.h {
+  font-size: 56px;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 26px 0 0;
+  text-wrap: balance;
+}
+.h.cover-h {
+  font-size: 66px;
+  line-height: 1.05;
+  letter-spacing: -0.034em;
+  margin-top: 32px;
+}
+.dek {
+  font-size: 25px;
+  line-height: 1.44;
+  color: var(--body);
+  margin: 18px 0 0;
+  text-wrap: pretty;
+  letter-spacing: -0.005em;
+}
+.dek.cover-dek {
+  font-size: 26.5px;
+  line-height: 1.46;
+  margin-top: 22px;
+}
+.red { color: var(--red) !important; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.num { font-variant-numeric: tabular-nums; }
+.foot {
+  font-size: 18.5px;
+  line-height: 1.42;
+  color: var(--muted);
+  margin: 0 0 24px;
+  text-wrap: pretty;
+}
+.viz {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+.viz.top { justify-content: flex-start; padding-top: 24px; }
+.viz svg { display: block; overflow: visible; }
+
+/* legends */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-size: 19px;
+  color: var(--muted);
+  margin: 0;
+}
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.sw-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); display: inline-block; flex: none; }
+.sw-dot.ink { background: var(--text); }
+.sw-dot.gray { background: var(--gray); }
+.sw-dot.ring { background: #fff; box-shadow: inset 0 0 0 2px var(--text); }
+.sw-dot.hollow { background: #fff; box-shadow: inset 0 0 0 2px #7c7b75; }
+.sw-line { width: 22px; height: 0; border-top: 2px solid var(--red); opacity: 0.72; display: inline-block; flex: none; }
+.sw-line.bold { border-top: 5.5px solid var(--red); opacity: 1; }
+.sw-sq { width: 14px; height: 14px; border-radius: 2px; background: var(--gray-light); display: inline-block; flex: none; }
+.sw-sq.m { background: var(--red); }
+.sw-sq.l { background: var(--red-light); }
+.sw-sq.g { background: var(--gray); }
+
+/* shared stat strips */
+.strip3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 20px;
+  margin-bottom: 26px;
+}
+.strip2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 20px;
+  margin-bottom: 26px;
+}
+.strip3 b, .strip2 b {
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.strip3 span, .strip2 span {
+  display: block;
+  font-size: 19.5px;
+  line-height: 1.38;
+  color: var(--muted);
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+
+/* shared soft callout box */
+.callout-bar {
+  margin: 0 0 24px;
+  padding: 18px 24px;
+  background: var(--soft);
+  border-left: 4px solid var(--ink);
+  border-radius: 0 10px 10px 0;
+  font-size: 20.5px;
+  line-height: 1.44;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.callout-bar b { color: var(--ink); font-weight: 650; }
+.callout-bar.red-edge { border-left-color: var(--red); }
+
+/* ---------- 1 cover ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 44px;
+  margin-top: 42px;
+  border-top: 2px solid var(--ink);
+}
+.kpi {
+  padding: 28px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+.kpi:nth-child(3), .kpi:nth-child(4) { border-bottom: 0; padding-bottom: 14px; }
+.kpi b {
+  display: block;
+  font-size: 74px;
+  line-height: 1;
+  font-weight: 550;
+  letter-spacing: -0.036em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi span {
+  display: block;
+  font-size: 21px;
+  line-height: 1.38;
+  color: var(--muted);
+  margin-top: 10px;
+  max-width: 430px;
+}
+
+.roadmap {
+  margin: auto 0 32px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 30px 26px;
+}
+.rm-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.rm-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.rm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rm-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.rm-col b {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.24;
+}
+.rm-col p {
+  margin: 2px 0 0;
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--body);
+}
+
+/* ---------- 2 method ---------- */
+.schem-box {
+  margin-top: 26px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px 18px;
+}
+.schem .wk { stroke: var(--line); stroke-width: 1.5; }
+.schem .wkl { font-size: 17.5px; fill: var(--faint); font-weight: 500; }
+.schem .lane { stroke: var(--line-2); stroke-width: 2; }
+.schem .ln { font-size: 21px; font-weight: 650; fill: var(--ink); }
+.schem .cn { stroke: var(--red); stroke-width: 2.5; }
+.schem .cl { font-size: 17.5px; fill: var(--red); font-weight: 650; }
+.schem .cl2 { font-size: 16px; fill: var(--muted); }
+.schem .on { fill: var(--red); }
+.schem .off { fill: var(--gray); }
+.schem-cap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 18.5px;
+  color: var(--ink);
+}
+.schem-cap b { font-weight: 650; }
+
+.steps {
+  margin: 24px 0 18px;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 44px 236px 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.steps li:last-child { border-bottom: 0; }
+.step-n {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.step-t {
+  font-size: 22px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.step-d {
+  font-size: 21px;
+  line-height: 1.42;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.step-d b { color: var(--ink); font-weight: 600; }
+
+/* ---------- 3 coincidence (plain-English shuffle test) ---------- */
+.chance-q {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.chance-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.crow-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+.crow-lbl {
+  font-size: 24px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+}
+.crow-lbl small {
+  font-size: 20px;
+  font-weight: 450;
+  color: var(--muted);
+  margin-left: 8px;
+}
+.crow-val {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.crow.hot .crow-val { color: var(--red); }
+.crow-val small {
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.ctrack {
+  position: relative;
+  height: 26px;
+  margin-top: 12px;
+  background: var(--soft);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ctrack i {
+  display: block;
+  height: 100%;
+  background: var(--gray);
+  border-radius: 5px;
+}
+.crow.hot .ctrack i { background: var(--red); }
+.crow-note {
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 1.42;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.crow-note b { color: var(--ink); font-weight: 600; }
+
+/* ---------- 4 network ---------- */
+.net-viz { padding: 10px 0 14px; }
+.net .e { stroke: #d0cfc9; stroke-linecap: round; }
+.net .n.c { fill: #252523; }
+.net .n.s { fill: #ffffff; stroke: #2b2b29; stroke-width: 1.8; }
+.net .n.p { fill: var(--red); stroke: #ffffff; stroke-width: 2.2; }
+.net .n.s.p { fill: var(--red-soft); stroke: var(--red); stroke-width: 3; }
+.net .rl text { font-size: 17px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.net .rl text.t { font-size: 18.5px; fill: var(--ink); font-weight: 650; }
+.net .rl.big text.t { font-size: 21px; fill: var(--ink); }
+.net .rl.big text { font-size: 18.5px; fill: var(--body); }
+
+/* ---------- 5 double-check (4 plain paired comparison bars) ---------- */
+.cmp-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  border-top: 1.5px solid var(--ink);
+}
+.cmp-row {
+  padding: 20px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.cmp-row:last-child { border-bottom: 0; }
+.cmp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.cmp-lab {
+  font-size: 23px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+}
+.cmp-badge {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--red-dark);
+  background: var(--red-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
+}
+.cmp-bars {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 24px;
+}
+.cbar i {
+  display: block;
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  min-width: 5px;
+}
+.cbar.r i { background: var(--red); }
+.cbar.g i { background: var(--gray); }
+.cbar b {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cbar.r b { color: var(--red); font-weight: 700; }
+.cbar.g b { color: var(--muted); font-weight: 550; }
+.cmp-why {
+  margin: 9px 0 0;
+  font-size: 18.5px;
+  line-height: 1.36;
+  color: var(--muted);
+}
+
+/* ---------- 6 in their own words ---------- */
+.pull-card {
+  margin: 0;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 26px 32px 24px;
+}
+.rc-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.rc-who b { display: block; font-size: 22px; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+.rc-who span { display: block; font-size: 18px; color: var(--muted); margin-top: 2px; }
+.rc-r { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+.rc-r span { font-size: 17.5px; color: var(--muted); }
+.stars .on { fill: var(--ink); }
+.stars.low .on { fill: var(--red); }
+.stars .off { fill: none; stroke: var(--line-2); stroke-width: 1.6; }
+.pull-t {
+  margin: 16px 0 0;
+  font-family: var(--serif);
+  font-size: 28.5px;
+  line-height: 1.38;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.pull-t mark, .q-card mark {
+  background: var(--amber-soft);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.pull-f {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 17.5px;
+  color: var(--muted);
+}
+.url { font-family: var(--mono); font-size: 16.5px; color: var(--muted); }
+.ph {
+  font-family: var(--mono);
+  font-size: 17px;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  border-radius: 5px;
+  padding: 2px 9px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.snips {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.snips li {
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+.snips q {
+  display: block;
+  quotes: "“" "”" "‘" "’";
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.snips q b { font-weight: 700; color: var(--red-dark); }
+.snip-m {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 18.5px;
+  color: var(--muted);
+}
+.snip-m b { color: var(--ink); font-weight: 600; }
+
+.shared-ph {
+  margin: auto 0 24px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 12px 18px;
+  align-items: start;
+}
+.shared-ph h4 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--ink);
+}
+.shared-ph ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+.shared-ph li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 19px;
+  color: var(--body);
+}
+.shared-ph li b { color: var(--ink); font-weight: 600; }
+.shared-ph-note {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  color: var(--faint);
+  margin: 2px 0 0;
+}
+
+/* ---------- 7 trio ---------- */
+.trio .grid { stroke: var(--line); stroke-width: 1.5; }
+.trio .mlab { font-size: 19px; fill: var(--muted); font-weight: 500; }
+.trio .lane { stroke: var(--line-2); stroke-width: 2; }
+.trio .nm { font-size: 23px; font-weight: 650; fill: var(--ink); letter-spacing: -0.01em; }
+.trio .c { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.trio .c.w7 { stroke: var(--red); stroke-width: 2.6; opacity: 0.72; }
+.trio .c.same { stroke: var(--red); stroke-width: 5.5; opacity: 1; }
+.trio .d { fill: var(--gray); }
+.trio .d.on { fill: var(--red); }
+.trio .bk { fill: none; stroke: var(--red); stroke-width: 2; }
+.trio .ann { font-size: 19px; fill: var(--red-dark); font-weight: 650; }
+
+/* ---------- 8 reworded cards ---------- */
+.stack { gap: 18px; justify-content: center; }
+.q-card {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--ink);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 26px 18px;
+}
+.q-card-t {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.q-card-u {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--faint);
+}
+
+/* ---------- 9 copy-paste ---------- */
+.copy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+.copy-item {
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.copy-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 24px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+.copy-top b { color: var(--ink); font-weight: 650; }
+.copy-top span { color: var(--red); font-weight: 600; white-space: nowrap; }
+.copy-q {
+  margin: 0;
+  padding: 18px 24px 16px;
+  font-family: var(--serif);
+  font-size: 22.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.copy-q .cut { font-family: var(--sans); color: var(--faint); font-size: 0.85em; }
+.copy-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.copy-side {
+  padding: 13px 24px 15px;
+  font-size: 17.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.copy-side + .copy-side { border-left: 1px solid var(--line); }
+.copy-side b { color: var(--ink); font-weight: 650; font-size: 19px; }
+.copy-side .c-meta { margin-top: 2px; }
+.copy-side .c-use { color: var(--muted); }
+.copy-side .url { display: block; margin-top: 4px; font-size: 15.5px; color: var(--faint); }
+
+/* ---------- 10 one app ---------- */
+.app .grid { stroke: var(--line); stroke-width: 1.5; }
+.app .ax { stroke: var(--line-2); stroke-width: 2; }
+.app .tick { stroke: var(--line-2); stroke-width: 1.5; }
+.app .lab { font-size: 18.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.app .lab.hot { fill: var(--red); font-weight: 700; }
+.app .g { fill: var(--red); }
+.app .o { fill: var(--gray); }
+.app .o.low { fill: #ffffff; stroke: #6e6d67; stroke-width: 2; }
+.app .bk { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.app .pan { font-size: 19px; fill: var(--body); font-weight: 500; }
+.app .peak { font-size: 19px; fill: var(--muted); font-weight: 500; }
+.app .peakb { font-size: 30px; fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.app .peakr { font-size: 22px; fill: var(--red); font-weight: 650; }
+.app .ptr { stroke: var(--red); stroke-width: 1.5; fill: none; }
+.star-inline { width: 42px; height: 42px; vertical-align: -5px; margin-left: 4px; fill: var(--ink); }
+
+/* ---------- 11 impact (cohorts + waffles) ---------- */
+.bars .grid { stroke: var(--line); stroke-width: 1.5; }
+.bars .ax { stroke: var(--line-2); stroke-width: 2; }
+.bars .hot { fill: var(--red); }
+.bars .cold { fill: var(--gray); }
+.bars .val { font-size: 20px; fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bars .val.big { font-size: 28px; fill: var(--red); font-weight: 700; }
+.bars .yr { font-size: 21px; fill: var(--ink); font-weight: 600; }
+.bars .yr.hot { fill: var(--red); }
+.bars .lab { font-size: 17.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+
+.waffles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 20px;
+  margin-top: 10px;
+}
+.wf-head {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.wf-head small {
+  font-size: 22px;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  margin-left: 6px;
+}
+.wf-sub {
+  margin: 8px 0 14px;
+  font-size: 18.5px;
+  line-height: 1.38;
+  color: var(--body);
+  min-height: 54px;
+}
+.waffle {
+  display: grid;
+  gap: 3.5px;
+}
+.waffle i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--gray-light);
+  border-radius: 2px;
+}
+.waffle i.m { background: var(--red); }
+.waffle i.l { background: var(--red-light); }
+.wf-key { margin: 16px 0 24px; }
+
+/* ---------- 12 trend ---------- */
+.bars .bar-main { fill: var(--red); }
+.bars .bar-warm { fill: #de7d75; }
+.bars .ylab { font-size: 17.5px; fill: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* ---------- 13 limits & verification ---------- */
+.limits {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.limits li {
+  font-size: 22px;
+  line-height: 1.44;
+  color: var(--body);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.limits li:last-child { border-bottom: 0; }
+.limits li b { color: var(--ink); font-weight: 650; }
+
+.verify-box {
+  margin: auto 0 34px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 0 0 12px 12px;
+  padding: 28px 34px 30px;
+}
+.verify-k {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.verify-box h2 {
+  font-size: 32px;
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin: 8px 0 0;
+}
+.verify-box ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.verify-box li {
+  font-size: 21px;
+  line-height: 1.38;
+  color: var(--text);
+  padding: 10px 0 10px 26px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.verify-box li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.verify-l {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.verify-l span { color: var(--muted); font-weight: 500; }
+
+/* ---------- print / PDF ---------- */
+@page { size: 1080px 1350px; margin: 0; }
+@media print {
+  html, body { background: var(--bg); }
+  .deck { display: block; padding: 0; }
+  .slide { break-after: page; page-break-after: always; }
+}
+
+/* ---------- viewer (slides-viewer.js): one slide at a time, scaled to the window ---------- */
+body.viewer { --bar: 62px; background: #e8e7e2; height: 100vh; height: 100dvh; overflow: hidden; }
+.viewer .deck { position: fixed; inset: 0 0 var(--bar); display: grid; place-items: center; gap: 0; padding: 0; overflow: hidden; }
+.viewer .frame {
+  grid-area: 1 / 1;
+  position: relative;
+  display: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.08), 0 24px 64px rgba(20, 20, 20, 0.14);
+}
+.viewer .frame.on { display: block; animation: vfade 0.16s ease-out; }
+.viewer .frame > .slide { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+@keyframes vfade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .viewer .frame.on { animation: none; } }
+
+.viewer.grid .deck {
+  grid-template-columns: repeat(var(--cols, 4), max-content);
+  justify-content: center;
+  align-content: start;
+  place-items: start;
+  gap: var(--gap, 28px);
+  padding: var(--pad, 40px);
+  overflow-y: auto;
+}
+.viewer.grid .frame {
+  grid-area: auto;
+  display: block;
+  cursor: pointer;
+  animation: none;
+  border-radius: 6px;
+  transition: box-shadow 0.15s;
+}
+.viewer.grid .frame:hover { box-shadow: 0 0 0 2px #8e8d87, 0 16px 40px rgba(20, 20, 20, 0.14); }
+.viewer.grid .frame.cur { box-shadow: 0 0 0 3px var(--red), 0 16px 40px rgba(20, 20, 20, 0.16); }
+
+.vbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bar);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-top: 1px solid rgba(20, 20, 20, 0.08);
+  color: var(--muted);
+  font: 500 14px/1 var(--sans);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.3s;
+}
+.vb-b {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.vb-b:hover { background: rgba(20, 20, 20, 0.06); }
+.vb-b:disabled { opacity: 0.25; cursor: default; background: none; }
+.vb-b svg { width: 19px; height: 19px; }
+.vb-dots { display: flex; }
+.vb-dots button { border: 0; background: none; padding: 14px 2px; cursor: pointer; }
+.vb-dots i { display: block; width: 20px; height: 4px; border-radius: 2px; background: #d2d1cb; transition: background 0.15s; }
+.vb-dots button:hover i { background: #8e8d87; }
+.vb-dots button.seen i { background: #8e8d87; }
+.vb-dots button.on i { background: var(--red); }
+.vb-n { min-width: 60px; text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; }
+.vb-sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 4px; }
+.viewer.grid .vb-grid { color: var(--red); background: var(--red-soft); }
+.vb-hint { margin-left: 12px; color: var(--faint); font-size: 13px; white-space: nowrap; }
+.viewer.fs.idle .vbar { opacity: 0; }
+.viewer.fs.idle { cursor: none; }
+
+@media (max-width: 1000px) { .vb-hint { display: none; } }
+@media (max-width: 600px) {
+  body.viewer { --bar: 56px; }
+  .vb-sep, .vb-full { display: none; }
+  .vb-dots i { width: 10px; }
+  .vb-n { min-width: 48px; }
+}
+@media print {
+  body.viewer { height: auto; overflow: visible; background: var(--bg); }
+  .viewer .deck { position: static; display: block; padding: 0; overflow: visible; }
+  .viewer .frame { display: block !important; width: auto !important; height: auto !important; border-radius: 0; box-shadow: none !important; animation: none; }
+  .viewer .frame > .slide { position: relative; transform: none !important; }
+  .vbar { display: none; }
+}
+
+</style>
+</head>
+<body>
+<main id="deck" class="deck"><section class="slide" id="s1">
+        <header class="hd"><span class="k"><b>Shopify App Store</b><span class="sep">·</span>Public reviews, Jan 2025 – Dec 2026</span><span class="n">01 / 13</span></header>
+        <div class="bd">
+        <h1 class="h cover-h">Nearly 1 in 4 new Shopify apps gets flooded by review rings</h1>
+        <p class="dek cover-dek">13,101&nbsp;apps launched on Shopify in 2026 — 78% still have zero reviews. Only 280 reached 10+ reviews, and 66 (23.6%) got 30%+ from just 335 coordinated stores — including 1 in 7 with Shopify’s official “Built for Shopify” badge.</p>
+        <div class="kpis">
+          <div class="kpi"><b class="red">23.6%</b><span>of new 2026&nbsp;apps with 10+ reviews got 30%+ from these rings (46 got half or more)</span></div>
+          <div class="kpi"><b class="red">1 in 7</b><span>new apps with Shopify’s “Built for Shopify” quality badge did too (21 of 143)</span></div>
+          <div class="kpi"><b>38×</b><span>surge in 10 months — and 95% of their reviews are still live on Shopify</span></div>
+          <div class="kpi"><b>8</b><span>of the 335&nbsp;stores publicly complained they weren’t paid for reviews</span></div>
+        </div>
+        <div class="roadmap">
+          <div class="rm-title">In the next few slides</div>
+          <div class="rm-list">
+            <div class="rm-col"><span class="rm-num">01</span><b>How we found them</b><p>Just from review dates — without reading a word.</p></div>
+            <div class="rm-col"><span class="rm-num">02</span><b>Why we know it’s real</b><p>Coincidence test, confessions &amp; copied reviews.</p></div>
+            <div class="rm-col"><span class="rm-num">03</span><b>See it up close</b><p>Real stores, real apps &amp; what it doesn’t prove.</p></div>
+          </div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>How we found them</b> →</span></span></footer>
+      </section><section class="slide" id="s2">
+        <header class="hd"><span class="k"><b>How we found the 335 stores</b><span class="sep">·</span>Step by step</span><span class="n">02 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">We only looked at the dates — not the stars or text</h1>
+        <p class="dek">We checked 505,176 public Shopify app reviews from 2025–2026 without reading a word or looking at star ratings. We only asked: which stores keep reviewing the same small apps in the same week?</p>
+        <div class="schem-box">
+          <svg class="schem" width="880" height="198" viewBox="0 0 880 198"><line class="wk" x1="104" x2="104" y1="14" y2="164"></line><text class="wkl" x="180.6" y="189" text-anchor="middle">Week 1</text><line class="wk" x1="257.2" x2="257.2" y1="14" y2="164"></line><text class="wkl" x="333.8" y="189" text-anchor="middle">Week 2</text><line class="wk" x1="410.4" x2="410.4" y1="14" y2="164"></line><text class="wkl" x="487" y="189" text-anchor="middle">Week 3</text><line class="wk" x1="563.6" x2="563.6" y1="14" y2="164"></line><text class="wkl" x="640.2" y="189" text-anchor="middle">Week 4</text><line class="wk" x1="716.8" x2="716.8" y1="14" y2="164"></line><text class="wkl" x="793.4" y="189" text-anchor="middle">Week 5</text><line class="wk" x1="870" x2="870" y1="14" y2="164"></line><line class="lane" x1="104" x2="870" y1="50" y2="50"></line><line class="lane" x1="104" x2="870" y1="144" y2="144"></line><text class="ln" x="0" y="57">Store A</text><text class="ln" x="0" y="151">Store B</text><line class="cn" x1="147.77142857142857" y1="50" x2="191.54285714285714" y2="144"></line><text class="cl" x="192.0" y="91">Same app #1</text><text class="cl2" x="192.0" y="112">2&nbsp;days apart</text><line class="cn" x1="322.8571428571429" y1="50" x2="410.4" y2="144"></line><text class="cl" x="398.3" y="91">Same app #2</text><text class="cl2" x="398.3" y="112">4&nbsp;days apart</text><line class="cn" x1="629.2571428571429" y1="50" x2="716.8" y2="144"></line><text class="cl" x="704.7" y="91">Same app #3</text><text class="cl2" x="704.7" y="112">4&nbsp;days apart</text><circle class="on" cx="147.77142857142857" cy="50" r="9"></circle><circle class="on" cx="322.8571428571429" cy="50" r="9"></circle><circle class="off" cx="476.0571428571429" cy="50" r="9"></circle><circle class="on" cx="629.2571428571429" cy="50" r="9"></circle><circle class="off" cx="804.3428571428572" cy="50" r="9"></circle><circle class="on" cx="191.54285714285714" cy="144" r="9"></circle><circle class="on" cx="410.4" cy="144" r="9"></circle><circle class="off" cx="519.8285714285714" cy="144" r="9"></circle><circle class="on" cx="716.8" cy="144" r="9"></circle><circle class="off" cx="848.1142857142858" cy="144" r="9"></circle></svg>
+          <div class="schem-cap">
+            <div class="legend"><span><i class="sw-dot"></i>Same small app, within a week</span><span><i class="sw-dot gray"></i>Other apps</span></div>
+            <span><b>3&nbsp;times</b> → we connect them</span>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span class="step-t">Ignore giant apps</span><span class="step-d">Two strangers reviewing a huge app in the same week means nothing. So we only looked at smaller apps with <b>300&nbsp;reviews or fewer</b>.</span></li>
+          <li><span class="step-n">2</span><span class="step-t">Connect matching stores</span><span class="step-d">Whenever two stores reviewed at least <b>3 of the same small apps</b> — each time within <b>7&nbsp;days</b> — we connected them. (Generic names like “My Store” were left out.)</span></li>
+          <li><span class="step-n">3</span><span class="step-t">Find the groups</span><span class="step-d">When <b>5 or more</b> connected stores cluster together, that’s a review ring. We dropped groups focused mostly on one company’s apps — those could just be loyal fans.</span></li>
+        </ol>
+        <div class="callout-bar red-edge"><b>What this gave us:</b> 13&nbsp;review rings (242&nbsp;stores), plus 93 other stores that repeatedly showed up alongside them — <b>335&nbsp;stores in total</b>.</div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Could it be coincidence?</b> →</span></span></footer>
+      </section><section class="slide" id="s3">
+        <header class="hd"><span class="k"><b>Could this be coincidence?</b></span><span class="n">03 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">What happens if you scramble the reviews at random?</h1>
+        <p class="dek">Maybe stores just happen to review the same apps by luck. To test that, we kept every store’s real review dates, randomly scrambled which app they reviewed, and ran the exact same check 1,000&nbsp;times.</p>
+        <div class="viz">
+          <div class="chance-q">How many pairs of stores reviewed 3 of the same small apps in the same week?</div>
+          <div class="chance-rows">
+            <div class="crow hot">
+              <div class="crow-h"><span class="crow-lbl">Real Shopify reviews</span><span class="crow-val">1,191<small>pairs</small></span></div>
+              <div class="ctrack"><i style="width:100%"></i></div>
+              <p class="crow-note">This is what actually happened in the public Shopify reviews.</p>
+            </div>
+            <div class="crow">
+              <div class="crow-h"><span class="crow-lbl">Scrambled at random<small>1,000 tries</small></span><span class="crow-val">0<small>almost every time</small></span></div>
+              <div class="ctrack"><i style="width:0%"></i></div>
+              <p class="crow-note">In <b>994 out of 1,000</b> random scrambles, not a single pair appeared. The highest ever was <b>1</b>.</p>
+            </div>
+            <div class="crow">
+              <div class="crow-h"><span class="crow-lbl">Scrambled within the same type of app<small>200 tries</small></span><span class="crow-val">~10<small>pairs</small></span></div>
+              <div class="ctrack"><i style="width:1.20%"></i></div>
+              <p class="crow-note">Even if stores only shop in the exact same category, luck gives about <b>10&nbsp;pairs</b> (never more than <b>21</b>) — over 100× fewer than real life.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout-bar"><b>What if we change the rules?</b> Whether we narrow the window to 3&nbsp;days instead of 7, require 4 shared apps instead of 3, or only look at small apps with up to 100&nbsp;reviews, the same groups still show up — and <b>99%</b> of their reviews are still 5&nbsp;stars.</div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>The map of all 13 rings</b> →</span></span></footer>
+      </section><section class="slide" id="s4">
+        <header class="hd"><span class="k"><b>The map</b><span class="sep">·</span>What we found</span><span class="n">04 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">13&nbsp;review rings, led by one giant group of 153&nbsp;stores</h1>
+        <p class="dek">Every dot is a Shopify store. A line connects two stores that kept reviewing the same small apps within a week. Red dots are stores that later complained they weren’t paid.</p>
+        <div class="legend" style="margin-top:20px"><span><i class="sw-dot ink"></i>Store in a ring</span><span><i class="sw-dot ring"></i>Moves alongside a ring</span><span><i class="sw-dot"></i>Complained it wasn’t paid</span></div>
+        <div class="viz net-viz"><svg class="net" width="928" height="608" viewBox="0 0 928 608"><line class="e" x1="464.7" y1="323.5" x2="463.2" y2="316.8" stroke-width="2.05"></line><line class="e" x1="454.8" y1="320.2" x2="452.0" y2="311.8" stroke-width="2.05"></line><line class="e" x1="464.7" y1="323.5" x2="466.4" y2="321.2" stroke-width="2.05"></line><line class="e" x1="442.2" y1="320.1" x2="440.7" y2="320.8" stroke-width="2.05"></line><line class="e" x1="463.2" y1="316.8" x2="466.4" y2="321.2" stroke-width="2.05"></line><line class="e" x1="461.2" y1="304.9" x2="454.9" y2="298.0" stroke-width="2.05"></line><line class="e" x1="461.2" y1="304.9" x2="461.4" y2="307.9" stroke-width="2.05"></line><line class="e" x1="444.0" y1="317.0" x2="444.0" y2="323.8" stroke-width="2.05"></line><line class="e" x1="454.9" y1="298.0" x2="461.4" y2="307.9" stroke-width="2.05"></line><line class="e" x1="453.5" y1="335.6" x2="464.7" y2="323.5" stroke-width="2.05"></line><line class="e" x1="453.5" y1="335.6" x2="466.4" y2="321.2" stroke-width="2.05"></line><line class="e" x1="445.0" y1="326.0" x2="444.0" y2="323.8" stroke-width="2.05"></line><line class="e" x1="741.2" y1="396.4" x2="737.0" y2="407.8" stroke-width="2.05"></line><line class="e" x1="482.5" y1="308.9" x2="469.6" y2="308.1" stroke-width="2.05"></line><line class="e" x1="453.5" y1="335.6" x2="463.2" y2="316.8" stroke-width="2.05"></line><line class="e" x1="460.9" y1="290.4" x2="454.9" y2="298.0" stroke-width="2.05"></line><line class="e" x1="461.2" y1="304.9" x2="460.9" y2="290.4" stroke-width="2.05"></line><line class="e" x1="741.2" y1="396.4" x2="733.9" y2="400.0" stroke-width="2.05"></line><line class="e" x1="435.7" y1="328.3" x2="452.0" y2="311.8" stroke-width="2.05"></line><line class="e" x1="440.7" y1="320.8" x2="444.0" y2="323.8" stroke-width="2.05"></line><line class="e" x1="733.9" y1="400.0" x2="737.0" y2="407.8" stroke-width="1.91"></line><line class="e" x1="463.2" y1="316.8" x2="452.0" y2="311.8" stroke-width="1.91"></line><line class="e" x1="432.9" y1="334.5" x2="445.0" y2="326.0" stroke-width="1.91"></line><line class="e" x1="442.2" y1="320.1" x2="444.0" y2="323.8" stroke-width="1.91"></line><line class="e" x1="435.7" y1="328.3" x2="454.8" y2="320.2" stroke-width="1.91"></line><line class="e" x1="482.5" y1="308.9" x2="472.2" y2="296.3" stroke-width="1.77"></line><line class="e" x1="464.7" y1="323.5" x2="452.0" y2="311.8" stroke-width="1.77"></line><line class="e" x1="444.0" y1="317.0" x2="445.0" y2="326.0" stroke-width="1.77"></line><line class="e" x1="466.4" y1="321.2" x2="452.0" y2="311.8" stroke-width="1.77"></line><line class="e" x1="454.8" y1="320.2" x2="467.0" y2="326.4" stroke-width="1.77"></line><line class="e" x1="449.5" y1="304.5" x2="433.4" y2="305.9" stroke-width="1.77"></line><line class="e" x1="194.4" y1="399.7" x2="199.4" y2="410.8" stroke-width="1.63"></line><line class="e" x1="741.2" y1="396.4" x2="747.1" y2="405.5" stroke-width="1.63"></line><line class="e" x1="482.5" y1="308.9" x2="464.7" y2="323.5" stroke-width="1.63"></line><line class="e" x1="733.9" y1="400.0" x2="747.1" y2="405.5" stroke-width="1.63"></line><line class="e" x1="737.0" y1="407.8" x2="747.1" y2="405.5" stroke-width="1.63"></line><line class="e" x1="482.5" y1="308.9" x2="463.2" y2="316.8" stroke-width="1.49"></line><line class="e" x1="464.7" y1="323.5" x2="442.2" y2="320.1" stroke-width="1.49"></line><line class="e" x1="464.7" y1="323.5" x2="440.7" y2="320.8" stroke-width="1.49"></line><line class="e" x1="458.5" y1="223.1" x2="497.3" y2="257.8" stroke-width="1.49"></line><line class="e" x1="463.2" y1="316.8" x2="454.8" y2="320.2" stroke-width="1.49"></line><line class="e" x1="444.0" y1="317.0" x2="442.2" y2="320.1" stroke-width="1.49"></line><line class="e" x1="466.4" y1="321.2" x2="454.8" y2="320.2" stroke-width="1.49"></line><line class="e" x1="435.1" y1="315.8" x2="444.0" y2="323.8" stroke-width="1.35"></line><line class="e" x1="438.6" y1="285.5" x2="440.0" y2="275.5" stroke-width="1.35"></line><line class="e" x1="438.6" y1="285.5" x2="428.9" y2="277.5" stroke-width="1.35"></line><line class="e" x1="460.9" y1="290.4" x2="461.4" y2="307.9" stroke-width="1.35"></line><line class="e" x1="464.7" y1="323.5" x2="454.8" y2="320.2" stroke-width="1.35"></line><line class="e" x1="463.2" y1="316.8" x2="442.2" y2="320.1" stroke-width="1.35"></line><line class="e" x1="432.9" y1="334.5" x2="444.0" y2="323.8" stroke-width="1.35"></line><line class="e" x1="454.9" y1="298.0" x2="444.0" y2="323.8" stroke-width="1.35"></line><line class="e" x1="444.0" y1="317.0" x2="440.7" y2="320.8" stroke-width="1.35"></line><line class="e" x1="466.4" y1="321.2" x2="440.7" y2="320.8" stroke-width="1.35"></line><line class="e" x1="564.0" y1="359.0" x2="584.7" y2="371.6" stroke-width="1.21"></line><line class="e" x1="432.3" y1="324.1" x2="442.2" y2="320.1" stroke-width="1.21"></line><line class="e" x1="432.3" y1="324.1" x2="444.0" y2="323.8" stroke-width="1.21"></line><line class="e" x1="755.5" y1="201.8" x2="740.4" y2="199.3" stroke-width="1.21"></line><line class="e" x1="493.1" y1="320.3" x2="482.5" y2="308.9" stroke-width="1.21"></line><line class="e" x1="740.4" y1="199.3" x2="749.6" y2="220.6" stroke-width="1.21"></line><line class="e" x1="482.5" y1="308.9" x2="466.4" y2="321.2" stroke-width="1.21"></line><line class="e" x1="435.1" y1="315.8" x2="444.0" y2="317.0" stroke-width="1.21"></line><line class="e" x1="469.6" y1="308.1" x2="472.2" y2="296.3" stroke-width="1.21"></line><line class="e" x1="750.6" y1="398.0" x2="737.0" y2="407.8" stroke-width="1.21"></line><line class="e" x1="501.5" y1="285.9" x2="488.2" y2="291.4" stroke-width="1.21"></line><line class="e" x1="463.2" y1="316.8" x2="440.7" y2="320.8" stroke-width="1.21"></line><line class="e" x1="469.9" y1="210.3" x2="482.7" y2="198.4" stroke-width="1.21"></line><line class="e" x1="442.2" y1="320.1" x2="466.4" y2="321.2" stroke-width="1.21"></line><line class="e" x1="445.0" y1="326.0" x2="440.7" y2="320.8" stroke-width="1.21"></line><line class="e" x1="440.0" y1="275.5" x2="428.9" y2="277.5" stroke-width="1.21"></line><line class="e" x1="417.2" y1="357.0" x2="406.0" y2="359.6" stroke-width="1.21"></line><line class="e" x1="745.4" y1="415.7" x2="737.0" y2="407.8" stroke-width="1.21"></line><line class="e" x1="452.0" y1="311.8" x2="467.0" y2="326.4" stroke-width="1.21"></line><line class="e" x1="432.3" y1="324.1" x2="440.7" y2="320.8" stroke-width="1.07"></line><line class="e" x1="755.5" y1="201.8" x2="735.8" y2="223.1" stroke-width="1.07"></line><line class="e" x1="755.5" y1="201.8" x2="749.6" y2="220.6" stroke-width="1.07"></line><line class="e" x1="741.2" y1="396.4" x2="745.4" y2="415.7" stroke-width="1.07"></line><line class="e" x1="493.1" y1="320.3" x2="483.6" y2="321.5" stroke-width="1.07"></line><line class="e" x1="740.4" y1="199.3" x2="735.8" y2="223.1" stroke-width="1.07"></line><line class="e" x1="740.4" y1="199.3" x2="722.3" y2="213.8" stroke-width="1.07"></line><line class="e" x1="482.5" y1="308.9" x2="454.9" y2="298.0" stroke-width="1.07"></line><line class="e" x1="482.5" y1="308.9" x2="483.6" y2="321.5" stroke-width="1.07"></line><line class="e" x1="490.7" y1="275.6" x2="473.6" y2="276.4" stroke-width="1.07"></line><line class="e" x1="464.7" y1="323.5" x2="469.6" y2="308.1" stroke-width="1.07"></line><line class="e" x1="750.6" y1="398.0" x2="733.9" y2="400.0" stroke-width="1.07"></line><line class="e" x1="735.8" y1="223.1" x2="722.3" y2="213.8" stroke-width="1.07"></line><line class="e" x1="735.8" y1="223.1" x2="749.6" y2="220.6" stroke-width="1.07"></line><line class="e" x1="463.2" y1="316.8" x2="472.2" y2="296.3" stroke-width="1.07"></line><line class="e" x1="463.2" y1="316.8" x2="483.6" y2="321.5" stroke-width="1.07"></line><line class="e" x1="432.9" y1="334.5" x2="444.0" y2="317.0" stroke-width="1.07"></line><line class="e" x1="454.9" y1="298.0" x2="472.2" y2="296.3" stroke-width="1.07"></line><line class="e" x1="460.1" y1="300.0" x2="452.0" y2="311.8" stroke-width="1.07"></line><line class="e" x1="488.0" y1="282.7" x2="486.0" y2="269.6" stroke-width="1.07"></line><line class="e" x1="473.4" y1="502.4" x2="465.9" y2="497.9" stroke-width="1.07"></line><line class="e" x1="545.2" y1="330.8" x2="565.5" y2="321.7" stroke-width="0.93"></line><line class="e" x1="447.6" y1="338.7" x2="440.7" y2="320.8" stroke-width="0.93"></line><line class="e" x1="507.1" y1="280.8" x2="501.5" y2="285.9" stroke-width="0.93"></line><line class="e" x1="507.1" y1="280.8" x2="488.2" y2="291.4" stroke-width="0.93"></line><line class="e" x1="432.3" y1="324.1" x2="444.0" y2="317.0" stroke-width="0.93"></line><line class="e" x1="755.5" y1="201.8" x2="722.3" y2="213.8" stroke-width="0.93"></line><line class="e" x1="448.9" y1="168.2" x2="511.5" y2="141.6" stroke-width="0.93"></line><line class="e" x1="448.9" y1="168.2" x2="506.7" y2="121.8" stroke-width="0.93"></line><line class="e" x1="741.2" y1="396.4" x2="750.6" y2="398.0" stroke-width="0.93"></line><line class="e" x1="204.4" y1="237.9" x2="190.4" y2="195.9" stroke-width="0.93"></line><line class="e" x1="204.4" y1="237.9" x2="168.8" y2="212.6" stroke-width="0.93"></line><line class="e" x1="398.8" y1="299.7" x2="412.3" y2="305.9" stroke-width="0.93"></line><line class="e" x1="398.8" y1="299.7" x2="433.4" y2="305.9" stroke-width="0.93"></line><line class="e" x1="555.3" y1="321.6" x2="550.4" y2="314.5" stroke-width="0.93"></line><line class="e" x1="482.5" y1="156.0" x2="488.9" y2="153.8" stroke-width="0.93"></line><line class="e" x1="620.7" y1="156.5" x2="629.1" y2="153.5" stroke-width="0.93"></line><line class="e" x1="620.7" y1="156.5" x2="620.0" y2="168.7" stroke-width="0.93"></line><line class="e" x1="482.5" y1="308.9" x2="482.0" y2="303.5" stroke-width="0.93"></line><line class="e" x1="450.5" y1="331.7" x2="452.0" y2="311.8" stroke-width="0.93"></line><line class="e" x1="453.5" y1="335.6" x2="454.8" y2="320.2" stroke-width="0.93"></line><line class="e" x1="426.9" y1="343.8" x2="437.2" y2="340.2" stroke-width="0.93"></line><line class="e" x1="481.5" y1="234.3" x2="493.8" y2="209.9" stroke-width="0.93"></line><line class="e" x1="472.5" y1="487.9" x2="473.4" y2="502.4" stroke-width="0.93"></line><line class="e" x1="472.8" y1="427.0" x2="427.8" y2="385.0" stroke-width="0.93"></line><line class="e" x1="490.0" y1="80.3" x2="496.8" y2="85.2" stroke-width="0.93"></line><line class="e" x1="750.2" y1="236.0" x2="735.8" y2="223.1" stroke-width="0.93"></line><line class="e" x1="750.2" y1="236.0" x2="749.6" y2="220.6" stroke-width="0.93"></line><line class="e" x1="470.6" y1="110.3" x2="468.6" y2="97.2" stroke-width="0.93"></line><line class="e" x1="464.7" y1="323.5" x2="454.9" y2="298.0" stroke-width="0.93"></line><line class="e" x1="464.7" y1="323.5" x2="435.7" y2="328.3" stroke-width="0.93"></line><line class="e" x1="464.7" y1="323.5" x2="444.0" y2="323.8" stroke-width="0.93"></line><line class="e" x1="469.6" y1="308.1" x2="454.9" y2="298.0" stroke-width="0.93"></line><line class="e" x1="469.6" y1="308.1" x2="482.0" y2="303.5" stroke-width="0.93"></line><line class="e" x1="750.6" y1="398.0" x2="745.4" y2="415.7" stroke-width="0.93"></line><line class="e" x1="501.5" y1="285.9" x2="505.2" y2="272.5" stroke-width="0.93"></line><line class="e" x1="190.4" y1="195.9" x2="168.8" y2="212.6" stroke-width="0.93"></line><line class="e" x1="432.9" y1="334.5" x2="440.7" y2="320.8" stroke-width="0.93"></line><line class="e" x1="454.9" y1="298.0" x2="440.7" y2="320.8" stroke-width="0.93"></line><line class="e" x1="460.1" y1="300.0" x2="454.8" y2="320.2" stroke-width="0.93"></line><line class="e" x1="412.3" y1="305.9" x2="433.4" y2="305.9" stroke-width="0.93"></line><line class="e" x1="472.2" y1="296.3" x2="466.4" y2="321.2" stroke-width="0.93"></line><line class="e" x1="472.2" y1="296.3" x2="482.0" y2="303.5" stroke-width="0.93"></line><line class="e" x1="472.2" y1="296.3" x2="452.0" y2="311.8" stroke-width="0.93"></line><line class="e" x1="442.2" y1="320.1" x2="445.0" y2="326.0" stroke-width="0.93"></line><line class="e" x1="427.8" y1="385.0" x2="498.0" y2="455.2" stroke-width="0.93"></line><line class="e" x1="445.0" y1="326.0" x2="435.7" y2="328.3" stroke-width="0.93"></line><line class="e" x1="304.6" y1="125.9" x2="307.7" y2="150.1" stroke-width="0.93"></line><line class="e" x1="454.8" y1="320.2" x2="458.4" y2="336.1" stroke-width="0.93"></line><line class="e" x1="452.0" y1="311.8" x2="458.4" y2="336.1" stroke-width="0.93"></line><line class="e" x1="722.3" y1="213.8" x2="749.6" y2="220.6" stroke-width="0.93"></line><line class="e" x1="311.1" y1="174.3" x2="307.7" y2="150.1" stroke-width="0.93"></line><line class="e" x1="545.2" y1="330.8" x2="575.7" y2="335.2" stroke-width="0.79"></line><line class="e" x1="466.4" y1="370.4" x2="477.1" y2="352.9" stroke-width="0.79"></line><line class="e" x1="437.6" y1="295.6" x2="433.5" y2="309.3" stroke-width="0.79"></line><line class="e" x1="437.6" y1="295.6" x2="454.9" y2="298.0" stroke-width="0.79"></line><line class="e" x1="157.1" y1="307.0" x2="154.3" y2="324.0" stroke-width="0.79"></line><line class="e" x1="157.1" y1="307.0" x2="143.6" y2="313.5" stroke-width="0.79"></line><line class="e" x1="557.7" y1="312.0" x2="555.3" y2="321.6" stroke-width="0.79"></line><line class="e" x1="557.7" y1="312.0" x2="565.5" y2="321.7" stroke-width="0.79"></line><line class="e" x1="503.2" y1="329.0" x2="464.7" y2="323.5" stroke-width="0.79"></line><line class="e" x1="503.2" y1="329.0" x2="531.6" y2="320.4" stroke-width="0.79"></line><line class="e" x1="592.4" y1="165.7" x2="604.2" y2="161.7" stroke-width="0.79"></line><line class="e" x1="392.9" y1="370.6" x2="414.2" y2="349.9" stroke-width="0.79"></line><line class="e" x1="420.8" y1="324.7" x2="418.3" y2="321.3" stroke-width="0.79"></line><line class="e" x1="420.8" y1="324.7" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="418.3" y1="321.3" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="507.1" y1="280.8" x2="505.2" y2="272.5" stroke-width="0.79"></line><line class="e" x1="507.1" y1="280.8" x2="527.8" y2="260.0" stroke-width="0.79"></line><line class="e" x1="432.3" y1="324.1" x2="432.9" y2="334.5" stroke-width="0.79"></line><line class="e" x1="432.3" y1="324.1" x2="445.0" y2="326.0" stroke-width="0.79"></line><line class="e" x1="461.2" y1="304.9" x2="482.5" y2="308.9" stroke-width="0.79"></line><line class="e" x1="461.2" y1="304.9" x2="469.6" y2="308.1" stroke-width="0.79"></line><line class="e" x1="461.2" y1="304.9" x2="472.2" y2="296.3" stroke-width="0.79"></line><line class="e" x1="461.2" y1="304.9" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="471.8" y1="142.4" x2="459.1" y2="129.0" stroke-width="0.79"></line><line class="e" x1="204.4" y1="237.9" x2="175.7" y2="240.9" stroke-width="0.79"></line><line class="e" x1="398.8" y1="299.7" x2="369.1" y2="287.3" stroke-width="0.79"></line><line class="e" x1="607.2" y1="499.9" x2="601.0" y2="464.9" stroke-width="0.79"></line><line class="e" x1="164.4" y1="407.9" x2="181.8" y2="407.4" stroke-width="0.79"></line><line class="e" x1="493.1" y1="320.3" x2="463.2" y2="316.8" stroke-width="0.79"></line><line class="e" x1="482.5" y1="156.0" x2="488.9" y2="143.7" stroke-width="0.79"></line><line class="e" x1="488.0" y1="105.6" x2="482.0" y2="99.1" stroke-width="0.79"></line><line class="e" x1="511.5" y1="141.6" x2="506.7" y2="121.8" stroke-width="0.79"></line><line class="e" x1="620.7" y1="156.5" x2="634.1" y2="145.6" stroke-width="0.79"></line><line class="e" x1="620.7" y1="156.5" x2="624.0" y2="147.4" stroke-width="0.79"></line><line class="e" x1="559.4" y1="261.1" x2="569.0" y2="275.0" stroke-width="0.79"></line><line class="e" x1="482.5" y1="308.9" x2="454.8" y2="320.2" stroke-width="0.79"></line><line class="e" x1="482.5" y1="308.9" x2="452.0" y2="311.8" stroke-width="0.79"></line><line class="e" x1="435.1" y1="315.8" x2="442.2" y2="320.1" stroke-width="0.79"></line><line class="e" x1="435.1" y1="315.8" x2="440.7" y2="320.8" stroke-width="0.79"></line><line class="e" x1="481.4" y1="493.3" x2="472.5" y2="487.9" stroke-width="0.79"></line><line class="e" x1="481.4" y1="493.3" x2="473.4" y2="502.4" stroke-width="0.79"></line><line class="e" x1="450.5" y1="331.7" x2="454.8" y2="320.2" stroke-width="0.79"></line><line class="e" x1="450.5" y1="331.7" x2="458.4" y2="336.1" stroke-width="0.79"></line><line class="e" x1="641.9" y1="501.8" x2="654.8" y2="473.5" stroke-width="0.79"></line><line class="e" x1="641.9" y1="501.8" x2="633.0" y2="451.2" stroke-width="0.79"></line><line class="e" x1="380.5" y1="287.5" x2="410.5" y2="295.1" stroke-width="0.79"></line><line class="e" x1="380.5" y1="287.5" x2="379.8" y2="281.0" stroke-width="0.79"></line><line class="e" x1="407.5" y1="368.0" x2="406.0" y2="359.6" stroke-width="0.79"></line><line class="e" x1="453.5" y1="335.6" x2="451.1" y2="370.1" stroke-width="0.79"></line><line class="e" x1="453.5" y1="335.6" x2="442.2" y2="320.1" stroke-width="0.79"></line><line class="e" x1="453.5" y1="335.6" x2="452.0" y2="311.8" stroke-width="0.79"></line><line class="e" x1="453.5" y1="335.6" x2="440.7" y2="320.8" stroke-width="0.79"></line><line class="e" x1="424.9" y1="317.1" x2="433.5" y2="299.2" stroke-width="0.79"></line><line class="e" x1="448.9" y1="192.1" x2="507.4" y2="189.5" stroke-width="0.79"></line><line class="e" x1="154.3" y1="324.0" x2="143.6" y2="313.5" stroke-width="0.79"></line><line class="e" x1="410.8" y1="311.4" x2="440.7" y2="320.8" stroke-width="0.79"></line><line class="e" x1="397.8" y1="419.5" x2="417.8" y2="404.7" stroke-width="0.79"></line><line class="e" x1="629.1" y1="153.5" x2="634.1" y2="145.6" stroke-width="0.79"></line><line class="e" x1="629.1" y1="153.5" x2="624.0" y2="147.4" stroke-width="0.79"></line><line class="e" x1="287.7" y1="134.1" x2="304.6" y2="125.9" stroke-width="0.79"></line><line class="e" x1="287.7" y1="134.1" x2="307.7" y2="150.1" stroke-width="0.79"></line><line class="e" x1="462.5" y1="254.4" x2="463.9" y2="231.8" stroke-width="0.79"></line><line class="e" x1="472.5" y1="487.9" x2="465.9" y2="497.9" stroke-width="0.79"></line><line class="e" x1="488.9" y1="143.7" x2="488.9" y2="153.8" stroke-width="0.79"></line><line class="e" x1="175.7" y1="240.9" x2="190.4" y2="195.9" stroke-width="0.79"></line><line class="e" x1="175.7" y1="240.9" x2="168.8" y2="212.6" stroke-width="0.79"></line><line class="e" x1="403.0" y1="270.7" x2="377.9" y2="249.9" stroke-width="0.79"></line><line class="e" x1="181.8" y1="407.4" x2="199.4" y2="410.8" stroke-width="0.79"></line><line class="e" x1="414.2" y1="349.9" x2="432.9" y2="334.5" stroke-width="0.79"></line><line class="e" x1="472.8" y1="427.0" x2="498.0" y2="455.2" stroke-width="0.79"></line><line class="e" x1="438.6" y1="285.5" x2="430.2" y2="269.1" stroke-width="0.79"></line><line class="e" x1="438.6" y1="285.5" x2="454.8" y2="320.2" stroke-width="0.79"></line><line class="e" x1="438.6" y1="285.5" x2="452.0" y2="311.8" stroke-width="0.79"></line><line class="e" x1="419.4" y1="328.4" x2="424.1" y2="332.5" stroke-width="0.79"></line><line class="e" x1="490.7" y1="275.6" x2="505.3" y2="250.1" stroke-width="0.79"></line><line class="e" x1="490.7" y1="275.6" x2="472.2" y2="296.3" stroke-width="0.79"></line><line class="e" x1="575.7" y1="335.2" x2="574.5" y2="342.5" stroke-width="0.79"></line><line class="e" x1="750.2" y1="236.0" x2="723.3" y2="246.6" stroke-width="0.79"></line><line class="e" x1="470.6" y1="110.3" x2="482.0" y2="99.1" stroke-width="0.79"></line><line class="e" x1="464.7" y1="323.5" x2="444.0" y2="317.0" stroke-width="0.79"></line><line class="e" x1="464.7" y1="323.5" x2="472.2" y2="296.3" stroke-width="0.79"></line><line class="e" x1="464.7" y1="323.5" x2="461.4" y2="307.9" stroke-width="0.79"></line><line class="e" x1="464.7" y1="323.5" x2="433.4" y2="305.9" stroke-width="0.79"></line><line class="e" x1="469.6" y1="308.1" x2="463.2" y2="316.8" stroke-width="0.79"></line><line class="e" x1="750.6" y1="398.0" x2="747.1" y2="405.5" stroke-width="0.79"></line><line class="e" x1="468.6" y1="97.2" x2="482.0" y2="99.1" stroke-width="0.79"></line><line class="e" x1="454.2" y1="139.9" x2="459.1" y2="129.0" stroke-width="0.79"></line><line class="e" x1="654.8" y1="473.5" x2="633.0" y2="451.2" stroke-width="0.79"></line><line class="e" x1="733.9" y1="400.0" x2="745.4" y2="415.7" stroke-width="0.79"></line><line class="e" x1="735.8" y1="223.1" x2="723.3" y2="246.6" stroke-width="0.79"></line><line class="e" x1="463.2" y1="316.8" x2="454.9" y2="298.0" stroke-width="0.79"></line><line class="e" x1="463.2" y1="316.8" x2="461.4" y2="307.9" stroke-width="0.79"></line><line class="e" x1="463.2" y1="316.8" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="168.8" y1="212.6" x2="216.4" y2="210.9" stroke-width="0.79"></line><line class="e" x1="433.5" y1="309.3" x2="454.9" y2="298.0" stroke-width="0.79"></line><line class="e" x1="489.1" y1="244.6" x2="452.7" y2="276.5" stroke-width="0.79"></line><line class="e" x1="432.9" y1="334.5" x2="435.7" y2="328.3" stroke-width="0.79"></line><line class="e" x1="432.9" y1="334.5" x2="406.0" y2="359.6" stroke-width="0.79"></line><line class="e" x1="405.3" y1="227.1" x2="419.2" y2="248.3" stroke-width="0.79"></line><line class="e" x1="458.0" y1="241.8" x2="469.9" y2="210.3" stroke-width="0.79"></line><line class="e" x1="454.9" y1="298.0" x2="444.0" y2="317.0" stroke-width="0.79"></line><line class="e" x1="454.9" y1="298.0" x2="445.0" y2="326.0" stroke-width="0.79"></line><line class="e" x1="454.9" y1="298.0" x2="482.0" y2="303.5" stroke-width="0.79"></line><line class="e" x1="464.8" y1="353.3" x2="441.6" y2="361.2" stroke-width="0.79"></line><line class="e" x1="467.4" y1="337.7" x2="440.7" y2="320.8" stroke-width="0.79"></line><line class="e" x1="430.2" y1="269.1" x2="425.1" y2="259.7" stroke-width="0.79"></line><line class="e" x1="472.2" y1="296.3" x2="488.2" y2="291.4" stroke-width="0.79"></line><line class="e" x1="442.2" y1="320.1" x2="454.8" y2="320.2" stroke-width="0.79"></line><line class="e" x1="442.2" y1="320.1" x2="445.6" y2="332.5" stroke-width="0.79"></line><line class="e" x1="442.2" y1="320.1" x2="430.3" y2="331.2" stroke-width="0.79"></line><line class="e" x1="483.6" y1="321.5" x2="466.4" y2="321.2" stroke-width="0.79"></line><line class="e" x1="483.6" y1="321.5" x2="454.8" y2="320.2" stroke-width="0.79"></line><line class="e" x1="323.5" y1="454.0" x2="318.1" y2="462.4" stroke-width="0.79"></line><line class="e" x1="723.3" y1="246.6" x2="749.6" y2="220.6" stroke-width="0.79"></line><line class="e" x1="466.4" y1="321.2" x2="433.4" y2="305.9" stroke-width="0.79"></line><line class="e" x1="762.4" y1="293.9" x2="772.6" y2="301.0" stroke-width="0.79"></line><line class="e" x1="414.6" y1="241.8" x2="419.2" y2="248.3" stroke-width="0.79"></line><line class="e" x1="435.7" y1="328.3" x2="440.7" y2="320.8" stroke-width="0.79"></line><line class="e" x1="435.7" y1="328.3" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="461.4" y1="307.9" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="437.2" y1="340.2" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="454.8" y1="320.2" x2="449.5" y2="304.5" stroke-width="0.79"></line><line class="e" x1="454.8" y1="320.2" x2="445.6" y2="332.5" stroke-width="0.79"></line><line class="e" x1="452.0" y1="311.8" x2="449.5" y2="304.5" stroke-width="0.79"></line><line class="e" x1="452.0" y1="311.8" x2="445.6" y2="332.5" stroke-width="0.79"></line><line class="e" x1="452.0" y1="311.8" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="440.7" y1="320.8" x2="445.6" y2="332.5" stroke-width="0.79"></line><line class="e" x1="459.1" y1="129.0" x2="462.9" y2="133.0" stroke-width="0.79"></line><line class="e" x1="460.8" y1="513.1" x2="473.4" y2="502.4" stroke-width="0.79"></line><line class="e" x1="460.8" y1="513.1" x2="465.9" y2="497.9" stroke-width="0.79"></line><line class="e" x1="311.1" y1="174.3" x2="328.6" y2="167.3" stroke-width="0.79"></line><line class="e" x1="439.3" y1="304.6" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="445.6" y1="332.5" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="430.3" y1="331.2" x2="444.0" y2="323.8" stroke-width="0.79"></line><line class="e" x1="194.4" y1="399.7" x2="181.8" y2="407.4" stroke-width="0.65"></line><line class="e" x1="545.2" y1="330.8" x2="503.2" y2="329.0" stroke-width="0.65"></line><line class="e" x1="545.2" y1="330.8" x2="507.6" y2="322.9" stroke-width="0.65"></line><line class="e" x1="545.2" y1="330.8" x2="531.6" y2="320.4" stroke-width="0.65"></line><line class="e" x1="545.2" y1="330.8" x2="574.5" y2="342.5" stroke-width="0.65"></line><line class="e" x1="564.0" y1="359.0" x2="527.8" y2="335.5" stroke-width="0.65"></line><line class="e" x1="654.0" y1="130.6" x2="647.8" y2="139.6" stroke-width="0.65"></line><line class="e" x1="654.0" y1="130.6" x2="643.6" y2="134.1" stroke-width="0.65"></line><line class="e" x1="466.4" y1="370.4" x2="447.6" y2="338.7" stroke-width="0.65"></line><line class="e" x1="466.4" y1="370.4" x2="479.2" y2="383.4" stroke-width="0.65"></line><line class="e" x1="436.2" y1="417.9" x2="462.5" y2="407.9" stroke-width="0.65"></line><line class="e" x1="437.6" y1="295.6" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="157.1" y1="307.0" x2="165.0" y2="317.0" stroke-width="0.65"></line><line class="e" x1="565.8" y1="293.3" x2="552.8" y2="351.9" stroke-width="0.65"></line><line class="e" x1="557.7" y1="312.0" x2="550.4" y2="314.5" stroke-width="0.65"></line><line class="e" x1="557.7" y1="312.0" x2="525.8" y2="312.3" stroke-width="0.65"></line><line class="e" x1="503.2" y1="329.0" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="503.2" y1="329.0" x2="525.8" y2="312.3" stroke-width="0.65"></line><line class="e" x1="503.2" y1="329.0" x2="477.1" y2="352.9" stroke-width="0.65"></line><line class="e" x1="543.8" y1="277.2" x2="517.9" y2="293.6" stroke-width="0.65"></line><line class="e" x1="447.6" y1="338.7" x2="424.9" y2="317.1" stroke-width="0.65"></line><line class="e" x1="447.6" y1="338.7" x2="419.8" y2="317.3" stroke-width="0.65"></line><line class="e" x1="447.6" y1="338.7" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="447.6" y1="338.7" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="447.6" y1="338.7" x2="477.1" y2="352.9" stroke-width="0.65"></line><line class="e" x1="408.3" y1="251.9" x2="428.9" y2="277.5" stroke-width="0.65"></line><line class="e" x1="408.3" y1="251.9" x2="419.2" y2="248.3" stroke-width="0.65"></line><line class="e" x1="496.3" y1="363.1" x2="510.6" y2="338.8" stroke-width="0.65"></line><line class="e" x1="496.3" y1="363.1" x2="464.8" y2="353.3" stroke-width="0.65"></line><line class="e" x1="392.9" y1="370.6" x2="407.5" y2="368.0" stroke-width="0.65"></line><line class="e" x1="584.8" y1="289.5" x2="482.6" y2="394.5" stroke-width="0.65"></line><line class="e" x1="437.2" y1="138.7" x2="454.2" y2="139.9" stroke-width="0.65"></line><line class="e" x1="437.2" y1="138.7" x2="418.9" y2="144.0" stroke-width="0.65"></line><line class="e" x1="437.2" y1="138.7" x2="459.1" y2="129.0" stroke-width="0.65"></line><line class="e" x1="437.2" y1="138.7" x2="428.0" y2="150.1" stroke-width="0.65"></line><line class="e" x1="786.2" y1="309.9" x2="793.7" y2="325.7" stroke-width="0.65"></line><line class="e" x1="786.2" y1="309.9" x2="772.6" y2="301.0" stroke-width="0.65"></line><line class="e" x1="786.2" y1="309.9" x2="794.3" y2="299.6" stroke-width="0.65"></line><line class="e" x1="420.8" y1="324.7" x2="444.0" y2="317.0" stroke-width="0.65"></line><line class="e" x1="418.3" y1="321.3" x2="444.0" y2="317.0" stroke-width="0.65"></line><line class="e" x1="378.6" y1="378.3" x2="406.0" y2="359.6" stroke-width="0.65"></line><line class="e" x1="507.1" y1="280.8" x2="482.5" y2="308.9" stroke-width="0.65"></line><line class="e" x1="432.3" y1="324.1" x2="435.1" y2="315.8" stroke-width="0.65"></line><line class="e" x1="432.3" y1="324.1" x2="430.3" y2="331.2" stroke-width="0.65"></line><line class="e" x1="461.2" y1="304.9" x2="463.2" y2="316.8" stroke-width="0.65"></line><line class="e" x1="461.2" y1="304.9" x2="444.0" y2="317.0" stroke-width="0.65"></line><line class="e" x1="461.2" y1="304.9" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="461.2" y1="304.9" x2="482.0" y2="303.5" stroke-width="0.65"></line><line class="e" x1="461.2" y1="304.9" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="751.3" y1="439.8" x2="745.4" y2="415.7" stroke-width="0.65"></line><line class="e" x1="755.5" y1="201.8" x2="773.3" y2="215.9" stroke-width="0.65"></line><line class="e" x1="755.5" y1="201.8" x2="750.2" y2="236.0" stroke-width="0.65"></line><line class="e" x1="473.5" y1="358.1" x2="464.7" y2="323.5" stroke-width="0.65"></line><line class="e" x1="473.5" y1="358.1" x2="464.8" y2="353.3" stroke-width="0.65"></line><line class="e" x1="471.8" y1="142.4" x2="482.5" y2="156.0" stroke-width="0.65"></line><line class="e" x1="471.8" y1="142.4" x2="476.8" y2="126.4" stroke-width="0.65"></line><line class="e" x1="471.8" y1="142.4" x2="454.2" y2="139.9" stroke-width="0.65"></line><line class="e" x1="471.8" y1="142.4" x2="488.9" y2="153.8" stroke-width="0.65"></line><line class="e" x1="471.8" y1="142.4" x2="462.9" y2="133.0" stroke-width="0.65"></line><line class="e" x1="517.9" y1="293.6" x2="472.2" y2="296.3" stroke-width="0.65"></line><line class="e" x1="517.9" y1="293.6" x2="531.6" y2="320.4" stroke-width="0.65"></line><line class="e" x1="604.2" y1="161.7" x2="620.7" y2="156.5" stroke-width="0.65"></line><line class="e" x1="204.4" y1="237.9" x2="216.4" y2="210.9" stroke-width="0.65"></line><line class="e" x1="398.8" y1="299.7" x2="419.8" y2="317.3" stroke-width="0.65"></line><line class="e" x1="607.2" y1="499.9" x2="641.9" y2="501.8" stroke-width="0.65"></line><line class="e" x1="607.2" y1="499.9" x2="624.1" y2="478.8" stroke-width="0.65"></line><line class="e" x1="607.2" y1="499.9" x2="654.8" y2="473.5" stroke-width="0.65"></line><line class="e" x1="607.2" y1="499.9" x2="633.0" y2="451.2" stroke-width="0.65"></line><line class="e" x1="493.1" y1="320.3" x2="507.6" y2="322.9" stroke-width="0.65"></line><line class="e" x1="493.1" y1="320.3" x2="512.0" y2="333.9" stroke-width="0.65"></line><line class="e" x1="165.0" y1="317.0" x2="154.3" y2="324.0" stroke-width="0.65"></line><line class="e" x1="165.0" y1="317.0" x2="143.6" y2="313.5" stroke-width="0.65"></line><line class="e" x1="558.0" y1="431.3" x2="542.5" y2="408.4" stroke-width="0.65"></line><line class="e" x1="585.6" y1="327.1" x2="555.3" y2="321.6" stroke-width="0.65"></line><line class="e" x1="585.6" y1="327.1" x2="575.7" y2="335.2" stroke-width="0.65"></line><line class="e" x1="555.3" y1="321.6" x2="565.5" y2="321.7" stroke-width="0.65"></line><line class="e" x1="555.3" y1="321.6" x2="512.3" y2="319.9" stroke-width="0.65"></line><line class="e" x1="421.0" y1="230.2" x2="415.0" y2="381.1" stroke-width="0.65"></line><line class="e" x1="740.4" y1="199.3" x2="773.3" y2="215.9" stroke-width="0.65"></line><line class="e" x1="740.4" y1="199.3" x2="750.2" y2="236.0" stroke-width="0.65"></line><line class="e" x1="545.0" y1="229.8" x2="559.4" y2="261.1" stroke-width="0.65"></line><line class="e" x1="545.0" y1="229.8" x2="513.2" y2="218.2" stroke-width="0.65"></line><line class="e" x1="488.0" y1="105.6" x2="470.6" y2="110.3" stroke-width="0.65"></line><line class="e" x1="560.5" y1="243.4" x2="542.8" y2="253.6" stroke-width="0.65"></line><line class="e" x1="538.4" y1="350.6" x2="512.0" y2="333.9" stroke-width="0.65"></line><line class="e" x1="790.6" y1="338.8" x2="793.7" y2="325.7" stroke-width="0.65"></line><line class="e" x1="559.4" y1="261.1" x2="546.8" y2="296.5" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="527.8" y2="335.5" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="490.7" y2="275.6" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="501.5" y2="285.9" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="499.7" y2="314.9" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="512.0" y2="333.9" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="488.0" y2="282.7" stroke-width="0.65"></line><line class="e" x1="482.5" y1="308.9" x2="461.4" y2="307.9" stroke-width="0.65"></line><line class="e" x1="435.1" y1="315.8" x2="419.4" y2="328.4" stroke-width="0.65"></line><line class="e" x1="435.1" y1="315.8" x2="454.9" y2="298.0" stroke-width="0.65"></line><line class="e" x1="435.1" y1="315.8" x2="445.0" y2="326.0" stroke-width="0.65"></line><line class="e" x1="481.4" y1="493.3" x2="465.9" y2="497.9" stroke-width="0.65"></line><line class="e" x1="551.5" y1="389.4" x2="498.0" y2="455.2" stroke-width="0.65"></line><line class="e" x1="560.7" y1="330.3" x2="531.6" y2="320.4" stroke-width="0.65"></line><line class="e" x1="484.5" y1="341.0" x2="481.0" y2="345.1" stroke-width="0.65"></line><line class="e" x1="484.5" y1="341.0" x2="467.4" y2="337.7" stroke-width="0.65"></line><line class="e" x1="484.5" y1="341.0" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="450.5" y1="331.7" x2="444.3" y2="347.1" stroke-width="0.65"></line><line class="e" x1="450.5" y1="331.7" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="594.7" y1="302.7" x2="552.8" y2="351.9" stroke-width="0.65"></line><line class="e" x1="641.9" y1="501.8" x2="624.1" y2="478.8" stroke-width="0.65"></line><line class="e" x1="641.9" y1="501.8" x2="601.0" y2="464.9" stroke-width="0.65"></line><line class="e" x1="407.5" y1="368.0" x2="392.8" y2="400.3" stroke-width="0.65"></line><line class="e" x1="407.5" y1="368.0" x2="417.2" y2="357.0" stroke-width="0.65"></line><line class="e" x1="407.5" y1="368.0" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="468.6" y2="348.5" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="432.9" y2="334.5" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="464.8" y2="353.3" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="441.6" y2="361.2" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="449.5" y2="304.5" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="436.6" y2="365.6" stroke-width="0.65"></line><line class="e" x1="453.5" y1="335.6" x2="458.4" y2="336.1" stroke-width="0.65"></line><line class="e" x1="424.9" y1="317.1" x2="410.8" y2="311.4" stroke-width="0.65"></line><line class="e" x1="424.9" y1="317.1" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="444.3" y1="347.1" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="444.3" y1="347.1" x2="458.4" y2="336.1" stroke-width="0.65"></line><line class="e" x1="773.3" y1="215.9" x2="750.2" y2="236.0" stroke-width="0.65"></line><line class="e" x1="773.3" y1="215.9" x2="735.8" y2="223.1" stroke-width="0.65"></line><line class="e" x1="773.3" y1="215.9" x2="749.6" y2="220.6" stroke-width="0.65"></line><line class="e" x1="486.3" y1="169.9" x2="482.7" y2="198.4" stroke-width="0.65"></line><line class="e" x1="448.9" y1="192.1" x2="461.8" y2="179.4" stroke-width="0.65"></line><line class="e" x1="410.8" y1="311.4" x2="419.8" y2="317.3" stroke-width="0.65"></line><line class="e" x1="410.8" y1="311.4" x2="410.5" y2="295.1" stroke-width="0.65"></line><line class="e" x1="397.8" y1="419.5" x2="392.8" y2="400.3" stroke-width="0.65"></line><line class="e" x1="503.9" y1="380.2" x2="499.9" y2="400.8" stroke-width="0.65"></line><line class="e" x1="419.8" y1="317.3" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="419.8" y1="317.3" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="445.0" y2="326.0" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="417.2" y2="357.0" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="406.0" y2="359.6" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="445.6" y2="332.5" stroke-width="0.65"></line><line class="e" x1="426.9" y1="343.8" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="311.4" y1="472.9" x2="304.5" y2="483.7" stroke-width="0.65"></line><line class="e" x1="311.4" y1="472.9" x2="318.1" y2="462.4" stroke-width="0.65"></line><line class="e" x1="476.4" y1="329.2" x2="464.7" y2="323.5" stroke-width="0.65"></line><line class="e" x1="476.4" y1="329.2" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="476.4" y1="329.2" x2="454.8" y2="320.2" stroke-width="0.65"></line><line class="e" x1="476.4" y1="329.2" x2="486.7" y2="326.7" stroke-width="0.65"></line><line class="e" x1="462.5" y1="254.4" x2="463.6" y2="275.8" stroke-width="0.65"></line><line class="e" x1="481.5" y1="234.3" x2="513.2" y2="218.2" stroke-width="0.65"></line><line class="e" x1="481.5" y1="234.3" x2="454.9" y2="298.0" stroke-width="0.65"></line><line class="e" x1="481.5" y1="234.3" x2="483.4" y2="207.0" stroke-width="0.65"></line><line class="e" x1="481.5" y1="234.3" x2="482.7" y2="198.4" stroke-width="0.65"></line><line class="e" x1="542.5" y1="408.4" x2="519.9" y2="374.9" stroke-width="0.65"></line><line class="e" x1="297.9" y1="494.1" x2="304.5" y2="483.7" stroke-width="0.65"></line><line class="e" x1="297.9" y1="494.1" x2="292.2" y2="503.0" stroke-width="0.65"></line><line class="e" x1="488.9" y1="143.7" x2="476.8" y2="126.4" stroke-width="0.65"></line><line class="e" x1="175.7" y1="240.9" x2="216.4" y2="210.9" stroke-width="0.65"></line><line class="e" x1="507.6" y1="322.9" x2="463.2" y2="316.8" stroke-width="0.65"></line><line class="e" x1="507.6" y1="322.9" x2="483.6" y2="321.5" stroke-width="0.65"></line><line class="e" x1="507.6" y1="322.9" x2="531.6" y2="320.4" stroke-width="0.65"></line><line class="e" x1="417.8" y1="404.7" x2="441.6" y2="361.2" stroke-width="0.65"></line><line class="e" x1="417.8" y1="404.7" x2="407.8" y2="433.1" stroke-width="0.65"></line><line class="e" x1="468.6" y1="348.5" x2="464.7" y2="323.5" stroke-width="0.65"></line><line class="e" x1="414.2" y1="349.9" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="444.2" y1="148.1" x2="462.9" y2="133.0" stroke-width="0.65"></line><line class="e" x1="444.2" y1="148.1" x2="428.0" y2="150.1" stroke-width="0.65"></line><line class="e" x1="476.8" y1="126.4" x2="482.0" y2="99.1" stroke-width="0.65"></line><line class="e" x1="476.8" y1="126.4" x2="459.1" y2="129.0" stroke-width="0.65"></line><line class="e" x1="476.8" y1="126.4" x2="462.9" y2="133.0" stroke-width="0.65"></line><line class="e" x1="463.9" y1="231.8" x2="436.4" y2="227.2" stroke-width="0.65"></line><line class="e" x1="476.9" y1="263.3" x2="472.2" y2="296.3" stroke-width="0.65"></line><line class="e" x1="438.6" y1="285.5" x2="425.1" y2="259.7" stroke-width="0.65"></line><line class="e" x1="393.0" y1="262.6" x2="518.2" y2="268.3" stroke-width="0.65"></line><line class="e" x1="419.4" y1="328.4" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="419.4" y1="328.4" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="490.7" y1="275.6" x2="505.2" y2="272.5" stroke-width="0.65"></line><line class="e" x1="490.0" y1="80.3" x2="482.0" y2="99.1" stroke-width="0.65"></line><line class="e" x1="750.2" y1="236.0" x2="722.3" y2="213.8" stroke-width="0.65"></line><line class="e" x1="470.6" y1="110.3" x2="472.2" y2="91.3" stroke-width="0.65"></line><line class="e" x1="470.6" y1="110.3" x2="459.1" y2="129.0" stroke-width="0.65"></line><line class="e" x1="470.6" y1="110.3" x2="462.9" y2="133.0" stroke-width="0.65"></line><line class="e" x1="143.6" y1="313.5" x2="122.0" y2="310.0" stroke-width="0.65"></line><line class="e" x1="793.7" y1="325.7" x2="806.0" y2="331.4" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="510.6" y2="338.8" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="457.5" y2="349.5" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="483.6" y2="321.5" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="445.0" y2="326.0" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="512.3" y2="319.9" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="437.2" y2="340.2" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="449.5" y2="304.5" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="445.6" y2="332.5" stroke-width="0.65"></line><line class="e" x1="464.7" y1="323.5" x2="486.7" y2="326.7" stroke-width="0.65"></line><line class="e" x1="469.6" y1="308.1" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="469.6" y1="308.1" x2="454.8" y2="320.2" stroke-width="0.65"></line><line class="e" x1="469.6" y1="308.1" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="513.2" y1="218.2" x2="493.8" y2="209.9" stroke-width="0.65"></line><line class="e" x1="550.4" y1="314.5" x2="581.9" y2="308.9" stroke-width="0.65"></line><line class="e" x1="550.4" y1="314.5" x2="565.5" y2="321.7" stroke-width="0.65"></line><line class="e" x1="550.4" y1="314.5" x2="512.3" y2="319.9" stroke-width="0.65"></line><line class="e" x1="550.4" y1="314.5" x2="525.8" y2="312.3" stroke-width="0.65"></line><line class="e" x1="510.6" y1="338.8" x2="546.8" y2="296.5" stroke-width="0.65"></line><line class="e" x1="510.6" y1="338.8" x2="489.6" y2="351.7" stroke-width="0.65"></line><line class="e" x1="510.6" y1="338.8" x2="519.9" y2="374.9" stroke-width="0.65"></line><line class="e" x1="468.6" y1="97.2" x2="472.2" y2="91.3" stroke-width="0.65"></line><line class="e" x1="410.5" y1="295.1" x2="454.9" y2="298.0" stroke-width="0.65"></line><line class="e" x1="410.5" y1="295.1" x2="379.8" y2="281.0" stroke-width="0.65"></line><line class="e" x1="410.5" y1="295.1" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="454.2" y1="139.9" x2="462.9" y2="133.0" stroke-width="0.65"></line><line class="e" x1="624.1" y1="478.8" x2="654.8" y2="473.5" stroke-width="0.65"></line><line class="e" x1="624.1" y1="478.8" x2="601.0" y2="464.9" stroke-width="0.65"></line><line class="e" x1="624.1" y1="478.8" x2="633.0" y2="451.2" stroke-width="0.65"></line><line class="e" x1="654.8" y1="473.5" x2="601.0" y2="464.9" stroke-width="0.65"></line><line class="e" x1="424.1" y1="332.5" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="424.1" y1="332.5" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="424.1" y1="332.5" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="190.4" y1="195.9" x2="216.4" y2="210.9" stroke-width="0.65"></line><line class="e" x1="493.8" y1="209.9" x2="483.4" y2="207.0" stroke-width="0.65"></line><line class="e" x1="493.8" y1="209.9" x2="482.7" y2="198.4" stroke-width="0.65"></line><line class="e" x1="433.5" y1="299.2" x2="460.1" y2="300.0" stroke-width="0.65"></line><line class="e" x1="433.5" y1="299.2" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="433.5" y1="299.2" x2="428.9" y2="277.5" stroke-width="0.65"></line><line class="e" x1="433.5" y1="299.2" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="433.5" y1="299.2" x2="439.3" y2="304.6" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="432.9" y2="334.5" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="460.1" y2="300.0" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="476.4" y2="289.4" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="444.0" y2="317.0" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="445.0" y2="326.0" stroke-width="0.65"></line><line class="e" x1="463.2" y1="316.8" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="433.5" y1="309.3" x2="432.9" y2="334.5" stroke-width="0.65"></line><line class="e" x1="433.5" y1="309.3" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="457.5" y1="349.5" x2="445.6" y2="332.5" stroke-width="0.65"></line><line class="e" x1="489.1" y1="244.6" x2="430.8" y2="248.8" stroke-width="0.65"></line><line class="e" x1="499.7" y1="314.9" x2="483.6" y2="321.5" stroke-width="0.65"></line><line class="e" x1="499.7" y1="314.9" x2="486.7" y2="326.7" stroke-width="0.65"></line><line class="e" x1="432.9" y1="334.5" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="432.9" y1="334.5" x2="417.2" y2="357.0" stroke-width="0.65"></line><line class="e" x1="405.3" y1="227.1" x2="414.6" y2="241.8" stroke-width="0.65"></line><line class="e" x1="634.1" y1="145.6" x2="647.8" y2="139.6" stroke-width="0.65"></line><line class="e" x1="634.1" y1="145.6" x2="643.6" y2="134.1" stroke-width="0.65"></line><line class="e" x1="634.1" y1="145.6" x2="624.0" y2="147.4" stroke-width="0.65"></line><line class="e" x1="481.0" y1="345.1" x2="467.4" y2="337.7" stroke-width="0.65"></line><line class="e" x1="481.0" y1="345.1" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="569.0" y1="275.0" x2="546.8" y2="296.5" stroke-width="0.65"></line><line class="e" x1="496.8" y1="85.2" x2="482.0" y2="99.1" stroke-width="0.65"></line><line class="e" x1="647.8" y1="139.6" x2="643.6" y2="134.1" stroke-width="0.65"></line><line class="e" x1="458.0" y1="241.8" x2="454.9" y2="298.0" stroke-width="0.65"></line><line class="e" x1="458.0" y1="241.8" x2="451.3" y2="212.0" stroke-width="0.65"></line><line class="e" x1="215.8" y1="419.3" x2="199.4" y2="410.8" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="460.1" y2="300.0" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="473.6" y2="276.4" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="445.5" y2="303.9" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="454.9" y1="298.0" x2="439.3" y2="304.6" stroke-width="0.65"></line><line class="e" x1="464.8" y1="353.3" x2="454.8" y2="320.2" stroke-width="0.65"></line><line class="e" x1="464.8" y1="353.3" x2="458.4" y2="336.1" stroke-width="0.65"></line><line class="e" x1="467.4" y1="337.7" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="415.0" y1="381.1" x2="381.8" y2="330.4" stroke-width="0.65"></line><line class="e" x1="483.4" y1="207.0" x2="469.9" y2="210.3" stroke-width="0.65"></line><line class="e" x1="460.1" y1="300.0" x2="472.2" y2="296.3" stroke-width="0.65"></line><line class="e" x1="460.1" y1="300.0" x2="488.2" y2="291.4" stroke-width="0.65"></line><line class="e" x1="460.1" y1="300.0" x2="461.4" y2="307.9" stroke-width="0.65"></line><line class="e" x1="460.1" y1="300.0" x2="445.5" y2="303.9" stroke-width="0.65"></line><line class="e" x1="472.2" y1="91.3" x2="482.0" y2="99.1" stroke-width="0.65"></line><line class="e" x1="601.0" y1="464.9" x2="633.0" y2="451.2" stroke-width="0.65"></line><line class="e" x1="432.8" y1="348.0" x2="445.0" y2="326.0" stroke-width="0.65"></line><line class="e" x1="432.8" y1="348.0" x2="436.6" y2="365.6" stroke-width="0.65"></line><line class="e" x1="432.8" y1="348.0" x2="430.3" y2="331.2" stroke-width="0.65"></line><line class="e" x1="432.8" y1="348.0" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="512.0" y1="333.9" x2="483.6" y2="321.5" stroke-width="0.65"></line><line class="e" x1="512.0" y1="333.9" x2="533.9" y2="356.9" stroke-width="0.65"></line><line class="e" x1="430.2" y1="269.1" x2="440.0" y2="275.5" stroke-width="0.65"></line><line class="e" x1="430.2" y1="269.1" x2="414.6" y2="241.8" stroke-width="0.65"></line><line class="e" x1="430.2" y1="269.1" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="430.2" y1="269.1" x2="419.2" y2="248.3" stroke-width="0.65"></line><line class="e" x1="444.0" y1="317.0" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="444.0" y1="317.0" x2="461.4" y2="307.9" stroke-width="0.65"></line><line class="e" x1="444.0" y1="317.0" x2="445.5" y2="303.9" stroke-width="0.65"></line><line class="e" x1="444.0" y1="317.0" x2="439.3" y2="304.6" stroke-width="0.65"></line><line class="e" x1="444.0" y1="317.0" x2="430.3" y2="331.2" stroke-width="0.65"></line><line class="e" x1="418.9" y1="144.0" x2="428.0" y2="150.1" stroke-width="0.65"></line><line class="e" x1="412.3" y1="305.9" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="412.3" y1="305.9" x2="424.0" y2="302.1" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="442.2" y2="320.1" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="440.0" y2="275.5" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="473.6" y2="276.4" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="488.0" y2="282.7" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="461.4" y2="307.9" stroke-width="0.65"></line><line class="e" x1="472.2" y1="296.3" x2="486.0" y2="269.6" stroke-width="0.65"></line><line class="e" x1="442.2" y1="320.1" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="442.2" y1="320.1" x2="445.5" y2="303.9" stroke-width="0.65"></line><line class="e" x1="442.2" y1="320.1" x2="404.8" y2="327.5" stroke-width="0.65"></line><line class="e" x1="442.2" y1="320.1" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="442.2" y1="320.1" x2="403.5" y2="319.3" stroke-width="0.65"></line><line class="e" x1="483.6" y1="321.5" x2="467.0" y2="326.4" stroke-width="0.65"></line><line class="e" x1="445.0" y1="326.0" x2="466.4" y2="321.2" stroke-width="0.65"></line><line class="e" x1="445.0" y1="326.0" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="445.0" y1="326.0" x2="445.6" y2="332.5" stroke-width="0.65"></line><line class="e" x1="723.3" y1="246.6" x2="722.3" y2="213.8" stroke-width="0.65"></line><line class="e" x1="404.6" y1="284.7" x2="433.4" y2="305.9" stroke-width="0.65"></line><line class="e" x1="440.0" y1="275.5" x2="425.1" y2="259.7" stroke-width="0.65"></line><line class="e" x1="440.0" y1="275.5" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="440.0" y1="275.5" x2="419.2" y2="248.3" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="512.3" y2="319.9" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="488.2" y2="291.4" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="461.4" y2="307.9" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="477.1" y2="352.9" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="466.4" y1="321.2" x2="486.7" y2="326.7" stroke-width="0.65"></line><line class="e" x1="399.5" y1="338.5" x2="435.7" y2="328.3" stroke-width="0.65"></line><line class="e" x1="414.6" y1="241.8" x2="425.1" y2="259.7" stroke-width="0.65"></line><line class="e" x1="441.6" y1="361.2" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="531.6" y1="320.4" x2="525.8" y2="312.3" stroke-width="0.65"></line><line class="e" x1="525.8" y1="312.3" x2="482.0" y2="303.5" stroke-width="0.65"></line><line class="e" x1="417.2" y1="357.0" x2="437.2" y2="340.2" stroke-width="0.65"></line><line class="e" x1="425.1" y1="259.7" x2="428.9" y2="277.5" stroke-width="0.65"></line><line class="e" x1="425.1" y1="259.7" x2="419.2" y2="248.3" stroke-width="0.65"></line><line class="e" x1="489.6" y1="351.7" x2="519.9" y2="374.9" stroke-width="0.65"></line><line class="e" x1="489.6" y1="351.7" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="488.2" y1="291.4" x2="505.2" y2="272.5" stroke-width="0.65"></line><line class="e" x1="452.2" y1="356.1" x2="454.8" y2="320.2" stroke-width="0.65"></line><line class="e" x1="745.4" y1="415.7" x2="747.1" y2="405.5" stroke-width="0.65"></line><line class="e" x1="479.2" y1="383.4" x2="477.1" y2="352.9" stroke-width="0.65"></line><line class="e" x1="435.7" y1="328.3" x2="437.2" y2="340.2" stroke-width="0.65"></line><line class="e" x1="435.7" y1="328.3" x2="402.9" y2="345.2" stroke-width="0.65"></line><line class="e" x1="461.4" y1="307.9" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="437.2" y1="340.2" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="437.2" y1="340.2" x2="445.6" y2="332.5" stroke-width="0.65"></line><line class="e" x1="445.5" y1="303.9" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="445.5" y1="303.9" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="428.9" y1="277.5" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="482.0" y1="303.5" x2="452.0" y2="311.8" stroke-width="0.65"></line><line class="e" x1="454.8" y1="320.2" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="454.8" y1="320.2" x2="433.4" y2="305.9" stroke-width="0.65"></line><line class="e" x1="454.8" y1="320.2" x2="424.0" y2="302.1" stroke-width="0.65"></line><line class="e" x1="454.8" y1="320.2" x2="444.0" y2="323.8" stroke-width="0.65"></line><line class="e" x1="452.0" y1="311.8" x2="440.7" y2="320.8" stroke-width="0.65"></line><line class="e" x1="452.0" y1="311.8" x2="433.4" y2="305.9" stroke-width="0.65"></line><line class="e" x1="440.7" y1="320.8" x2="439.3" y2="304.6" stroke-width="0.65"></line><line class="e" x1="440.7" y1="320.8" x2="430.3" y2="331.2" stroke-width="0.65"></line><line class="e" x1="450.7" y1="527.7" x2="460.8" y2="513.1" stroke-width="0.65"></line><line class="e" x1="449.5" y1="304.5" x2="446.7" y2="270.8" stroke-width="0.65"></line><line class="e" x1="328.6" y1="167.3" x2="307.7" y2="150.1" stroke-width="0.65"></line><line class="e" x1="433.4" y1="305.9" x2="424.0" y2="302.1" stroke-width="0.65"></line><line class="e" x1="458.4" y1="336.1" x2="467.0" y2="326.4" stroke-width="0.65"></line><circle class="n s" cx="336.4" cy="306.0" r="5.80"></circle><circle class="n s" cx="584.8" cy="289.5" r="5.55"></circle><circle class="n s" cx="481.9" cy="252.5" r="5.38"></circle><circle class="n s" cx="463.9" cy="231.8" r="5.29"></circle><circle class="n s" cx="571.8" cy="384.4" r="5.29"></circle><circle class="n s" cx="463.6" cy="275.8" r="5.19"></circle><circle class="n s" cx="525.2" cy="283.3" r="4.99"></circle><circle class="n s" cx="462.5" cy="254.4" r="4.99"></circle><circle class="n s" cx="425.9" cy="370.1" r="4.89"></circle><circle class="n s" cx="604.5" cy="122.5" r="4.78"></circle><circle class="n s" cx="503.9" cy="380.2" r="4.78"></circle><circle class="n s" cx="458.5" cy="223.1" r="4.78"></circle><circle class="n s" cx="436.4" cy="227.2" r="4.78"></circle><circle class="n s" cx="373.8" cy="306.0" r="4.78"></circle><circle class="n s" cx="526.7" cy="242.1" r="4.66"></circle><circle class="n s" cx="499.9" cy="400.8" r="4.66"></circle><circle class="n s" cx="516.3" cy="251.3" r="4.66"></circle><circle class="n s" cx="482.6" cy="394.5" r="4.54"></circle><circle class="n s" cx="551.5" cy="389.4" r="4.54"></circle><circle class="n s" cx="443.1" cy="381.1" r="4.54"></circle><circle class="n s" cx="489.1" cy="244.6" r="4.54"></circle><circle class="n s" cx="498.0" cy="455.2" r="4.54"></circle><circle class="n s" cx="377.9" cy="249.9" r="4.54"></circle><circle class="n s" cx="430.8" cy="248.8" r="4.54"></circle><circle class="n s" cx="552.8" cy="351.9" r="4.54"></circle><circle class="n s" cx="348.7" cy="381.2" r="4.40"></circle><circle class="n s" cx="594.7" cy="302.7" r="4.40"></circle><circle class="n s" cx="431.6" cy="446.8" r="4.40"></circle><circle class="n s" cx="376.8" cy="356.2" r="4.40"></circle><circle class="n s" cx="448.9" cy="168.2" r="4.26"></circle><circle class="n s" cx="472.8" cy="427.0" r="4.26"></circle><circle class="n s" cx="580.4" cy="251.5" r="4.26"></circle><circle class="n s" cx="446.7" cy="249.7" r="4.26"></circle><circle class="n s" cx="498.3" cy="235.4" r="4.26"></circle><circle class="n s" cx="531.4" cy="275.0" r="4.26"></circle><circle class="n s" cx="708.0" cy="413.9" r="4.26"></circle><circle class="n s" cx="427.8" cy="385.0" r="4.26"></circle><circle class="n s" cx="546.9" cy="368.2" r="4.26"></circle><circle class="n s" cx="527.4" cy="350.1" r="4.26"></circle><circle class="n s" cx="363.2" cy="320.9" r="4.26"></circle><circle class="n s" cx="513.4" cy="416.5" r="4.11"></circle><circle class="n s" cx="511.5" cy="141.6" r="4.11"></circle><circle class="n s" cx="448.9" cy="192.1" r="4.11"></circle><circle class="n s" cx="507.3" cy="227.4" r="4.11"></circle><circle class="n s" cx="506.7" cy="121.8" r="4.11"></circle><circle class="n s" cx="505.6" cy="352.5" r="4.11"></circle><circle class="n s" cx="445.5" cy="401.7" r="4.11"></circle><circle class="n s" cx="415.0" cy="381.1" r="4.11"></circle><circle class="n s" cx="418.9" cy="192.5" r="4.11"></circle><circle class="n s" cx="557.0" cy="281.0" r="4.11"></circle><circle class="n s" cx="383.8" cy="316.2" r="4.11"></circle><circle class="n s" cx="512.4" cy="301.5" r="4.11"></circle><circle class="n s" cx="391.2" cy="218.0" r="4.11"></circle><circle class="n s" cx="507.4" cy="189.5" r="4.11"></circle><circle class="n s" cx="462.5" cy="407.9" r="4.11"></circle><circle class="n s" cx="565.8" cy="293.3" r="3.94"></circle><circle class="n s" cx="544.9" cy="192.3" r="3.94"></circle><circle class="n s" cx="408.2" cy="395.6" r="3.94"></circle><circle class="n s" cx="421.0" cy="230.2" r="3.94"></circle><circle class="n s" cx="389.5" cy="382.8" r="3.94"></circle><circle class="n s" cx="432.1" cy="210.9" r="3.94"></circle><circle class="n s" cx="532.6" cy="217.4" r="3.94"></circle><circle class="n s" cx="403.0" cy="270.7" r="3.94"></circle><circle class="n s" cx="393.0" cy="262.6" r="3.94"></circle><circle class="n s" cx="518.2" cy="268.3" r="3.94"></circle><circle class="n s" cx="512.3" cy="365.4" r="3.94"></circle><circle class="n s" cx="457.2" cy="390.4" r="3.94"></circle><circle class="n s" cx="586.4" cy="270.1" r="3.94"></circle><circle class="n s" cx="381.8" cy="330.4" r="3.94"></circle><circle class="n s" cx="461.8" cy="179.4" r="3.94"></circle><circle class="n s" cx="452.7" cy="276.5" r="3.94"></circle><circle class="n s" cx="498.9" cy="304.8" r="3.94"></circle><circle class="n s" cx="542.8" cy="253.6" r="3.94"></circle><circle class="n s" cx="436.2" cy="417.9" r="3.75"></circle><circle class="n s" cx="472.1" cy="243.2" r="3.75"></circle><circle class="n s" cx="431.6" cy="402.7" r="3.75"></circle><circle class="n s" cx="560.5" cy="243.4" r="3.75"></circle><circle class="n s" cx="467.5" cy="389.5" r="3.75"></circle><circle class="n s" cx="524.8" cy="297.8" r="3.75"></circle><circle class="n s" cx="498.0" cy="295.7" r="3.75"></circle><circle class="n s" cx="455.6" cy="262.7" r="3.75"></circle><circle class="n s" cx="444.3" cy="238.2" r="3.75"></circle><circle class="n s" cx="365.2" cy="343.1" r="3.75"></circle><circle class="n s" cx="760.6" cy="251.7" r="3.75"></circle><circle class="n s" cx="536.4" cy="293.9" r="3.75"></circle><circle class="n s" cx="439.3" cy="261.6" r="3.75"></circle><circle class="n s" cx="534.0" cy="384.8" r="3.75"></circle><circle class="n s" cx="492.2" cy="378.0" r="3.75"></circle><circle class="n s" cx="411.5" cy="279.3" r="3.75"></circle><circle class="n s p" cx="497.3" cy="257.8" r="7.38"></circle><circle class="n s p" cx="467.6" cy="267.4" r="7.00"></circle><circle class="n s p" cx="531.8" cy="308.5" r="7.00"></circle><circle class="n s p" cx="386.4" cy="341.2" r="7.00"></circle><circle class="n c" cx="454.8" cy="320.2" r="8.17"></circle><circle class="n c" cx="464.7" cy="323.5" r="7.74"></circle><circle class="n c" cx="463.2" cy="316.8" r="7.74"></circle><circle class="n c" cx="452.0" cy="311.8" r="7.38"></circle><circle class="n c" cx="466.4" cy="321.2" r="7.33"></circle><circle class="n c" cx="454.9" cy="298.0" r="7.17"></circle><circle class="n c" cx="442.2" cy="320.1" r="6.82"></circle><circle class="n c" cx="433.4" cy="305.9" r="6.82"></circle><circle class="n c" cx="461.2" cy="304.9" r="6.76"></circle><circle class="n c" cx="453.5" cy="335.6" r="6.76"></circle><circle class="n c" cx="444.0" cy="323.8" r="6.76"></circle><circle class="n c" cx="482.5" cy="308.9" r="6.70"></circle><circle class="n c" cx="472.2" cy="296.3" r="6.64"></circle><circle class="n c" cx="461.4" cy="307.9" r="6.51"></circle><circle class="n c" cx="445.0" cy="326.0" r="6.17"></circle><circle class="n c" cx="435.7" cy="328.3" r="6.17"></circle><circle class="n c" cx="449.5" cy="304.5" r="6.03"></circle><circle class="n c" cx="488.2" cy="291.4" r="5.88"></circle><circle class="n c" cx="444.0" cy="317.0" r="5.80"></circle><circle class="n c" cx="501.5" cy="285.9" r="5.72"></circle><circle class="n c" cx="507.1" cy="280.8" r="5.64"></circle><circle class="n c" cx="432.9" cy="334.5" r="5.64"></circle><circle class="n c" cx="469.6" cy="308.1" r="5.55"></circle><circle class="n c" cx="460.9" cy="290.4" r="5.47"></circle><circle class="n c" cx="505.2" cy="272.5" r="5.47"></circle><circle class="n c" cx="477.1" cy="352.9" r="5.38"></circle><circle class="n c" cx="447.6" cy="338.7" r="5.29"></circle><circle class="n c" cx="550.4" cy="314.5" r="5.29"></circle><circle class="n c" cx="441.6" cy="361.2" r="5.29"></circle><circle class="n c" cx="467.0" cy="326.4" r="5.29"></circle><circle class="n c" cx="490.7" cy="275.6" r="5.10"></circle><circle class="n c" cx="486.0" cy="269.6" r="5.10"></circle><circle class="n c" cx="555.3" cy="321.6" r="4.99"></circle><circle class="n c" cx="424.9" cy="317.1" r="4.99"></circle><circle class="n c" cx="438.6" cy="285.5" r="4.99"></circle><circle class="n c" cx="440.0" cy="275.5" r="4.99"></circle><circle class="n c" cx="531.6" cy="320.4" r="4.99"></circle><circle class="n c" cx="458.4" cy="336.1" r="4.99"></circle><circle class="n c" cx="545.2" cy="330.8" r="4.89"></circle><circle class="n c" cx="496.3" cy="363.1" r="4.89"></circle><circle class="n c" cx="517.9" cy="293.6" r="4.89"></circle><circle class="n c" cx="417.8" cy="404.7" r="4.89"></circle><circle class="n c" cx="565.5" cy="321.7" r="4.89"></circle><circle class="n c" cx="512.0" cy="333.9" r="4.89"></circle><circle class="n c" cx="469.9" cy="210.3" r="4.89"></circle><circle class="n c" cx="525.8" cy="312.3" r="4.89"></circle><circle class="n c" cx="564.0" cy="359.0" r="4.78"></circle><circle class="n c" cx="557.7" cy="312.0" r="4.78"></circle><circle class="n c" cx="503.2" cy="329.0" r="4.78"></circle><circle class="n c" cx="410.8" cy="311.4" r="4.78"></circle><circle class="n c" cx="426.9" cy="343.8" r="4.78"></circle><circle class="n c" cx="481.5" cy="234.3" r="4.78"></circle><circle class="n c" cx="575.7" cy="335.2" r="4.78"></circle><circle class="n c" cx="510.6" cy="338.8" r="4.78"></circle><circle class="n c" cx="410.5" cy="295.1" r="4.78"></circle><circle class="n c" cx="433.5" cy="299.2" r="4.78"></circle><circle class="n c" cx="458.0" cy="241.8" r="4.78"></circle><circle class="n c" cx="464.8" cy="353.3" r="4.78"></circle><circle class="n c" cx="412.3" cy="305.9" r="4.78"></circle><circle class="n c" cx="483.6" cy="321.5" r="4.78"></circle><circle class="n c" cx="452.2" cy="356.1" r="4.78"></circle><circle class="n c" cx="533.9" cy="356.9" r="4.78"></circle><circle class="n c" cx="406.0" cy="359.6" r="4.78"></circle><circle class="n c" cx="574.5" cy="342.5" r="4.78"></circle><circle class="n c" cx="519.9" cy="374.9" r="4.78"></circle><circle class="n c" cx="473.5" cy="358.1" r="4.66"></circle><circle class="n c" cx="559.4" cy="261.1" r="4.66"></circle><circle class="n c" cx="407.5" cy="368.0" r="4.66"></circle><circle class="n c" cx="444.3" cy="347.1" r="4.66"></circle><circle class="n c" cx="419.8" cy="317.3" r="4.66"></circle><circle class="n c" cx="414.2" cy="349.9" r="4.66"></circle><circle class="n c" cx="419.4" cy="328.4" r="4.66"></circle><circle class="n c" cx="424.1" cy="332.5" r="4.66"></circle><circle class="n c" cx="499.7" cy="314.9" r="4.66"></circle><circle class="n c" cx="569.0" cy="275.0" r="4.66"></circle><circle class="n c" cx="584.7" cy="371.6" r="4.66"></circle><circle class="n c" cx="512.3" cy="319.9" r="4.66"></circle><circle class="n c" cx="404.8" cy="327.5" r="4.66"></circle><circle class="n c" cx="428.9" cy="277.5" r="4.66"></circle><circle class="n c" cx="439.3" cy="304.6" r="4.66"></circle><circle class="n c" cx="482.7" cy="198.4" r="4.66"></circle><circle class="n c" cx="432.3" cy="324.1" r="4.54"></circle><circle class="n c" cx="398.8" cy="299.7" r="4.54"></circle><circle class="n c" cx="493.1" cy="320.3" r="4.54"></circle><circle class="n c" cx="585.6" cy="327.1" r="4.54"></circle><circle class="n c" cx="435.1" cy="315.8" r="4.54"></circle><circle class="n c" cx="380.5" cy="287.5" r="4.54"></circle><circle class="n c" cx="397.8" cy="419.5" r="4.54"></circle><circle class="n c" cx="527.8" cy="335.5" r="4.54"></circle><circle class="n c" cx="507.6" cy="322.9" r="4.54"></circle><circle class="n c" cx="467.4" cy="337.7" r="4.54"></circle><circle class="n c" cx="473.6" cy="276.4" r="4.54"></circle><circle class="n c" cx="417.2" cy="357.0" r="4.54"></circle><circle class="n c" cx="479.2" cy="383.4" r="4.54"></circle><circle class="n c" cx="445.6" cy="332.5" r="4.54"></circle><circle class="n c" cx="466.4" cy="370.4" r="4.40"></circle><circle class="n c" cx="418.3" cy="321.3" r="4.40"></circle><circle class="n c" cx="545.0" cy="229.8" r="4.40"></circle><circle class="n c" cx="484.5" cy="341.0" r="4.40"></circle><circle class="n c" cx="450.5" cy="331.7" r="4.40"></circle><circle class="n c" cx="476.9" cy="263.3" r="4.40"></circle><circle class="n c" cx="433.5" cy="309.3" r="4.40"></circle><circle class="n c" cx="505.3" cy="250.1" r="4.40"></circle><circle class="n c" cx="432.8" cy="348.0" r="4.40"></circle><circle class="n c" cx="430.2" cy="269.1" r="4.40"></circle><circle class="n c" cx="379.8" cy="281.0" r="4.40"></circle><circle class="n c" cx="399.5" cy="338.5" r="4.40"></circle><circle class="n c" cx="425.1" cy="259.7" r="4.40"></circle><circle class="n c" cx="488.0" cy="282.7" r="4.40"></circle><circle class="n c" cx="482.0" cy="303.5" r="4.40"></circle><circle class="n c" cx="419.2" cy="248.3" r="4.40"></circle><circle class="n c" cx="430.3" cy="331.2" r="4.40"></circle><circle class="n c" cx="424.0" cy="302.1" r="4.40"></circle><circle class="n c" cx="437.6" cy="295.6" r="4.26"></circle><circle class="n c" cx="542.5" cy="408.4" r="4.26"></circle><circle class="n c" cx="581.9" cy="308.9" r="4.26"></circle><circle class="n c" cx="483.4" cy="207.0" r="4.26"></circle><circle class="n c" cx="404.6" cy="284.7" r="4.26"></circle><circle class="n c" cx="489.6" cy="351.7" r="4.26"></circle><circle class="n c" cx="437.2" cy="340.2" r="4.26"></circle><circle class="n c" cx="445.5" cy="303.9" r="4.26"></circle><circle class="n c" cx="436.6" cy="365.6" r="4.26"></circle><circle class="n c" cx="543.8" cy="277.2" r="4.11"></circle><circle class="n c" cx="408.3" cy="251.9" r="4.11"></circle><circle class="n c" cx="392.9" cy="370.6" r="4.11"></circle><circle class="n c" cx="420.8" cy="324.7" r="4.11"></circle><circle class="n c" cx="538.4" cy="350.6" r="4.11"></circle><circle class="n c" cx="560.7" cy="330.3" r="4.11"></circle><circle class="n c" cx="476.4" cy="329.2" r="4.11"></circle><circle class="n c" cx="468.6" cy="348.5" r="4.11"></circle><circle class="n c" cx="513.2" cy="218.2" r="4.11"></circle><circle class="n c" cx="493.8" cy="209.9" r="4.11"></circle><circle class="n c" cx="405.3" cy="227.1" r="4.11"></circle><circle class="n c" cx="476.4" cy="289.4" r="4.11"></circle><circle class="n c" cx="392.8" cy="400.3" r="4.11"></circle><circle class="n c" cx="451.3" cy="212.0" r="4.11"></circle><circle class="n c" cx="527.8" cy="260.0" r="4.11"></circle><circle class="n c" cx="446.7" cy="270.8" r="4.11"></circle><circle class="n c" cx="378.6" cy="378.3" r="3.94"></circle><circle class="n c" cx="558.0" cy="431.3" r="3.94"></circle><circle class="n c" cx="486.3" cy="169.9" r="3.94"></circle><circle class="n c" cx="451.1" cy="370.1" r="3.94"></circle><circle class="n c" cx="457.5" cy="349.5" r="3.94"></circle><circle class="n c" cx="546.8" cy="296.5" r="3.94"></circle><circle class="n c" cx="414.6" cy="241.8" r="3.94"></circle><circle class="n c" cx="402.9" cy="345.2" r="3.94"></circle><circle class="n c" cx="486.7" cy="326.7" r="3.94"></circle><circle class="n c" cx="407.8" cy="433.1" r="3.75"></circle><circle class="n c" cx="403.5" cy="319.3" r="3.75"></circle><circle class="n c" cx="470.6" cy="110.3" r="4.26"></circle><circle class="n c" cx="454.2" cy="139.9" r="4.26"></circle><circle class="n c" cx="437.2" cy="138.7" r="4.11"></circle><circle class="n c" cx="471.8" cy="142.4" r="4.11"></circle><circle class="n c" cx="482.5" cy="156.0" r="4.11"></circle><circle class="n c" cx="488.9" cy="143.7" r="4.11"></circle><circle class="n c" cx="444.2" cy="148.1" r="4.11"></circle><circle class="n c" cx="476.8" cy="126.4" r="4.11"></circle><circle class="n c" cx="490.0" cy="80.3" r="4.11"></circle><circle class="n c" cx="468.6" cy="97.2" r="4.11"></circle><circle class="n c" cx="496.8" cy="85.2" r="4.11"></circle><circle class="n c" cx="472.2" cy="91.3" r="4.11"></circle><circle class="n c" cx="482.0" cy="99.1" r="4.11"></circle><circle class="n c" cx="488.9" cy="153.8" r="4.11"></circle><circle class="n c" cx="459.1" cy="129.0" r="4.11"></circle><circle class="n c" cx="462.9" cy="133.0" r="4.11"></circle><circle class="n c" cx="428.0" cy="150.1" r="4.11"></circle><circle class="n c" cx="488.0" cy="105.6" r="3.94"></circle><circle class="n c" cx="418.9" cy="144.0" r="3.94"></circle><circle class="n c" cx="624.0" cy="147.4" r="5.47"></circle><circle class="n c" cx="592.4" cy="165.7" r="5.29"></circle><circle class="n c" cx="634.1" cy="145.6" r="5.10"></circle><circle class="n c" cx="620.7" cy="156.5" r="4.89"></circle><circle class="n c" cx="629.1" cy="153.5" r="4.89"></circle><circle class="n c" cx="604.2" cy="161.7" r="4.78"></circle><circle class="n c" cx="643.6" cy="134.1" r="4.26"></circle><circle class="n c" cx="654.0" cy="130.6" r="4.11"></circle><circle class="n c" cx="620.0" cy="168.7" r="4.11"></circle><circle class="n c" cx="647.8" cy="139.6" r="3.94"></circle><circle class="n c" cx="755.5" cy="201.8" r="5.29"></circle><circle class="n c" cx="749.6" cy="220.6" r="4.89"></circle><circle class="n c" cx="740.4" cy="199.3" r="4.78"></circle><circle class="n c" cx="735.8" cy="223.1" r="4.54"></circle><circle class="n c" cx="722.3" cy="213.8" r="4.54"></circle><circle class="n c" cx="750.2" cy="236.0" r="4.11"></circle><circle class="n c" cx="723.3" cy="246.6" r="3.94"></circle><circle class="n c" cx="773.3" cy="215.9" r="3.75"></circle><circle class="n c" cx="762.4" cy="293.9" r="4.26"></circle><circle class="n c" cx="786.2" cy="309.9" r="4.11"></circle><circle class="n c" cx="793.7" cy="325.7" r="4.11"></circle><circle class="n c" cx="772.6" cy="301.0" r="4.11"></circle><circle class="n c" cx="806.0" cy="331.4" r="4.11"></circle><circle class="n c" cx="794.3" cy="299.6" r="4.11"></circle><circle class="n c" cx="790.6" cy="338.8" r="3.94"></circle><circle class="n c" cx="733.9" cy="400.0" r="6.03"></circle><circle class="n c" cx="745.4" cy="415.7" r="5.95"></circle><circle class="n c" cx="737.0" cy="407.8" r="5.55"></circle><circle class="n c" cx="741.2" cy="396.4" r="5.38"></circle><circle class="n c" cx="750.6" cy="398.0" r="5.19"></circle><circle class="n c" cx="747.1" cy="405.5" r="4.89"></circle><circle class="n c" cx="751.3" cy="439.8" r="3.75"></circle><circle class="n c" cx="633.0" cy="451.2" r="4.26"></circle><circle class="n c" cx="641.9" cy="501.8" r="4.11"></circle><circle class="n c" cx="654.8" cy="473.5" r="4.11"></circle><circle class="n c" cx="607.2" cy="499.9" r="3.94"></circle><circle class="n c" cx="624.1" cy="478.8" r="3.94"></circle><circle class="n c" cx="601.0" cy="464.9" r="3.94"></circle><circle class="n c" cx="460.8" cy="513.1" r="5.19"></circle><circle class="n c" cx="473.4" cy="502.4" r="5.19"></circle><circle class="n c" cx="465.9" cy="497.9" r="5.10"></circle><circle class="n c" cx="450.7" cy="527.7" r="4.99"></circle><circle class="n c" cx="472.5" cy="487.9" r="4.89"></circle><circle class="n c" cx="481.4" cy="493.3" r="4.26"></circle><circle class="n c" cx="311.4" cy="472.9" r="4.11"></circle><circle class="n c" cx="297.9" cy="494.1" r="4.11"></circle><circle class="n c" cx="304.5" cy="483.7" r="4.11"></circle><circle class="n c" cx="292.2" cy="503.0" r="4.11"></circle><circle class="n c" cx="323.5" cy="454.0" r="3.94"></circle><circle class="n c" cx="318.1" cy="462.4" r="3.94"></circle><circle class="n c" cx="199.4" cy="410.8" r="5.38"></circle><circle class="n c" cx="194.4" cy="399.7" r="5.29"></circle><circle class="n c" cx="164.4" cy="407.9" r="4.54"></circle><circle class="n c" cx="215.8" cy="419.3" r="4.54"></circle><circle class="n c" cx="181.8" cy="407.4" r="4.40"></circle><circle class="n c" cx="154.3" cy="324.0" r="4.26"></circle><circle class="n c" cx="157.1" cy="307.0" r="4.11"></circle><circle class="n c" cx="165.0" cy="317.0" r="4.11"></circle><circle class="n c" cx="143.6" cy="313.5" r="4.11"></circle><circle class="n c" cx="122.0" cy="310.0" r="4.11"></circle><circle class="n c" cx="168.8" cy="212.6" r="4.26"></circle><circle class="n c" cx="216.4" cy="210.9" r="4.26"></circle><circle class="n c" cx="204.4" cy="237.9" r="4.11"></circle><circle class="n c" cx="175.7" cy="240.9" r="4.11"></circle><circle class="n c" cx="190.4" cy="195.9" r="4.11"></circle><circle class="n c" cx="307.7" cy="150.1" r="5.10"></circle><circle class="n c" cx="287.7" cy="134.1" r="4.89"></circle><circle class="n c" cx="304.6" cy="125.9" r="4.54"></circle><circle class="n c" cx="311.1" cy="174.3" r="4.11"></circle><circle class="n c" cx="328.6" cy="167.3" r="4.11"></circle><circle class="n c p" cx="440.7" cy="320.8" r="9.28"></circle><circle class="n c p" cx="460.1" cy="300.0" r="7.80"></circle><circle class="n c p" cx="481.0" cy="345.1" r="7.55"></circle><circle class="n c p" cx="369.1" cy="287.3" r="7.00"></circle><g class="rl big"><text class="t" x="312.6" y="304.3" text-anchor="end">Ring 1</text><text x="312.6" y="328.3" text-anchor="end">153&nbsp;stores,</text><text x="312.6" y="350.3" text-anchor="end">23 countries</text></g><g class="rl"><text class="t" x="468.9" y="38.9" text-anchor="middle">Ring 2</text><text x="468.9" y="58.9" text-anchor="middle">19&nbsp;stores</text></g><g class="rl"><text class="t" x="670.0" y="95.8" text-anchor="start">Ring 3</text><text x="670.0" y="115.8" text-anchor="start">10&nbsp;stores</text></g><g class="rl"><text class="t" x="795.3" y="204.1" text-anchor="start">Ring 4</text><text x="795.3" y="224.1" text-anchor="start">8&nbsp;stores</text></g><g class="rl"><text class="t" x="838.4" y="316.0" text-anchor="start">Ring 5</text><text x="838.4" y="336.0" text-anchor="start">7&nbsp;stores</text></g><g class="rl"><text class="t" x="791.9" y="427.1" text-anchor="start">Ring 6</text><text x="791.9" y="447.1" text-anchor="start">7&nbsp;stores</text></g><g class="rl"><text class="t" x="660.6" y="526.3" text-anchor="start">Ring 7</text><text x="660.6" y="546.3" text-anchor="start">6&nbsp;stores</text></g><g class="rl"><text class="t" x="468.3" y="566.0" text-anchor="middle">Ring 8</text><text x="468.3" y="586.0" text-anchor="middle">6&nbsp;stores</text></g><g class="rl"><text class="t" x="275.0" y="527.2" text-anchor="end">Ring 9</text><text x="275.0" y="547.2" text-anchor="end">6&nbsp;stores</text></g><g class="rl"><text class="t" x="147.0" y="426.0" text-anchor="end">Ring 10</text><text x="147.0" y="446.0" text-anchor="end">5&nbsp;stores</text></g><g class="rl"><text class="t" x="101.6" y="315.9" text-anchor="end">Ring 11</text><text x="101.6" y="335.9" text-anchor="end">5&nbsp;stores</text></g><g class="rl"><text class="t" x="146.2" y="205.8" text-anchor="end">Ring 12</text><text x="146.2" y="225.8" text-anchor="end">5&nbsp;stores</text></g><g class="rl"><text class="t" x="274.5" y="103.4" text-anchor="end">Ring 13</text><text x="274.5" y="123.4" text-anchor="end">5&nbsp;stores</text></g></svg></div>
+        <div class="strip3">
+          <div><b>153</b><span>stores in Ring 1, claiming to be in 23 countries</span></div>
+          <div><b>5–19</b><span>stores in each of the 12 smaller rings</span></div>
+          <div><b class="red">305 of 335</b><span>stores only started leaving reviews in 2026</span></div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Double-checking our work</b> →</span></span></footer>
+      </section><section class="slide" id="s5">
+        <header class="hd"><span class="k"><b>Double-checking our work</b></span><span class="n">05 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">We never read their reviews to find them. When we did, they stood out.</h1>
+        <p class="dek">Because we only used dates to find these 335&nbsp;stores, checking what they actually wrote is an honest test of whether we caught real fake‑review groups.</p>
+        <div class="viz top" style="padding-top:18px">
+          <div class="legend"><span><i class="sw-sq m"></i>These 335&nbsp;stores</span><span><i class="sw-sq g"></i>Normal Shopify stores</span></div>
+          <div class="cmp-list"><div class="cmp-row">
+                <div class="cmp-top"><span class="cmp-lab">Reviewed just 1–6&nbsp;days after installing</span><span class="cmp-badge">4.9× higher</span></div>
+                <div class="cmp-bars">
+                  <div class="cbar r"><i style="width:78.00%"></i><b>62%</b></div>
+                  <div class="cbar g"><i style="width:16.08%"></i><b>13%</b></div>
+                </div>
+                <p class="cmp-why">Real merchants usually try an app longer — almost half wait a month or more before reviewing.</p>
+              </div><div class="cmp-row">
+                <div class="cmp-top"><span class="cmp-lab">Reads like an ad (“useful option”, “for Shopify stores”…)</span><span class="cmp-badge">15× higher</span></div>
+                <div class="cmp-bars">
+                  <div class="cbar r"><i style="width:13.62%"></i><b>10.8%</b></div>
+                  <div class="cbar g"><i style="width:0.90%"></i><b>0.7%</b></div>
+                </div>
+                <p class="cmp-why">Generic marketing phrases instead of talking about an actual store problem.</p>
+              </div><div class="cmp-row">
+                <div class="cmp-top"><span class="cmp-lab">Mentions customer support or the team</span><span class="cmp-badge">2.8× lower</span></div>
+                <div class="cmp-bars">
+                  <div class="cbar r"><i style="width:23.96%"></i><b>19%</b></div>
+                  <div class="cbar g"><i style="width:66.54%"></i><b>53%</b></div>
+                </div>
+                <p class="cmp-why">Over half of normal reviews mention talking to support. Fake reviewers rarely need help.</p>
+              </div><div class="cmp-row">
+                <div class="cmp-top"><span class="cmp-lab">Later deleted from Shopify</span><span class="cmp-badge">3× higher</span></div>
+                <div class="cmp-bars">
+                  <div class="cbar r"><i style="width:9.83%"></i><b>7.8%</b></div>
+                  <div class="cbar g"><i style="width:3.29%"></i><b>2.6%</b></div>
+                </div>
+                <p class="cmp-why">Same 541&nbsp;apps, including stores that dropped out after deletions (371&nbsp;stores).</p>
+              </div></div>
+        </div>
+        <div class="callout-bar"><b>Another red flag:</b> 31 of these store names appear under 2 to 5 different countries — sometimes switching from Pakistan to the US in a single day.</div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>In their own words</b> →</span></span></footer>
+      </section><section class="slide" id="s6">
+        <header class="hd"><span class="k"><b>In their own words</b></span><span class="n">06 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">8 of these stores literally complained they weren’t paid</h1>
+        <p class="dek">When deals fell through, they changed their 5‑star reviews to 1&nbsp;star and demanded money. Every single one left a Pakistani phone number — even when the store claimed to be in the US, UK, or UAE.</p>
+        <div class="viz top">
+          <figure class="pull-card">
+            <div class="rc-h">
+              <div class="rc-who"><b>Elitesouq</b><span>United Arab Emirates · 16&nbsp;days using the app</span></div>
+              <div class="rc-r"><svg class="stars low" width="112" height="20" viewBox="0 0 136 24" aria-label="1 out of 5&nbsp;stars"><path transform="translate(0 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(28 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="off"></path><path transform="translate(56 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="off"></path><path transform="translate(84 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="off"></path><path transform="translate(112 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="off"></path></svg><span>Edited Aug 10, 2026</span></div>
+            </div>
+            <blockquote class="pull-t">“I completed the requested review <mark>for PKR 6,000</mark>, but my payment is still pending. <mark>If the owner wants a 5‑star review again, please clear my payment first.</mark>”</blockquote>
+            <figcaption class="pull-f"><span>Contact: <span class="ph">+92 326 •••••••</span></span><span class="url">apps.shopify.com/reviews/2313613</span></figcaption>
+          </figure>
+          <ul class="snips"><li><q>…was promised <b>$100</b> for submitting reviews. I completed the reviews exactly as agreed, but after the work was done, the payment was never sent.</q><div class="snip-m"><b>Net and Nine</b><span>listed in the United States</span><span class="ph">+92 303 •••••••</span></div></li><li><q>…promising <b>$60</b> for completing review tasks and completely ghosting once the work is delivered.</q><div class="snip-m"><b>Woody Paper</b><span>listed in the United Kingdom</span><span class="ph">+92 308 •••••••</span></div></li><li><q>I left this negative review because I have not received my payment yet. If I receive the payment, I will change my review to a positive one immediately.</q><div class="snip-m"><b>Nexvora Edge</b><span>listed in the United States</span><span class="ph">+92 302 •••••••</span></div></li></ul>
+        </div>
+        <div class="shared-ph">
+          <h4>Same phone number, two different stores</h4>
+          <ul><li><span class="ph">+92 302 •••••••</span><span><b>Net and Nine</b> (US) &amp; <b>Nexvora Edge</b> (US)</span></li><li><span class="ph">+92 326 •••••••</span><span><b>Elitesouq</b> (UAE) &amp; <b>Thrift store</b> (US)</span></li></ul>
+          <p class="shared-ph-note">Phone numbers masked by us; identical full numbers share the same prefix above.</p>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Three stores, one schedule</b> →</span></span></footer>
+      </section><section class="slide" id="s7">
+        <header class="hd"><span class="k"><b>Up close</b><span class="sep">·</span>Three stores</span><span class="n">07 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">Three US stores following the exact same schedule</h1>
+        <p class="dek">Luxora Deals, Keebs with Marianne and Rachaello look like three unrelated American shops. Since late July 2026, they posted 151&nbsp;reviews — every single one 5&nbsp;stars.</p>
+        <div class="viz">
+          <div class="legend" style="margin-bottom:22px"><span><i class="sw-dot gray"></i>One review</span><span><i class="sw-line"></i>All three reviewed the same app within a week</span><span><i class="sw-line bold"></i>All three on the same day</span></div>
+          <svg class="trio" width="928" height="456" viewBox="0 0 928 456"><line class="grid" x1="48.47761194029851" x2="48.47761194029851" y1="22" y2="392"></line><text class="mlab" x="56.5" y="450">Aug</text><line class="grid" x1="263.1641791044776" x2="263.1641791044776" y1="22" y2="392"></line><text class="mlab" x="271.2" y="450">Sep</text><line class="grid" x1="470.92537313432837" x2="470.92537313432837" y1="22" y2="392"></line><text class="mlab" x="478.9" y="450">Oct</text><line class="grid" x1="685.6119402985074" x2="685.6119402985074" y1="22" y2="392"></line><text class="mlab" x="693.6" y="450">Nov</text><line class="grid" x1="893.3731343283582" x2="893.3731343283582" y1="22" y2="392"></line><text class="mlab" x="888.0" y="450">Dec</text><line class="lane" x1="0" x2="928" y1="74" y2="74"></line><text class="nm" x="0" y="50">Luxora Deals</text><line class="lane" x1="0" x2="928" y1="222" y2="222"></line><text class="nm" x="0" y="198">Keebs with Marianne</text><line class="lane" x1="0" x2="928" y1="370" y2="370"></line><text class="nm" x="0" y="346">Rachaello</text><polyline class="c w7" points="325.5,74 325.5,222 325.5,370"></polyline><polyline class="c w7" points="325.5,74 325.5,222 332.4,370"></polyline><polyline class="c w7" points="346.3,74 394.7,222 367.0,370"></polyline><polyline class="c w7" points="408.6,74 457.1,222 408.6,370"></polyline><polyline class="c w7" points="415.5,74 443.2,222 443.2,370"></polyline><polyline class="c w7" points="450.1,74 450.1,222 457.1,370"></polyline><polyline class="c w7" points="484.8,74 477.9,222 477.9,370"></polyline><polyline class="c w7" points="484.8,74 498.6,222 477.9,370"></polyline><polyline class="c w7" points="505.6,74 512.5,222 498.6,370"></polyline><polyline class="c w7" points="699.5,74 692.5,222 685.6,370"></polyline><polyline class="c w7" points="699.5,74 713.3,222 692.5,370"></polyline><polyline class="c w7" points="734.1,74 775.6,222 754.9,370"></polyline><polyline class="c w7" points="741.0,74 747.9,222 741.0,370"></polyline><polyline class="c w7" points="754.9,74 782.6,222 754.9,370"></polyline><polyline class="c w7" points="782.6,74 796.4,222 803.3,370"></polyline><polyline class="c w7" points="838.0,74 824.1,222 844.9,370"></polyline><polyline class="c same" points="602.5,74 602.5,222 602.5,370"></polyline><polyline class="c same" points="630.2,74 630.2,222 630.2,370"></polyline><polyline class="c same" points="671.8,74 671.8,222 671.8,370"></polyline><circle class="d" cx="27.7" cy="74" r="6"></circle><circle class="d" cx="41.6" cy="74" r="6"></circle><circle class="d" cx="34.6" cy="222" r="6"></circle><circle class="d" cx="325.5" cy="74" r="6"></circle><circle class="d" cx="325.5" cy="222" r="6"></circle><circle class="d" cx="69.3" cy="370" r="6"></circle><circle class="d" cx="90.0" cy="222" r="6"></circle><circle class="d" cx="138.5" cy="370" r="6"></circle><circle class="d" cx="97.0" cy="222" r="6"></circle><circle class="d" cx="117.7" cy="370" r="6"></circle><circle class="d" cx="103.9" cy="222" r="6"></circle><circle class="d" cx="311.6" cy="74" r="6"></circle><circle class="d" cx="214.7" cy="222" r="6"></circle><circle class="d" cx="304.7" cy="370" r="6"></circle><circle class="d" cx="242.4" cy="222" r="6"></circle><circle class="d" cx="242.4" cy="370" r="6"></circle><circle class="d" cx="290.9" cy="370" r="6"></circle><circle class="d" cx="297.8" cy="74" r="6"></circle><circle class="d" cx="380.9" cy="222" r="6"></circle><circle class="d" cx="380.9" cy="370" r="6"></circle><circle class="d" cx="297.8" cy="74" r="6"></circle><circle class="d" cx="380.9" cy="222" r="6"></circle><circle class="d" cx="415.5" cy="370" r="6"></circle><circle class="d" cx="304.7" cy="74" r="6"></circle><circle class="d" cx="484.8" cy="222" r="6"></circle><circle class="d" cx="554.0" cy="370" r="6"></circle><circle class="d" cx="318.6" cy="222" r="6"></circle><circle class="d" cx="318.6" cy="74" r="6"></circle><circle class="d" cx="318.6" cy="74" r="6"></circle><circle class="d" cx="346.3" cy="74" r="6"></circle><circle class="d" cx="353.2" cy="222" r="6"></circle><circle class="d" cx="346.3" cy="74" r="6"></circle><circle class="d" cx="353.2" cy="222" r="6"></circle><circle class="d" cx="353.2" cy="74" r="6"></circle><circle class="d" cx="408.6" cy="222" r="6"></circle><circle class="d" cx="353.2" cy="370" r="6"></circle><circle class="d" cx="360.1" cy="74" r="6"></circle><circle class="d" cx="394.7" cy="222" r="6"></circle><circle class="d" cx="394.7" cy="370" r="6"></circle><circle class="d" cx="401.7" cy="74" r="6"></circle><circle class="d" cx="408.6" cy="222" r="6"></circle><circle class="d" cx="484.8" cy="370" r="6"></circle><circle class="d" cx="422.4" cy="222" r="6"></circle><circle class="d" cx="457.1" cy="74" r="6"></circle><circle class="d" cx="567.9" cy="370" r="6"></circle><circle class="d" cx="533.3" cy="74" r="6"></circle><circle class="d" cx="457.1" cy="370" r="6"></circle><circle class="d" cx="879.5" cy="74" r="6"></circle><circle class="d" cx="879.5" cy="222" r="6"></circle><circle class="d" cx="498.6" cy="370" r="6"></circle><circle class="d" cx="505.6" cy="370" r="6"></circle><circle class="d" cx="505.6" cy="74" r="6"></circle><circle class="d" cx="533.3" cy="74" r="6"></circle><circle class="d" cx="547.1" cy="222" r="6"></circle><circle class="d" cx="574.8" cy="74" r="6"></circle><circle class="d" cx="574.8" cy="370" r="6"></circle><circle class="d" cx="609.4" cy="370" r="6"></circle><circle class="d" cx="623.3" cy="74" r="6"></circle><circle class="d" cx="671.8" cy="222" r="6"></circle><circle class="d" cx="616.4" cy="370" r="6"></circle><circle class="d" cx="630.2" cy="222" r="6"></circle><circle class="d" cx="637.1" cy="370" r="6"></circle><circle class="d" cx="775.6" cy="74" r="6"></circle><circle class="d" cx="637.1" cy="222" r="6"></circle><circle class="d" cx="651.0" cy="370" r="6"></circle><circle class="d" cx="637.1" cy="222" r="6"></circle><circle class="d" cx="692.5" cy="74" r="6"></circle><circle class="d" cx="754.9" cy="222" r="6"></circle><circle class="d" cx="810.3" cy="370" r="6"></circle><circle class="d" cx="699.5" cy="222" r="6"></circle><circle class="d" cx="699.5" cy="370" r="6"></circle><circle class="d" cx="747.9" cy="74" r="6"></circle><circle class="d" cx="761.8" cy="222" r="6"></circle><circle class="d" cx="893.4" cy="370" r="6"></circle><circle class="d" cx="761.8" cy="74" r="6"></circle><circle class="d" cx="761.8" cy="370" r="6"></circle><circle class="d" cx="796.4" cy="74" r="6"></circle><circle class="d" cx="789.5" cy="222" r="6"></circle><circle class="d" cx="886.4" cy="370" r="6"></circle><circle class="d" cx="789.5" cy="74" r="6"></circle><circle class="d" cx="789.5" cy="222" r="6"></circle><circle class="d" cx="810.3" cy="74" r="6"></circle><circle class="d" cx="810.3" cy="74" r="6"></circle><circle class="d" cx="824.1" cy="222" r="6"></circle><circle class="d" cx="810.3" cy="74" r="6"></circle><circle class="d" cx="810.3" cy="222" r="6"></circle><circle class="d" cx="817.2" cy="222" r="6"></circle><circle class="d" cx="858.7" cy="74" r="6"></circle><circle class="d" cx="865.7" cy="222" r="6"></circle><circle class="d" cx="865.7" cy="74" r="6"></circle><circle class="d" cx="886.4" cy="222" r="6"></circle><circle class="d" cx="872.6" cy="74" r="6"></circle><circle class="d" cx="872.6" cy="222" r="6"></circle><circle class="d" cx="900.3" cy="74" r="6"></circle><circle class="d on" cx="325.5" cy="74" r="7.5"></circle><circle class="d on" cx="325.5" cy="222" r="7.5"></circle><circle class="d on" cx="325.5" cy="370" r="7.5"></circle><circle class="d on" cx="325.5" cy="74" r="7.5"></circle><circle class="d on" cx="325.5" cy="222" r="7.5"></circle><circle class="d on" cx="332.4" cy="370" r="7.5"></circle><circle class="d on" cx="346.3" cy="74" r="7.5"></circle><circle class="d on" cx="394.7" cy="222" r="7.5"></circle><circle class="d on" cx="367.0" cy="370" r="7.5"></circle><circle class="d on" cx="408.6" cy="74" r="7.5"></circle><circle class="d on" cx="457.1" cy="222" r="7.5"></circle><circle class="d on" cx="408.6" cy="370" r="7.5"></circle><circle class="d on" cx="415.5" cy="74" r="7.5"></circle><circle class="d on" cx="443.2" cy="222" r="7.5"></circle><circle class="d on" cx="443.2" cy="370" r="7.5"></circle><circle class="d on" cx="450.1" cy="74" r="7.5"></circle><circle class="d on" cx="450.1" cy="222" r="7.5"></circle><circle class="d on" cx="457.1" cy="370" r="7.5"></circle><circle class="d on" cx="484.8" cy="74" r="7.5"></circle><circle class="d on" cx="477.9" cy="222" r="7.5"></circle><circle class="d on" cx="477.9" cy="370" r="7.5"></circle><circle class="d on" cx="484.8" cy="74" r="7.5"></circle><circle class="d on" cx="498.6" cy="222" r="7.5"></circle><circle class="d on" cx="477.9" cy="370" r="7.5"></circle><circle class="d on" cx="505.6" cy="74" r="7.5"></circle><circle class="d on" cx="512.5" cy="222" r="7.5"></circle><circle class="d on" cx="498.6" cy="370" r="7.5"></circle><circle class="d on" cx="699.5" cy="74" r="7.5"></circle><circle class="d on" cx="692.5" cy="222" r="7.5"></circle><circle class="d on" cx="685.6" cy="370" r="7.5"></circle><circle class="d on" cx="699.5" cy="74" r="7.5"></circle><circle class="d on" cx="713.3" cy="222" r="7.5"></circle><circle class="d on" cx="692.5" cy="370" r="7.5"></circle><circle class="d on" cx="734.1" cy="74" r="7.5"></circle><circle class="d on" cx="775.6" cy="222" r="7.5"></circle><circle class="d on" cx="754.9" cy="370" r="7.5"></circle><circle class="d on" cx="741.0" cy="74" r="7.5"></circle><circle class="d on" cx="747.9" cy="222" r="7.5"></circle><circle class="d on" cx="741.0" cy="370" r="7.5"></circle><circle class="d on" cx="754.9" cy="74" r="7.5"></circle><circle class="d on" cx="782.6" cy="222" r="7.5"></circle><circle class="d on" cx="754.9" cy="370" r="7.5"></circle><circle class="d on" cx="782.6" cy="74" r="7.5"></circle><circle class="d on" cx="796.4" cy="222" r="7.5"></circle><circle class="d on" cx="803.3" cy="370" r="7.5"></circle><circle class="d on" cx="838.0" cy="74" r="7.5"></circle><circle class="d on" cx="824.1" cy="222" r="7.5"></circle><circle class="d on" cx="844.9" cy="370" r="7.5"></circle><circle class="d on" cx="602.5" cy="74" r="7.5"></circle><circle class="d on" cx="602.5" cy="222" r="7.5"></circle><circle class="d on" cx="602.5" cy="370" r="7.5"></circle><circle class="d on" cx="630.2" cy="74" r="7.5"></circle><circle class="d on" cx="630.2" cy="222" r="7.5"></circle><circle class="d on" cx="630.2" cy="370" r="7.5"></circle><circle class="d on" cx="671.8" cy="74" r="7.5"></circle><circle class="d on" cx="671.8" cy="222" r="7.5"></circle><circle class="d on" cx="671.8" cy="370" r="7.5"></circle><path class="bk" d="M592.5074626865671,46V36H681.7611940298508V46"></path><text class="ann" x="637.1343283582089" y="24" text-anchor="middle">3&nbsp;apps: same day, same install time</text></svg>
+        </div>
+        <div class="strip3">
+          <div><b>31</b><span>apps all three reviewed</span></div>
+          <div><b class="red">19</b><span>of them within the same week</span></div>
+          <div><b class="red">3</b><span>on the exact same day, claiming the same days of use</span></div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>What they wrote</b> →</span></span></footer>
+      </section><section class="slide" id="s8">
+        <header class="hd"><span class="k"><b>Up close</b><span class="sep">·</span>What they wrote</span><span class="n">08 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">Those same 3&nbsp;stores, reviewing the same app</h1>
+        <p class="dek">On Sep 10–11, 2026, all three reviewed Dondo over two days. Highlighted phrases appear word for word in one of the other two reviews.</p>
+        <div class="viz stack"><figure class="q-card">
+              <div class="rc-h">
+                <div class="rc-who"><b>Luxora Deals</b><span>United States · 1&nbsp;day using the app</span></div>
+                <div class="rc-r"><svg class="stars" width="107" height="19" viewBox="0 0 136 24" aria-label="5 out of 5&nbsp;stars"><path transform="translate(0 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(28 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(56 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(84 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(112 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path></svg><span>Sep 10, 2026</span></div>
+              </div>
+              <blockquote class="q-card-t"><mark>DONDO has made</mark> optimizing our products much quicker and easier. <mark>The AI-generated images look polished and professional, while the SEO recommendations help improve the quality of our listings. The setup was simple, and the overall workflow is smooth and</mark> efficient.</blockquote>
+              <figcaption class="q-card-u">apps.shopify.com/reviews/2356027</figcaption>
+            </figure><figure class="q-card">
+              <div class="rc-h">
+                <div class="rc-who"><b>Keebs with Marianne</b><span>United States · About 20 hours using the app</span></div>
+                <div class="rc-r"><svg class="stars" width="107" height="19" viewBox="0 0 136 24" aria-label="5 out of 5&nbsp;stars"><path transform="translate(0 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(28 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(56 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(84 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(112 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path></svg><span>Sep 10, 2026</span></div>
+              </div>
+              <blockquote class="q-card-t"><mark>DONDO has made product optimization</mark> much more efficient for our store. <mark>The AI-generated images look polished and professional, while the SEO recommendations help improve the quality of our listings. The setup was simple, and the overall workflow is smooth and</mark> easy to manage.</blockquote>
+              <figcaption class="q-card-u">apps.shopify.com/reviews/2355634</figcaption>
+            </figure><figure class="q-card">
+              <div class="rc-h">
+                <div class="rc-who"><b>Rachaello</b><span>United States · 1&nbsp;day using the app</span></div>
+                <div class="rc-r"><svg class="stars" width="107" height="19" viewBox="0 0 136 24" aria-label="5 out of 5&nbsp;stars"><path transform="translate(0 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(28 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(56 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(84 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path><path transform="translate(112 0)" d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z" class="on"></path></svg><span>Sep 11, 2026</span></div>
+              </div>
+              <blockquote class="q-card-t"><mark>DONDO has made product optimization</mark> faster and more efficient. <mark>The AI-generated images look</mark> clean <mark>and professional, while the SEO recommendations help improve our listings. The setup was</mark> easy, <mark>and the overall</mark> experience has been smooth and convenient.</blockquote>
+              <figcaption class="q-card-u">apps.shopify.com/reviews/2356710</figcaption>
+            </figure></div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Word-for-word copies</b> →</span></span></footer>
+      </section><section class="slide" id="s9">
+        <header class="hd"><span class="k"><b>Up close</b><span class="sep">·</span>Copy and paste</span><span class="n">09 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">Two stores, two countries, exact same review</h1>
+        <p class="dek">Sometimes they don’t even rewrite it. Two different stores on opposite sides of the world post the exact same detailed personal story days apart.</p>
+        <div class="viz copy-list"><div class="copy-item">
+              <div class="copy-top"><b>True COGS: Cost of Goods Sold</b><span>Word for word · 2&nbsp;days apart</span></div>
+              <blockquote class="copy-q">“I installed this expecting another cost field. What I got is a ledger — every price I pay written once and kept permanently. So March's margin still reads as March's margin when I look in September. <span class="cut">[…]</span> The freight and duty allocation alone was worth the price. HS code in, real rate out, landed in that receipt's unit cost. Replaced a spreadsheet I'd kept badly for two years. <span class="cut">[…]</span> I've stopped keeping a parallel spreadsheet.”</blockquote>
+              <div class="copy-sides"><div class="copy-side"><b>Thrift store</b><div class="c-meta">United States · Sep 2, 2026</div><div class="c-use">3&nbsp;days using the app</div><span class="url">apps.shopify.com/reviews/2341910</span></div><div class="copy-side"><b>Nusqah.pk</b><div class="c-meta">Pakistan · Sep 4, 2026</div><div class="c-use">About 23 hours using the app</div><span class="url">apps.shopify.com/reviews/2348517</span></div></div>
+            </div><div class="copy-item">
+              <div class="copy-top"><b>OTP+ Phone, SMS &amp; Social Login</b><span>Word for word · 2&nbsp;days apart</span></div>
+              <blockquote class="copy-q">“We wanted phone verification on returns, not just login — to make sure the person requesting the return actually placed the order. Support confirmed the API supports custom trigger points and helped us hook the verification into our return form. Now the phone number on the return request has to match the order. Fraudulent return requests dropped noticeably.”</blockquote>
+              <div class="copy-sides"><div class="copy-side"><b>Cuddleshield</b><div class="c-meta">United Kingdom · Sep 1, 2026</div><div class="c-use">2&nbsp;days using the app</div><span class="url">apps.shopify.com/reviews/2343859</span></div><div class="copy-side"><b>veloriaespaña</b><div class="c-meta">Spain · Sep 3, 2026</div><div class="c-use">3&nbsp;days using the app</div><span class="url">apps.shopify.com/reviews/2347711</span></div></div>
+            </div></div>
+        <div class="strip2">
+          <div><b>13&nbsp;times</b><span>two of these stores posted the exact same review word for word (23 including deleted ones)</span></div>
+          <div><b class="red">7.8×</b><span>more likely to reuse the same sentences than normal Shopify stores</span></div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>What it does to one app</b> →</span></span></footer>
+      </section><section class="slide" id="s10">
+        <header class="hd"><span class="k"><b>What it does to one app</b></span><span class="n">10 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">5&nbsp;reviews in nearly 7&nbsp;years. Then 45 in one month.</h1>
+        <p class="dek">MultiPixels launched in 2019 and barely got any reviews — two of its first five were 1&nbsp;star. Then in November 2026, 45 new reviews poured in. 41 came from these stores.</p>
+        <div class="viz">
+          <svg class="app" width="928" height="438" viewBox="0 0 928 438"><line class="ax" x1="44" x2="916" y1="394.0" y2="394.0"></line><text class="lab" x="32" y="400.0" text-anchor="end">0</text><line class="grid" x1="44" x2="916" y1="271.3" y2="271.3"></line><text class="lab" x="32" y="277.3" text-anchor="end">15</text><line class="grid" x1="44" x2="916" y1="148.7" y2="148.7"></line><text class="lab" x="32" y="154.7" text-anchor="end">30</text><line class="grid" x1="44" x2="916" y1="26.0" y2="26.0"></line><text class="lab" x="32" y="32.0" text-anchor="end">45</text><line class="tick" x1="145.0" x2="145.0" y1="394" y2="402"></line><text class="lab" x="149.0" y="424">2020</text><line class="tick" x1="255.1" x2="255.1" y1="394" y2="402"></line><text class="lab" x="259.1" y="424">2021</text><line class="tick" x1="365.3" x2="365.3" y1="394" y2="402"></line><text class="lab" x="369.3" y="424">2022</text><line class="tick" x1="475.4" x2="475.4" y1="394" y2="402"></line><text class="lab" x="479.4" y="424">2023</text><line class="tick" x1="585.6" x2="585.6" y1="394" y2="402"></line><text class="lab" x="589.6" y="424">2024</text><line class="tick" x1="695.7" x2="695.7" y1="394" y2="402"></line><text class="lab" x="699.7" y="424">2025</text><line class="tick" x1="805.9" x2="805.9" y1="394" y2="402"></line><text class="lab hot" x="809.9" y="424">2026</text><path class="bk" d="M48,352V342H799.8526315789474V352"></path><text class="pan" x="423.9" y="330" text-anchor="middle">Feb 2019 to Dec 2025: 5&nbsp;reviews (2 were 1&nbsp;star)</text><circle class="o low" cx="66.9" cy="389.9" r="3.52"></circle><circle class="o" cx="360.7" cy="389.9" r="3.52"></circle><circle class="o low" cx="507.5" cy="389.9" r="3.52"></circle><circle class="o" cx="553.4" cy="389.9" r="3.52"></circle><circle class="o" cx="764.5" cy="389.9" r="3.52"></circle><circle class="g" cx="847.2" cy="389.9" r="3.52"></circle><circle class="o" cx="865.5" cy="389.9" r="3.52"></circle><circle class="o" cx="865.5" cy="381.7" r="3.52"></circle><circle class="g" cx="865.5" cy="373.6" r="3.52"></circle><circle class="g" cx="865.5" cy="365.4" r="3.52"></circle><circle class="o" cx="902.2" cy="389.9" r="3.52"></circle><circle class="o" cx="902.2" cy="381.7" r="3.52"></circle><circle class="o" cx="902.2" cy="373.6" r="3.52"></circle><circle class="o" cx="902.2" cy="365.4" r="3.52"></circle><circle class="g" cx="902.2" cy="357.2" r="3.52"></circle><circle class="g" cx="902.2" cy="349.0" r="3.52"></circle><circle class="g" cx="902.2" cy="340.8" r="3.52"></circle><circle class="g" cx="902.2" cy="332.7" r="3.52"></circle><circle class="g" cx="902.2" cy="324.5" r="3.52"></circle><circle class="g" cx="902.2" cy="316.3" r="3.52"></circle><circle class="g" cx="902.2" cy="308.1" r="3.52"></circle><circle class="g" cx="902.2" cy="300.0" r="3.52"></circle><circle class="g" cx="902.2" cy="291.8" r="3.52"></circle><circle class="g" cx="902.2" cy="283.6" r="3.52"></circle><circle class="g" cx="902.2" cy="275.4" r="3.52"></circle><circle class="g" cx="902.2" cy="267.2" r="3.52"></circle><circle class="g" cx="902.2" cy="259.1" r="3.52"></circle><circle class="g" cx="902.2" cy="250.9" r="3.52"></circle><circle class="g" cx="902.2" cy="242.7" r="3.52"></circle><circle class="g" cx="902.2" cy="234.5" r="3.52"></circle><circle class="g" cx="902.2" cy="226.4" r="3.52"></circle><circle class="g" cx="902.2" cy="218.2" r="3.52"></circle><circle class="g" cx="902.2" cy="210.0" r="3.52"></circle><circle class="g" cx="902.2" cy="201.8" r="3.52"></circle><circle class="g" cx="902.2" cy="193.6" r="3.52"></circle><circle class="g" cx="902.2" cy="185.5" r="3.52"></circle><circle class="g" cx="902.2" cy="177.3" r="3.52"></circle><circle class="g" cx="902.2" cy="169.1" r="3.52"></circle><circle class="g" cx="902.2" cy="160.9" r="3.52"></circle><circle class="g" cx="902.2" cy="152.8" r="3.52"></circle><circle class="g" cx="902.2" cy="144.6" r="3.52"></circle><circle class="g" cx="902.2" cy="136.4" r="3.52"></circle><circle class="g" cx="902.2" cy="128.2" r="3.52"></circle><circle class="g" cx="902.2" cy="120.0" r="3.52"></circle><circle class="g" cx="902.2" cy="111.9" r="3.52"></circle><circle class="g" cx="902.2" cy="103.7" r="3.52"></circle><circle class="g" cx="902.2" cy="95.5" r="3.52"></circle><circle class="g" cx="902.2" cy="87.3" r="3.52"></circle><circle class="g" cx="902.2" cy="79.2" r="3.52"></circle><circle class="g" cx="902.2" cy="71.0" r="3.52"></circle><circle class="g" cx="902.2" cy="62.8" r="3.52"></circle><circle class="g" cx="902.2" cy="54.6" r="3.52"></circle><circle class="g" cx="902.2" cy="46.4" r="3.52"></circle><circle class="g" cx="902.2" cy="38.3" r="3.52"></circle><circle class="g" cx="902.2" cy="30.1" r="3.52"></circle><circle class="o" cx="911.4" cy="389.9" r="3.52"></circle><line class="ptr" x1="878.2" y1="58.0" x2="893.7" y2="58.0"></line><text class="peak" x="868.2" y="34.0" text-anchor="end">November 2026</text><text class="peakb" x="868.2" y="68.0" text-anchor="end">45&nbsp;reviews</text><text class="peakr" x="868.2" y="98.0" text-anchor="end">41 from these stores</text></svg>
+          <div class="legend" style="margin-top:14px"><span><i class="sw-dot"></i>From these 335&nbsp;stores</span><span><i class="sw-dot gray"></i>From normal stores</span><span><i class="sw-dot hollow"></i>1 or 2&nbsp;stars</span></div>
+        </div>
+        <div class="strip3">
+          <div><b>5</b><span>reviews before 2026 (2&nbsp;were 1&nbsp;star)</span></div>
+          <div><b class="red">41 of 45</b><span>reviews in Nov 2026 came from these stores</span></div>
+          <div><b>5.0<svg class="star-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.83 5.97 6.52.78-4.83 4.47 1.27 6.45L12 17.07l-5.79 3.2 1.27-6.45-4.83-4.47 6.52-.78z"></path></svg></b><span>rating shown on Shopify (56&nbsp;reviews)</span></div>
+        </div>
+        <p class="foot" style="margin-top:-10px">Each dot is one review. Getting these reviews doesn’t prove the app owner paid for them.</p></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Why it matters</b> →</span></span></footer>
+      </section><section class="slide" id="s11">
+        <header class="hd"><span class="k"><b>Why it matters</b></span><span class="n">11 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">Almost all of this targets brand‑new apps launched in 2026</h1>
+        <p class="dek">Older apps barely show up. Out of 13,101&nbsp;apps launched in 2026, 78% still have zero reviews — among the 280 that reached 10+ reviews, 23.6% got at least 30% from these 335&nbsp;stores.</p>
+        <div class="viz" style="padding:14px 0 8px"><svg class="bars" width="928" height="296" viewBox="0 0 928 296"><line class="ax" x1="46" x2="928" y1="228.0" y2="228.0"></line><text class="ylab" x="34" y="233.0" text-anchor="end">0%</text><line class="grid" x1="46" x2="928" y1="154.4" y2="154.4"></line><text class="ylab" x="34" y="159.4" text-anchor="end">10%</text><line class="grid" x1="46" x2="928" y1="80.8" y2="80.8"></line><text class="ylab" x="34" y="85.8" text-anchor="end">20%</text><rect class="cold" x="78.3" y="203.1" width="82.3" height="24.9" rx="3"></rect><text class="val" x="119.5" y="193.1" text-anchor="middle">3.4%</text><text class="yr" x="119.5" y="258" text-anchor="middle">2021</text><text class="lab" x="119.5" y="282" text-anchor="middle">4 of 118</text><rect class="cold" x="225.3" y="216.4" width="82.3" height="11.6" rx="3"></rect><text class="val" x="266.5" y="206.4" text-anchor="middle">1.6%</text><text class="yr" x="266.5" y="258" text-anchor="middle">2022</text><text class="lab" x="266.5" y="282" text-anchor="middle">2 of 127</text><rect class="cold" x="372.3" y="201.6" width="82.3" height="26.4" rx="3"></rect><text class="val" x="413.5" y="191.6" text-anchor="middle">3.6%</text><text class="yr" x="413.5" y="258" text-anchor="middle">2023</text><text class="lab" x="413.5" y="282" text-anchor="middle">6 of 167</text><rect class="cold" x="519.3" y="206.4" width="82.3" height="21.6" rx="3"></rect><text class="val" x="560.5" y="196.4" text-anchor="middle">2.9%</text><text class="yr" x="560.5" y="258" text-anchor="middle">2024</text><text class="lab" x="560.5" y="282" text-anchor="middle">8 of 273</text><rect class="cold" x="666.3" y="186.2" width="82.3" height="41.8" rx="3"></rect><text class="val" x="707.5" y="176.2" text-anchor="middle">5.7%</text><text class="yr" x="707.5" y="258" text-anchor="middle">2025</text><text class="lab" x="707.5" y="282" text-anchor="middle">18 of 317</text><rect class="hot" x="813.3" y="54.5" width="82.3" height="173.5" rx="3"></rect><text class="val big" x="854.5" y="44.5" text-anchor="middle">23.6%</text><text class="yr hot" x="854.5" y="258" text-anchor="middle">2026</text><text class="lab" x="854.5" y="282" text-anchor="middle">66 of 280</text></svg></div>
+        <div class="waffles">
+          <div>
+            <div class="wf-head">66<small>of 280 (23.6%)</small></div>
+            <p class="wf-sub">All new 2026&nbsp;apps getting 30%+ of their reviews from these stores. <b>46</b> get half or more.</p>
+            <div class="waffle" style="grid-template-columns:repeat(28,1fr)"><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div>
+            <div class="wf-head red">21<small>of 143 (14.7%)</small></div>
+            <p class="wf-sub">New apps with Shopify’s official <b>“Built for Shopify”</b> quality badge. <b>14</b> get half or more.</p>
+            <div class="waffle" style="grid-template-columns:repeat(28,1fr)"><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="legend wf-key"><span><i class="sw-sq m"></i>Half or more of their reviews</span><span><i class="sw-sq l"></i>30% to half</span><span><i class="sw-sq"></i>Less than 30%</span></div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>Growing fast</b> →</span></span></footer>
+      </section><section class="slide" id="s12">
+        <header class="hd"><span class="k"><b>Growing fast</b></span><span class="n">12 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">25&nbsp;reviews in January. 961 in November.</h1>
+        <p class="dek">Reviews posted each month by these 335&nbsp;stores grew 38× in ten months — and almost all of them are still sitting live on Shopify today.</p>
+        <div class="viz"><svg class="bars" width="928" height="470" viewBox="0 0 928 470"><line class="ax" x1="64" x2="910" y1="418.0" y2="418.0"></line><text class="ylab" x="52" y="423.0" text-anchor="end">0</text><line class="grid" x1="64" x2="910" y1="327.5" y2="327.5"></line><text class="ylab" x="52" y="332.5" text-anchor="end">250</text><line class="grid" x1="64" x2="910" y1="237.0" y2="237.0"></line><text class="ylab" x="52" y="242.0" text-anchor="end">500</text><line class="grid" x1="64" x2="910" y1="146.5" y2="146.5"></line><text class="ylab" x="52" y="151.5" text-anchor="end">750</text><line class="grid" x1="64" x2="910" y1="56.0" y2="56.0"></line><text class="ylab" x="52" y="61.0" text-anchor="end">1,000</text><rect class="bar-warm" x="69.9" y="417.3" width="25.0" height="2.0" rx="2.5"></rect><text class="lab" x="82.4" y="448" text-anchor="middle">2025</text><rect class="bar-warm" x="106.7" y="418.0" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="143.5" y="418.0" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="180.2" y="418.0" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="217.0" y="417.6" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="253.8" y="418.0" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="290.6" y="417.6" width="25.0" height="2.0" rx="2.5"></rect><text class="lab" x="303.1" y="448" text-anchor="middle">Jul</text><rect class="bar-warm" x="327.4" y="416.6" width="25.0" height="2.0" rx="2.5"></rect><rect class="bar-warm" x="364.1" y="414.7" width="25.0" height="3.3" rx="2.5"></rect><rect class="bar-warm" x="400.9" y="405.0" width="25.0" height="13.0" rx="2.5"></rect><rect class="bar-warm" x="437.7" y="412.2" width="25.0" height="5.8" rx="2.5"></rect><rect class="bar-warm" x="474.5" y="409.7" width="25.0" height="8.3" rx="2.5"></rect><rect class="bar-warm" x="511.3" y="408.9" width="25.0" height="9.1" rx="2.5"></rect><text class="val" x="523.8" y="398.9" text-anchor="middle">25</text><text class="lab" x="523.8" y="448" text-anchor="middle">2026</text><rect class="bar-warm" x="548.1" y="408.6" width="25.0" height="9.4" rx="2.5"></rect><rect class="bar-warm" x="584.8" y="408.9" width="25.0" height="9.1" rx="2.5"></rect><rect class="bar-warm" x="621.6" y="394.8" width="25.0" height="23.2" rx="2.5"></rect><rect class="bar-warm" x="658.4" y="383.2" width="25.0" height="34.8" rx="2.5"></rect><rect class="bar-warm" x="695.2" y="361.2" width="25.0" height="56.8" rx="2.5"></rect><rect class="bar-warm" x="732.0" y="366.2" width="25.0" height="51.8" rx="2.5"></rect><text class="lab" x="744.5" y="448" text-anchor="middle">Jul</text><rect class="bar-warm" x="768.8" y="363.7" width="25.0" height="54.3" rx="2.5"></rect><rect class="bar-main" x="805.5" y="243.5" width="25.0" height="174.5" rx="2.5"></rect><text class="val" x="816.0" y="233.5" text-anchor="middle">482</text><rect class="bar-main" x="842.3" y="92.9" width="25.0" height="325.1" rx="2.5"></rect><text class="val" x="856.8" y="82.9" text-anchor="end">898</text><rect class="bar-main" x="879.1" y="70.1" width="25.0" height="347.9" rx="2.5"></rect><text class="val big" x="891.6" y="52.1" text-anchor="middle">961</text><text class="lab hot" x="891.6" y="448" text-anchor="middle">Nov</text></svg></div>
+        <div class="strip2">
+          <div><b>95%</b><span>were still live when we re‑checked all 3,217&nbsp;reviews in early December (only 47 were deleted; 104 vanished with removed apps).</span></div>
+          <div><b class="red">18%</b><span>of every review posted on new 2026&nbsp;apps in Oct–Nov came from just these 335&nbsp;stores (1,021 of 5,699).</span></div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"><span class="next">Next: <b>What this doesn’t prove</b> →</span></span></footer>
+      </section><section class="slide end" id="s13">
+        <header class="hd"><span class="k"><b>To be fair</b></span><span class="n">13 / 13</span></header>
+        <div class="bd">
+        <h1 class="h">What this doesn’t prove</h1>
+        <ul class="limits">
+          <li><b>Who paid.</b> Just because an app got these reviews doesn’t prove the app owner ordered them — an agency, marketer, or competitor could have.</li>
+          <li><b>Every single store.</b> 8&nbsp;stores admitted in public that they were paid. The rest move on the exact same pattern — strong evidence as a group, not individual proof for every store.</li>
+          <li><b>The full size of the problem.</b> 335&nbsp;stores is a minimum. We only counted clear, repeated patterns on smaller apps — the real number is almost certainly larger.</li>
+          <li><b>Who deleted a review.</b> When a review disappears from Shopify, we can’t tell whether Shopify removed it or the store did.</li>
+        </ul>
+        <div class="verify-box">
+          <div class="verify-k">Everything is public</div>
+          <h2>Check every number yourself</h2>
+          <ul>
+            <li>All 969,900 public reviews we collected across 11,992&nbsp;apps</li>
+            <li>The open‑source code that reproduces every number from scratch</li>
+            <li>An interactive dashboard linking every store and review straight to Shopify</li>
+          </ul>
+          <div class="verify-l">Link in the post<span>apps.shopify.com · Dec 3, 2026</span></div>
+        </div></div>
+        <footer class="ft"><span class="brand"><svg class="logo" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#141414" stroke-width="1.6"></circle><circle cx="7" cy="7" r="2.2" fill="#d03a2f"></circle></svg><b>Review rings</b><span>Shopify App Store · Jan 2025 – Dec 2026</span></span><span class="go"></span></footer>
+      </section></main>
+<script>
+/* Slide viewer for slides.html and for the one-file copy that slides.mjs writes
+   (slides/review-rings-slides.html). One slide at a time, scaled to the window.
+     → ← (or click, or swipe)   next / previous        G   all slides
+     F                          full screen            #3  in the address opens slide 3
+   With ?export it does nothing: the exporter wants the slides stacked at full size. No dependencies. */
+(() => {
+  'use strict';
+  if (new URLSearchParams(location.search).has('export')) return;
+  const deck = document.getElementById('deck');
+  const slides = deck ? [...deck.querySelectorAll('.slide')] : [];
+  if (!slides.length) return;
+  const W = 1080, H = 1350, n = slides.length;
+  const body = document.body;
+  body.classList.add('viewer');
+
+  // each slide sits in a frame the size of the scaled slide
+  const frames = slides.map((s, k) => {
+    const f = document.createElement('div');
+    f.className = 'frame';
+    f.dataset.k = String(k);
+    s.before(f);
+    f.append(s);
+    return f;
+  });
+
+  const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const bar = document.createElement('nav');
+  bar.className = 'vbar';
+  bar.setAttribute('aria-label', 'Slides');
+  bar.innerHTML = `
+    <button type="button" class="vb-b vb-prev" aria-label="Previous slide" title="Previous (←)">${icon('<path d="M15 5l-7 7 7 7"/>')}</button>
+    <div class="vb-dots">${slides.map((_, k) => `<button type="button" data-k="${k}" aria-label="Slide ${k + 1}"><i></i></button>`).join('')}</div>
+    <button type="button" class="vb-b vb-next" aria-label="Next slide" title="Next (→)">${icon('<path d="M9 5l7 7-7 7"/>')}</button>
+    <span class="vb-n" aria-live="polite"></span>
+    <span class="vb-sep"></span>
+    <button type="button" class="vb-b vb-grid" aria-label="All slides" title="All slides (G)">${icon('<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>')}</button>
+    <button type="button" class="vb-b vb-full" aria-label="Full screen" title="Full screen (F)">${icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
+    <span class="vb-hint">← → to move · G all slides · F full screen</span>`;
+  body.append(bar);
+  const $ = sel => bar.querySelector(sel);
+  const dots = [...bar.querySelectorAll('.vb-dots button')];
+
+  let cur = 0, grid = false;
+  const clamp = k => Math.max(0, Math.min(n - 1, k));
+  const fromHash = () => {
+    const m = /^#(\d+)$/.exec(location.hash);
+    return m ? clamp(+m[1] - 1) : 0;
+  };
+
+  function fit(s) {
+    for (const f of frames) {
+      f.style.width = `${W * s}px`;
+      f.style.height = `${H * s}px`;
+      f.firstElementChild.style.transform = `scale(${s})`;
+    }
+  }
+  function layout() {
+    const vw = innerWidth, vh = innerHeight - bar.offsetHeight;
+    if (grid) {
+      const small = vw < 760, pad = small ? 14 : 40, gap = small ? 14 : 28;
+      const cols = Math.max(2, Math.min(6, Math.floor((vw - 2 * pad + gap) / (230 + gap))));
+      deck.style.setProperty('--cols', cols);
+      deck.style.setProperty('--gap', `${gap}px`);
+      deck.style.setProperty('--pad', `${pad}px`);
+      fit((vw - 2 * pad - (cols - 1) * gap - 12) / cols / W); // 12: room for a scrollbar
+    } else {
+      const m = vw < 760 ? 10 : 28;
+      fit(Math.max(0.05, Math.min((vw - 2 * m) / W, (vh - 2 * m) / H)));
+    }
+  }
+  function show() {
+    frames.forEach((f, k) => {
+      f.classList.toggle('on', k === cur);
+      f.classList.toggle('cur', k === cur);
+    });
+    dots.forEach((d, k) => {
+      d.classList.toggle('on', k === cur);
+      d.classList.toggle('seen', k < cur);
+    });
+    $('.vb-n').textContent = `${cur + 1} / ${n}`;
+    $('.vb-prev').disabled = cur === 0;
+    $('.vb-next').disabled = cur === n - 1;
+    if (location.hash !== `#${cur + 1}`) {
+      try {
+        history.replaceState(null, '', `#${cur + 1}`);
+      } catch {
+        /* some browsers refuse replaceState on file:// pages; the slide still changes */
+      }
+    }
+  }
+  function go(k) {
+    const next = clamp(k);
+    if (next === cur && frames[cur].classList.contains('on')) return;
+    cur = next;
+    show();
+    if (grid) frames[cur].scrollIntoView({ block: 'nearest' });
+  }
+  function setGrid(on) {
+    grid = on;
+    body.classList.toggle('grid', grid);
+    layout();
+    show();
+    if (grid) frames[cur].scrollIntoView({ block: 'center' });
+    else deck.scrollTop = 0;
+  }
+  function fullScreen() {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+
+  // controls
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.k) {
+      if (grid) setGrid(false);
+      go(+b.dataset.k);
+    } else if (b.classList.contains('vb-prev')) go(cur - 1);
+    else if (b.classList.contains('vb-next')) go(cur + 1);
+    else if (b.classList.contains('vb-grid')) setGrid(!grid);
+    else if (b.classList.contains('vb-full')) fullScreen();
+    b.blur(); // so Space keeps meaning "next"
+  });
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    let used = true;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'l', 'j'].includes(k)) {
+      if (grid && k === ' ') setGrid(false);
+      else go(cur + 1);
+    } else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'h', 'k'].includes(k)) go(cur - 1);
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(n - 1);
+    else if (k === 'Enter' && grid) setGrid(false);
+    else if (k === 'Escape' && grid) setGrid(false);
+    else if (k === 'g' || k === 'G' || k === 'o') setGrid(!grid);
+    else if (k === 'f' || k === 'F') fullScreen();
+    else used = false;
+    if (used) e.preventDefault();
+  });
+  // click: left third goes back, the rest goes forward; in the grid, open the slide
+  let swiped = false;
+  deck.addEventListener('click', e => {
+    const f = e.target.closest('.frame');
+    if (!f || swiped) return;
+    if (grid) {
+      cur = +f.dataset.k;
+      setGrid(false);
+      return;
+    }
+    if (String(getSelection() || '').trim()) return; // someone is selecting a quote
+    const r = f.getBoundingClientRect();
+    go(e.clientX - r.left < r.width / 3 ? cur - 1 : cur + 1);
+  });
+  // swipe on touch screens
+  let x0 = null, y0 = 0;
+  deck.addEventListener('pointerdown', e => {
+    swiped = false;
+    if (e.pointerType !== 'mouse') (x0 = e.clientX), (y0 = e.clientY);
+  });
+  deck.addEventListener('pointerup', e => {
+    if (x0 === null || grid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped = true;
+      go(dx < 0 ? cur + 1 : cur - 1);
+    }
+  });
+  addEventListener('hashchange', () => go(fromHash()));
+  let rT;
+  addEventListener('resize', () => {
+    clearTimeout(rT);
+    rT = setTimeout(layout, 60);
+  });
+  // in full screen the bar fades out when the mouse rests
+  let idleT;
+  const wake = () => {
+    body.classList.remove('idle');
+    clearTimeout(idleT);
+    if (document.fullscreenElement) idleT = setTimeout(() => body.classList.add('idle'), 2200);
+  };
+  addEventListener('mousemove', wake);
+  document.addEventListener('fullscreenchange', () => {
+    body.classList.toggle('fs', !!document.fullscreenElement);
+    wake();
+    layout();
+  });
+
+  cur = fromHash();
+  layout();
+  show();
+})();
+
+</script>
+</body>
+</html>

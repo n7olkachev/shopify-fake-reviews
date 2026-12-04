@@ -1,0 +1,5 @@
+# Core analysis & verification dependencies (pinned for exact shuffle hash determinism).
+# Note: scripts/verify_live.py uses only the Python standard library and needs no packages.
+duckdb==2.0.1
+networkx==3.7
+numpy==2.5.5   # explorer/build.py (network layout)
