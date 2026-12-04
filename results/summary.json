@@ -1,271 +1,298 @@
 {
-  "snapshot": "2026-12-03T06:08Z",
+  "snapshot": "2026-12-04T18:02Z",
   "params": {
-    "small_app": 300,
-    "min_shared": 3,
-    "window": 7,
+    "min_shared_devs": 3,
+    "core_surprise_min": 7.5,
     "group_min": 5,
-    "top_dev_share": 0.35,
-    "follow_min_apps": 3,
-    "follow_min_partners": 5,
+    "follow_min_devs": 2,
+    "follow_surprise_min": 6.0,
+    "target_core_hits": 4,
+    "max_dev_deg": 2000,
+    "small_app": 300,
     "since": "2025-01-01",
     "crackdown": "2026-07-06",
     "rechecked_since": "2026-12-01 01:26:00+00"
   },
   "corpus": {
-    "reviews": 967457,
-    "apps": 11992,
-    "stores": 545235,
+    "reviews": 968679,
+    "apps": 12031,
+    "stores": 545815,
     "first": "2012-09-25",
-    "last": "2026-12-02",
-    "total_reviews_incl_removed": 969900,
-    "total_apps_catalog": 32520,
-    "period_reviews": 505176,
-    "period_stores": 332284,
-    "small_apps": 11426,
-    "listed_apps": 26195,
-    "listed_apps_without_launch_date": 1866,
+    "last": "2026-12-04",
+    "total_reviews_incl_removed": 971518,
+    "total_apps_catalog": 32700,
+    "period_reviews": 506217,
+    "period_stores": 332880,
+    "period_store_dev_edges": 488649,
+    "period_developers": 7003,
+    "small_apps": 11466,
+    "listed_apps": 26617,
+    "listed_apps_without_launch_date": 1883,
     "first_removal_seen": "2026-11-09T20:05:47.989000Z",
-    "period_reviews_on_removed_apps": 3022,
-    "removed_apps_with_period_reviews": 682
+    "period_reviews_on_removed_apps": 2927,
+    "removed_apps_with_period_reviews": 647
   },
   "totals": {
-    "stores": 335,
-    "core_stores": 242,
-    "synced_stores": 93,
-    "reviews": 3170,
-    "apps": 594,
-    "developers": 430,
-    "countries": 29,
-    "five_star": 3139,
-    "three_or_less": 23,
-    "since_crackdown": 2660,
-    "in_2026": 3078,
-    "bfs_apps_touched": 159,
-    "rings": 13,
-    "largest_ring": 153,
+    "stores": 606,
+    "core_stores": 519,
+    "synced_stores": 87,
+    "reviews": 4628,
+    "apps": 815,
+    "developers": 598,
+    "countries": 41,
+    "five_star": 4587,
+    "three_or_less": 29,
+    "since_crackdown": 3477,
+    "in_2026": 4300,
+    "bfs_apps_touched": 273,
+    "rings": 9,
+    "largest_ring": 397,
     "ring_sizes": [
-      153,
-      19,
+      397,
+      66,
       10,
+      9,
+      9,
+      9,
       8,
-      7,
-      7,
       6,
-      6,
-      6,
-      5,
-      5,
-      5,
       5
     ],
-    "reviews_on_removed_apps": 104,
-    "removed_apps": 38,
-    "stores_started_2026": 305,
-    "removed": 47
+    "ring_total_sizes": [
+      428,
+      96,
+      13,
+      12,
+      10,
+      12,
+      8,
+      22,
+      5
+    ],
+    "reviews_on_removed_apps": 146,
+    "removed_apps": 44,
+    "stores_started_2026": 502,
+    "removed": 71
   },
   "all_groups": {
-    "groups": 22,
-    "stores": 341,
-    "one_developer_groups": 9,
-    "reviews": 3061
+    "groups": 9,
+    "stores": 519,
+    "reviews": 4305
+  },
+  "tiers": {
+    "tier1": {
+      "groups": 9,
+      "core_stores": 519,
+      "synced_stores": 87,
+      "stores": 606,
+      "reviews": 4628
+    },
+    "tier2a_single_dev": {
+      "developers": 7,
+      "outside_tier1_developers": 5,
+      "stores_3p_total": 230
+    },
+    "tier2b_surges": {
+      "apps": 16,
+      "bfs_apps": 9
+    }
   },
   "apps_counts": {
-    "any_ring": 594,
-    "five_plus": 201,
-    "leaning": 163,
-    "majority": 131,
-    "bfs_any": 159,
-    "leaning_bfs": 41,
-    "majority_bfs": 24,
-    "bfs_total": 1986
+    "any_ring": 815,
+    "five_plus": 274,
+    "leaning": 216,
+    "majority": 182,
+    "bfs_any": 273,
+    "leaning_bfs": 59,
+    "majority_bfs": 39,
+    "bfs_total": 1997
   },
   "bfs_2026": {
-    "total_10p": 143,
-    "any_ring": 35,
-    "leaning": 21,
-    "majority": 14
+    "total_10p": 144,
+    "any_ring": 47,
+    "leaning": 28,
+    "majority": 17
   },
   "new_app_share": {
-    "total": 5699,
-    "ring": 1021
+    "total": 5732,
+    "ring": 1081
   },
   "cohort": [
     {
       "year": 2021,
       "apps": 353,
-      "leaning": 1,
-      "majority": 0
+      "leaning": 6,
+      "majority": 4
     },
     {
       "year": 2022,
-      "apps": 340,
+      "apps": 342,
       "leaning": 1,
       "majority": 0
     },
     {
       "year": 2023,
-      "apps": 372,
-      "leaning": 3,
-      "majority": 3
+      "apps": 373,
+      "leaning": 7,
+      "majority": 7
     },
     {
       "year": 2024,
-      "apps": 466,
-      "leaning": 5,
-      "majority": 3
+      "apps": 467,
+      "leaning": 10,
+      "majority": 5
     },
     {
       "year": 2025,
-      "apps": 411,
-      "leaning": 17,
-      "majority": 9
+      "apps": 412,
+      "leaning": 24,
+      "majority": 16
     },
     {
       "year": 2026,
-      "apps": 280,
-      "leaning": 66,
-      "majority": 46
+      "apps": 283,
+      "leaning": 79,
+      "majority": 61
     }
   ],
   "cohort_2026": [
     {
       "year": 2021,
-      "apps": 118,
-      "leaning": 4,
-      "majority": 2
+      "apps": 117,
+      "leaning": 8,
+      "majority": 6
     },
     {
       "year": 2022,
       "apps": 127,
-      "leaning": 2,
+      "leaning": 3,
       "majority": 2
     },
     {
       "year": 2023,
-      "apps": 167,
-      "leaning": 6,
-      "majority": 4
+      "apps": 169,
+      "leaning": 9,
+      "majority": 9
     },
     {
       "year": 2024,
-      "apps": 273,
-      "leaning": 8,
-      "majority": 3
+      "apps": 274,
+      "leaning": 11,
+      "majority": 7
     },
     {
       "year": 2025,
-      "apps": 317,
-      "leaning": 18,
-      "majority": 11
+      "apps": 320,
+      "leaning": 23,
+      "majority": 18
     },
     {
       "year": 2026,
-      "apps": 280,
-      "leaning": 66,
-      "majority": 46
+      "apps": 283,
+      "leaning": 79,
+      "majority": 61
     }
   ],
   "writing": {
     "ring": {
-      "n": 2996,
-      "pct_brochure": 10.781041388518023,
-      "pct_support": 18.958611481975968,
-      "pct_thanks": 2.6034712950600802,
-      "pct_exclam": 21.02803738317757,
-      "pct_1_7_days": 61.723446893787575,
-      "pct_within_month": 97.06078824315297
+      "n": 4361,
+      "pct_brochure": 9.240999770694796,
+      "pct_support": 20.385232744783305,
+      "pct_thanks": 2.7975235037835358,
+      "pct_exclam": 19.376289841779407,
+      "pct_1_7_days": 51.343283582089555,
+      "pct_within_month": 86.1308840413318
     },
     "everyone": {
-      "n": 262890,
-      "pct_brochure": 0.7082810300886302,
-      "pct_support": 52.65396173304424,
-      "pct_thanks": 15.872798508882042,
-      "pct_exclam": 44.02715964852219,
-      "pct_1_7_days": 12.720900497739622,
-      "pct_within_month": 50.82576068922477
+      "n": 262108,
+      "pct_brochure": 0.6833061180887268,
+      "pct_support": 52.79350496741801,
+      "pct_thanks": 15.932363758450714,
+      "pct_exclam": 44.17530178399743,
+      "pct_1_7_days": 12.643792221670928,
+      "pct_within_month": 50.74271974352124
     }
   },
   "copies": {
     "ring": {
-      "pairs_compared": 9382,
-      "shared": 69,
-      "identical": 13,
-      "identical_on_listed_apps": 13
+      "pairs_compared": 11859,
+      "shared": 97,
+      "identical": 37,
+      "identical_on_listed_apps": 37
     },
     "everyone": {
-      "pairs_compared": 400521,
-      "shared": 380,
-      "identical": 134
+      "pairs_compared": 398254,
+      "shared": 335,
+      "identical": 95
     }
   },
-  "country_hops_count": 31,
+  "country_hops_count": 36,
   "removed": {
     "ring": {
-      "n": 3217,
-      "removed": 47
+      "n": 4699,
+      "removed": 71
     },
     "everyone": {
-      "n": 503528,
-      "removed": 1522
+      "n": 503292,
+      "removed": 1703
     },
     "watching_since": "2026-11-09T20:05:47.989000Z",
-    "ring_live_never_seen_again": 221
+    "ring_live_never_seen_again": 318
   },
   "captured": {
     "rechecked_since": "2026-12-01 01:26:00+00",
     "published_set": {
-      "stores": 335,
-      "reviews": 3217,
-      "seen_removed": 47,
-      "app_removed": 104,
-      "seen_up": 3066,
+      "stores": 606,
+      "reviews": 4699,
+      "seen_removed": 71,
+      "app_removed": 146,
+      "seen_up": 4482,
       "not_requested_again": 0
     },
     "with_removed": {
-      "stores": 371,
-      "reviews": 3472,
-      "seen_removed": 261,
-      "app_removed": 108,
-      "seen_up": 3100,
-      "not_requested_again": 3,
-      "core_stores": 277,
+      "stores": 654,
+      "reviews": 5031,
+      "seen_removed": 352,
+      "app_removed": 150,
+      "seen_up": 4529,
+      "not_requested_again": 0,
+      "core_stores": 560,
       "synced_stores": 94,
-      "rings": 11,
-      "stores_not_in_published_set": 36,
-      "published_stores_not_in_it": 0
+      "rings": 9,
+      "stores_not_in_published_set": 54,
+      "published_stores_not_in_it": 6
     },
     "removed_apps": {
       "these_stores": {
-        "apps_reviewed": 609,
-        "apps_removed": 39,
-        "reviews": 3472,
-        "reviews_on_removed_apps": 108
+        "apps_reviewed": 842,
+        "apps_removed": 45,
+        "reviews": 5031,
+        "reviews_on_removed_apps": 150
       },
       "everyone_else": {
-        "apps_reviewed": 10279,
-        "apps_removed": 667,
-        "reviews": 503273,
-        "reviews_on_removed_apps": 2917
+        "apps_reviewed": 10287,
+        "apps_removed": 627,
+        "reviews": 502960,
+        "reviews_on_removed_apps": 2781
       }
     },
     "same_apps": {
-      "apps": 541,
-      "ring_reviews": 3330,
-      "ring_removed": 259,
-      "other_reviews": 7990,
-      "other_removed": 208
+      "apps": 701,
+      "ring_reviews": 4704,
+      "ring_removed": 349,
+      "other_reviews": 15881,
+      "other_removed": 293
     },
     "copies": {
-      "pairs_compared": 11769,
-      "shared": 91,
-      "identical": 23,
-      "identical_with_a_side_removed": 10
+      "pairs_compared": 14397,
+      "shared": 122,
+      "identical": 49,
+      "identical_with_a_side_removed": 12
     }
   },
   "one_star_totals": {
-    "total": 23,
-    "confessions": 9,
+    "total": 29,
+    "confessions": 8,
     "raid_or_dispute": 8
   },
   "one_star_together": [
@@ -286,10 +313,10 @@
   ],
   "said": {
     "total_reviews": 11,
-    "ring_reviews": 9,
-    "ring_stores": 8,
-    "other_reviews": 2,
-    "other_stores": 2,
+    "ring_reviews": 8,
+    "ring_stores": 7,
+    "other_reviews": 3,
+    "other_stores": 3,
     "removed_at_snapshot": 2,
     "shared_phone_tokens": [
       {
@@ -341,15 +368,15 @@
         "store": "Rachaello @ United States",
         "name": "Rachaello",
         "country": "United States",
-        "reviews": 45,
-        "apps": 45,
-        "five_star": 45,
+        "reviews": 46,
+        "apps": 46,
+        "five_star": 46,
         "first": "2026-08-04",
-        "last": "2026-12-01"
+        "last": "2026-12-04"
       }
     ],
     "total_distinct_apps": 70,
-    "shared_by_all": 31,
+    "shared_by_all": 32,
     "all3_within_7_days": 19,
     "all3_same_day_same_install": 3
   },
@@ -365,80 +392,171 @@
     "reviews_before_2026": 5,
     "one_star_before_2026": 2,
     "reviews_in_2026_11": 45,
-    "ring_reviews_in_2026_11": 41,
-    "total_ring_reviews": 44
+    "ring_reviews_in_2026_11": 42,
+    "total_ring_reviews": 46
   },
   "checks": {
-    "snapshot": "2026-12-03T06:08Z",
+    "snapshot": "2026-12-04T18:02Z",
     "real": {
-      "one": 220482,
-      "two": 3737,
-      "pairs": 1191,
-      "most": 33
+      "one": 83756775,
+      "two": 118778,
+      "three_raw": 5518,
+      "pairs": 2701,
+      "groups": 9,
+      "group_stores": 519,
+      "most": 34
     },
-    "pairs": 1191,
+    "pairs": 2701,
     "shuffled": {
-      "runs": 1000,
-      "mean": 0.006,
-      "max": 1,
-      "runs_with_none": 994,
-      "runs_with_any": 6,
-      "mean_one": 220634.581,
-      "mean_two": 1.316,
-      "max_two": 6,
-      "most": 3,
+      "runs": 100,
+      "pct_edges_moved": 98.8,
+      "mean": 0.39,
+      "max": 3,
+      "runs_with_none": 67,
+      "runs_with_any": 33,
+      "groups_runs_with_any": 0,
+      "groups_max": 0,
+      "group_stores_mean": 0.0,
+      "group_stores_max": 0,
+      "most": 4,
       "pairs_distribution": {
-        "0": 994,
-        "1": 6
+        "0": 67,
+        "1": 28,
+        "2": 4,
+        "3": 1
       }
     },
     "shuffled_same_kind": {
-      "runs": 200,
-      "mean": 10.495,
-      "max": 21,
-      "runs_with_none": 0,
-      "runs_with_any": 200,
-      "mean_one": 221801.825,
-      "mean_two": 82.115,
-      "max_two": 113,
+      "runs": 100,
+      "pct_edges_moved": 79.4,
+      "mean": 0.96,
+      "max": 4,
+      "runs_with_none": 37,
+      "runs_with_any": 63,
+      "groups_runs_with_any": 0,
+      "groups_max": 0,
+      "group_stores_mean": 0.0,
+      "group_stores_max": 0,
+      "most": 5,
+      "pairs_distribution": {
+        "0": 37,
+        "1": 39,
+        "2": 17,
+        "3": 5,
+        "4": 2
+      }
+    },
+    "shuffled_same_country": {
+      "runs": 100,
+      "pct_edges_moved": 98.4,
+      "mean": 3.56,
+      "max": 11,
+      "runs_with_none": 4,
+      "runs_with_any": 96,
+      "groups_runs_with_any": 2,
+      "groups_max": 1,
+      "group_stores_mean": 0.11,
+      "group_stores_max": 6,
+      "most": 7,
+      "pairs_distribution": {
+        "0": 4,
+        "1": 17,
+        "2": 14,
+        "3": 19,
+        "4": 15,
+        "5": 13,
+        "6": 7,
+        "7": 6,
+        "8": 2,
+        "9": 2,
+        "11": 1
+      }
+    },
+    "shuffled_same_country_cat": {
+      "runs": 100,
+      "pct_edges_moved": 73.7,
+      "mean": 6.72,
+      "max": 15,
+      "runs_with_none": 1,
+      "runs_with_any": 99,
+      "groups_runs_with_any": 3,
+      "groups_max": 1,
+      "group_stores_mean": 0.15,
+      "group_stores_max": 5,
       "most": 8,
       "pairs_distribution": {
-        "3": 2,
-        "4": 4,
-        "5": 10,
-        "6": 8,
-        "7": 14,
-        "8": 14,
-        "9": 28,
-        "10": 24,
-        "11": 27,
-        "12": 19,
-        "13": 15,
-        "14": 10,
-        "15": 10,
-        "16": 5,
-        "17": 3,
-        "18": 2,
-        "19": 2,
-        "20": 1,
-        "21": 2
+        "0": 1,
+        "2": 1,
+        "3": 6,
+        "4": 16,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 15,
+        "9": 11,
+        "10": 7,
+        "11": 4,
+        "12": 2,
+        "15": 1
       }
     },
     "shuffled_follow": {
       "runs": 100,
-      "mean": 0.16,
-      "max": 2,
-      "runs_with_none": 87,
+      "mean": 0.27,
+      "max": 3,
+      "runs_with_none": 75,
       "hits_distribution": {
-        "0": 87,
-        "1": 10,
-        "2": 3
+        "0": 75,
+        "1": 24,
+        "3": 1
+      }
+    },
+    "shuffled_follow_same_kind": {
+      "runs": 100,
+      "mean": 0.35,
+      "max": 3,
+      "runs_with_none": 72,
+      "hits_distribution": {
+        "0": 72,
+        "1": 23,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "shuffled_follow_same_country": {
+      "runs": 100,
+      "mean": 1.19,
+      "max": 6,
+      "runs_with_none": 31,
+      "hits_distribution": {
+        "0": 31,
+        "1": 40,
+        "2": 17,
+        "3": 6,
+        "4": 4,
+        "5": 1,
+        "6": 1
+      }
+    },
+    "shuffled_follow_same_country_cat": {
+      "runs": 100,
+      "mean": 2.06,
+      "max": 6,
+      "runs_with_none": 9,
+      "hits_distribution": {
+        "0": 9,
+        "1": 21,
+        "2": 37,
+        "3": 24,
+        "4": 7,
+        "5": 1,
+        "6": 1
       }
     },
     "strict": {
-      "groups": 10,
-      "stores": 100,
-      "reviews": 1417
+      "groups": 7,
+      "stores": 269,
+      "reviews": 2957
     }
   },
   "unreviewed_confession_candidates": 0

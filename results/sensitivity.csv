@@ -1,20 +1,15 @@
-scenario,description,small_app,min_shared,window_days,top_dev_share,follow_min_apps,follow_min_partners,since,counts_removed_reviews,edges,core_rings,core_stores,synced_stores,total_stores,reviews,reviews_seen_removed,apps,pct_five_star,pct_since_crackdown,bfs_2026_leaning,bfs_2026_apps,new_2026_leaning,new_2026_apps
-baseline,Baseline (published),300,3,7,0.35,3,5,2025-01-01,False,1191,13,242,93,335,3170,0,594,99.02,83.9,21,143,66,280
-core_only,Rule 1 only (no Rule 2 synced stores),300,3,7,0.35,,,2025-01-01,False,1191,13,242,0,242,2579,0,535,99.19,85.7,18,143,55,280
-window_3d,Tighter window: 3 days,300,3,3,0.35,3,5,2025-01-01,False,785,9,156,89,245,2592,0,523,99.15,87.0,20,143,58,280
-window_5d,Tighter window: 5 days,300,3,5,0.35,3,5,2025-01-01,False,995,11,206,93,299,2933,0,562,99.05,85.3,20,143,64,280
-window_10d,Wider window: 10 days,300,3,10,0.35,3,5,2025-01-01,False,1488,12,268,98,366,3332,0,612,98.95,82.7,22,143,66,280
-window_14d,Wider window: 14 days,300,3,14,0.35,3,5,2025-01-01,False,1922,9,304,102,406,3543,0,633,98.84,79.3,22,143,67,280
-shared_4,Stricter overlap: >= 4 shared apps,300,4,7,0.35,3,5,2025-01-01,False,479,8,107,133,240,2616,0,530,99.01,85.8,17,143,57,280
-strict_4_5d,Strictest core: >= 4 apps within 5 days (Rule 1 only),300,4,5,0.35,,,2025-01-01,False,405,7,72,0,72,1281,0,370,98.83,90.3,4,143,28,280
-small_100,Smaller app cap: <= 100 reviews,100,3,7,0.35,3,5,2025-01-01,False,558,11,169,84,253,2699,0,555,99.11,85.1,18,143,58,280
-small_200,Smaller app cap: <= 200 reviews,200,3,7,0.35,3,5,2025-01-01,False,1181,13,242,93,335,3170,0,594,99.02,83.9,21,143,66,280
-small_500,Larger app cap: <= 500 reviews,500,3,7,0.35,3,5,2025-01-01,False,1194,13,242,94,336,3174,0,594,99.02,83.9,21,143,66,280
-dev_25pct,Stricter dev filter: <= 25% top dev,300,3,7,0.25,3,5,2025-01-01,False,1191,10,222,90,312,3014,0,568,99.04,85.1,20,143,63,280
-dev_50pct,Looser dev filter: <= 50% top dev,300,3,7,0.5,3,5,2025-01-01,False,1191,15,258,97,355,3349,0,660,99.04,83.6,21,143,66,280
-dev_100pct,No dev filter (include single-dev pools),300,3,7,1.0,3,5,2025-01-01,False,1191,22,341,101,442,3697,0,709,99.11,78.1,22,143,72,280
-follow_4apps,Stricter Rule 2: >= 4 apps & >= 5 partners,300,3,7,0.35,4,5,2025-01-01,False,1191,13,242,44,286,2922,0,581,99.14,84.4,20,143,62,280
-follow_8part,Stricter Rule 2: >= 3 apps & >= 8 partners,300,3,7,0.35,3,8,2025-01-01,False,1191,13,242,82,324,3080,0,577,99.06,84.3,21,143,65,280
-since_2026,2026 reviews only (since 2026-01-01),300,3,7,0.35,3,5,2026-01-01,False,1145,11,231,91,322,3020,0,554,99.01,88.0,21,143,65,280
-all_years,All years (2012-2026),300,3,7,0.35,3,5,2012-01-01,False,1219,14,251,93,344,3262,0,632,98.96,81.5,21,143,66,280
-with_removed,Also counting reviews that have since been removed,300,3,7,0.35,3,5,2025-01-01,True,1411,11,277,94,371,3472,261,609,98.93,84.5,23,145,71,288
+scenario,description,min_shared_devs,core_surprise_min,group_min,follow_min_devs,follow_surprise_min,since,counts_removed_reviews,edges,core_rings,core_stores,synced_stores,total_stores,reviews,reviews_seen_removed,apps,pct_five_star,pct_since_crackdown,bfs_2026_leaning,bfs_2026_apps,new_2026_leaning,new_2026_apps
+baseline,"Baseline (published: S>=7.5 core, S>=6.0 follow)",3,7.5,5,2,6.0,2025-01-01,False,2701,9,519,87,606,4628,0,815,99.11,75.1,28,144,79,283
+core_only,Rule 1 only (no Rule 2 synced stores),3,7.5,5,,,2025-01-01,False,2701,9,519,0,519,4305,0,793,99.07,76.2,26,144,74,283
+core_70,Looser core odds: < 1 in 10 million (S>=7.0),3,7.0,5,2,6.0,2025-01-01,False,3016,10,532,86,618,4696,0,831,99.11,74.7,28,144,79,283
+core_80,Stricter core odds: < 1 in 100 million (S>=8.0),3,8.0,5,2,6.0,2025-01-01,False,2394,10,500,98,598,4574,0,795,99.13,75.9,27,144,78,283
+core_90,Strictest core odds: < 1 in 1 billion (S>=9.0),3,9.0,5,2,6.0,2025-01-01,False,1726,10,416,131,547,4280,0,751,99.18,79.2,26,144,76,283
+devs_4,Stricter overlap: >= 4 shared developers,4,7.5,5,2,6.0,2025-01-01,False,1201,7,273,188,461,3866,0,698,99.22,81.2,22,144,68,283
+strict_core_4_80,Strictest core only: >= 4 devs & S>=8.0 (no Rule 2),4,8.0,5,,,2025-01-01,False,1122,7,269,0,269,2957,0,613,99.19,84.1,19,144,60,283
+follow_55,Looser Rule 2: < 1 in 300k (S>=5.5),3,7.5,5,2,5.5,2025-01-01,False,2701,9,519,133,652,4780,0,829,99.06,73.9,28,144,79,283
+follow_65,Stricter Rule 2: < 1 in 3 million (S>=6.5),3,7.5,5,2,6.5,2025-01-01,False,2701,9,519,46,565,4502,0,809,99.09,75.3,28,144,79,283
+follow_3devs,Stricter Rule 2: >= 3 target developers,3,7.5,5,3,6.0,2025-01-01,False,2701,9,519,31,550,4462,0,809,99.08,74.9,26,144,74,283
+group_min_8,Larger minimum group: >= 8 stores,3,7.5,8,2,6.0,2025-01-01,False,2701,7,508,71,579,4517,0,799,99.11,75.5,27,144,76,283
+since_2026,2026 reviews only (since 2026-01-01),3,7.5,5,2,6.0,2026-01-01,False,2165,10,453,48,501,4047,0,719,99.14,83.2,27,144,77,283
+all_years,All years (2012-2026),3,7.5,5,2,6.0,2012-01-01,False,3613,19,634,187,821,6044,0,1296,98.54,59.7,28,144,79,283
+with_removed,Also counting reviews that have since been removed,3,7.5,5,2,6.0,2025-01-01,True,3087,9,560,94,654,5031,352,842,98.87,76.4,32,149,83,294

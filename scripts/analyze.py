@@ -5,19 +5,30 @@ Reads the per-year zipped CSV snapshot in ``data/`` directly into DuckDB (no ext
 database or network access required) and writes deterministic CSV/JSON outputs to ``results/``.
 
 Usage:
-    python scripts/analyze.py                  # full run (about 4.5 min including 1,300 null shuffles)
-    python scripts/analyze.py --skip-shuffles  # fast run (under a minute; skips permutation tests)
+    python scripts/analyze.py                  # full run (~5.5 min including 400 null shuffles)
+    python scripts/analyze.py --skip-shuffles  # fast run (~10 s; skips permutation tests)
     python scripts/analyze.py --out-dir /tmp/r # write outputs to an alternate directory
 
-Detection rules (timing & co-review graph only; ratings, text, and usage time are never used):
+Tier 1 — High-confidence multi-developer review rings (two facts per review: store & developer;
+ratings, text, install age, dates, and removals are never used to pick anyone):
   - Period:      public (non-deleted) reviews dated on or after 2025-01-01.
   - Store:       ``store_name @ country`` (excluding generic default names like "My Store").
-  - Small app:   app with <= 300 lifetime public reviews as of the snapshot.
-  - Rule 1:      connect two stores if they reviewed >= 3 of the same small apps, each pair
-                 within <= 7 days. Keep connected components of >= 5 stores where no single
-                 developer accounts for > 35% of the group's reviews.
-  - Rule 2:      add any store that reviewed >= 3 small apps within <= 7 days alongside
-                 >= 5 distinct Rule-1 core stores.
+  - Developer:   ``developer_handle`` (falling back to ``developer_name``). Multiple apps by the
+                 same developer count once per store, so single-developer cross-sell never links
+                 two stores.
+  - Rule 1:      link two stores when they reviewed >= 3 of the same developers and the exact
+                 configuration-model probability of that overlap by chance (given each store's
+                 review count and each developer's size) is < 10^-7.5 (~1 in 30 million). Keep
+                 connected groups of >= 5 stores.
+  - Rule 2:      add any store outside the groups whose overlap with a group's target developers
+                 (developers reviewed by >= 4 core stores of that group) spans >= 2 developers
+                 with configuration-model probability < 10^-6 (1 in 1 million).
+
+Tier 2 — Lower-confidence watchlists (reported in separate CSVs, never added to Tier 1 counts):
+  - Tier 2A (watchlist_single_dev.csv): single-developer multi-app funnel inversion
+    (ratio of stores reviewing 3+ small apps of one developer to stores reviewing 1).
+  - Tier 2B (watchlist_surges.csv): single-app weekly review surges (>= 7x baseline, >= 95% 5★,
+    with short install age or non-US single-country concentration).
 """
 
 from __future__ import annotations
@@ -28,10 +39,9 @@ import csv
 import datetime
 import itertools
 import json
-import os
+import math
 import re
 import shutil
-import sys
 import tempfile
 import time
 import zipfile
@@ -40,20 +50,25 @@ from pathlib import Path
 import duckdb
 import networkx as nx
 
-# ---- Detection & analysis parameters -----------------------------------------------------------
-SMALL_APP = 300
-MIN_SHARED = 3
-WINDOW = 7
+# ---- Tier 1 detection parameters ---------------------------------------------------------------
+MIN_SHARED_DEVS = 3
+CORE_SURPRISE_MIN = 7.5        # -log10(p) >= 7.5  (< 1 in 30 million)
 GROUP_MIN = 5
-TOP_DEV_SHARE = 0.35
-FOLLOW_MIN_APPS = 3
-FOLLOW_MIN_PARTNERS = 5
+FOLLOW_MIN_DEVS = 2
+FOLLOW_SURPRISE_MIN = 6.0      # -log10(p) >= 6.0  (< 1 in 1 million)
+TARGET_CORE_HITS = 4           # core stores in a group reviewing a developer for it to be a target
+MAX_DEV_DEG = 2000             # mega-developers skipped in pair join for speed (still counted in k_s & M)
+
+# Used for §7.6 full-app vs one-by-one recheck split and Tier-2A single-dev funnel watchlist.
+SMALL_APP = 300
 SINCE = "2025-01-01"
 CRACKDOWN = "2026-07-06"
 
-SHUFFLES_GLOBAL = 1000
-SHUFFLES_SAME_CATEGORY = 200
-SHUFFLES_FOLLOW = 100
+# Permutation null tests (400 total: 100 per stratification model).
+SHUFFLES_GLOBAL = 100
+SHUFFLES_SAME_CATEGORY = 100
+SHUFFLES_SAME_COUNTRY = 100
+SHUFFLES_SAME_COUNTRY_CAT = 100
 
 DEFAULT_NAMES = (
     r"^(my store( \d+)?|mystore|my shop|mi tienda|ma boutique|mein shop|"
@@ -66,10 +81,8 @@ TRIO = [
     "Rachaello @ United States",
 ]
 EXAMPLE_APP = "multipixel"
-# Store names shown as examples of one name under two countries.
 HOP_EXAMPLES = ["minimap.co", "Ostrich Shoes", "ZEHVARA", "The Sunnah Store"]
-# The crawler requested every review by the caught stores again after this moment (the time of the
-# previous snapshot). "Seen since then" therefore means "still up when last requested".
+# The crawler requested the caught stores' reviews again after this timestamp.
 RECHECKED_SINCE = "2026-12-01 01:26:00+00"
 
 # Hand-audited unpaid-review confessions (reviews explicitly stating payment was promised for reviews).
@@ -97,12 +110,17 @@ BROCHURE_PATTERN = (
 )
 
 WRITING_QUOTE_IDS = [2398216, 2436017, 2427659]
-
-# Categorization for transparent audit of all 1-star reviews by caught stores
 RAID_APPS = {"chatifai", "ai-autocomplete"}
 DISPUTE_APPS = {"decionis-checkout-gate", "glmall-sales-channel"}
 TOKEN_RE = re.compile(r"\[(PHONE-\d+):\s*([^\]]+)\]")
 RAW_PHONE_RE = re.compile(r"\+?\d[\d \-]{8,15}\d")
+
+# Transparent editorial annotations for Tier-1 groups (never used to drop or alter any group).
+GROUP_NOTES = [
+    ({"ecombe", "layout-hub", "omnise"}, "Three separate developer handles belonging to one Hanoi page-builder studio; kept by the unmodified rule and flagged here for transparency."),
+    ({"crazy-load", "innovation-works", "ph-group-limited"}, "Staggered, long-usage (1-6 month) cluster targeting one Hong Kong-linked portfolio across five developer handles."),
+    ({"seolab-apps", "orderediting", "loyal-subscriptions"}, "Cluster across five US-listed developer handles whose reviews repeatedly praise the same support reps minutes after install."),
+]
 
 
 def repo_root() -> Path:
@@ -206,7 +224,7 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
             w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in fieldnames})
 
 
-def groups_of(edge_list: list[tuple[str, str, int]], minimum: int = GROUP_MIN):
+def groups_of(edge_list: list[tuple[str, str, float]], minimum: int = GROUP_MIN):
     g = nx.Graph()
     g.add_weighted_edges_from(edge_list)
     comps = [c for c in nx.connected_components(g) if len(c) >= minimum]
@@ -214,13 +232,44 @@ def groups_of(edge_list: list[tuple[str, str, int]], minimum: int = GROUP_MIN):
 
 
 def setup_base_views(con: duckdb.DuckDBPyConnection, since: str = SINCE, include_removed: bool = False) -> None:
-    """Build the working tables. `live` holds reviews not seen removed, or every captured review
-    when include_removed is set (used for the variant that also counts reviews since removed)."""
+    """Build working tables: `rs`, `live`, `period`, `app_dev`, `sa` (store-app) and `sd` (store-developer)."""
+    # Canonical developer key: unify apps sharing the same developer_handle OR the same developer_name
+    # (so removed apps missing a handle, or companies with multiple handles under one name, count once).
+    dev_graph = nx.Graph()
+    app_rows = con.execute("SELECT handle, developer_handle, developer_name FROM apps").fetchall()
+    app_keys: dict[str, str] = {}
+    for handle, dh, dn in app_rows:
+        h_key = f"h:{dh.strip().lower()}" if dh and dh.strip() else None
+        n_key = f"n:{dn.strip().lower()}" if dn and dn.strip() else None
+        if h_key and n_key:
+            dev_graph.add_edge(h_key, n_key)
+        elif h_key:
+            dev_graph.add_node(h_key)
+        elif n_key:
+            dev_graph.add_node(n_key)
+    node_to_canon: dict[str, str] = {}
+    for comp in nx.connected_components(dev_graph):
+        handles = sorted(x[2:] for x in comp if x.startswith("h:"))
+        names = sorted(x[2:] for x in comp if x.startswith("n:"))
+        canon = handles[0] if handles else f"name:{names[0]}"
+        for node in comp:
+            node_to_canon[node] = canon
+    for handle, dh, dn in app_rows:
+        h_key = f"h:{dh.strip().lower()}" if dh and dh.strip() else None
+        n_key = f"n:{dn.strip().lower()}" if dn and dn.strip() else None
+        app_keys[handle] = node_to_canon.get(h_key or n_key, f"?{handle}")
+    con.execute("CREATE OR REPLACE TEMP TABLE app_dev (app_handle VARCHAR, dev_key VARCHAR)")
+    con.executemany("INSERT INTO app_dev VALUES (?, ?)", sorted(app_keys.items()))
+
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE rs AS
         SELECT r.*,
                r.store_name || ' @ ' || COALESCE(r.country, '?') AS store,
-               regexp_matches(lower(trim(r.store_name)), '{DEFAULT_NAMES}') AS default_name
+               (
+                   r.store_name IS NULL
+                   OR trim(r.store_name) = ''
+                   OR regexp_matches(lower(trim(r.store_name)), '{DEFAULT_NAMES}')
+               ) AS default_name
         FROM reviews r
     """)
     con.execute(f"CREATE OR REPLACE TEMP TABLE live AS SELECT * FROM rs {'' if include_removed else 'WHERE deleted_at IS NULL'}")
@@ -232,115 +281,241 @@ def setup_base_views(con: duckdb.DuckDBPyConnection, since: str = SINCE, include
         WHERE NOT default_name
         GROUP BY 1, 2
     """)
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE sd AS
+        SELECT p.store,
+               COALESCE(ad.dev_key, '?' || p.app_handle) AS dev_key,
+               first(COALESCE(p.country, '?') ORDER BY p.reviewed_on, p.app_handle) AS country,
+               first(COALESCE(json_extract_string(a.categories, '$[0].slug'), 'none') ORDER BY p.reviewed_on, p.app_handle) AS cat1,
+               min(p.reviewed_on) AS d
+        FROM period p
+        LEFT JOIN app_dev ad ON ad.app_handle = p.app_handle
+        LEFT JOIN apps a ON a.handle = p.app_handle
+        WHERE NOT p.default_name
+        GROUP BY 1, 2
+    """)
     con.execute("CREATE OR REPLACE TEMP TABLE store_sizes AS SELECT store, count(*) AS n FROM sa GROUP BY 1")
     con.execute("CREATE OR REPLACE TEMP TABLE app_sizes AS SELECT app_handle, count(*) AS n FROM live GROUP BY 1")
-    # Apps whose listing is gone. Their reviews went with them (the review pages return 404), but
-    # the crawler does not mark those reviews one by one, so `deleted_at` stays empty for them.
     con.execute("CREATE OR REPLACE TEMP TABLE gone_apps AS SELECT handle AS app_handle FROM apps WHERE listing_status IS DISTINCT FROM 200")
 
 
-def compute_links(
+# ---- BiCM Core & Follow scoring ----------------------------------------------------------------
+
+def compute_bicm_core(
     con: duckdb.DuckDBPyConnection,
-    table: str = "sa",
-    small: int = SMALL_APP,
-    shared: int = MIN_SHARED,
-    window: int = WINDOW,
-) -> list[tuple[str, str, int]]:
-    return con.execute(f"""
-        WITH x AS (
-            SELECT * FROM {table}
-            WHERE store IN (SELECT store FROM store_sizes WHERE n >= {shared})
-              AND app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {small})
+    table: str = "sd",
+    *,
+    min_shared_devs: int = MIN_SHARED_DEVS,
+    surprise_min: float = CORE_SURPRISE_MIN,
+    max_dev_deg: int = MAX_DEV_DEG,
+) -> tuple[list[tuple[str, str, float, int, int]], int, dict[str, int], dict[str, int]]:
+    """Compute all store pairs sharing >= min_shared_devs developers with BiCM surprise >= surprise_min.
+
+    Returns (edges, M, store_k, dev_n) where each edge is (s1, s2, surprise_log10, best_r, shared_devs).
+    """
+    M = con.execute(f"SELECT count(*) FROM {table}").fetchall()[0][0]
+    if M <= 1:
+        return [], M, {}, {}
+    store_k = dict(con.execute(f"SELECT store, count(*) FROM {table} GROUP BY 1").fetchall())
+    dev_n = dict(con.execute(f"SELECT dev_key, count(*) FROM {table} GROUP BY 1").fetchall())
+
+    rows = con.execute(f"""
+        WITH sub AS (
+            SELECT t.store, t.dev_key
+            FROM {table} t
+            JOIN (SELECT store FROM {table} GROUP BY 1 HAVING count(*) >= {min_shared_devs}) st USING (store)
+            JOIN (SELECT dev_key FROM {table} GROUP BY 1 HAVING count(*) BETWEEN 2 AND {max_dev_deg}) dv USING (dev_key)
         )
-        SELECT a.store AS s1, b.store AS s2, count(*) AS shared
-        FROM x a
-        JOIN x b
-          ON a.app_handle = b.app_handle
-         AND a.store < b.store
-         AND abs(date_diff('day', a.d, b.d)) <= {window}
+        SELECT a.store, b.store, list(a.dev_key)
+        FROM sub a
+        JOIN sub b ON a.dev_key = b.dev_key AND a.store < b.store
         GROUP BY 1, 2
-        HAVING count(*) >= {shared}
+        HAVING count(*) >= {min_shared_devs}
     """).fetchall()
+
+    lg = math.lgamma
+    lnM = math.log(M)
+    ln10 = math.log(10.0)
+    edges: list[tuple[str, str, float, int, int]] = []
+    for s1, s2, devs in rows:
+        k1, k2 = store_k[s1], store_k[s2]
+        ns = sorted(dev_n[d] for d in devs)
+        m = len(ns)
+        if m < min_shared_devs or k1 < min_shared_devs or k2 < min_shared_devs:
+            continue
+        best_s = -1e9
+        best_r = 0
+        cum = 0.0
+        for r in range(1, m + 1):
+            nd = ns[r - 1]
+            if nd <= 1:
+                break
+            cum += math.log(nd - 1) - lnM
+            if r >= min_shared_devs:
+                log_comb = (
+                    (lg(k1 + 1) - lg(k1 - r + 1))
+                    + (lg(k2 + 1) - lg(k2 - r + 1))
+                    - lg(r + 1)
+                )
+                surp = -(log_comb + cum) / ln10
+                if surp > best_s:
+                    best_s = surp
+                    best_r = r
+        if best_s >= surprise_min:
+            edges.append((s1, s2, best_s, best_r, m))
+
+    edges.sort(key=lambda e: (-round(e[2], 6), -e[4], e[0], e[1]))
+    return edges, M, store_k, dev_n
+
+
+def build_cluster_targets(
+    con: duckdb.DuckDBPyConnection,
+    rings: list[set[str]],
+    dev_n: dict[str, int],
+    *,
+    table: str = "sd",
+    min_core_hits: int = TARGET_CORE_HITS,
+    max_dev_deg: int = MAX_DEV_DEG,
+) -> dict[int, dict[str, tuple[int, int, int]]]:
+    """For each core ring, return {dev_key: (global_nd, cum_n_le_nd, core_hits)} for developers
+    reviewed by >= min_core_hits core stores in that ring."""
+    if not rings:
+        return {}
+    con.execute("CREATE OR REPLACE TEMP TABLE _ct_map (cid INT, store VARCHAR)")
+    con.executemany("INSERT INTO _ct_map VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in c])
+    rows = con.execute(f"""
+        SELECT m.cid, t.dev_key, count(DISTINCT t.store) AS core_hits
+        FROM {table} t
+        JOIN _ct_map m ON m.store = t.store
+        GROUP BY 1, 2
+        HAVING count(DISTINCT t.store) >= {min_core_hits}
+    """).fetchall()
+
+    by_cid: dict[int, list[tuple[int, str, int]]] = collections.defaultdict(list)
+    for cid, dk, hits in rows:
+        nd = dev_n.get(dk, 0)
+        if 2 <= nd <= max_dev_deg:
+            by_cid[cid].append((nd, dk, hits))
+
+    target_lookup: dict[int, dict[str, tuple[int, int, int]]] = {}
+    for cid, lst in by_cid.items():
+        by_nd: dict[int, list[tuple[str, int]]] = collections.defaultdict(list)
+        for nd, dk, hits in lst:
+            by_nd[nd].append((dk, hits))
+        cum_n = 0
+        lu: dict[str, tuple[int, int, int]] = {}
+        for nd in sorted(by_nd):
+            cum_n += nd * len(by_nd[nd])
+            for dk, hits in by_nd[nd]:
+                lu[dk] = (nd, cum_n, hits)
+        target_lookup[cid] = lu
+    return target_lookup
+
+
+def score_bicm_follow(
+    con: duckdb.DuckDBPyConnection,
+    table: str,
+    core_set: set[str],
+    target_lookup: dict[int, dict[str, tuple[int, int, int]]],
+    M: int,
+    store_k: dict[str, int],
+    *,
+    min_shared_devs: int = FOLLOW_MIN_DEVS,
+    surprise_min: float = FOLLOW_SURPRISE_MIN,
+) -> list[tuple[str, int, float, int]]:
+    """Return sorted list of (store, ring_id, surprise_log10, best_r) for non-core stores
+    clearing the Rule-2 BiCM store->cluster surprise threshold."""
+    t_rows = [(cid, dk) for cid, lu in target_lookup.items() for dk in lu]
+    if not t_rows or not core_set:
+        return []
+    con.execute("CREATE OR REPLACE TEMP TABLE _ft_devs (cid INT, dev_key VARCHAR)")
+    con.executemany("INSERT INTO _ft_devs VALUES (?, ?)", t_rows)
+    con.execute("CREATE OR REPLACE TEMP TABLE _ft_core (store VARCHAR)")
+    con.executemany("INSERT INTO _ft_core VALUES (?)", [(s,) for s in sorted(core_set)])
+
+    cand = con.execute(f"""
+        SELECT t.store, td.cid, list(t.dev_key) AS hit_devs
+        FROM {table} t
+        JOIN _ft_devs td ON td.dev_key = t.dev_key
+        WHERE t.store NOT IN (SELECT store FROM _ft_core)
+        GROUP BY 1, 2
+        HAVING count(*) >= {min_shared_devs}
+    """).fetchall()
+
+    lg = math.lgamma
+    lnM = math.log(M)
+    ln10 = math.log(10.0)
+    best: dict[str, tuple[int, float, int]] = {}
+    for store, cid, hit_devs in cand:
+        k = store_k[store]
+        if k < min_shared_devs:
+            continue
+        lu = target_lookup[cid]
+        hits_sorted = sorted((lu[d][0], lu[d][1]) for d in hit_devs)
+        best_s = -1e9
+        best_r = 0
+        for r, (nd, cum_n) in enumerate(hits_sorted, 1):
+            if r < min_shared_devs or cum_n <= 0 or cum_n >= M:
+                continue
+            log_comb = lg(k + 1) - lg(r + 1) - lg(k - r + 1)
+            surp = -(log_comb + r * (math.log(cum_n) - lnM)) / ln10
+            if surp > best_s:
+                best_s = surp
+                best_r = r
+        if best_s >= surprise_min:
+            prev = best.get(store)
+            if prev is None or (round(best_s, 6), best_r, -cid) > (round(prev[1], 6), prev[2], -prev[0]):
+                best[store] = (cid, best_s, best_r)
+
+    return sorted(
+        [(s, cid, sc, r) for s, (cid, sc, r) in best.items()],
+        key=lambda x: (x[1], -round(x[2], 6), x[0]),
+    )
 
 
 def detect_rings(
     con: duckdb.DuckDBPyConnection,
     *,
-    small_app: int = SMALL_APP,
-    min_shared: int = MIN_SHARED,
-    window: int = WINDOW,
+    min_shared_devs: int = MIN_SHARED_DEVS,
+    core_surprise_min: float = CORE_SURPRISE_MIN,
     group_min: int = GROUP_MIN,
-    top_dev_share: float = TOP_DEV_SHARE,
-    follow_min_apps: int | None = FOLLOW_MIN_APPS,
-    follow_min_partners: int | None = FOLLOW_MIN_PARTNERS,
+    follow_min_devs: int | None = FOLLOW_MIN_DEVS,
+    follow_surprise_min: float | None = FOLLOW_SURPRISE_MIN,
+    target_core_hits: int = TARGET_CORE_HITS,
     since: str = SINCE,
     include_removed: bool = False,
     keep_as: str | None = None,
 ) -> dict:
-    """Run Rule 1 (+ optional Rule 2) under arbitrary parameter choices.
-
-    include_removed runs the same rules on every captured review, whether or not it has since been
-    removed. keep_as names a temp table that keeps the resulting membership (ring, store, is_core).
-    """
+    """Run Tier 1 Rule 1 (+ optional Rule 2) under arbitrary parameter choices."""
     custom_views = since != SINCE or include_removed
     if custom_views:
         setup_base_views(con, since=since, include_removed=include_removed)
 
-    edges = compute_links(con, "sa", small=small_app, shared=min_shared, window=window)
-    _, groups = groups_of(edges, minimum=group_min)
+    edges, M, store_k, dev_n = compute_bicm_core(
+        con, "sd", min_shared_devs=min_shared_devs, surprise_min=core_surprise_min
+    )
+    _, rings = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges], minimum=group_min)
+    core_set = set().union(*rings) if rings else set()
 
-    con.execute("CREATE OR REPLACE TEMP TABLE _grp (gid INT, store VARCHAR)")
-    if groups:
-        con.executemany("INSERT INTO _grp VALUES (?, ?)", [(i, s) for i, c in enumerate(groups) for s in c])
-
-    dev_share = dict(con.execute("""
-        WITH d AS (
-            SELECT g.gid, COALESCE(a.developer_name, '?' || l.app_handle) AS dev, count(*) AS n
-            FROM period l
-            JOIN _grp g USING (store)
-            JOIN apps a ON a.handle = l.app_handle
-            GROUP BY 1, 2
+    target_lookup = build_cluster_targets(con, rings, dev_n, table="sd", min_core_hits=target_core_hits)
+    followers: list[tuple[str, int, float, int]] = []
+    if follow_min_devs is not None and follow_surprise_min is not None and rings:
+        followers = score_bicm_follow(
+            con, "sd", core_set, target_lookup, M, store_k,
+            min_shared_devs=follow_min_devs, surprise_min=follow_surprise_min,
         )
-        SELECT gid, max(n) * 1.0 / sum(n) FROM d GROUP BY 1
-    """).fetchall())
 
-    ring_ids = [i for i in range(len(groups)) if dev_share.get(i, 1.0) <= top_dev_share]
-    excluded_ids = [i for i in range(len(groups)) if dev_share.get(i, 1.0) > top_dev_share]
-    rings = [groups[i] for i in ring_ids]
-
-    con.execute("CREATE OR REPLACE TEMP TABLE _core (ring INT, store VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE _mem (ring INT, synced_ring INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
     if rings:
-        con.executemany("INSERT INTO _core VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in c])
-
-    followers: list[str] = []
-    if follow_min_apps is not None and follow_min_partners is not None and rings:
-        followers = [
-            r[0]
-            for r in con.execute(f"""
-                WITH x AS (
-                    SELECT * FROM sa
-                    WHERE app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {small_app})
-                )
-                SELECT b.store
-                FROM x a
-                JOIN x b
-                  ON a.app_handle = b.app_handle
-                 AND a.store <> b.store
-                 AND abs(date_diff('day', a.d, b.d)) <= {window}
-                WHERE a.store IN (SELECT store FROM _core)
-                  AND b.store NOT IN (SELECT store FROM _core)
-                GROUP BY 1
-                HAVING count(DISTINCT a.app_handle) >= {follow_min_apps}
-                   AND count(DISTINCT a.store) >= {follow_min_partners}
-                ORDER BY 1
-            """).fetchall()
-        ]
-
-    con.execute("CREATE OR REPLACE TEMP TABLE _mem (ring INT, store VARCHAR, is_core BOOLEAN)")
-    if rings:
-        con.executemany("INSERT INTO _mem VALUES (?, ?, true)", [(i, s) for i, c in enumerate(rings) for s in c])
+        con.executemany(
+            "INSERT INTO _mem VALUES (?, NULL, ?, true, NULL, NULL)",
+            [(i, s) for i, c in enumerate(rings) for s in sorted(c)],
+        )
     if followers:
-        con.executemany("INSERT INTO _mem VALUES (-1, ?, false)", [(s,) for s in followers])
+        con.executemany(
+            "INSERT INTO _mem VALUES (-1, ?, ?, false, ?, ?)",
+            [(cid, s, round(sc, 3), r) for s, cid, sc, r in followers],
+        )
 
     stats = query_one(con, f"""
         WITH rv AS (
@@ -356,7 +531,7 @@ def detect_rings(
             GROUP BY 1
         )
         SELECT
-            (SELECT count(*) FROM _core) AS core_stores,
+            (SELECT count(*) FROM _mem WHERE is_core) AS core_stores,
             (SELECT count(*) FROM _mem WHERE NOT is_core) AS synced_stores,
             (SELECT count(*) FROM _mem) AS total_stores,
             (SELECT count(*) FROM rv) AS reviews,
@@ -376,7 +551,6 @@ def detect_rings(
                 AND ar.ring >= 0.3 * ar.total) AS new_2026_leaning
     """)
     stats["core_rings"] = len(rings)
-    stats["excluded_groups"] = len(excluded_ids)
     stats["edges"] = len(edges)
 
     if keep_as:
@@ -386,167 +560,170 @@ def detect_rings(
 
     return {
         "edges": edges,
-        "groups": groups,
-        "dev_share": dev_share,
-        "ring_ids": ring_ids,
-        "excluded_ids": excluded_ids,
         "rings": rings,
         "followers": followers,
+        "target_lookup": target_lookup,
+        "M": M,
+        "store_k": store_k,
+        "dev_n": dev_n,
         "stats": stats,
     }
 
 
-def run_null_simulations(con: duckdb.DuckDBPyConnection, real_edges_count: int) -> dict:
-    """Run deterministic week-preserving permutation tests (1,000 global, 200 same-category, 100 Rule-2)."""
-    con.execute("""
-        CREATE OR REPLACE TEMP TABLE cat AS
-        SELECT handle AS app_handle,
-               COALESCE(json_extract_string(categories, '$[0].slug'), 'none') AS kind
-        FROM apps
-    """)
+# ---- 4-model permutation null tests (global, category, country, country+category) --------------
 
-    def ladder(table: str) -> dict:
-        one_, two, pairs, most = con.execute(f"""
-            WITH x AS (
-                SELECT * FROM {table}
-                WHERE app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {SMALL_APP})
+def run_null_simulations(
+    con: duckdb.DuckDBPyConnection,
+    *,
+    real_edges: list[tuple[str, str, float, int, int]],
+    real_rings: list[set[str]],
+    real_core_set: set[str],
+    real_target_lookup: dict[int, dict[str, tuple[int, int, int]]],
+) -> dict:
+    """Run deterministic degree-preserving permutation tests across 4 null stratifications."""
+
+    def overlap_ladder(table: str, edges_scored: list[tuple[str, str, float, int, int]]) -> dict:
+        one_d, two_d, three_d, most_d = con.execute(f"""
+            WITH sub AS (
+                SELECT t.store, t.dev_key
+                FROM {table} t
+                JOIN (SELECT dev_key FROM {table} GROUP BY 1 HAVING count(*) BETWEEN 2 AND {MAX_DEV_DEG}) dv USING (dev_key)
             ),
             co AS (
                 SELECT a.store AS s1, b.store AS s2, count(*) AS shared
-                FROM x a
-                JOIN x b
-                  ON a.app_handle = b.app_handle
-                 AND a.store < b.store
-                 AND abs(date_diff('day', a.d, b.d)) <= {WINDOW}
+                FROM sub a
+                JOIN sub b ON a.dev_key = b.dev_key AND a.store < b.store
                 GROUP BY 1, 2
             )
             SELECT count(*),
                    count(*) FILTER (WHERE shared >= 2),
-                   count(*) FILTER (WHERE shared >= {MIN_SHARED}),
-                   max(shared)
+                   count(*) FILTER (WHERE shared >= {MIN_SHARED_DEVS}),
+                   COALESCE(max(shared), 0)
             FROM co
-        """).fetchone()
-        return {"one": one_, "two": two, "pairs": pairs, "most": most}
-
-    def run_shuffles(runs: int, same_kind: bool) -> list[dict]:
-        t0 = time.time()
-        bucket = "cast(date_trunc('week', sa.d) AS VARCHAR)" + (" || '|' || c.kind" if same_kind else "")
-        con.execute(f"""
-            CREATE OR REPLACE TEMP TABLE base AS
-            SELECT sa.store, sa.app_handle, sa.d, {bucket} AS w
-            FROM sa JOIN cat c USING (app_handle)
-        """)
-        out = []
-        for i in range(runs):
-            con.execute(f"""
-                CREATE OR REPLACE TEMP TABLE perm AS
-                WITH ra AS MATERIALIZED (SELECT store, d, w, hash(store, app_handle, {i}, 'a') AS r FROM base),
-                     rb AS MATERIALIZED (SELECT app_handle, w, hash(store, app_handle, {i}, 'b') AS r FROM base),
-                     a AS (SELECT store, d, w, row_number() OVER (PARTITION BY w ORDER BY r) AS k FROM ra),
-                     b AS (SELECT app_handle, w, row_number() OVER (PARTITION BY w ORDER BY r) AS k FROM rb)
-                SELECT a.store, b.app_handle, min(a.d) AS d
-                FROM a JOIN b USING (w, k)
-                GROUP BY 1, 2
-            """)
-            run = ladder("perm")
-            run["groups"] = len(groups_of(compute_links(con, "perm"))[1]) if run["pairs"] else 0
-            out.append(run)
-            if (i + 1) % 200 == 0 or (i + 1) == runs:
-                label = "same-category" if same_kind else "global"
-                print(f"  [{label} shuffles] {i + 1}/{runs} ({time.time() - t0:.1f}s)", flush=True)
-        return out
-
-    def run_follow_shuffles(runs: int) -> list[int]:
-        t0 = time.time()
-        con.execute("""
-            CREATE OR REPLACE TEMP TABLE base_w AS
-            SELECT sa.store, sa.app_handle, sa.d, cast(date_trunc('week', sa.d) AS VARCHAR) AS w
-            FROM sa
-        """)
-        hits = []
-        for i in range(runs):
-            h = con.execute(f"""
-                WITH ra AS MATERIALIZED (SELECT store, d, w, hash(store, app_handle, {i}, 'a') AS r FROM base_w),
-                     rb AS MATERIALIZED (SELECT app_handle, w, hash(store, app_handle, {i}, 'b') AS r FROM base_w),
-                     a AS (SELECT store, d, w, row_number() OVER (PARTITION BY w ORDER BY r) AS k FROM ra),
-                     b AS (SELECT app_handle, w, row_number() OVER (PARTITION BY w ORDER BY r) AS k FROM rb),
-                     perm AS (SELECT a.store, b.app_handle, min(a.d) AS d FROM a JOIN b USING (w, k) GROUP BY 1, 2),
-                     x AS (SELECT * FROM perm WHERE app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {SMALL_APP}))
-                SELECT count(*) FROM (
-                    SELECT b.store
-                    FROM x a
-                    JOIN x b
-                      ON a.app_handle = b.app_handle
-                     AND a.store <> b.store
-                     AND abs(date_diff('day', a.d, b.d)) <= {WINDOW}
-                    WHERE a.store IN (SELECT store FROM core_mem)
-                      AND b.store NOT IN (SELECT store FROM core_mem)
-                    GROUP BY 1
-                    HAVING count(DISTINCT a.app_handle) >= {FOLLOW_MIN_APPS}
-                       AND count(DISTINCT a.store) >= {FOLLOW_MIN_PARTNERS}
-                )
-            """).fetchone()[0]
-            hits.append(h)
-        print(f"  [rule-2 follower shuffles] {runs}/{runs} ({time.time() - t0:.1f}s)", flush=True)
-        return hits
-
-    def summarize(runs: list[dict]) -> dict:
-        pairs = [r["pairs"] for r in runs]
-        mean = lambda k: sum(r[k] for r in runs) / len(runs)
-        dist = dict(sorted(collections.Counter(pairs).items()))
+        """).fetchall()[0]
+        _, comps = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in edges_scored], minimum=GROUP_MIN)
         return {
-            "runs": len(runs),
-            "mean": mean("pairs"),
-            "max": max(pairs),
-            "runs_with_none": pairs.count(0),
-            "runs_with_any": sum(1 for p in pairs if p),
-            "mean_one": mean("one"),
-            "mean_two": mean("two"),
-            "max_two": max(r["two"] for r in runs),
-            "most": max(r["most"] for r in runs),
-            "pairs_distribution": {str(k): v for k, v in dist.items()},
+            "one": int(one_d),
+            "two": int(two_d),
+            "three_raw": int(three_d),
+            "pairs": len(edges_scored),
+            "groups": len(comps),
+            "group_stores": sum(len(c) for c in comps),
+            "most": int(most_d),
         }
 
-    real_ladder = ladder("sa")
-    g_runs = run_shuffles(SHUFFLES_GLOBAL, same_kind=False)
-    c_runs = run_shuffles(SHUFFLES_SAME_CATEGORY, same_kind=True)
-    f_hits = run_follow_shuffles(SHUFFLES_FOLLOW)
-    f_dist = dict(sorted(collections.Counter(f_hits).items()))
+    def run_mode(label: str, runs: int, part: str, join_cond: str, salt: int) -> tuple[dict, dict]:
+        t0 = time.time()
+        core_runs: list[dict] = []
+        follow_hits: list[int] = []
+        moved_fracs: list[float] = []
+
+        for i in range(runs):
+            con.execute(f"""
+                CREATE OR REPLACE TEMP TABLE perm_sd AS
+                WITH ra AS MATERIALIZED (
+                    SELECT store, country, cat1, dev_key, hash(store, dev_key, {i + salt}, 'a') AS r FROM sd
+                ),
+                rb AS MATERIALIZED (
+                    SELECT dev_key, country, cat1, hash(store, dev_key, {i + salt}, 'b') AS r FROM sd
+                ),
+                a AS (SELECT store, country, cat1, dev_key AS orig_dev, row_number() OVER ({part} ORDER BY r) AS k FROM ra),
+                b AS (SELECT dev_key, country, cat1, row_number() OVER ({part} ORDER BY r) AS k FROM rb)
+                SELECT a.store, b.dev_key, bool_or(a.orig_dev <> b.dev_key) AS moved
+                FROM a JOIN b ON a.k = b.k {join_cond}
+                GROUP BY 1, 2
+            """)
+            if i < 5:
+                mv = con.execute("SELECT avg(CASE WHEN moved THEN 1.0 ELSE 0.0 END) FROM perm_sd").fetchall()[0][0]
+                moved_fracs.append(float(mv or 0.0))
+
+            sc_edges, M_s, sk_s, _ = compute_bicm_core(con, "perm_sd")
+            _, comps = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in sc_edges], minimum=GROUP_MIN)
+            max_shared = max((e[4] for e in sc_edges), default=0)
+            core_runs.append({
+                "pairs": len(sc_edges),
+                "groups": len(comps),
+                "group_stores": sum(len(c) for c in comps),
+                "most": max_shared,
+            })
+
+            f_hits = score_bicm_follow(con, "perm_sd", real_core_set, real_target_lookup, M_s, sk_s)
+            follow_hits.append(len(f_hits))
+
+            if (i + 1) % 25 == 0 or (i + 1) == runs:
+                print(f"  [{label} shuffles] {i + 1}/{runs} ({time.time() - t0:.1f}s)", flush=True)
+
+        pairs_list = [r["pairs"] for r in core_runs]
+        groups_list = [r["groups"] for r in core_runs]
+        gstores_list = [r["group_stores"] for r in core_runs]
+        p_dist = dict(sorted(collections.Counter(pairs_list).items()))
+        f_dist = dict(sorted(collections.Counter(follow_hits).items()))
+
+        core_summary = {
+            "runs": runs,
+            "pct_edges_moved": round(100.0 * sum(moved_fracs) / len(moved_fracs), 1) if moved_fracs else 0.0,
+            "mean": round(sum(pairs_list) / runs, 4),
+            "max": max(pairs_list),
+            "runs_with_none": pairs_list.count(0),
+            "runs_with_any": sum(1 for x in pairs_list if x > 0),
+            "groups_runs_with_any": sum(1 for x in groups_list if x > 0),
+            "groups_max": max(groups_list),
+            "group_stores_mean": round(sum(gstores_list) / runs, 4),
+            "group_stores_max": max(gstores_list),
+            "most": max(r["most"] for r in core_runs),
+            "pairs_distribution": {str(k): v for k, v in p_dist.items()},
+        }
+        follow_summary = {
+            "runs": runs,
+            "mean": round(sum(follow_hits) / runs, 3),
+            "max": max(follow_hits),
+            "runs_with_none": follow_hits.count(0),
+            "hits_distribution": {str(k): v for k, v in f_dist.items()},
+        }
+        return core_summary, follow_summary
+
+    real_ladder = overlap_ladder("sd", real_edges)
+    g_core, g_fol = run_mode("global", SHUFFLES_GLOBAL, "", "", 0)
+    cat_core, cat_fol = run_mode("same-category", SHUFFLES_SAME_CATEGORY, "PARTITION BY cat1", "AND a.cat1 = b.cat1", 10000)
+    ctry_core, ctry_fol = run_mode("same-country", SHUFFLES_SAME_COUNTRY, "PARTITION BY country", "AND a.country = b.country", 20000)
+    cc_core, cc_fol = run_mode(
+        "same-country+category",
+        SHUFFLES_SAME_COUNTRY_CAT,
+        "PARTITION BY country, cat1",
+        "AND a.country = b.country AND a.cat1 = b.cat1",
+        30000,
+    )
 
     return {
         "real": real_ladder,
-        "pairs": real_edges_count,
-        "shuffled": summarize(g_runs),
-        "shuffled_same_kind": summarize(c_runs),
-        "shuffled_follow": {
-            "runs": len(f_hits),
-            "mean": sum(f_hits) / len(f_hits),
-            "max": max(f_hits),
-            "runs_with_none": f_hits.count(0),
-            "hits_distribution": {str(k): v for k, v in f_dist.items()},
-        },
+        "pairs": len(real_edges),
+        "shuffled": g_core,
+        "shuffled_same_kind": cat_core,
+        "shuffled_same_country": ctry_core,
+        "shuffled_same_country_cat": cc_core,
+        "shuffled_follow": g_fol,
+        "shuffled_follow_same_kind": cat_fol,
+        "shuffled_follow_same_country": ctry_fol,
+        "shuffled_follow_same_country_cat": cc_fol,
     }
 
 
+# ---- Sensitivity grid --------------------------------------------------------------------------
+
 def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
-    """Evaluate sensitivity across parameter variations to verify results are not fragile."""
+    """Evaluate sensitivity across parameter variations to verify Tier 1 results are stable."""
     specs = [
-        ("baseline", "Baseline (published)", dict()),
-        ("core_only", "Rule 1 only (no Rule 2 synced stores)", dict(follow_min_apps=None, follow_min_partners=None)),
-        ("window_3d", "Tighter window: 3 days", dict(window=3)),
-        ("window_5d", "Tighter window: 5 days", dict(window=5)),
-        ("window_10d", "Wider window: 10 days", dict(window=10)),
-        ("window_14d", "Wider window: 14 days", dict(window=14)),
-        ("shared_4", "Stricter overlap: >= 4 shared apps", dict(min_shared=4)),
-        ("strict_4_5d", "Strictest core: >= 4 apps within 5 days (Rule 1 only)", dict(min_shared=4, window=5, follow_min_apps=None, follow_min_partners=None)),
-        ("small_100", "Smaller app cap: <= 100 reviews", dict(small_app=100)),
-        ("small_200", "Smaller app cap: <= 200 reviews", dict(small_app=200)),
-        ("small_500", "Larger app cap: <= 500 reviews", dict(small_app=500)),
-        ("dev_25pct", "Stricter dev filter: <= 25% top dev", dict(top_dev_share=0.25)),
-        ("dev_50pct", "Looser dev filter: <= 50% top dev", dict(top_dev_share=0.50)),
-        ("dev_100pct", "No dev filter (include single-dev pools)", dict(top_dev_share=1.00)),
-        ("follow_4apps", "Stricter Rule 2: >= 4 apps & >= 5 partners", dict(follow_min_apps=4, follow_min_partners=5)),
-        ("follow_8part", "Stricter Rule 2: >= 3 apps & >= 8 partners", dict(follow_min_apps=3, follow_min_partners=8)),
+        ("baseline", "Baseline (published: S>=7.5 core, S>=6.0 follow)", dict()),
+        ("core_only", "Rule 1 only (no Rule 2 synced stores)", dict(follow_min_devs=None, follow_surprise_min=None)),
+        ("core_70", "Looser core odds: < 1 in 10 million (S>=7.0)", dict(core_surprise_min=7.0)),
+        ("core_80", "Stricter core odds: < 1 in 100 million (S>=8.0)", dict(core_surprise_min=8.0)),
+        ("core_90", "Strictest core odds: < 1 in 1 billion (S>=9.0)", dict(core_surprise_min=9.0)),
+        ("devs_4", "Stricter overlap: >= 4 shared developers", dict(min_shared_devs=4)),
+        ("strict_core_4_80", "Strictest core only: >= 4 devs & S>=8.0 (no Rule 2)", dict(min_shared_devs=4, core_surprise_min=8.0, follow_min_devs=None, follow_surprise_min=None)),
+        ("follow_55", "Looser Rule 2: < 1 in 300k (S>=5.5)", dict(follow_surprise_min=5.5)),
+        ("follow_65", "Stricter Rule 2: < 1 in 3 million (S>=6.5)", dict(follow_surprise_min=6.5)),
+        ("follow_3devs", "Stricter Rule 2: >= 3 target developers", dict(follow_min_devs=3)),
+        ("group_min_8", "Larger minimum group: >= 8 stores", dict(group_min=8)),
         ("since_2026", "2026 reviews only (since 2026-01-01)", dict(since="2026-01-01")),
         ("all_years", "All years (2012-2026)", dict(since="2012-01-01")),
         ("with_removed", "Also counting reviews that have since been removed", dict(include_removed=True)),
@@ -558,12 +735,11 @@ def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
         results.append({
             "scenario": key,
             "description": label,
-            "small_app": kw.get("small_app", SMALL_APP),
-            "min_shared": kw.get("min_shared", MIN_SHARED),
-            "window_days": kw.get("window", WINDOW),
-            "top_dev_share": kw.get("top_dev_share", TOP_DEV_SHARE),
-            "follow_min_apps": kw.get("follow_min_apps", FOLLOW_MIN_APPS) if "follow_min_apps" in kw else FOLLOW_MIN_APPS,
-            "follow_min_partners": kw.get("follow_min_partners", FOLLOW_MIN_PARTNERS) if "follow_min_partners" in kw else FOLLOW_MIN_PARTNERS,
+            "min_shared_devs": kw.get("min_shared_devs", MIN_SHARED_DEVS),
+            "core_surprise_min": kw.get("core_surprise_min", CORE_SURPRISE_MIN),
+            "group_min": kw.get("group_min", GROUP_MIN),
+            "follow_min_devs": kw["follow_min_devs"] if "follow_min_devs" in kw else FOLLOW_MIN_DEVS,
+            "follow_surprise_min": kw["follow_surprise_min"] if "follow_surprise_min" in kw else FOLLOW_SURPRISE_MIN,
             "since": kw.get("since", SINCE),
             "counts_removed_reviews": bool(kw.get("include_removed", False)),
             "edges": st["edges"],
@@ -584,13 +760,187 @@ def run_sensitivity_grid(con: duckdb.DuckDBPyConnection) -> list[dict]:
     return results
 
 
+# ---- Tier 2 lower-confidence watchlists --------------------------------------------------------
+
+def compute_watchlist_single_dev(con: duckdb.DuckDBPyConnection) -> list[dict]:
+    """Tier 2A: single-developer multi-app funnel inversion (lower confidence)."""
+    rows = query_rows(con, f"""
+        WITH dev_small AS (
+            SELECT COALESCE(ad.dev_key, '?' || p.app_handle) AS dev_key,
+                   first(COALESCE(a.developer_name, '?' || p.app_handle) ORDER BY p.app_handle) AS developer_name,
+                   first(COALESCE(a.developer_handle, '') ORDER BY (a.developer_handle IS NULL), p.app_handle) AS developer_handle,
+                   first(COALESCE(a.developer_country, '') ORDER BY (a.developer_country IS NULL), p.app_handle) AS developer_country,
+                   p.store,
+                   count(DISTINCT p.app_handle) AS k_apps,
+                   avg(CASE WHEN p.rating = 5 THEN 1.0 ELSE 0.0 END) AS p5,
+                   avg(CASE WHEN p.usage_hours <= 168 THEN 1.0 ELSE 0.0 END) FILTER (WHERE p.usage_hours IS NOT NULL) AS le7d,
+                   max(CASE WHEN p.store IN (SELECT store FROM mem) THEN 1 ELSE 0 END) AS in_tier1
+            FROM period p
+            JOIN app_sizes s USING (app_handle)
+            LEFT JOIN app_dev ad ON ad.app_handle = p.app_handle
+            JOIN apps a ON a.handle = p.app_handle
+            WHERE NOT p.default_name AND s.n <= {SMALL_APP}
+            GROUP BY 1, 5
+        ),
+        dev_agg AS (
+            SELECT dev_key,
+                   first(developer_name ORDER BY store) AS developer_name,
+                   first(developer_handle ORDER BY store) AS developer_handle,
+                   first(developer_country ORDER BY store) AS developer_country,
+                   count(*) FILTER (WHERE k_apps = 1) AS stores_1app,
+                   count(*) FILTER (WHERE k_apps = 2) AS stores_2apps,
+                   count(*) FILTER (WHERE k_apps >= 3) AS stores_3p_apps,
+                   round(count(*) FILTER (WHERE k_apps >= 3) * 1.0 / greatest(count(*) FILTER (WHERE k_apps = 1), 1), 3) AS ratio_3p_to_1,
+                   round(100.0 * avg(p5) FILTER (WHERE k_apps = 1), 1) AS pct_5star_1app,
+                   round(100.0 * avg(p5) FILTER (WHERE k_apps >= 3), 1) AS pct_5star_3p,
+                   round(100.0 * avg(le7d) FILTER (WHERE k_apps >= 3), 1) AS pct_le7d_3p,
+                   count(*) FILTER (WHERE k_apps >= 3 AND in_tier1 = 1) AS tier1_overlap_stores,
+                   string_agg(store, ' | ' ORDER BY k_apps DESC, store ASC) FILTER (WHERE k_apps >= 3) AS all_s3
+            FROM dev_small
+            GROUP BY 1
+            HAVING count(*) FILTER (WHERE k_apps >= 3) >= 8
+               AND count(*) FILTER (WHERE k_apps >= 3) * 1.0 / greatest(count(*) FILTER (WHERE k_apps = 1), 1) >= 0.15
+        ),
+        dev_apps AS (
+            SELECT COALESCE(ad.dev_key, '?' || a.handle) AS dev_key,
+                   count(DISTINCT a.handle) FILTER (WHERE a.handle IN (SELECT app_handle FROM app_sizes WHERE n <= {SMALL_APP})) AS small_apps_reviewed,
+                   count(DISTINCT a.handle) FILTER (WHERE a.built_for_shopify AND a.listing_status = 200) AS bfs_apps
+            FROM apps a
+            LEFT JOIN app_dev ad ON ad.app_handle = a.handle
+            GROUP BY 1
+        )
+        SELECT d.developer_name, d.developer_handle, d.developer_country,
+               COALESCE(da.small_apps_reviewed, 0) AS small_apps_reviewed,
+               COALESCE(da.bfs_apps, 0) AS bfs_apps,
+               d.stores_1app, d.stores_2apps, d.stores_3p_apps,
+               d.ratio_3p_to_1, d.pct_5star_1app, d.pct_5star_3p, d.pct_le7d_3p,
+               d.tier1_overlap_stores, d.all_s3
+        FROM dev_agg d
+        LEFT JOIN dev_apps da USING (dev_key)
+        ORDER BY d.ratio_3p_to_1 DESC, d.stores_3p_apps DESC, d.developer_name ASC
+    """)
+    for r in rows:
+        parts = (r.pop("all_s3") or "").split(" | ")
+        r["sample_stores"] = " | ".join(parts[:5])
+    return rows
+
+
+def compute_watchlist_surges(con: duckdb.DuckDBPyConnection) -> list[dict]:
+    """Tier 2B: single-app weekly review surges not already explained by Tier 1 (lower confidence)."""
+    rows = query_rows(con, """
+        WITH rev25 AS (
+            SELECT p.id, p.app_handle, p.reviewed_on, p.rating, p.usage_hours,
+                   COALESCE(p.country, '?') AS country, p.store, p.body,
+                   date_trunc('week', p.reviewed_on) AS wk
+            FROM period p
+        ),
+        app_wk AS (
+            SELECT app_handle, wk, count(*) AS wk_n,
+                   round(100.0 * avg(CASE WHEN rating = 5 THEN 1.0 ELSE 0.0 END), 1) AS pct_5star_peak,
+                   round(100.0 * count(*) FILTER (WHERE usage_hours <= 168) / NULLIF(count(*) FILTER (WHERE usage_hours IS NOT NULL), 0), 1) AS pct_le7d_peak,
+                   round(100.0 * count(*) FILTER (WHERE usage_hours <= 0.5) / NULLIF(count(*) FILTER (WHERE usage_hours IS NOT NULL), 0), 1) AS pct_le30m_peak,
+                   round(100.0 * count(*) FILTER (WHERE length(trim(COALESCE(body, ''))) = 0) / count(*), 1) AS pct_empty_body
+            FROM rev25
+            GROUP BY 1, 2
+        ),
+        app_stats AS (
+            SELECT app_handle, sum(wk_n) AS reviews_2025_plus, count(*) AS active_wks, max(wk_n) AS peak_week_reviews
+            FROM app_wk
+            GROUP BY 1
+            HAVING max(wk_n) >= 12 AND sum(wk_n) <= 2000
+        ),
+        peak_wk AS (
+            SELECT DISTINCT ON (w.app_handle)
+                   w.app_handle, w.wk AS peak_week, w.wk_n, w.pct_5star_peak,
+                   w.pct_le7d_peak, w.pct_le30m_peak, w.pct_empty_body
+            FROM app_wk w
+            JOIN app_stats s ON s.app_handle = w.app_handle AND w.wk_n = s.peak_week_reviews
+            ORDER BY w.app_handle, w.wk DESC
+        ),
+        peak_ctry AS (
+            SELECT DISTINCT ON (r.app_handle)
+                   r.app_handle, r.country AS top_country, count(*) AS c_n
+            FROM rev25 r
+            JOIN peak_wk p ON p.app_handle = r.app_handle AND r.wk = p.peak_week
+            GROUP BY 1, 2
+            ORDER BY r.app_handle, count(*) DESC, r.country ASC
+        ),
+        life_apps AS (
+            SELECT store, count(DISTINCT app_handle) AS la
+            FROM live WHERE NOT default_name GROUP BY 1
+        ),
+        peak_extra AS (
+            SELECT r.app_handle,
+                   round(100.0 * count(*) FILTER (WHERE COALESCE(la.la, 1) = 1) / count(*), 1) AS pct_one_app_stores,
+                   count(*) FILTER (WHERE r.store IN (SELECT store FROM mem)) AS tier1_in_wk
+            FROM rev25 r
+            JOIN peak_wk p ON p.app_handle = r.app_handle AND r.wk = p.peak_week
+            LEFT JOIN life_apps la ON la.store = r.store
+            GROUP BY 1
+        )
+        SELECT s.app_handle,
+               a.name AS app_name,
+               'https://apps.shopify.com/' || s.app_handle || '/reviews' AS app_url,
+               a.developer_name,
+               a.built_for_shopify,
+               a.launched_on,
+               s.reviews_2025_plus,
+               strftime(p.peak_week, '%Y-%m-%d') AS peak_week,
+               s.peak_week_reviews,
+               round(s.peak_week_reviews * 1.0 / greatest((s.reviews_2025_plus - s.peak_week_reviews) * 1.0 / greatest(s.active_wks - 1, 1), 0.5), 1) AS burst_ratio,
+               p.pct_5star_peak,
+               COALESCE(p.pct_le7d_peak, 0.0) AS pct_le7d_peak,
+               COALESCE(p.pct_le30m_peak, 0.0) AS pct_le30m_peak,
+               e.pct_one_app_stores,
+               pc.top_country,
+               round(100.0 * pc.c_n / s.peak_week_reviews, 1) AS top_country_pct,
+               p.pct_empty_body
+        FROM app_stats s
+        JOIN peak_wk p USING (app_handle)
+        JOIN peak_ctry pc USING (app_handle)
+        JOIN peak_extra e USING (app_handle)
+        JOIN apps a ON a.handle = s.app_handle
+        WHERE a.listing_status = 200
+          AND e.tier1_in_wk <= 3
+          AND p.pct_5star_peak >= 95.0
+          AND s.peak_week_reviews * 1.0 / greatest((s.reviews_2025_plus - s.peak_week_reviews) * 1.0 / greatest(s.active_wks - 1, 1), 0.5) >= 7.0
+          AND (
+              COALESCE(p.pct_le7d_peak, 0.0) >= 60.0
+              OR COALESCE(p.pct_le30m_peak, 0.0) >= 20.0
+              OR (100.0 * pc.c_n / s.peak_week_reviews >= 70.0 AND pc.top_country <> 'United States')
+          )
+        ORDER BY burst_ratio DESC, s.peak_week_reviews DESC, s.app_handle ASC
+    """)
+
+    # Count exact identical-text pairs (>= 50 chars) inside each surge's peak week
+    norm = lambda t: re.sub(r"\W+", " ", t).strip().lower()
+    for r in rows:
+        bodies = con.execute("""
+            SELECT store, body FROM period
+            WHERE app_handle = ? AND date_trunc('week', reviewed_on) = CAST(? AS DATE)
+              AND length(trim(COALESCE(body, ''))) >= 50
+        """, [r["app_handle"], r["peak_week"]]).fetchall()
+        by_norm: dict[str, set[str]] = collections.defaultdict(set)
+        for st, b in bodies:
+            by_norm[norm(b)].add(st)
+        r["identical_copy_pairs"] = sum(len(sts) * (len(sts) - 1) // 2 for sts in by_norm.values() if len(sts) >= 2)
+    return rows
+
+
+def group_note(top_dev_handles: set[str]) -> str:
+    for handles, note in GROUP_NOTES:
+        if len(handles & top_dev_handles) >= 2:
+            return note
+    return ""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=repo_root() / "data", help="Directory containing apps.csv.zip & reviews_*.csv.zip")
     parser.add_argument("--out-dir", type=Path, default=repo_root() / "results", help="Output directory for JSON/CSV artifacts")
     parser.add_argument("--db", type=str, default=None, help="Optional persistent DuckDB path (defaults to in-memory)")
     parser.add_argument("--threads", type=int, default=6, help="DuckDB worker threads")
-    parser.add_argument("--skip-shuffles", action="store_true", help="Skip 1,300 permutation tests (fast ~5s run)")
+    parser.add_argument("--skip-shuffles", action="store_true", help="Skip 400 permutation tests (fast ~10s run)")
     parser.add_argument("--skip-sensitivity", action="store_true", help="Skip parameter sensitivity grid")
     args = parser.parse_args()
 
@@ -603,34 +953,37 @@ def main() -> None:
 
     setup_base_views(con, since=SINCE)
 
-    # ---- Rule 1 & Rule 2 detection --------------------------------------------------------------
+    # ---- Tier 1 detection (Rule 1 + Rule 2 BiCM) ------------------------------------------------
     det = detect_rings(con)
     edges = det["edges"]
-    groups = det["groups"]
-    dev_share = det["dev_share"]
     rings = det["rings"]
-    excluded_ids = det["excluded_ids"]
     followers = det["followers"]
-
-    con.execute("CREATE OR REPLACE TEMP TABLE grp (gid INT, store VARCHAR)")
-    con.executemany("INSERT INTO grp VALUES (?, ?)", [(i, s) for i, c in enumerate(groups) for s in c])
+    core_set = set().union(*rings) if rings else set()
 
     con.execute("CREATE OR REPLACE TEMP TABLE core_mem (ring INT, store VARCHAR)")
-    con.executemany("INSERT INTO core_mem VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in c])
+    con.executemany("INSERT INTO core_mem VALUES (?, ?)", [(i, s) for i, c in enumerate(rings) for s in sorted(c)])
 
-    con.execute("CREATE OR REPLACE TEMP TABLE edge (s1 VARCHAR, s2 VARCHAR, shared INT)")
-    con.executemany("INSERT INTO edge VALUES (?, ?, ?)", edges)
+    con.execute("CREATE OR REPLACE TEMP TABLE edge (s1 VARCHAR, s2 VARCHAR, surprise DOUBLE, best_r INT, shared_devs INT)")
+    con.executemany("INSERT INTO edge VALUES (?, ?, ?, ?, ?)", edges)
 
-    con.execute("CREATE OR REPLACE TEMP TABLE mem (ring INT, store VARCHAR, is_core BOOLEAN)")
-    con.executemany("INSERT INTO mem VALUES (?, ?, true)", [(i, s) for i, c in enumerate(rings) for s in c])
-    con.executemany("INSERT INTO mem VALUES (-1, ?, false)", [(s,) for s in followers])
+    con.execute("CREATE OR REPLACE TEMP TABLE mem (ring INT, synced_ring INT, store VARCHAR, is_core BOOLEAN, follow_surprise DOUBLE, follow_devs INT)")
+    con.executemany(
+        "INSERT INTO mem VALUES (?, NULL, ?, true, NULL, NULL)",
+        [(i, s) for i, c in enumerate(rings) for s in sorted(c)],
+    )
+    con.executemany(
+        "INSERT INTO mem VALUES (-1, ?, ?, false, ?, ?)",
+        [(cid, s, round(sc, 3), r) for s, cid, sc, r in followers],
+    )
 
     con.execute("""
         CREATE OR REPLACE TEMP TABLE rv AS
-        SELECT m.ring, m.is_core, l.*, a.name AS app_name, a.developer_name,
+        SELECT m.ring, m.synced_ring, m.is_core, l.*, a.name AS app_name, a.developer_name,
+               COALESCE(ad.dev_key, '?' || l.app_handle) AS dev_key,
                a.launched_on, a.built_for_shopify
         FROM period l
         JOIN mem m USING (store)
+        LEFT JOIN app_dev ad ON ad.app_handle = l.app_handle
         JOIN apps a ON a.handle = l.app_handle
     """)
 
@@ -647,6 +1000,8 @@ def main() -> None:
     corpus["total_apps_catalog"] = query_one(con, "SELECT count(*) AS n FROM apps")["n"]
     corpus["period_reviews"] = query_one(con, "SELECT count(*) AS n FROM period")["n"]
     corpus["period_stores"] = query_one(con, "SELECT count(DISTINCT store) AS n FROM period")["n"]
+    corpus["period_store_dev_edges"] = det["M"]
+    corpus["period_developers"] = len(det["dev_n"])
     corpus["small_apps"] = query_one(con, f"SELECT count(*) AS n FROM app_sizes WHERE n <= {SMALL_APP}")["n"]
     corpus["listed_apps"] = query_one(con, "SELECT count(*) AS n FROM apps WHERE listing_status = 200")["n"]
     corpus["listed_apps_without_launch_date"] = query_one(con, "SELECT count(*) AS n FROM apps WHERE listing_status = 200 AND launched_on IS NULL")["n"]
@@ -661,7 +1016,7 @@ def main() -> None:
                count(DISTINCT store) FILTER (WHERE NOT is_core) AS synced_stores,
                count(*) AS reviews,
                count(DISTINCT app_handle) AS apps,
-               count(DISTINCT COALESCE(developer_name, '?' || app_handle)) AS developers,
+               count(DISTINCT dev_key) AS developers,
                count(DISTINCT country) AS countries,
                count(*) FILTER (WHERE rating = 5) AS five_star,
                count(*) FILTER (WHERE rating <= 3) AS three_or_less,
@@ -671,8 +1026,11 @@ def main() -> None:
         FROM rv
     """)
     totals["rings"] = len(rings)
-    totals["largest_ring"] = len(rings[0])
+    totals["largest_ring"] = len(rings[0]) if rings else 0
     totals["ring_sizes"] = [len(c) for c in rings]
+    # Also total sizes including each ring's Rule-2 followers
+    fol_counts = collections.Counter(cid for _, cid, _, _ in followers)
+    totals["ring_total_sizes"] = [len(rings[i]) + fol_counts.get(i, 0) for i in range(len(rings))]
     on_removed_apps = query_one(con, "SELECT count(*) AS reviews, count(DISTINCT app_handle) AS apps FROM rv WHERE app_handle IN (SELECT app_handle FROM gone_apps)")
     totals["reviews_on_removed_apps"] = on_removed_apps["reviews"]
     totals["removed_apps"] = on_removed_apps["apps"]
@@ -684,41 +1042,65 @@ def main() -> None:
     """)["n"]
 
     all_groups = {
-        "groups": len(groups),
-        "stores": sum(len(c) for c in groups),
-        "one_developer_groups": len(excluded_ids),
-        "reviews": query_one(con, "SELECT count(*) AS n FROM period JOIN grp USING (store)")["n"],
+        "groups": len(rings),
+        "stores": sum(len(c) for c in rings),
+        "reviews": query_one(con, "SELECT count(*) AS n FROM period JOIN core_mem USING (store)")["n"],
     }
 
-    # ---- Excluded single-developer groups (transparency) ----------------------------------------
-    excluded_rows = []
-    for gid in excluded_ids:
-        info = query_one(con, """
-            WITH d AS (
-                SELECT COALESCE(a.developer_name, '?' || l.app_handle) AS dev, count(*) AS n
-                FROM period l
-                JOIN grp g USING (store)
-                JOIN apps a ON a.handle = l.app_handle
-                WHERE g.gid = ?
-                GROUP BY 1
-            )
-            SELECT (SELECT count(*) FROM grp WHERE gid = ?) AS stores,
-                   sum(n) AS reviews,
-                   count(*) AS developers,
-                   arg_max(dev, n) AS top_developer,
-                   round(100.0 * max(n) / sum(n), 1) AS top_developer_share_pct
-            FROM d
-        """, [gid, gid])
-        sample_stores = sorted(groups[gid])[:5]
-        excluded_rows.append({
-            "group_id": gid,
+    # ---- Per-group Tier 1 breakdown (ring_groups.csv) -------------------------------------------
+    group_rows = []
+    for rid in range(len(rings)):
+        info = query_one(con, f"""
+            SELECT count(DISTINCT store) FILTER (WHERE is_core) AS core_stores,
+                   count(DISTINCT store) FILTER (WHERE NOT is_core) AS synced_stores,
+                   count(DISTINCT store) AS total_stores,
+                   count(*) AS reviews,
+                   count(DISTINCT app_handle) AS apps,
+                   count(DISTINCT dev_key) AS developers,
+                   count(DISTINCT country) AS countries,
+                   round(100.0 * count(*) FILTER (WHERE rating = 5) / NULLIF(count(*), 0), 1) AS pct_five_star,
+                   round(100.0 * count(*) FILTER (WHERE usage_hours <= 168) / NULLIF(count(*) FILTER (WHERE usage_hours IS NOT NULL), 0), 1) AS pct_le_7d,
+                   round(100.0 * count(*) FILTER (WHERE usage_hours >= 672) / NULLIF(count(*) FILTER (WHERE usage_hours IS NOT NULL), 0), 1) AS pct_ge_4w,
+                   round(100.0 * count(*) FILTER (WHERE rating = 5 AND length(trim(COALESCE(body, ''))) >= 40 AND regexp_matches(body, '{BROCHURE_PATTERN}'))
+                         / NULLIF(count(*) FILTER (WHERE rating = 5 AND length(trim(COALESCE(body, ''))) >= 40), 0), 1) AS pct_brochure,
+                   min(reviewed_on) AS first_review,
+                   max(reviewed_on) AS last_review
+            FROM rv
+            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
+        """, [rid, rid])
+        top_devs = con.execute("""
+            SELECT COALESCE(developer_name, dev_key) AS dn, dev_key, count(*) AS n
+            FROM rv
+            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
+            GROUP BY 1, 2
+            ORDER BY 3 DESC, 1 ASC
+            LIMIT 3
+        """, [rid, rid]).fetchall()
+        top_ctry = con.execute("""
+            SELECT COALESCE(country, '?'), count(DISTINCT store) AS n
+            FROM rv
+            WHERE (is_core AND ring = ?) OR (NOT is_core AND synced_ring = ?)
+            GROUP BY 1
+            ORDER BY 2 DESC, 1 ASC
+            LIMIT 3
+        """, [rid, rid]).fetchall()
+        revs_n = info["reviews"] or 1
+        top_handles = {dk for _, dk, _ in top_devs}
+        group_rows.append({
+            "ring_id": rid,
             **info,
-            "sample_stores": " | ".join(sample_stores),
+            "top_developers": ", ".join(f"{dn} ({round(100 * cnt / revs_n)}%)" for dn, _, cnt in top_devs),
+            "top_countries": ", ".join(f"{c} ({cnt})" for c, cnt in top_ctry),
+            "note": group_note(top_handles),
         })
     write_csv(
-        args.out_dir / "excluded_single_dev_groups.csv",
-        ["group_id", "stores", "reviews", "developers", "top_developer", "top_developer_share_pct", "sample_stores"],
-        excluded_rows,
+        args.out_dir / "ring_groups.csv",
+        [
+            "ring_id", "core_stores", "synced_stores", "total_stores", "reviews", "apps",
+            "developers", "countries", "pct_five_star", "pct_le_7d", "pct_ge_4w", "pct_brochure",
+            "first_review", "last_review", "top_developers", "top_countries", "note",
+        ],
+        group_rows,
     )
 
     # ---- Monthly volume -------------------------------------------------------------------------
@@ -747,7 +1129,7 @@ def main() -> None:
         monthly,
     )
 
-    # ---- Ring stores table (every caught store) -----------------------------------------------------
+    # ---- Ring stores table (every Tier 1 store) -------------------------------------------------
     ring_stores_rows = query_rows(con, f"""
         WITH core_deg AS (
             SELECT store, count(*) AS core_edges FROM (
@@ -758,18 +1140,18 @@ def main() -> None:
         ),
         sync_stats AS (
             WITH x AS (
-                SELECT * FROM sa WHERE app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {SMALL_APP})
+                SELECT t.store, t.dev_key
+                FROM sd t
+                JOIN (SELECT dev_key FROM sd GROUP BY 1 HAVING count(*) BETWEEN 2 AND {MAX_DEV_DEG}) dv USING (dev_key)
             )
             SELECT b.store,
                    count(DISTINCT a.store) AS synced_core_partners,
-                   count(DISTINCT a.app_handle) AS synced_small_apps
+                   count(DISTINCT a.dev_key) AS synced_shared_devs
             FROM x a
-            JOIN x b
-              ON a.app_handle = b.app_handle
-             AND a.store <> b.store
-             AND abs(date_diff('day', a.d, b.d)) <= {WINDOW}
-            WHERE a.store IN (SELECT store FROM core_mem)
-              AND b.store IN (SELECT store FROM mem)
+            JOIN x b ON a.dev_key = b.dev_key AND a.store <> b.store
+            JOIN core_mem cm ON cm.store = a.store
+            JOIN mem bm ON bm.store = b.store
+            WHERE (bm.is_core AND cm.ring = bm.ring) OR (NOT bm.is_core AND cm.ring = bm.synced_ring)
             GROUP BY 1
         ),
         ever AS (
@@ -787,8 +1169,11 @@ def main() -> None:
             split_part(m.store, ' @ ', 2) AS country,
             CASE WHEN m.is_core THEN 'core' ELSE 'synced' END AS membership,
             CASE WHEN m.is_core THEN m.ring ELSE NULL END AS ring_id,
+            m.synced_ring AS synced_ring_id,
+            m.follow_surprise AS follow_surprise_log10,
             count(rv.id) AS reviews_2025_plus,
             count(DISTINCT rv.app_handle) AS apps_2025_plus,
+            count(DISTINCT rv.dev_key) AS devs_2025_plus,
             count(*) FILTER (WHERE rv.rating = 5) AS five_star_reviews,
             round(100.0 * count(*) FILTER (WHERE rv.rating = 5) / count(*), 1) AS pct_five_star,
             count(*) FILTER (WHERE rv.rating = 1) AS one_star_reviews,
@@ -798,50 +1183,52 @@ def main() -> None:
             max(rv.reviewed_on) AS last_review,
             COALESCE(max(cd.core_edges), 0) AS core_edges,
             COALESCE(max(ss.synced_core_partners), 0) AS synced_core_partners,
-            COALESCE(max(ss.synced_small_apps), 0) AS synced_small_apps
+            COALESCE(max(ss.synced_shared_devs), 0) AS synced_shared_devs
         FROM mem m
         JOIN rv ON rv.store = m.store
         LEFT JOIN core_deg cd ON cd.store = m.store
         LEFT JOIN sync_stats ss ON ss.store = m.store
         LEFT JOIN ever ON ever.store = m.store
         LEFT JOIN rem ON rem.store = m.store
-        GROUP BY m.store, m.is_core, m.ring
-        ORDER BY m.is_core DESC, m.ring ASC, reviews_2025_plus DESC, m.store ASC
+        GROUP BY m.store, m.is_core, m.ring, m.synced_ring, m.follow_surprise
+        ORDER BY m.is_core DESC, COALESCE(m.ring, -1) ASC, COALESCE(m.synced_ring, 999) ASC, reviews_2025_plus DESC, m.store ASC
     """)
     write_csv(
         args.out_dir / "ring_stores.csv",
         [
-            "store", "store_name", "country", "membership", "ring_id",
-            "reviews_2025_plus", "apps_2025_plus", "five_star_reviews", "pct_five_star",
-            "one_star_reviews", "removed_reviews", "first_review_ever",
-            "first_review_2025_plus", "last_review", "core_edges",
-            "synced_core_partners", "synced_small_apps",
+            "store", "store_name", "country", "membership", "ring_id", "synced_ring_id",
+            "follow_surprise_log10", "reviews_2025_plus", "apps_2025_plus", "devs_2025_plus",
+            "five_star_reviews", "pct_five_star", "one_star_reviews", "removed_reviews",
+            "first_review_ever", "first_review_2025_plus", "last_review", "core_edges",
+            "synced_core_partners", "synced_shared_devs",
         ],
         ring_stores_rows,
     )
 
-    # ---- Pairwise edges (every linked pair) -------------------------------------------------------
+    # ---- Pairwise edges (every linked pair passing Rule 1) --------------------------------------
     ring_lookup = {s: i for i, c in enumerate(rings) for s in c}
-    all_set = set(ring_lookup) | set(followers)
+    all_set = set(ring_lookup) | {s for s, _, _, _ in followers}
     edge_rows = []
-    for s1, s2, sh in sorted(edges, key=lambda e: (-e[2], e[0], e[1])):
+    for s1, s2, surp, best_r, sh_devs in edges:
         r1 = ring_lookup.get(s1)
         r2 = ring_lookup.get(s2)
         edge_rows.append({
             "store_1": s1,
             "store_2": s2,
-            "shared_small_apps_within_7d": sh,
+            "shared_devs": sh_devs,
+            "best_r": best_r,
+            "surprise_log10": round(surp, 3),
             "both_in_core_rings": (r1 is not None and r2 is not None),
             "core_ring_id": r1 if (r1 is not None and r1 == r2) else "",
             "both_in_set": (s1 in all_set and s2 in all_set),
         })
     write_csv(
         args.out_dir / "ring_edges.csv",
-        ["store_1", "store_2", "shared_small_apps_within_7d", "both_in_core_rings", "core_ring_id", "both_in_set"],
+        ["store_1", "store_2", "shared_devs", "best_r", "surprise_log10", "both_in_core_rings", "core_ring_id", "both_in_set"],
         edge_rows,
     )
 
-    # ---- Ring reviews (live and seen removed) ----------------------------
+    # ---- Ring reviews (live and seen removed) ---------------------------------------------------
     ring_reviews_rows = query_rows(con, f"""
         SELECT
             r.id AS review_id,
@@ -856,6 +1243,7 @@ def main() -> None:
             r.country,
             CASE WHEN m.is_core THEN 'core' ELSE 'synced' END AS membership,
             CASE WHEN m.is_core THEN m.ring ELSE NULL END AS ring_id,
+            m.synced_ring AS synced_ring_id,
             r.rating,
             r.reviewed_on,
             r.edited,
@@ -874,7 +1262,7 @@ def main() -> None:
         [
             "review_id", "url", "app_handle", "app_name", "developer_name",
             "built_for_shopify", "app_listed", "store", "store_name", "country",
-            "membership", "ring_id", "rating", "reviewed_on", "edited",
+            "membership", "ring_id", "synced_ring_id", "rating", "reviewed_on", "edited",
             "usage_text", "usage_hours", "body_chars", "deleted_at",
         ],
         ring_reviews_rows,
@@ -1002,92 +1390,72 @@ def main() -> None:
         ORDER BY 1
     """)
     cohort_2026 = query_rows(con, """
-        WITH r26 AS (
-            SELECT l.app_handle,
+        WITH y AS (
+            SELECT app_handle,
                    count(*) AS total,
-                   count(*) FILTER (WHERE l.store IN (SELECT store FROM mem)) AS ring
-            FROM live l
-            WHERE l.reviewed_on >= '2026-01-01'
+                   count(*) FILTER (WHERE store IN (SELECT store FROM mem)) AS ring
+            FROM live
+            WHERE reviewed_on >= '2026-01-01'
             GROUP BY 1
-            HAVING count(*) >= 10
         )
         SELECT year(a.launched_on) AS year,
                count(*) AS apps,
-               count(*) FILTER (WHERE r.ring >= 0.3 * r.total) AS leaning,
-               count(*) FILTER (WHERE r.ring >= 0.5 * r.total) AS majority
-        FROM r26 r
-        JOIN apps a ON a.handle = r.app_handle
-        WHERE a.launched_on >= '2021-01-01'
+               count(*) FILTER (WHERE y.ring >= 0.3 * y.total) AS leaning,
+               count(*) FILTER (WHERE y.ring >= 0.5 * y.total) AS majority
+        FROM y
+        JOIN apps a ON a.handle = y.app_handle
+        WHERE y.total >= 10 AND a.launched_on >= '2021-01-01'
         GROUP BY 1
         ORDER BY 1
     """)
-    cohort_csv = []
-    for denom, rows_list in [("all_time_reviews_10p", cohort_all), ("reviews_2026_only_10p", cohort_2026)]:
-        for r in rows_list:
-            cohort_csv.append({
-                "denominator": denom,
-                "launch_year": r["year"],
-                "apps": r["apps"],
-                "leaning_30pct": r["leaning"],
-                "pct_leaning": round(100.0 * r["leaning"] / r["apps"], 1),
-                "majority_50pct": r["majority"],
-                "pct_majority": round(100.0 * r["majority"] / r["apps"], 1),
-            })
-    write_csv(
-        args.out_dir / "cohorts.csv",
-        ["denominator", "launch_year", "apps", "leaning_30pct", "pct_leaning", "majority_50pct", "pct_majority"],
-        cohort_csv,
-    )
+    cohort_csv = [
+        {"denominator": "all_time_live", "launch_year": c["year"], "apps": c["apps"], "leaning_30pct": c["leaning"], "majority_50pct": c["majority"]}
+        for c in cohort_all
+    ] + [
+        {"denominator": "reviews_in_2026", "launch_year": c["year"], "apps": c["apps"], "leaning_30pct": c["leaning"], "majority_50pct": c["majority"]}
+        for c in cohort_2026
+    ]
+    write_csv(args.out_dir / "cohorts.csv", ["denominator", "launch_year", "apps", "leaning_30pct", "majority_50pct"], cohort_csv)
 
-    # ---- Three stores, one checklist (worked example) -------------------------------------------
-    trio_raw = query_rows(con, """
-        SELECT l.store, l.app_handle, a.name AS app_name, a.developer_name,
-               min(l.reviewed_on) AS d, min(l.rating) AS rating,
-               min(l.usage_text) AS usage_text, min(l.id) AS review_id
-        FROM live l
+    # ---- Worked example: Trio checklist ---------------------------------------------------------
+    trio_sql = ", ".join(f"'{s}'" for s in TRIO)
+    trio_stores_info = query_rows(con, f"""
+        SELECT store, split_part(store, ' @ ', 1) AS name, split_part(store, ' @ ', 2) AS country,
+               count(*) AS reviews, count(DISTINCT app_handle) AS apps,
+               count(*) FILTER (WHERE rating = 5) AS five_star,
+               min(reviewed_on) AS first, max(reviewed_on) AS last
+        FROM period
+        WHERE store IN ({trio_sql})
+        GROUP BY 1, 2, 3
+    """)
+    trio_by_store = {r["store"]: r for r in trio_stores_info}
+    trio_raw = query_rows(con, f"""
+        SELECT l.app_handle AS handle, a.name, a.developer_name AS developer,
+               l.store, l.reviewed_on AS d, l.usage_text AS usage, l.id
+        FROM period l
         JOIN apps a ON a.handle = l.app_handle
-        WHERE l.store IN (?, ?, ?)
-        GROUP BY 1, 2, 3, 4
-    """, TRIO)
+        WHERE l.store IN ({trio_sql})
+        ORDER BY l.app_handle, l.reviewed_on, l.id
+    """)
     by_app_trio: dict[str, dict] = {}
     for r in trio_raw:
-        entry = by_app_trio.setdefault(
-            r["app_handle"],
-            {"handle": r["app_handle"], "name": r["app_name"], "developer": r["developer_name"], "dates": {}, "ids": {}, "usage": {}},
-        )
-        entry["dates"][r["store"]] = r["d"]
-        entry["ids"][r["store"]] = r["review_id"]
-        entry["usage"][r["store"]] = r["usage_text"]
-
-    apps_trio = sorted(by_app_trio.values(), key=lambda a: (min(a["dates"].values()), a["handle"]))
+        entry = by_app_trio.setdefault(r["handle"], {"handle": r["handle"], "name": r["name"], "developer": r["developer"], "dates": {}, "usage": {}, "ids": {}})
+        if r["store"] not in entry["dates"]:
+            entry["dates"][r["store"]] = r["d"]
+            entry["usage"][r["store"]] = r["usage"] or ""
+            entry["ids"][r["store"]] = r["id"]
 
     def trio_span(a: dict) -> int:
-        ds = [datetime.date.fromisoformat(v) for v in a["dates"].values()]
+        ds = [datetime.date.fromisoformat(d) for d in a["dates"].values()]
         return (max(ds) - min(ds)).days
 
-    all3 = [a for a in apps_trio if len(a["dates"]) == 3]
-    same_day = [a for a in all3 if trio_span(a) == 0]
+    apps_trio = sorted(by_app_trio.values(), key=lambda a: (-len(a["dates"]), trio_span(a) if len(a["dates"]) >= 2 else 9999, min(a["dates"].values()), a["handle"]))
     trio_summary = {
-        "stores": [
-            {
-                "store": s,
-                "name": s.split(" @ ")[0],
-                "country": s.split(" @ ")[1],
-                **query_one(con, """
-                    SELECT count(*) AS reviews,
-                           count(DISTINCT app_handle) AS apps,
-                           count(*) FILTER (WHERE rating = 5) AS five_star,
-                           min(reviewed_on) AS first,
-                           max(reviewed_on) AS last
-                    FROM live WHERE store = ?
-                """, [s]),
-            }
-            for s in TRIO
-        ],
+        "stores": [trio_by_store[s] for s in TRIO if s in trio_by_store],
         "total_distinct_apps": len(apps_trio),
-        "shared_by_all": len(all3),
-        "all3_within_7_days": sum(1 for a in all3 if trio_span(a) <= 7),
-        "all3_same_day_same_install": sum(1 for a in same_day if len(set(a["usage"].values())) == 1),
+        "shared_by_all": sum(1 for a in apps_trio if len(a["dates"]) == 3),
+        "all3_within_7_days": sum(1 for a in apps_trio if len(a["dates"]) == 3 and trio_span(a) <= 7),
+        "all3_same_day_same_install": sum(1 for a in apps_trio if len(a["dates"]) == 3 and trio_span(a) == 0 and len(set(a["usage"].values())) == 1),
     }
 
     trio_csv_rows = []
@@ -1198,10 +1566,11 @@ def main() -> None:
     by_name: dict[str, list[dict]] = collections.defaultdict(list)
     for r in hop_rows:
         by_name[r["store_name"]].append(r)
-    hop_groups = []
-    for nm, entries in by_name.items():
-        if len(entries) >= 2:
-            hop_groups.append({"store_name": nm, "total": sum(e["n"] for e in entries), "entries": entries})
+    hop_groups = [
+        {"store_name": nm, "total": sum(e["n"] for e in entries), "entries": entries}
+        for nm, entries in by_name.items()
+        if len(entries) >= 2
+    ]
     hop_groups.sort(key=lambda h: (-h["total"], h["store_name"]))
 
     country_hop_csv = []
@@ -1337,19 +1706,13 @@ def main() -> None:
         "watching_since": query_one(con, "SELECT min(deleted_at) AS d FROM rs")["d"],
     }
     totals["removed"] = removed["ring"]["removed"]
-    # A removal is only seen when the crawler requests a review again. How many never were?
     removed["ring_live_never_seen_again"] = query_one(con, f"""
         SELECT count(*) AS n FROM live
         WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem) AND last_seen_at = first_seen_at
     """)["n"]
 
-    # ---- The same rules on everything captured, and what has been removed since ------------------
-    # The published set is built from reviews that are still up, so a store whose reviews were
-    # removed can drop out of it. Running the rules on every captured review shows what that hides.
     det_all = detect_rings(con, include_removed=True, keep_as="mem_all")
     gone = "app_handle IN (SELECT app_handle FROM gone_apps)"
-    # Four states: the review was seen removed; its app was taken off the store (and the review with
-    # it); it was up when last requested; or it has not been requested since RECHECKED_SINCE.
     status_sql = f"""
         count(*) AS reviews,
         count(*) FILTER (WHERE deleted_at IS NOT NULL) AS seen_removed,
@@ -1379,8 +1742,6 @@ def main() -> None:
         "these_stores": query_one(con, f"SELECT {removed_apps_sql} FROM rs WHERE reviewed_on >= '{SINCE}' AND store IN (SELECT store FROM mem_all)"),
         "everyone_else": query_one(con, f"SELECT {removed_apps_sql} FROM rs WHERE reviewed_on >= '{SINCE}' AND store NOT IN (SELECT store FROM mem_all)"),
     }
-    # Like for like: listed apps these stores reviewed on which every review since SINCE has been
-    # requested again. On those apps, how many reviews by these stores are gone, and how many by anyone else?
     captured["same_apps"] = query_one(con, f"""
         WITH app_status AS (
             SELECT app_handle,
@@ -1446,7 +1807,6 @@ def main() -> None:
         WHERE reviewed_on >= '{SINCE}' AND rating = 1 AND store IN (SELECT store FROM mem)
     """)
 
-    # Confessions table (works with already-redacted public data AND safely masks raw data if ever re-run on unmasked crawl)
     said_rows = query_rows(con, f"""
         SELECT r.id AS review_id,
                'https://apps.shopify.com/reviews/' || r.id AS url,
@@ -1471,18 +1831,17 @@ def main() -> None:
             for tid, _ in tokens:
                 shared_token_stores[tid].add(s["store"])
         else:
-            # Fallback masking if run on an unredacted third-party crawl
             def _mask(m):
                 raw = m.group(0)
-                seen, out = 0, []
+                seen_d, out_c = 0, []
                 keep = 6 if raw.startswith("+") else 4
                 for ch in raw:
                     if ch.isdigit():
-                        seen += 1
-                        out.append(ch if seen <= keep else "•")
+                        seen_d += 1
+                        out_c.append(ch if seen_d <= keep else "•")
                     else:
-                        out.append(ch)
-                return "".join(out)
+                        out_c.append(ch)
+                return "".join(out_c)
             body_safe = RAW_PHONE_RE.sub(_mask, body)
             phone_tokens = [m.group(0)[:6] + "••••" for m in RAW_PHONE_RE.finditer(body)]
         confessions_csv.append({
@@ -1516,7 +1875,6 @@ def main() -> None:
         ],
     }
 
-    # Check if any unreviewed candidates appear (should be 0 on the snapshot)
     all_reviewed_ids = ", ".join(str(i) for i in SAID_SO + NOT_SAID_SO)
     new_candidates = query_rows(con, f"""
         SELECT id, store, app_handle, reviewed_on, rating
@@ -1526,8 +1884,9 @@ def main() -> None:
           AND id NOT IN ({all_reviewed_ids})
         ORDER BY reviewed_on, id
     """)
+    if new_candidates:
+        print(f"WARNING: {len(new_candidates)} new confession candidates to read by hand: {new_candidates}", flush=True)
 
-    # Every one-star review by the caught stores, classified
     one_star_all = query_rows(con, f"""
         SELECT r.id AS review_id,
                'https://apps.shopify.com/reviews/' || r.id AS url,
@@ -1572,9 +1931,50 @@ def main() -> None:
         audit_rows,
     )
 
-    # ---- Strict parameter check -----------------------------------------------------------------
-    strict_edges = compute_links(con, "sa", small=SMALL_APP, shared=4, window=5)
-    _, strict_groups = groups_of(strict_edges, minimum=GROUP_MIN)
+    # ---- Tier 2 lower-confidence watchlists (never counted in Tier 1!) --------------------------
+    tier2a_rows = compute_watchlist_single_dev(con)
+    write_csv(
+        args.out_dir / "watchlist_single_dev.csv",
+        [
+            "developer_name", "developer_handle", "developer_country", "small_apps_reviewed",
+            "bfs_apps", "stores_1app", "stores_2apps", "stores_3p_apps", "ratio_3p_to_1",
+            "pct_5star_1app", "pct_5star_3p", "pct_le7d_3p", "tier1_overlap_stores", "sample_stores",
+        ],
+        tier2a_rows,
+    )
+    tier2b_rows = compute_watchlist_surges(con)
+    write_csv(
+        args.out_dir / "watchlist_surges.csv",
+        [
+            "app_handle", "app_name", "app_url", "developer_name", "built_for_shopify",
+            "launched_on", "reviews_2025_plus", "peak_week", "peak_week_reviews", "burst_ratio",
+            "pct_5star_peak", "pct_le7d_peak", "pct_le30m_peak", "pct_one_app_stores",
+            "top_country", "top_country_pct", "pct_empty_body", "identical_copy_pairs",
+        ],
+        tier2b_rows,
+    )
+    tiers_summary = {
+        "tier1": {
+            "groups": totals["rings"],
+            "core_stores": totals["core_stores"],
+            "synced_stores": totals["synced_stores"],
+            "stores": totals["stores"],
+            "reviews": totals["reviews"],
+        },
+        "tier2a_single_dev": {
+            "developers": len(tier2a_rows),
+            "outside_tier1_developers": sum(1 for r in tier2a_rows if r["tier1_overlap_stores"] < r["stores_3p_apps"] * 0.5),
+            "stores_3p_total": sum(r["stores_3p_apps"] for r in tier2a_rows),
+        },
+        "tier2b_surges": {
+            "apps": len(tier2b_rows),
+            "bfs_apps": sum(1 for r in tier2b_rows if r["built_for_shopify"]),
+        },
+    }
+
+    # ---- Strict parameter check (>= 4 shared developers, S >= 8.0, Rule 1 only) -----------------
+    strict_edges, _, _, _ = compute_bicm_core(con, "sd", min_shared_devs=4, surprise_min=8.0)
+    _, strict_groups = groups_of([(s1, s2, sc) for s1, s2, sc, _, _ in strict_edges], minimum=GROUP_MIN)
     strict_stores = [s for c in strict_groups for s in c]
     con.execute("CREATE OR REPLACE TEMP TABLE strict_s (store VARCHAR)")
     con.executemany("INSERT INTO strict_s VALUES (?)", [(s,) for s in strict_stores])
@@ -1584,7 +1984,7 @@ def main() -> None:
         "reviews": query_one(con, "SELECT count(*) AS n FROM period JOIN strict_s USING (store)")["n"],
     }
 
-    # ---- Null permutation simulations -----------------------------------------------------------
+    # ---- Null permutation simulations (400 shuffles across 4 models) ----------------------------
     null_path = args.out_dir / "null_simulations.json"
     if args.skip_shuffles:
         saved = json.loads(null_path.read_text(encoding="utf-8")) if null_path.exists() else {}
@@ -1594,11 +1994,21 @@ def main() -> None:
         else:
             null_checks = {"skipped": True, "pairs": len(edges)}
             if null_path.exists():
-                null_path.unlink()  # from another snapshot: do not leave it next to these results
+                null_path.unlink()
             print("Skipped shuffles (--skip-shuffles).", flush=True)
     else:
-        print(f"Running permutation null tests ({SHUFFLES_GLOBAL} global, {SHUFFLES_SAME_CATEGORY} same-category, {SHUFFLES_FOLLOW} follower) ...", flush=True)
-        null_checks = {"snapshot": snapshot, **run_null_simulations(con, real_edges_count=len(edges))}
+        total_runs = SHUFFLES_GLOBAL + SHUFFLES_SAME_CATEGORY + SHUFFLES_SAME_COUNTRY + SHUFFLES_SAME_COUNTRY_CAT
+        print(f"Running {total_runs} permutation null shuffles (global, category, country, country+cat) ...", flush=True)
+        null_checks = {
+            "snapshot": snapshot,
+            **run_null_simulations(
+                con,
+                real_edges=edges,
+                real_rings=rings,
+                real_core_set=core_set,
+                real_target_lookup=det["target_lookup"],
+            ),
+        }
         null_path.write_text(json.dumps(null_checks, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
     # ---- Sensitivity grid -----------------------------------------------------------------------
@@ -1608,8 +2018,8 @@ def main() -> None:
         write_csv(
             args.out_dir / "sensitivity.csv",
             [
-                "scenario", "description", "small_app", "min_shared", "window_days",
-                "top_dev_share", "follow_min_apps", "follow_min_partners", "since", "counts_removed_reviews",
+                "scenario", "description", "min_shared_devs", "core_surprise_min", "group_min",
+                "follow_min_devs", "follow_surprise_min", "since", "counts_removed_reviews",
                 "edges", "core_rings", "core_stores", "synced_stores", "total_stores",
                 "reviews", "reviews_seen_removed", "apps", "pct_five_star", "pct_since_crackdown",
                 "bfs_2026_leaning", "bfs_2026_apps", "new_2026_leaning", "new_2026_apps",
@@ -1617,7 +2027,7 @@ def main() -> None:
             sens_rows,
         )
 
-    # ---- Concrete things a reader can check on Shopify (read by verify_live.py and the docs) -----
+    # ---- Concrete examples for verify_live.py and docs ------------------------------------------
     hop_by_name = {h["store_name"]: h for h in hop_groups}
     live_checks = {
         "snapshot": snapshot,
@@ -1657,13 +2067,14 @@ def main() -> None:
     summary = {
         "snapshot": snapshot,
         "params": {
-            "small_app": SMALL_APP,
-            "min_shared": MIN_SHARED,
-            "window": WINDOW,
+            "min_shared_devs": MIN_SHARED_DEVS,
+            "core_surprise_min": CORE_SURPRISE_MIN,
             "group_min": GROUP_MIN,
-            "top_dev_share": TOP_DEV_SHARE,
-            "follow_min_apps": FOLLOW_MIN_APPS,
-            "follow_min_partners": FOLLOW_MIN_PARTNERS,
+            "follow_min_devs": FOLLOW_MIN_DEVS,
+            "follow_surprise_min": FOLLOW_SURPRISE_MIN,
+            "target_core_hits": TARGET_CORE_HITS,
+            "max_dev_deg": MAX_DEV_DEG,
+            "small_app": SMALL_APP,
             "since": SINCE,
             "crackdown": CRACKDOWN,
             "rechecked_since": RECHECKED_SINCE,
@@ -1671,6 +2082,7 @@ def main() -> None:
         "corpus": corpus,
         "totals": totals,
         "all_groups": all_groups,
+        "tiers": tiers_summary,
         "apps_counts": apps_counts,
         "bfs_2026": bfs_2026,
         "new_app_share": new_app_share,
@@ -1699,9 +2111,13 @@ def main() -> None:
     elapsed = time.time() - t_start
     print(f"\nDone in {elapsed:.1f}s -> wrote outputs to {args.out_dir}")
     print(
-        f"HEADLINE: {totals['stores']} stores ({totals['core_stores']} core in {totals['rings']} rings + "
+        f"TIER 1 HEADLINE: {totals['stores']} stores ({totals['core_stores']} core in {totals['rings']} groups + "
         f"{totals['synced_stores']} synced) | {totals['reviews']:,} reviews ({100 * totals['five_star'] / totals['reviews']:.1f}% 5★) | "
         f"{totals['apps']} apps | {totals['developers']} developers | {totals['since_crackdown']:,} after {CRACKDOWN}"
+    )
+    print(
+        f"TIER 2 WATCHLISTS (lower confidence): {tiers_summary['tier2a_single_dev']['developers']} single-dev funnels | "
+        f"{tiers_summary['tier2b_surges']['apps']} single-app surges ({tiers_summary['tier2b_surges']['bfs_apps']} BFS)"
     )
     print(
         f"BFS 2026: {bfs_2026['leaning']}/{bfs_2026['total_10p']} ({100 * bfs_2026['leaning'] / bfs_2026['total_10p']:.1f}%) at 30%+ | "
@@ -1711,26 +2127,20 @@ def main() -> None:
         f"NEW 2026: {cohort_all[-1]['leaning']}/{cohort_all[-1]['apps']} ({100 * cohort_all[-1]['leaning'] / cohort_all[-1]['apps']:.1f}%) at 30%+ | "
         f"Oct-Nov share: {new_app_share['ring']:,}/{new_app_share['total']:,} ({100 * new_app_share['ring'] / new_app_share['total']:.1f}%)"
     )
-    print(
-        f"EVIDENCE: {copies_summary['ring']['identical']} identical pairs ({copies_summary['ring']['shared']} shared) | "
-        f"{len(hop_groups)} country-hopping store names | {said_summary['ring_stores']} ring stores confessed ({said_summary['ring_reviews']} reviews) | "
-        f"1★ audit: {one_star_totals['confessions'] + one_star_totals['raid_or_dispute']}/{one_star_totals['total']} extortion/raids"
-    )
     cp, cw, sa_ = captured["published_set"], captured["with_removed"], captured["same_apps"]
     print(
-        f"STILL UP: of {cp['reviews']:,} reviews captured from these stores, {cp['seen_up']:,} seen up since {RECHECKED_SINCE[:10]}, "
-        f"{cp['seen_removed']:,} removed, {cp['app_removed']:,} on apps taken off the store, {cp['not_requested_again']:,} not requested again | "
-        f"counting removed reviews too: {cw['stores']} stores, {cw['reviews']:,} reviews, {cw['seen_removed']:,} removed, {cw['app_removed']:,} on removed apps | "
-        f"same listed apps, all re-read ({sa_['apps']} apps): "
-        f"{sa_['ring_removed']}/{sa_['ring_reviews']} of theirs gone vs {sa_['other_removed']}/{sa_['other_reviews']} of others"
+        f"STILL UP: of {cp['reviews']:,} captured, {cp['seen_up']:,} up since {RECHECKED_SINCE[:10]}, "
+        f"{cp['seen_removed']:,} removed, {cp['app_removed']:,} on removed apps, {cp['not_requested_again']:,} not requested again | "
+        f"with_removed: {cw['stores']} stores ({cw['seen_removed']} removed)"
     )
     if "shuffled" in null_checks:
         sh = null_checks["shuffled"]
+        cc = null_checks["shuffled_same_country_cat"]
         sf = null_checks["shuffled_follow"]
         print(
-            f"NULL TESTS: global={sh['mean']:.3f} mean (max {sh['max']}, {sh['runs_with_none']}/{sh['runs']} zero) vs {null_checks['pairs']:,} real | "
-            f"same-category={null_checks['shuffled_same_kind']['mean']:.2f} (max {null_checks['shuffled_same_kind']['max']}) | "
-            f"Rule-2 followers={sf['mean']:.2f} (max {sf['max']}, {sf['runs_with_none']}/{sf['runs']} zero) vs {totals['synced_stores']} real"
+            f"NULL TESTS: global={sh['groups_runs_with_any']}/{sh['runs']} groups (pairs mean {sh['mean']:.2f}, max {sh['max']}) | "
+            f"country+cat={cc['groups_runs_with_any']}/{cc['runs']} groups | "
+            f"Rule-2 follow global mean={sf['mean']:.2f} (max {sf['max']}) vs {totals['synced_stores']} real"
         )
 
 

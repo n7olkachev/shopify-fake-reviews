@@ -272,7 +272,7 @@
     main.innerHTML = `
       <section class="hero">
         <p class="kicker"><b>Shopify App Store</b><span class="sep">·</span>Public reviews, Jan 2025 – ${mS(SUM.corpus.last)}</p>
-        <h1 class="display">Nearly 1 in 4 new Shopify apps gets flooded by review rings</h1>
+        <h1 class="display">Over 1 in 4 new Shopify apps gets flooded by review rings</h1>
         <p class="dek">Online shops on Shopify rely on star ratings to pick add‑on apps. Out of ${fmt(n26.listed)} apps launched in 2026, ${n26ZeroPct} still have zero reviews — only ${fmt(c26.apps)} reached 10+ reviews, and ${c26.leaning} (${p1(pct(c26.leaning, c26.apps))}) got at least 30% of them from just ${fmt(T.stores)} coordinated stores, including 1 in ${bfsOneIn} with Shopify’s official “Built for Shopify” badge.</p>
         <div class="figs">
           <div><b class="red">${p1(pct(c26.leaning, c26.apps))}</b><span>of new 2026 apps with 10+ reviews got 30%+ from these rings (${c26.majority} got half or more)</span></div>
@@ -335,25 +335,25 @@
     return `
       <section class="sec" id="sec-how">
         <div class="sec-h">
-          <div class="sec-k"><b>How we found the ${T.stores} stores</b><span class="sep">·</span>Step by step</div>
-          <h2>We only looked at the dates — not the stars or text</h2>
-          <p>We checked ${fmt(SUM.corpus.period_reviews)} public Shopify app reviews from 2025–2026 without reading a word or looking at star ratings. We only asked: which stores keep reviewing the same small apps in the same week?</p>
+          <div class="sec-k"><b>How we found the ${T.stores} Tier 1 stores</b><span class="sep">·</span>Step by step</div>
+          <h2>We only looked at which store reviewed which developer — not the stars, text, or dates</h2>
+          <p>We checked ${fmt(SUM.corpus.period_reviews)} public Shopify app reviews from 2025–2026 without reading a word or looking at star ratings. Multiple apps by the same developer count once per store, so loyal fans of one company can never link two stores.</p>
         </div>
         <div class="cols">
           <div class="schem-box">
             ${schematic()}
             <div class="schem-cap">
-              <div class="legend"><span><i class="sw-dot"></i>Same small app, within a week</span><span><i class="sw-dot gray"></i>Other apps</span></div>
-              <span><b>3 times</b> → we connect them</span>
+              <div class="legend"><span><i class="sw-dot"></i>Same rare developer</span><span><i class="sw-dot gray"></i>Other developers</span></div>
+              <span><b>3+ developers, odds &lt; 1 in 30M</b> → linked</span>
             </div>
           </div>
           <ol class="steps">
-            <li><span class="step-n">1</span><span class="step-t">Ignore giant apps</span><span class="step-d">Two strangers reviewing a huge app in the same week means nothing. So we only looked at smaller apps with <b>${P.small_app} reviews or fewer</b>.</span></li>
-            <li><span class="step-n">2</span><span class="step-t">Connect matching stores</span><span class="step-d">Whenever two stores reviewed at least <b>${P.min_shared} of the same small apps</b> — each time within <b>${P.window} days</b> — we connected them. (Generic names like “My Store” were left out.)</span></li>
-            <li><span class="step-n">3</span><span class="step-t">Find the groups</span><span class="step-d">When <b>${P.group_min} or more</b> connected stores cluster together, that’s a review ring. We dropped ${SUM.all_groups.one_developer_groups} groups focused mostly on one company’s apps — those could just be loyal fans.</span></li>
+            <li><span class="step-n">1</span><span class="step-t">Count once per developer</span><span class="step-d">Two facts only: which store and which developer. Generic names like “My Store” are left out, and reviewing multiple apps by one company counts once — so real fans of one developer never trigger a link.</span></li>
+            <li><span class="step-n">2</span><span class="step-t">Weigh how rare the overlap is</span><span class="step-d">Whenever two stores reviewed at least <b>${P.min_shared_devs} of the same developers</b> and the random odds of that overlap (accounting for each store’s activity and each developer’s popularity) are <b>less than 1 in 30 million</b>, we connect them.</span></li>
+            <li><span class="step-n">3</span><span class="step-t">Find the groups &amp; synced stores</span><span class="step-d">Connected clusters of <b>${P.group_min} or more</b> stores form our Tier 1 groups. Rule 2 adds stores whose overlap with a group’s target developers has random odds <b>less than 1 in 1 million</b>.</span></li>
           </ol>
         </div>
-        <div class="callout-bar red-edge"><b>What this gave us:</b> ${T.rings} review rings (${T.core_stores} stores), plus ${T.synced_stores} other stores that repeatedly showed up alongside them — <b>${T.stores} stores in total</b>, posting ${fmt(T.reviews)} live reviews (${pc(T.five_star, T.reviews)} of them 5 stars, vs ${pc(five.others[1], five.others[0])} for normal Shopify stores).</div>
+        <div class="callout-bar red-edge"><b>What this gave us (Tier 1, high confidence):</b> ${T.rings} linked groups (${T.core_stores} core stores), plus ${T.synced_stores} synced stores — <b>${T.stores} stores in total</b>, posting ${fmt(T.reviews)} live reviews (${pc(T.five_star, T.reviews)} of them 5 stars, vs ${pc(five.others[1], five.others[0])} for normal Shopify stores). Ambiguous single-developer suites and single-app surges are published separately as lower-confidence Tier 2 watchlists.</div>
       </section>`;
   }
 
@@ -387,40 +387,42 @@
   // ---------------------------------------------------------- 2 · Could this be coincidence?
   function secChance() {
     const N = RR.nulls;
+    const totRuns = N.shuffled.runs + N.shuffled_same_kind.runs + N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs;
+    const totGroups = N.shuffled.groups_runs_with_any + N.shuffled_same_kind.groups_runs_with_any + N.shuffled_same_country.groups_runs_with_any + N.shuffled_same_country_cat.groups_runs_with_any;
     return `
       <section class="sec" id="sec-chance">
         <div class="sec-h">
           <div class="sec-k"><b>Could this be coincidence?</b></div>
           <h2>What happens if you scramble the reviews at random?</h2>
-          <p>Maybe stores just happen to review the same apps by luck. To test that, we kept every store’s real review dates, randomly scrambled which app they reviewed, and ran the exact same check ${fmt(N.shuffled.runs)} times.</p>
+          <p>Maybe stores just happen to review the same developers by luck — or because merchants in the same country or niche use similar apps. To test that, we kept every store’s exact review count and every developer’s exact popularity, randomly scrambled who reviewed whom across <b>${fmt(totRuns)} simulated worlds</b> (global, same category, same country, and same country + category), and ran the exact same rule.</p>
         </div>
         <div class="chance-wrap">
-          <div class="chance-q">How many pairs of stores reviewed ${P.min_shared} of the same small apps in the same week?</div>
+          <div class="chance-q">How many groups of ${P.group_min}+ linked stores appear?</div>
           <div class="chance-rows">
             <div class="crow hot">
-              <div class="crow-h"><span class="crow-lbl">Real Shopify reviews</span><span class="crow-val">${fmt(N.real.pairs)}<small>pairs</small></span></div>
+              <div class="crow-h"><span class="crow-lbl">Real Shopify reviews</span><span class="crow-val">${T.rings}<small>groups (${fmt(T.core_stores)} core stores, ${fmt(N.real.pairs)} links)</small></span></div>
               <div class="ctrack"><i style="width:100%"></i></div>
               <p class="crow-note">This is what actually happened in the public Shopify reviews.</p>
             </div>
             <div class="crow">
-              <div class="crow-h"><span class="crow-lbl">Scrambled at random<small>${fmt(N.shuffled.runs)} tries</small></span><span class="crow-val">0<small>almost every time</small></span></div>
+              <div class="crow-h"><span class="crow-lbl">Scrambled globally or within the same app category<small>${N.shuffled.runs + N.shuffled_same_kind.runs} tries</small></span><span class="crow-val">${N.shuffled.groups_runs_with_any + N.shuffled_same_kind.groups_runs_with_any}<small>groups</small></span></div>
               <div class="ctrack"><i style="width:0%"></i></div>
-              <p class="crow-note">In <b>${fmt(N.shuffled.runs_with_none)} out of ${fmt(N.shuffled.runs)}</b> random scrambles, not a single pair appeared. The highest ever was <b>${N.shuffled.max}</b>.</p>
+              <p class="crow-note">Pairs per scramble averaged <b>${N.shuffled.mean.toFixed(2)}</b> globally (max ${N.shuffled.max}) and <b>${N.shuffled_same_kind.mean.toFixed(2)}</b> within the same category (max ${N.shuffled_same_kind.max}) — never forming a single 5-store group.</p>
             </div>
             <div class="crow">
-              <div class="crow-h"><span class="crow-lbl">Scrambled within the same type of app<small>${N.shuffled_same_kind.runs} tries</small></span><span class="crow-val">~${Math.round(N.shuffled_same_kind.mean)}<small>pairs</small></span></div>
-              <div class="ctrack"><i style="width:${Math.max(1.2, (100 * N.shuffled_same_kind.mean) / N.real.pairs).toFixed(2)}%"></i></div>
-              <p class="crow-note">Even if stores only shop in the exact same category, luck gives about <b>${Math.round(N.shuffled_same_kind.mean)} pairs</b> (never more than <b>${N.shuffled_same_kind.max}</b>) — over 100× fewer than real life.</p>
+              <div class="crow-h"><span class="crow-lbl">Scrambled within the same country &amp; category<small>${N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs} tries</small></span><span class="crow-val">${N.shuffled_same_country.groups_runs_with_any + N.shuffled_same_country_cat.groups_runs_with_any}<small>groups</small></span></div>
+              <div class="ctrack"><i style="width:${totGroups ? 2 : 0}%"></i></div>
+              <p class="crow-note">Even forcing every swap to stay inside the exact same country and app category produced <b>${totGroups} groups across all ${fmt(totRuns)} scrambles</b> (country+category pairs mean: <b>${N.shuffled_same_country_cat.mean.toFixed(2)}</b>, max ${N.shuffled_same_country_cat.max}, vs <b>${fmt(N.real.pairs)}</b> real).</p>
             </div>
           </div>
-          <div class="callout-bar"><b>What if we change the rules?</b> Whether we narrow the window to 3 days instead of 7, require 4 shared apps instead of 3, or only look at small apps with up to 100 reviews, the same groups still show up — and <b>99%</b> of their reviews are still 5 stars. <a href="#/method">See every test and rule change →</a></div>
+          <div class="callout-bar"><b>What if we change the rules?</b> Whether we tighten the odds to 1 in 100 million or 1 in 1 billion, require 4 shared developers instead of 3, or drop Rule 2 synced stores completely, the same groups still show up — and <b>99%</b> of their reviews are still 5 stars. <a href="#/method">See every test, rule change &amp; Tier 2 watchlists →</a></div>
         </div>
       </section>`;
   }
 
-  // ---------------------------------------------------------- 3 · The map (13 rings)
+  // ---------------------------------------------------------- 3 · The map
   const netLegend = () =>
-    `<div class="legend" style="margin:0 0 6px"><span><i class="sw-dot ink"></i>Store in a ring</span><span><i class="sw-dot ring"></i>Moves alongside a ring</span><span><i class="sw-dot"></i>Complained it wasn’t paid</span><span class="faint">Hover a dot to see its connections · Click any dot or ring to open it</span></div>`;
+    `<div class="legend" style="margin:0 0 6px"><span><i class="sw-dot ink"></i>Core store (Rule 1)</span><span><i class="sw-dot ring"></i>Synced store (Rule 2)</span><span><i class="sw-dot"></i>Complained it wasn’t paid</span><span class="faint">Hover a dot to see its connections · Click any dot or ring to open it</span></div>`;
 
   function secRingsOverview() {
     const ring1Countries = groupStats(0).countries.length;
@@ -428,18 +430,18 @@
     return `
       <section class="sec" id="sec-map">
         <div class="sec-h">
-          <div class="sec-k"><b>The map</b><span class="sep">·</span>What we found</div>
-          <h2>${T.rings} review rings, led by one giant group of ${T.largest_ring} stores</h2>
-          <p>Every dot is a Shopify store (bigger dot = more reviews). A line connects two stores that kept reviewing the same small apps within a week. Red dots are stores that later complained they weren’t paid.</p>
+          <div class="sec-k"><b>The map</b><span class="sep">·</span>Tier 1 high-confidence groups</div>
+          <h2>${T.rings} linked groups, led by one giant ring of ${T.largest_ring} core stores</h2>
+          <p>Every dot is a Shopify store (bigger dot = more reviews). A line connects two stores whose overlap across ${P.min_shared_devs}+ developers has random odds worse than 1 in 30 million. Red dots are stores that later complained they weren’t paid.</p>
         </div>
         ${netLegend()}
         <div id="ovnet" class="netbox"></div>
         <div class="strip3">
-          <div><b>${T.largest_ring}</b><span>stores in Ring 1, claiming to be in ${ring1Countries} countries</span></div>
-          <div><b>${Math.min(...otherSizes)}–${Math.max(...otherSizes)}</b><span>stores in each of the ${otherSizes.length} smaller rings</span></div>
-          <div><b class="red">${T.stores_started_2026} of ${T.stores}</b><span>stores only started leaving reviews in 2026</span></div>
+          <div><b>${T.largest_ring}</b><span>core stores in Ring 1, claiming to be in ${ring1Countries} countries</span></div>
+          <div><b>${Math.min(...otherSizes)}–${Math.max(...otherSizes)}</b><span>core stores in each of the ${otherSizes.length} other groups</span></div>
+          <div><b class="red">${T.stores_started_2026} of ${T.stores}</b><span>Tier 1 stores only started leaving reviews in 2026</span></div>
         </div>
-        <p class="foot"><a href="#/rings">Explore all ${T.rings} rings with numbers and activity charts →</a></p>
+        <p class="foot"><a href="#/rings">Explore all ${T.rings} Tier 1 groups with numbers and activity charts →</a></p>
       </section>`;
   }
 
@@ -1745,8 +1747,8 @@
         </div>
       </header>
       <section class="block"><h3 class="fig-t">Reviews over time</h3><p class="fig-s">Each dot is one live review. <span class="red">Red</span> means another of the ${T.stores} coordinated stores reviewed the same app within 7 days. Click any dot to open the app.</p><div id="strip" class="chart"></div></section>
-      <section class="block"><h3 class="fig-t">Stores it moves in sync with</h3><p class="fig-s">Other stores from the ${T.stores} that reviewed the same smaller apps within 7 days of this store, most shared apps first.${s.core ? ' Matching on 3 or more smaller apps creates a direct ring connection.' : ''}</p>
-        <ul class="partners">${partners.map(([p, n]) => `<li><span>${storeA(p, '')} <span class="faint">· ${groupName(p)}</span></span><span>${plural(n, 'shared app')}${linked.has(p) ? ' · connected' : ''}</span></li>`).join('')}</ul>
+      <section class="block"><h3 class="fig-t">Stores it shares developers with</h3><p class="fig-s">Other stores from the ${T.stores} Tier 1 stores that reviewed the same developers, most shared developers first.${s.core ? ' Sharing 3+ developers at odds < 1 in 30 million creates a direct core link.' : ''}</p>
+        <ul class="partners">${partners.map(([p, n]) => `<li><span>${storeA(p, '')} <span class="faint">· ${groupName(p)}</span></span><span>${plural(n, 'shared developer')}${linked.has(p) ? ' · connected' : ''}</span></li>`).join('')}</ul>
         ${ALONG.get(i).length > partners.length ? `<p class="foot">And ${ALONG.get(i).length - partners.length} more stores.</p>` : ''}
       </section>
       <section class="block"><h3 class="fig-t">Every review by ${esc(sN(i))}</h3><p class="fig-s">${plural(rv.length, 'review')} since January 2025, newest first.</p><div>${rv.map(r => reviewItem(r, { hideStore: true })).join('')}</div></section>
@@ -1852,22 +1854,17 @@
 
   // ================================================================== METHOD
   const PLAIN_SETTINGS = {
-    baseline: 'Main rules used across this website',
-    core_only: 'Rings only (excluding stores that move alongside them)',
-    window_3d: 'Narrower window: within 3 days instead of 7',
-    window_5d: 'Narrower window: within 5 days instead of 7',
-    window_10d: 'Wider window: within 10 days instead of 7',
-    window_14d: 'Wider window: within 14 days instead of 7',
-    shared_4: 'Stricter match: 4 shared small apps instead of 3',
-    strict_4_5d: 'Strictest: 4 shared small apps within 5 days, rings only',
-    small_100: 'Smaller apps only: up to 100 reviews instead of 300',
-    small_200: 'Smaller apps only: up to 200 reviews instead of 300',
-    small_500: 'Include bigger apps: up to 500 reviews instead of 300',
-    dev_25pct: 'Drop groups where one company has >25% of reviews (instead of 35%)',
-    dev_50pct: 'Drop groups where one company has >50% of reviews (instead of 35%)',
-    dev_100pct: 'Keep every group, even ones focused on a single company',
-    follow_4apps: 'Alongside stores must match 4 apps instead of 3',
-    follow_8part: 'Alongside stores must overlap with 8 ring stores instead of 5',
+    baseline: 'Main Tier 1 rules used across this website (odds < 1 in 30M core, < 1 in 1M synced)',
+    core_only: 'Rule 1 core groups only (excluding Rule 2 synced stores)',
+    core_70: 'Looser core odds: < 1 in 10 million',
+    core_80: 'Stricter core odds: < 1 in 100 million',
+    core_90: 'Strictest core odds: < 1 in 1 billion',
+    devs_4: 'Stricter overlap: 4+ shared developers instead of 3+',
+    strict_core_4_80: 'Strictest core only: 4+ shared developers & odds < 1 in 100M (no synced stores)',
+    follow_55: 'Looser Rule 2 synced odds: < 1 in 300k',
+    follow_65: 'Stricter Rule 2 synced odds: < 1 in 3 million',
+    follow_3devs: 'Stricter Rule 2: 3+ target developers instead of 2+',
+    group_min_8: 'Larger minimum group size: 8+ stores instead of 5+',
     since_2026: 'Only look at reviews from 2026',
     all_years: 'Look at all years (2012–2026)',
     with_removed: 'Include reviews that were later deleted',
@@ -1882,71 +1879,89 @@
       other: 'Normal complaint, or unclear',
     };
     const oneStarGroups = by(RR.oneStar, o => o.cat);
+    const totRuns = N.shuffled.runs + N.shuffled_same_kind.runs + N.shuffled_same_country.runs + N.shuffled_same_country_cat.runs;
+    const nullRows = [
+      ['Global scramble (all stores & developers)', N.shuffled, N.shuffled_follow],
+      ['Same app category only', N.shuffled_same_kind, N.shuffled_follow_same_kind],
+      ['Same store country only', N.shuffled_same_country, N.shuffled_follow_same_country],
+      ['Same country AND same category', N.shuffled_same_country_cat, N.shuffled_follow_same_country_cat],
+    ];
     main.innerHTML = `
       <header class="ph">
-        <div class="sec-k"><b>Method &amp; checks</b></div>
-        <h1>How we found them — and checked our work</h1>
-        <p>Every rule we used, the full random‑scramble coincidence test, what happens if we change the rules, the groups we left out to be fair, and every single 1‑star review these stores wrote. Want the full technical write‑up? Read ${repoLink('METHODOLOGY.md')}.</p>
+        <div class="sec-k"><b>Method, checks &amp; watchlists</b></div>
+        <h1>How we found them — what is high confidence vs. what is lower confidence</h1>
+        <p>Every rule behind our <b>Tier 1</b> high-confidence groups, all ${fmt(totRuns)} random-scramble tests across four null models, threshold sensitivity, and our separate <b>Tier 2</b> lower-confidence watchlists (never counted in Tier 1). Full technical write-up: ${repoLink('METHODOLOGY.md')}.</p>
       </header>
       <div class="prose">
         <h2>1. What data we looked at</h2>
         <table class="kv">
           <tr><td>Collected up to</td><td>${dL(SNAP)}, ${RR.snapshot.slice(11, 16)} UTC, from public review pages on apps.shopify.com</td></tr>
           <tr><td>Total reviews collected</td><td>${fmt(C.total_reviews_incl_removed)} reviews written between ${dL(C.first)} and ${dL(C.last)}. ${fmt(C.reviews)} of them were still live on Shopify when we last checked.</td></tr>
-          <tr><td>Reviews we searched</td><td>All live reviews from January 2025 onward: <b>${fmt(C.period_reviews)} reviews</b> from ${fmt(C.period_stores)} stores.</td></tr>
-          <tr><td>Apps covered</td><td>${fmt(C.apps)} apps have reviews; ${fmt(C.small_apps)} of them are smaller apps with ${P.small_app} reviews or fewer.</td></tr>
+          <tr><td>Reviews we searched</td><td>All live reviews from January 2025 onward: <b>${fmt(C.period_reviews)} reviews</b> from ${fmt(C.period_stores)} stores (${fmt(C.period_store_dev_edges)} unique store–developer pairs across ${fmt(C.period_developers)} developers).</td></tr>
           <tr><td>How we identify a store</td><td>Store name + the country shown on its reviews (Shopify doesn’t show public account IDs). Generic names like “My Store” are left out so unrelated shops aren’t merged.</td></tr>
-          <tr><td>Re‑checked in Dec 2026</td><td>Every review by these ${T.stores} stores was loaded again between Dec 1 and ${dS(SNAP)}: ${fmt(cap2.published_set.seen_up)} were still live, ${fmt(cap2.published_set.seen_removed)} had been deleted, and ${fmt(cap2.published_set.app_removed)} were on apps removed from Shopify.</td></tr>
+          <tr><td>Re‑checked in Dec 2026</td><td>Reviews by these ${T.stores} Tier 1 stores were re-checked between ${cap2.rechecked_since.slice(0, 10)} and ${dS(SNAP)}: ${fmt(cap2.published_set.seen_up)} were still live, ${fmt(cap2.published_set.seen_removed)} had been deleted, ${fmt(cap2.published_set.app_removed)} were on removed apps${cap2.published_set.not_requested_again ? `, and ${fmt(cap2.published_set.not_requested_again)} were not re-requested` : ''}.</td></tr>
         </table>
 
-        <h2>2. The exact rules (dates only)</h2>
+        <h2>2. Tier 1 rules — two facts only (high confidence)</h2>
         <table class="kv">
-          <tr><td>Small app</td><td>An app with <b>${P.small_app} reviews or fewer</b> in total. Two strangers reviewing a giant app in the same week means nothing.</td></tr>
-          <tr><td>Connected pair</td><td>Two stores that reviewed at least <b>${P.min_shared} of the same small apps</b>, each time within <b>${P.window} days</b> of each other.</td></tr>
-          <tr><td>Review ring</td><td>A cluster of at least <b>${P.group_min} connected stores</b> — dropping any cluster where more than ${Math.round(P.top_dev_share * 100)}% of reviews go to one company’s apps (those could just be loyal fans).</td></tr>
-          <tr><td>Moves alongside rings</td><td>A store outside the rings that reviewed at least <b>${P.follow_min_apps} small apps</b> within ${P.window} days of ring stores, overlapping with at least <b>${P.follow_min_partners} different ring stores</b>.</td></tr>
-          <tr><td>Never used to pick anyone</td><td>Star ratings, review text, install time, country, and deleted reviews. We kept all of those untouched so we could use them as an honest blind test afterward.</td></tr>
-          <tr><td>Ring numbering</td><td>Rings are numbered 1 to ${T.rings} on this website. In ${repoLink('results/ring_stores.csv')} the same rings have <code>ring_id</code> 0 to ${T.rings - 1}.</td></tr>
+          <tr><td>Two facts used</td><td><b>Which store</b> wrote the review and <b>which developer</b> made the app. Multiple apps by the same developer count once per store, so loyal fans of one company can never link two stores.</td></tr>
+          <tr><td>Rule 1 (core links)</td><td>Link two stores when they reviewed at least <b>${P.min_shared_devs} of the same developers</b> and the random-overlap odds (accounting for each store’s review count and each developer’s popularity) are <b>less than 1 in 30 million</b> (<code>-log10(p) &gt;= ${P.core_surprise_min}</code>). Keep connected groups of <b>${P.group_min} or more</b> stores.</td></tr>
+          <tr><td>Rule 2 (synced stores)</td><td>Add any store outside the core groups that reviewed at least <b>${P.follow_min_devs} target developers</b> of a core group (developers reviewed by ${P.target_core_hits}+ core stores in that group), at random-overlap odds <b>less than 1 in 1 million</b> (<code>-log10(p) &gt;= ${P.follow_surprise_min}</code>).</td></tr>
+          <tr><td>Never used to pick anyone</td><td>Star ratings, review text, install time, posting dates, country hops and deleted reviews. All of those stay untouched for blind verification afterward.</td></tr>
+          <tr><td>Group numbering</td><td>Groups are numbered 1 to ${T.rings} on this website (<code>ring_id</code> 0 to ${T.rings - 1} in ${repoLink('results/ring_groups.csv')}).</td></tr>
         </table>
 
-        <h2>3. Could this be coincidence? (Random‑scramble test)</h2>
-        <p>Some stores review lots of apps, and some apps get lots of reviews in a single week. So two stores will naturally cross paths on <b>one</b> app by pure accident. The real question is whether luck explains two stores crossing paths on <b>3 or more</b> small apps within a week.</p>
-        <p>To test that, we kept every store’s real review dates and kept every app’s weekly review count, then randomly scrambled <em>which</em> store reviewed <em>which</em> app — and ran the exact same check ${fmt(N.shuffled.runs)} times. We also ran a stricter test (${N.shuffled_same_kind.runs} times) where an app can only be swapped with another app of the exact same category (e.g. an SEO app only swaps with another SEO app).</p>
-        <p>Notice the first row below: in random scrambles, stores still cross paths on 1 app just as often as in real life — proving our scrambles are just as busy. They just almost never keep matching 3 times.</p>
+        <h2>3. Could this be coincidence? (${fmt(totRuns)} random scrambles across 4 null models)</h2>
+        <p>We kept every store’s exact developer count and every developer’s exact popularity, then randomly scrambled who reviewed whom across four progressively harder tests: globally, within the same app category, within the same store country, and within the exact same country + category cell.</p>
         <table class="t dense">
-          <thead><tr><th>Pairs of stores matching on…</th><th class="r">Real Shopify reviews</th><th class="r">Scrambled at random<br><span class="k">${fmt(N.shuffled.runs)} tries (average)</span></th><th class="r">Scrambled, same app category<br><span class="k">${N.shuffled_same_kind.runs} tries (average)</span></th></tr></thead>
+          <thead><tr><th>Null model</th><th class="r">Runs</th><th class="r">Rule 1 pairs<br><span class="k">mean (max)</span></th><th class="r">Rule 1 groups of 5+<br><span class="k">runs w/ any (max stores)</span></th><th class="r">Rule 2 synced added<br><span class="k">mean (max)</span></th></tr></thead>
           <tbody>
-            <tr><td>1 or more small apps</td><td class="r">${fmt(N.real.one)}</td><td class="r">${fmt(Math.round(N.shuffled.mean_one))}</td><td class="r">${fmt(Math.round(N.shuffled_same_kind.mean_one))}</td></tr>
-            <tr><td>2 or more small apps</td><td class="r">${fmt(N.real.two)}</td><td class="r">${N.shuffled.mean_two.toFixed(2)}</td><td class="r">${N.shuffled_same_kind.mean_two.toFixed(1)}</td></tr>
-            <tr><td><b>3 or more (connected pair)</b></td><td class="r"><b>${fmt(N.real.pairs)}</b></td><td class="r">${N.shuffled.mean} <span class="k">(highest ever: ${N.shuffled.max})</span></td><td class="r">${N.shuffled_same_kind.mean.toFixed(1)} <span class="k">(highest ever: ${N.shuffled_same_kind.max})</span></td></tr>
-            <tr><td>Most small apps shared by one pair</td><td class="r">${N.real.most}</td><td class="r">${N.shuffled.most} <span class="k">(highest ever)</span></td><td class="r">${N.shuffled_same_kind.most} <span class="k">(highest ever)</span></td></tr>
+            <tr class="base"><td><b>Real Shopify data</b></td><td class="r">—</td><td class="r"><b>${fmt(N.real.pairs)}</b></td><td class="r"><b>${N.real.groups} groups (${fmt(N.real.group_stores)} stores)</b></td><td class="r"><b>${fmt(T.synced_stores)}</b></td></tr>
+            ${nullRows.map(([lbl, c, f]) => `<tr><td>${lbl}</td><td class="r">${c.runs}</td><td class="r">${c.mean.toFixed(2)} <span class="k">(max ${c.max})</span></td><td class="r"><b>${c.groups_runs_with_any}/${c.runs}</b> <span class="k">(max ${c.group_stores_max})</span></td><td class="r">${f.mean.toFixed(2)} <span class="k">(max ${f.max})</span></td></tr>`).join('')}
           </tbody>
         </table>
-        <p>In <b>${fmt(N.shuffled.runs_with_none)} of ${fmt(N.shuffled.runs)}</b> random scrambles, zero pairs matched on 3 apps. For stores moving alongside rings, random scrambles produced zero in ${N.shuffled_follow.runs_with_none} of ${N.shuffled_follow.runs} tries (and ${N.shuffled_follow.max} at most), compared to <b>${T.synced_stores}</b> in real life.</p>
 
-        <h2>4. What if we change the rules?</h2>
-        <p>We re‑ran the exact same search changing one rule at a time — stricter windows, smaller apps, more shared apps, rings only. The same pattern shows up every single time, and ~99% of reviews are still 5 stars.</p>
+        <h2>4. All ${T.rings} Tier 1 groups (unmodified rule output)</h2>
+        <p>Every group returned by the unmodified rule is listed below. Known multi-handle studios (one company running three separate Shopify developer accounts) are flagged transparently in the Note column rather than silently excluded.</p>
       </div>
       <table class="t dense">
-        <thead><tr><th>Rule variation</th><th class="r">Rings</th><th class="r">Stores</th><th class="r">Reviews</th><th class="r">5 stars</th><th class="r">New “Built for Shopify” apps (30%+)</th><th class="r">All new 2026 apps (30%+)</th></tr></thead>
+        <thead><tr><th>Group</th><th class="r">Stores<br><span class="k">core+synced</span></th><th class="r">Reviews</th><th class="r">Devs</th><th class="r">5★</th><th class="r">≤7d</th><th class="r">≥4w</th><th>Top developers</th><th>Note</th></tr></thead>
+        <tbody>${(RR.ringGroups || []).map(g => `<tr><td><b>Ring ${+g.ring_id + 1}</b></td><td class="r"><b>${g.total_stores}</b> <span class="k">(${g.core_stores}+${g.synced_stores})</span></td><td class="r">${fmt(+g.reviews)}</td><td class="r">${g.developers}</td><td class="r">${g.pct_five_star}%</td><td class="r">${g.pct_le_7d}%</td><td class="r">${g.pct_ge_4w}%</td><td>${esc(g.top_developers)}</td><td class="muted">${esc(g.note || '')}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="prose">
+        <h2>5. What if we change the rules?</h2>
+        <p>We re‑ran the exact same search changing one setting at a time — stricter odds up to 1 in 1 billion, 4+ shared developers, core only, 2026 only, or counting removed reviews. The same pattern holds every time, with ~99% 5-star reviews.</p>
+      </div>
+      <table class="t dense">
+        <thead><tr><th>Rule variation</th><th class="r">Groups</th><th class="r">Stores</th><th class="r">Reviews</th><th class="r">5 stars</th><th class="r">New “Built for Shopify” apps (30%+)</th><th class="r">All new 2026 apps (30%+)</th></tr></thead>
         <tbody>${RR.sensitivity
           .map(v => `<tr class="${v.scenario === 'baseline' ? 'base' : ''}"><td>${esc(PLAIN_SETTINGS[v.scenario] || v.description)}</td><td class="r">${v.core_rings}</td><td class="r">${fmt(+v.total_stores)}</td><td class="r">${fmt(+v.reviews)}</td><td class="r">${(+v.pct_five_star).toFixed(1)}%</td><td class="r">${v.bfs_2026_leaning} of ${v.bfs_2026_apps}</td><td class="r">${v.new_2026_leaning} of ${v.new_2026_apps}</td></tr>`)
           .join('')}</tbody>
       </table>
       <div class="prose">
-        <h2>5. Groups we left out to stay conservative</h2>
-        <p>In these ${RR.excluded.length} groups, more than 35% of reviews went to a single company’s apps. Loyal customers of one app company could honestly review several of its apps, so we excluded them to avoid false positives. Leaving them out doesn’t mean they’re clean.</p>
+        <h2 id="watchlists">6. Lower-confidence watchlists (Tier 2 — excluded from Tier 1)</h2>
+        <div class="callout-bar"><b>Important disclaimer (lower confidence):</b> Unlike Tier 1, the two tables below <b>cannot</b> be proved to be fake-review rings from public review structure alone. Legitimate multi-store agencies, cross-promoted suites, community launches, email blasts and aggressive onboarding popups can look structurally identical. None of these stores or apps are included in any Tier 1 count.</div>
+        <h3>Tier 2A: Single-developer multi-app clusters</h3>
+        <p>Developers whose ratio of stores reviewing 3+ of their small apps to stores reviewing 1 is unusually high (&gt;= 0.15×). Normal multi-app studios sit at 0.01–0.04×, but a legitimate agency installing its suite on multi-region client stores (e.g. <code>DigiHyper</code>) also triggers this ratio — which is why it stays in Tier 2 (${repoLink('results/watchlist_single_dev.csv')}).</p>
       </div>
       <table class="t dense">
-        <thead><tr><th>Biggest app company in the group</th><th class="r">Its share of reviews</th><th class="r">Stores</th><th class="r">Reviews</th><th class="r">Developers</th></tr></thead>
-        <tbody>${RR.excluded.map(x => `<tr><td>${esc(dN(x.top_developer))}</td><td class="r">${(+x.top_developer_share_pct).toFixed(1)}%</td><td class="r">${x.stores}</td><td class="r">${x.reviews}</td><td class="r">${x.developers}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Developer</th><th>Country</th><th class="r">Small apps</th><th class="r">BFS</th><th class="r">1-app</th><th class="r">2-app</th><th class="r">3+-app</th><th class="r">3+/1 ratio</th><th class="r">5★ (1→3+)</th><th class="r">≤7d (3+)</th><th class="r">In Tier 1</th></tr></thead>
+        <tbody>${(RR.watchlistSingleDev || []).map(x => `<tr><td>${esc(dN(x.developer_name))} <span class="k">${esc(x.developer_handle)}</span></td><td>${esc(x.developer_country)}</td><td class="r">${x.small_apps_reviewed}</td><td class="r">${x.bfs_apps}</td><td class="r">${x.stores_1app}</td><td class="r">${x.stores_2apps}</td><td class="r"><b>${x.stores_3p_apps}</b></td><td class="r">${(+x.ratio_3p_to_1).toFixed(2)}×</td><td class="r">${x.pct_5star_1app}% → ${x.pct_5star_3p}%</td><td class="r">${x.pct_le7d_3p}%</td><td class="r">${x.tier1_overlap_stores}</td></tr>`).join('')}</tbody>
       </table>
       <div class="prose">
-        <h2>6. How many reviews were later deleted?</h2>
+        <h3>Tier 2B: Single-app weekly review surges</h3>
+        <p>Listed apps with a weekly spike &gt;= 7× their baseline (&gt;= 12 reviews, &gt;= 95% 5★, &lt;= 3 Tier 1 reviews in that week) combined with short install age or non-US single-country concentration. Seasonal apps, onboarding review popups and local community blitzes appear alongside suspected single-app dumps (${repoLink('results/watchlist_surges.csv')}).</p>
+      </div>
+      <table class="t dense">
+        <thead><tr><th>App</th><th>Developer</th><th>BFS</th><th>Peak week</th><th class="r">Peak / Total</th><th class="r">Burst</th><th class="r">5★</th><th class="r">≤7d</th><th class="r">≤30m</th><th class="r">1-app %</th><th>Top country</th><th class="r">Empty</th><th class="r">Copies</th></tr></thead>
+        <tbody>${(RR.watchlistSurges || []).map(x => `<tr><td><code>${esc(x.app_handle)}</code></td><td>${esc(dN(x.developer_name))}</td><td>${x.built_for_shopify === 'True' ? 'Yes' : ''}</td><td>${esc(x.peak_week)}</td><td class="r"><b>${x.peak_week_reviews}</b> / ${x.reviews_2025_plus}</td><td class="r">${x.burst_ratio}×</td><td class="r">${x.pct_5star_peak}%</td><td class="r">${x.pct_le7d_peak}%</td><td class="r">${x.pct_le30m_peak}%</td><td class="r">${x.pct_one_app_stores}%</td><td>${esc(x.top_country)} (${x.top_country_pct}%)</td><td class="r">${x.pct_empty_body}%</td><td class="r">${x.identical_copy_pairs}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="prose">
+        <h2>7. How many reviews were later deleted?</h2>
         <p>Out of ${fmt(cap2.published_set.reviews)} reviews these ${T.stores} stores posted since Jan 2025, ${cap2.published_set.seen_removed} were deleted by early December and ${cap2.published_set.app_removed} vanished with apps removed from Shopify — meaning <b>${p0(pct(cap2.published_set.seen_up, cap2.published_set.reviews))} are still live</b>.</p>
         <p>Because our main search only uses reviews that are still live, a store drops out once enough of its reviews get deleted. Running the same search with deleted reviews included finds <b>${cap2.with_removed.stores} stores</b> (${fmt(cap2.with_removed.reviews)} reviews, ${cap2.with_removed.seen_removed} deleted). Comparing like with like on the exact same ${cap2.same_apps.apps} apps we re‑checked completely, <b>${pc(cap2.same_apps.ring_removed, cap2.same_apps.ring_reviews)}</b> of these stores’ reviews were deleted (${cap2.same_apps.ring_removed} of ${fmt(cap2.same_apps.ring_reviews)}), vs <b>${pc(cap2.same_apps.other_removed, cap2.same_apps.other_reviews)}</b> for normal stores (${cap2.same_apps.other_removed} of ${fmt(cap2.same_apps.other_reviews)}).</p>
 
-        <h2 id="hops">7. Store names that switched countries</h2>
+        <h2 id="hops">8. Store names that switched countries</h2>
         <p>${SUM.country_hops_count} names from these ${T.stores} stores appear under more than one country since January 2025. Two unrelated shops could share a name, so treat this as a clue rather than proof on its own.</p>
       </div>
       <table class="t dense">
@@ -1956,7 +1971,7 @@
           .join('')}</tbody>
       </table>
       <div class="prose">
-        <h2>8. Every 1‑star review these stores wrote</h2>
+        <h2>9. Every 1‑star review these stores wrote</h2>
         <p>Almost all of their reviews are 5 stars — they wrote only ${RR.oneStar.length} one‑star reviews since January 2025 (including deleted ones). Here is every single one.</p>
       </div>
       ${Object.entries(cats)
@@ -1969,14 +1984,14 @@
         )
         .join('')}
       <div class="prose">
-        <h2>9. Reproduce every number yourself</h2>
+        <h2>10. Reproduce every number yourself</h2>
         <p>All code and public review data are open‑source. From the repository root:</p>
         <div class="codeblock">python3 scripts/verify_live.py               # compare our rows with live pages on apps.shopify.com
 python3 scripts/verify_live.py --sample 20   # plus 20 random reviews by these stores
 python3 scripts/verify.py                    # rebuild every result from data/ and compare
-python3 scripts/verify.py --full             # also redo the coincidence test (1,300 random scrambles)
+python3 scripts/verify.py --full             # also redo the coincidence test (400 random scrambles across 4 null models)
 python3 explorer/build.py                    # rebuild this website's data from data/ and results/</div>
-        <h2>10. What this doesn’t prove</h2>
+        <h2>11. What this doesn’t prove</h2>
         ${LIMITS().map(([h, p]) => `<p><b>${h}</b> ${p}</p>`).join('')}
       </div>
       ${pageFoot()}`;

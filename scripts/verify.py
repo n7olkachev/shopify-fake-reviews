@@ -2,7 +2,7 @@
 """Check the published files against each other and against a fresh recomputation.
 
     python scripts/verify.py          # under a minute
-    python scripts/verify.py --full   # about five minutes: also redoes the 1,300 reshuffles
+    python scripts/verify.py --full   # about five minutes: also redoes the 400 reshuffles
 
 Five checks:
   1. data/ matches data/SHA256SUMS.txt
@@ -144,7 +144,7 @@ def check_recomputation(full: bool) -> list[str]:
                 new = {**new, "checks": {k: new["checks"][k] for k in ("pairs", "strict")}}
             errors += differences(old, new, name)
         if not errors:
-            extra = "and the 1,300 reshuffles" if full else "(reshuffles not redone: use --full)"
+            extra = "and the 400 reshuffles" if full else "(reshuffles not redone: use --full)"
             print(f"[PASS] 3. a fresh run reproduces {len(tables)} CSVs, summary.json and live_checks.json {extra}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -195,12 +195,20 @@ def check_tables() -> list[str]:
     graph = nx.Graph()
     graph.add_edges_from((e["store_1"], e["store_2"]) for e in edges)
     groups = [g for g in nx.connected_components(graph) if len(g) >= summary["params"]["group_min"]]
-    expect(len(groups) == summary["all_groups"]["groups"], "groups rebuilt from ring_edges.csv: number")
-    expect(sum(len(g) for g in groups) == summary["all_groups"]["stores"], "groups rebuilt from ring_edges.csv: stores")
+    expect(len(groups) == totals["rings"], "groups rebuilt from ring_edges.csv: number")
+    expect(sum(len(g) for g in groups) == totals["core_stores"], "groups rebuilt from ring_edges.csv: stores")
     core = {r["store"] for r in stores if r["membership"] == "core"}
-    # A group is kept or dropped whole, and the kept ones are exactly the core stores.
-    expect(all((g <= core) or not (g & core) for g in groups), "a group is partly inside the core stores")
-    expect(core == set().union(*[g for g in groups if g <= core]), "core stores are not exactly the kept groups")
+    expect(core == (set().union(*groups) if groups else set()), "core stores are not exactly the rebuilt groups")
+
+    ring_groups = rows("ring_groups.csv")
+    expect(len(ring_groups) == totals["rings"], "ring_groups.csv: row count")
+    expect(sum(int(r["core_stores"]) for r in ring_groups) == totals["core_stores"], "ring_groups.csv: core_stores sum")
+    expect(sum(int(r["synced_stores"]) for r in ring_groups) == totals["synced_stores"], "ring_groups.csv: synced_stores sum")
+    expect(sum(int(r["total_stores"]) for r in ring_groups) == totals["stores"], "ring_groups.csv: total_stores sum")
+
+    tiers = summary["tiers"]
+    expect(len(rows("watchlist_single_dev.csv")) == tiers["tier2a_single_dev"]["developers"], "watchlist_single_dev.csv: row count")
+    expect(len(rows("watchlist_surges.csv")) == tiers["tier2b_surges"]["apps"], "watchlist_surges.csv: row count")
 
     audit = rows("one_star_audit.csv")
     star = summary["one_star_totals"]
@@ -232,7 +240,7 @@ def check_documents() -> list[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--full", action="store_true", help="Also redo the 1,300 reshuffles (about five minutes)")
+    parser.add_argument("--full", action="store_true", help="Also redo the 400 reshuffles (about five minutes)")
     args = parser.parse_args()
 
     failed = []

@@ -34,8 +34,6 @@ TARGETS = {
 PLACEHOLDER = re.compile(r"\{\{(.+?)\}\}", re.S)
 REVIEW_URL = "https://apps.shopify.com/reviews/{}"
 
-# Reviews that match the search pattern for payment complaints, were read in full, and are not
-# counted (analyze.NOT_SAID_SO). The reasons are ours.
 NOT_COUNTED = [
     (1688268, "canal-for-suppliers", "A list of product bugs. \"Payment\" is the app's payout to the merchant."),
     (2015304, "cedcommerce-tiktok-shop", "Complaint about sync errors and support. Mentions changing a review to positive at support's request, not being paid for one."),
@@ -45,21 +43,23 @@ NOT_COUNTED = [
 
 RESULT_FILES = [
     ("summary.json", "Every figure used in the documents, in one file"),
-    ("ring_stores.csv", "One row per caught store: core or synced, review counts, share of five stars, removals, dates"),
-    ("ring_edges.csv", "Every pair of stores that shared 3+ small apps within 7 days of each other, so the groups can be rebuilt with any graph tool"),
-    ("ring_reviews.csv", "Every review captured from the caught stores since 2025, with its Shopify link and whether it was seen removed"),
-    ("ring_apps.csv", "Every app those stores reviewed, with the share of the app's reviews that comes from them"),
-    ("bfs_apps.csv", "The Built for Shopify apps among them, with the 30% and 50% flags"),
-    ("excluded_single_dev_groups.csv", "Linked groups left out because one developer has more than 35% of their reviews"),
-    ("verbatim_copies.csv", "Pairs of five-star reviews from two caught stores on the same app that share wording; `identical` marks word-for-word copies"),
-    ("country_hops.csv", "Caught store names that appear under more than one country, with one review link per country"),
+    ("ring_groups.csv", "Tier 1 (high confidence): one row per linked group, with developer/country summary, independent checks and transparency notes"),
+    ("ring_stores.csv", "Tier 1: one row per caught store (core or synced), review/developer counts, share of five stars, removals and dates"),
+    ("ring_edges.csv", "Tier 1: every pair of stores sharing 3+ developers at random-overlap odds < 1 in 30 million, so groups can be rebuilt with any graph tool"),
+    ("ring_reviews.csv", "Tier 1: every review captured from the caught stores since 2025, with its Shopify link and whether it was seen removed"),
+    ("ring_apps.csv", "Tier 1: every app those stores reviewed, with the share of the app's reviews that comes from them"),
+    ("bfs_apps.csv", "Tier 1: the Built for Shopify apps among them, with the 30% and 50% flags"),
+    ("watchlist_single_dev.csv", "Tier 2A (lower confidence, excluded from Tier 1): single-developer multi-app clusters ranked by 3+-app to 1-app store ratio"),
+    ("watchlist_surges.csv", "Tier 2B (lower confidence, excluded from Tier 1): single-app weekly review surges (>= 7x baseline) with raw anomaly indicators"),
+    ("verbatim_copies.csv", "Pairs of five-star reviews from two Tier 1 stores on the same app that share wording; `identical` marks word-for-word copies"),
+    ("country_hops.csv", "Tier 1 store names that appear under more than one country, with one review link per country"),
     ("confessions.csv", "The reviews in which a store says it is owed money for reviews (phone numbers and one name masked)"),
-    ("one_star_audit.csv", "Every one-star review by the caught stores and how we classed it"),
+    ("one_star_audit.csv", "Every one-star review by Tier 1 stores and how we classed it"),
     ("trio_checklist.csv", "App by app, the review dates of the three stores used as the worked example"),
-    ("monthly_volume.csv", "Reviews per month from the caught stores"),
-    ("cohorts.csv", "By launch year: apps with 10+ reviews, and how many get 30% or 50% of them from the caught stores"),
-    ("sensitivity.csv", "The same analysis under other thresholds"),
-    ("null_simulations.json", "The reshuffling tests: summary and full distributions"),
+    ("monthly_volume.csv", "Reviews per month from Tier 1 stores"),
+    ("cohorts.csv", "By launch year: apps with 10+ reviews, and how many get 30% or 50% of them from Tier 1 stores"),
+    ("sensitivity.csv", "The same Tier 1 analysis under stricter and looser thresholds"),
+    ("null_simulations.json", "The 400 reshuffling tests (global, category, country, country+category): summary and distributions"),
     ("live_checks.json", "The concrete examples that `scripts/verify_live.py` checks on Shopify"),
 ]
 
@@ -98,6 +98,7 @@ def context() -> dict:
     M = load_json("data/MASKING.json")
     L = load_json("results/live_checks.json")
     T, C, K, CAP = S["totals"], S["corpus"], S["checks"], S["captured"]
+    TIERS = S["tiers"]
     AC, B26, NAS = S["apps_counts"], S["bfs_2026"], S["new_app_share"]
     C26 = next(c for c in S["cohort"] if c["year"] == 2026)
     C26R = next(c for c in S["cohort_2026"] if c["year"] == 2026)
@@ -112,13 +113,14 @@ def context() -> dict:
     said_with_pk_mobile = sum(1 for r in confessions if re.search(r"\(\+92 3\d\d|\(03\d\d ", r["phone_tokens"]))
     audit = collections.Counter(r["category"] for r in load_csv("one_star_audit.csv"))
     ring_sizes = ", ".join(str(x) for x in T["ring_sizes"])
+    ring_total_sizes = ", ".join(str(x) for x in T["ring_total_sizes"])
     masked_ring_stores = sum(1 for r in load_csv("ring_stores.csv") if "[STORE-" in r["store"])
     bfs_leaning_removed = sum(1 for r in load_csv("bfs_apps.csv") if r["is_30pct_plus_5p"] == "True" and r["listed"] != "True")
     RA, RO = CAP["removed_apps"]["these_stores"], CAP["removed_apps"]["everyone_else"]
 
     def gone(group: dict) -> int:
         return group["seen_removed"] + group["app_removed"]
-    excluded_stores = S["all_groups"]["stores"] - T["core_stores"]
+
     left_out = CAP["published_set"]["not_requested_again"]
     recheck_scope = "every review" if left_out == 0 else f"all but {left_out:,} of the reviews"
 
@@ -133,56 +135,114 @@ def context() -> dict:
 
     def headline_table() -> str:
         rows = [
-            ("Stores picked out", f"**{n(T['stores'])}**: {n(T['core_stores'])} in {T['rings']} linked groups, plus {n(T['synced_stores'])} that move with them", "`results/ring_stores.csv`"),
+            ("Tier 1 stores picked out (high confidence)", f"**{n(T['stores'])}**: {n(T['core_stores'])} core stores in {T['rings']} linked groups, plus {n(T['synced_stores'])} synced stores", "`results/ring_stores.csv`"),
+            ("Tier 1 group sizes (core + synced)", f"**{T['rings']} groups**: {ring_total_sizes} *(core: {ring_sizes})*", "`results/ring_groups.csv`"),
             ("Their reviews not seen removed", f"**{n(T['reviews'])}** on {n(T['apps'])} apps from {n(T['developers'])} developers; {pct(T['five_star'], T['reviews'])} are five stars. {n(T['reviews_on_removed_apps'])} of them are on {T['removed_apps']} apps that have since left the store", "`results/ring_reviews.csv`"),
             ("Posted after 2026-07-06", f"{n(T['since_crackdown'])} of {n(T['reviews'])} ({pct(T['since_crackdown'], T['reviews'])})", "`results/monthly_volume.csv`"),
-            ("Built for Shopify apps launched in 2026 with 10+ reviews", f"**{B26['leaning']} of {B26['total_10p']}** ({pct(B26['leaning'], B26['total_10p'])}) get 30% or more of their reviews from these stores; {B26['majority']} get half or more", "`results/bfs_apps.csv`"),
-            ("All Built for Shopify apps", f"{AC['leaning_bfs']} of {n(AC['bfs_total'])} get 30% or more; {AC['majority_bfs']} get half or more; {AC['bfs_any']} have at least one such review", "`results/bfs_apps.csv`"),
+            ("Built for Shopify apps launched in 2026 with 10+ reviews", f"**{B26['leaning']} of {B26['total_10p']}** ({pct(B26['leaning'], B26['total_10p'])}) get 30% or more of their reviews from Tier 1 stores; {B26['majority']} get half or more", "`results/bfs_apps.csv`"),
+            ("All Built for Shopify apps", f"**{AC['leaning_bfs']}** of {n(AC['bfs_total'])} get 30% or more; {AC['majority_bfs']} get half or more; {AC['bfs_any']} have at least one such review", "`results/bfs_apps.csv`"),
             ("All apps launched in 2026 with 10+ reviews", f"**{C26['leaning']} of {C26['apps']}** ({pct(C26['leaning'], C26['apps'])}) get 30% or more; {C26['majority']} get half or more", "`results/cohorts.csv`"),
-            ("October and November 2026 reviews of apps launched in 2026", f"{n(NAS['ring'])} of {n(NAS['total'])} ({pct(NAS['ring'], NAS['total'])}) come from these stores", "`results/summary.json`"),
-            ("Gone from Shopify", f"Of {n(PUB['reviews'])} reviews captured from these stores, **{n(gone(PUB))} are gone** ({pct(gone(PUB), PUB['reviews'])}): {n(PUB['seen_removed'])} removed, {n(PUB['app_removed'])} with their app" + (f"; {n(PUB['not_requested_again'])} were not requested again" if PUB["not_requested_again"] else ""), "[METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed)"),
+            ("October and November 2026 reviews of apps launched in 2026", f"{n(NAS['ring'])} of {n(NAS['total'])} ({pct(NAS['ring'], NAS['total'])}) come from Tier 1 stores", "`results/summary.json`"),
+            ("Gone from Shopify", f"Of {n(PUB['reviews'])} reviews captured from Tier 1 stores, **{n(gone(PUB))} are gone** ({pct(gone(PUB), PUB['reviews'])}): {n(PUB['seen_removed'])} removed, {n(PUB['app_removed'])} with their app" + (f"; {n(PUB['not_requested_again'])} were not requested again" if PUB["not_requested_again"] else ""), "[METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed)"),
             ("Same rules, counting removed reviews too", f"{n(ALL['stores'])} stores, {n(ALL['reviews'])} reviews, of which **{n(gone(ALL))} are gone** ({pct(gone(ALL), ALL['reviews'])})", "[METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed)"),
-            ("Removed, on apps where every review was read again", f"{pct(SAME['ring_removed'], SAME['ring_reviews'])} of these stores' reviews, {pct(SAME['other_removed'], SAME['other_reviews'])} of other stores' reviews on the same {SAME['apps']} apps", "[METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed)"),
+            ("Removed, on apps where every review was read again", f"{pct(SAME['ring_removed'], SAME['ring_reviews'])} of Tier 1 stores' reviews, {pct(SAME['other_removed'], SAME['other_reviews'])} of other stores' reviews on the same {SAME['apps']} apps", "[METHODOLOGY §7.6](METHODOLOGY.md#76-what-has-been-removed)"),
         ]
         if have_null:
-            sh, sk, sf = K["shuffled"], K["shuffled_same_kind"], K["shuffled_follow"]
+            sh, sk, sc, scc = K["shuffled"], K["shuffled_same_kind"], K["shuffled_same_country"], K["shuffled_same_country_cat"]
+            sf, sfc = K["shuffled_follow"], K["shuffled_follow_same_country"]
+            tot_runs = sh["runs"] + sk["runs"] + sc["runs"] + scc["runs"]
+            tot_any = sh["groups_runs_with_any"] + sk["groups_runs_with_any"] + sc["groups_runs_with_any"] + scc["groups_runs_with_any"]
             rows += [
-                ("Could it be chance? Pairs of stores sharing 3+ small apps within 7 days", f"**{n(K['pairs'])}** in the data. In versions of the data that keep every store's review days and every app's reviews per week, but leave which store reviewed which app to chance: {sh['max']} at most in {n(sh['runs'])} versions, none in {n(sh['runs_with_none'])} of them. Pairs sharing 1+ app stay as common as in the data ({n(round(sh['mean_one']))} on average, against {n(K['real']['one'])})", "`results/null_simulations.json`"),
-                ("The same, with chance only picking among apps of the same category", f"{sk['mean']:.2f} on average, {sk['max']} at most, over {sk['runs']} versions", "`results/null_simulations.json`"),
-                ("Stores added by the second rule", f"{n(T['synced_stores'])} in the data; left to chance, {sf['max']} at most in {sf['runs']} versions, none in {sf['runs_with_none']} of them", "`results/null_simulations.json`"),
+                ("Could it be chance? Rule 1 linked groups of 5+ stores", f"**{T['rings']} groups ({n(T['core_stores'])} stores, {n(K['pairs'])} links)** in the data. Across **{tot_runs} reshuffled worlds** (100 each: global, same category, same country, same country+category): **{tot_any} of {tot_runs}** produced a single group of 5+ stores", "`results/null_simulations.json`"),
+                ("Stores added by Rule 2 (synced)", f"**{n(T['synced_stores'])}** in the data; left to chance, **{sf['mean']:.2f}** on average globally (max {sf['max']}), **{sfc['mean']:.2f}** within the same country (max {sfc['max']})", "`results/null_simulations.json`"),
             ]
         said, ost, cp = S["said"], S["one_star_totals"], S["copies"]
         rows += [
             ("Stores that say they are owed money for reviews", f"**{said['ring_stores']}** of the {n(T['stores'])} ({said['ring_reviews']} reviews), and {said['other_stores']} stores outside them", "`evidence/confessions.md`"),
-            ("One-star reviews by these stores", f"{ost['total']} in all: {ost['confessions']} payment complaints, {ost['raid_or_dispute']} on apps hit by several of these stores at once or tied to such a complaint", "`results/one_star_audit.csv`"),
+            ("One-star reviews by Tier 1 stores", f"{ost['total']} in all: {ost['confessions']} payment complaints, {ost['raid_or_dispute']} on apps hit by several of these stores at once or tied to such a complaint", "`results/one_star_audit.csv`"),
             ("The same five-star text from two stores", f"{cp['ring']['identical_on_listed_apps']} pairs still up ({CAP['copies']['identical']} captured); shared wording {times(cp['ring']['shared'], cp['ring']['pairs_compared'], cp['everyone']['shared'], cp['everyone']['pairs_compared'])} as often as among other stores", "`results/verbatim_copies.csv`"),
             ("Store names under more than one country", f"{S['country_hops_count']}", "`results/country_hops.csv`"),
+            ("Tier 2 lower-confidence watchlists *(excluded from Tier 1)*", f"{TIERS['tier2a_single_dev']['developers']} single-developer multi-app clusters; {TIERS['tier2b_surges']['apps']} single-app weekly surges ({TIERS['tier2b_surges']['bfs_apps']} BFS) — **ambiguous patterns, not counted as rings**", "`results/watchlist_single_dev.csv`, `results/watchlist_surges.csv`"),
         ]
         out = ["| | | Check in |", "| --- | --- | --- |"]
         out += [f"| {a} | {b} | {c} |" for a, b, c in rows]
         return "\n".join(out)
 
-    def excluded_groups_table() -> str:
-        out = ["| Stores | Reviews | Developers | Largest developer | Its share |", "| ---: | ---: | ---: | --- | ---: |"]
-        for r in load_csv("excluded_single_dev_groups.csv"):
-            out.append(f"| {r['stores']} | {r['reviews']} | {r['developers']} | {r['top_developer']} | {r['top_developer_share_pct']}% |")
+    def ring_groups_table() -> str:
+        out = [
+            "| Group | Core + Synced | Reviews | Devs | 5★ | ≤7d | ≥4w | Brochure | Top developers | Top countries | Note |",
+            "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |",
+        ]
+        for r in load_csv("ring_groups.csv"):
+            gid = int(r["ring_id"]) + 1
+            sz = f"**{r['total_stores']}** ({r['core_stores']}+{r['synced_stores']})"
+            out.append(
+                f"| {gid} | {sz} | {n(r['reviews'])} | {r['developers']} | {r['pct_five_star']}% | "
+                f"{r['pct_le_7d']}% | {r['pct_ge_4w']}% | {r['pct_brochure']}% | "
+                f"{r['top_developers']} | {r['top_countries']} | {r['note']} |"
+            )
+        return "\n".join(out)
+
+    def watchlist_single_dev_table() -> str:
+        out = [
+            "| Developer | Country | Small apps | BFS apps | 1-app stores | 2-app | 3+-app | 3+ / 1 ratio | 5★ (1-app → 3+) | ≤7d (3+) | Overlap w/ Tier 1 |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for r in load_csv("watchlist_single_dev.csv"):
+            out.append(
+                f"| {r['developer_name']} (`{r['developer_handle']}`) | {r['developer_country']} | "
+                f"{r['small_apps_reviewed']} | {r['bfs_apps']} | {r['stores_1app']} | {r['stores_2apps']} | "
+                f"**{r['stores_3p_apps']}** | {float(r['ratio_3p_to_1']):.2f}× | "
+                f"{r['pct_5star_1app']}% → {r['pct_5star_3p']}% | {r['pct_le7d_3p']}% | {r['tier1_overlap_stores']} |"
+            )
+        return "\n".join(out)
+
+    def watchlist_surges_table() -> str:
+        out = [
+            "| App | Developer | BFS | Peak week | Peak / Total | Burst | 5★ | ≤7d | ≤30m | 1-app stores | Top country | Empty text | Exact copies |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
+        ]
+        for r in load_csv("watchlist_surges.csv"):
+            bfs = "Yes" if r["built_for_shopify"] == "True" else ""
+            out.append(
+                f"| `{r['app_handle']}` | {r['developer_name']} | {bfs} | {r['peak_week']} | "
+                f"**{r['peak_week_reviews']}** / {r['reviews_2025_plus']} | {r['burst_ratio']}× | "
+                f"{r['pct_5star_peak']}% | {r['pct_le7d_peak']}% | {r['pct_le30m_peak']}% | "
+                f"{r['pct_one_app_stores']}% | {r['top_country']} ({r['top_country_pct']}%) | "
+                f"{r['pct_empty_body']}% | {r['identical_copy_pairs']} |"
+            )
         return "\n".join(out)
 
     def null_table() -> str:
         if not have_null:
             return "*(The reshuffling tests were skipped in this run: `python scripts/analyze.py` without `--skip-shuffles` computes them.)*"
-        sh, sk, sf, real = K["shuffled"], K["shuffled_same_kind"], K["shuffled_follow"], K["real"]
-        out = ["| Test | Runs | What is counted | Reshuffled: mean | Reshuffled: most | Runs with none | In the data |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |"]
-        out.append(f"| 1. Within the week | {n(sh['runs'])} | pairs sharing 1+ small app within 7 days | {sh['mean_one']:,.0f} | | | {n(real['one'])} |")
-        out.append(f"| | | pairs sharing 2+ | {sh['mean_two']:.2f} | {sh['max_two']} | | {n(real['two'])} |")
-        out.append(f"| | | **pairs sharing 3+ (a link)** | **{sh['mean']:.3f}** | {sh['max']} | {n(sh['runs_with_none'])} | **{n(real['pairs'])}** |")
-        out.append(f"| | | most apps shared by one pair | | {sh['most']} | | {real['most']} |")
-        out.append(f"| 2. Within the week and app category | {n(sk['runs'])} | pairs sharing 3+ | {sk['mean']:.2f} | {sk['max']} | {sk['runs_with_none']} | {n(real['pairs'])} |")
-        out.append(f"| 3. Second rule, within the week | {n(sf['runs'])} | stores added by rule 2 | {sf['mean']:.2f} | {sf['max']} | {sf['runs_with_none']} | {n(T['synced_stores'])} |")
+        real = K["real"]
+        models = [
+            ("1. Global shuffle", K["shuffled"], K["shuffled_follow"]),
+            ("2. Same app category", K["shuffled_same_kind"], K["shuffled_follow_same_kind"]),
+            ("3. Same store country", K["shuffled_same_country"], K["shuffled_follow_same_country"]),
+            ("4. Same country + category", K["shuffled_same_country_cat"], K["shuffled_follow_same_country_cat"]),
+        ]
+        out = [
+            "| Reshuffle test | Runs | Edges moved | Rule 1 pairs: mean (max) | **Rule 1 groups of 5+: runs with any (max stores)** | Rule 2 synced added: mean (max) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        out.append(
+            f"| **Real Shopify data** | — | — | **{n(real['pairs'])}** | **{real['groups']} groups ({n(real['group_stores'])} stores)** | **{n(T['synced_stores'])}** |"
+        )
+        for label, c, f in models:
+            out.append(
+                f"| {label} | {c['runs']} | {c['pct_edges_moved']}% | "
+                f"{c['mean']:.2f} ({c['max']}) | **{c['groups_runs_with_any']}/{c['runs']} (max {c['group_stores_max']})** | "
+                f"{f['mean']:.2f} ({f['max']}) |"
+            )
         return "\n".join(out)
 
     def sensitivity_table() -> str:
-        out = ["| Variant | Groups | Core stores | Synced | Stores | Reviews | Apps | Five stars | After Jul 6 | New BFS apps at 30%+ | New apps at 30%+ |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        out = [
+            "| Variant | Groups | Core stores | Synced | Stores | Reviews | Apps | Five stars | After Jul 6 | New BFS apps at 30%+ | New apps at 30%+ |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
         for r in load_csv("sensitivity.csv"):
             bold = "**" if r["scenario"] == "baseline" else ""
             out.append(
@@ -205,13 +265,13 @@ def context() -> dict:
             ("Contains \"thank\"", "pct_thanks"),
             ("Contains an exclamation mark", "pct_exclam"),
         ]
-        out = [f"| | These stores ({n(r['n'])} reviews) | All other stores ({n(e['n'])}) |", "| --- | ---: | ---: |"]
+        out = [f"| | Tier 1 stores ({n(r['n'])} reviews) | All other stores ({n(e['n'])}) |", "| --- | ---: | ---: |"]
         out += [f"| {label} | {r[key]:.1f}% | {e[key]:.1f}% |" for label, key in rows]
         return "\n".join(out)
 
     def cohort_table() -> str:
         by26 = {c["year"]: c for c in S["cohort_2026"]}
-        out = ["| Launched | Apps with 10+ reviews | 30%+ from these stores | Apps with 10+ reviews in 2026 | 30%+ of their 2026 reviews |", "| --- | ---: | ---: | ---: | ---: |"]
+        out = ["| Launched | Apps with 10+ reviews | 30%+ from Tier 1 | Apps with 10+ reviews in 2026 | 30%+ of their 2026 reviews |", "| --- | ---: | ---: | ---: | ---: |"]
         for c in S["cohort"]:
             d = by26.get(c["year"], {"apps": 0, "leaning": 0})
             out.append(f"| {c['year']} | {c['apps']} | {c['leaning']} ({pct(c['leaning'], c['apps'])}) | {d['apps']} | {d['leaning']} ({pct(d['leaning'], d['apps'])}) |")
@@ -304,7 +364,7 @@ def context() -> dict:
             a = apps.get(h)
             if a:
                 badge = ", Built for Shopify" if a["built_for_shopify"] == "True" else ""
-                out.append(f"- *{a['app_name']}*{badge}: {a['ring_reviews']} of {a['total_live_reviews']} reviews from these stores: {a['app_url']}")
+                out.append(f"- *{a['app_name']}*{badge}: {a['ring_reviews']} of {a['total_live_reviews']} reviews from Tier 1 stores: {a['app_url']}")
         return "\n".join(out)
 
     zips = {k: v for k, v in M["files"].items() if k.endswith(".zip")}

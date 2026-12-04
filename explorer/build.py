@@ -112,7 +112,10 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
     synced = [s["i"] for s in stores if not s["core"]]
     rng = np.random.default_rng(11)
     for v in synced:
-        ps = [(p, w) for p, w in partners.get(v, []) if p in pos][:6]
+        sr = stores[v].get("syncedRing", -1)
+        ps = [(p, w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sr < 0 or stores[p]["ring"] == sr)][:6]
+        if not ps:
+            ps = [(p, w) for p, w in partners.get(v, []) if p in pos][:6]
         if ps:
             c = sum(pos[p] * w for p, w in ps) / sum(w for _, w in ps)
         else:
@@ -123,7 +126,11 @@ def layout_network(stores: list[dict], ring_edges: list[tuple[int, int, int]], p
     mov = np.array([pos[v] for v in synced])
     tgt = []
     for v in synced:
-        tgt.append([(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"]][:6])
+        sr = stores[v].get("syncedRing", -1)
+        t = [(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"] and (sr < 0 or stores[p]["ring"] == sr)][:6]
+        if not t:
+            t = [(pos[p], w) for p, w in partners.get(v, []) if p in pos and stores[p]["core"]][:6]
+        tgt.append(t)
     for step in range(600):
         cool = 1.0 - step / 600
         force = np.zeros_like(mov)
@@ -148,17 +155,18 @@ def main() -> None:
     con, snapshot = analyze.load_data_into_duckdb(DATA)
     analyze.setup_base_views(con)
     summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
-    nulls = json.loads((RESULTS / "null_simulations.json").read_text(encoding="utf-8"))
+    null_file = RESULTS / "null_simulations.json"
+    nulls = json.loads(null_file.read_text(encoding="utf-8")) if null_file.exists() else summary["checks"]
     check("snapshot", snapshot, summary["snapshot"])
 
     # ---- Stores and membership -------------------------------------------------------------------
     store_rows = read_csv("ring_stores.csv")
     store_rows.sort(key=lambda s: (s["membership"] != "core", int(s["ring_id"]) if s["ring_id"] else 99, -int(s["reviews_2025_plus"]), s["store"]))
     sidx = {s["store"]: i for i, s in enumerate(store_rows)}
-    con.execute("CREATE OR REPLACE TEMP TABLE mem (store VARCHAR, ring INT, is_core BOOLEAN)")
+    con.execute("CREATE OR REPLACE TEMP TABLE mem (store VARCHAR, ring INT, synced_ring INT, is_core BOOLEAN)")
     con.executemany(
-        "INSERT INTO mem VALUES (?, ?, ?)",
-        [(s["store"], int(s["ring_id"]) if s["ring_id"] else -1, s["membership"] == "core") for s in store_rows],
+        "INSERT INTO mem VALUES (?, ?, ?, ?)",
+        [(s["store"], int(s["ring_id"]) if s["ring_id"] else -1, int(s["synced_ring_id"]) if s.get("synced_ring_id") else -1, s["membership"] == "core") for s in store_rows],
     )
     con.execute("CREATE OR REPLACE TEMP TABLE rv AS SELECT l.* FROM period l JOIN mem USING (store)")
     check("live reviews by these stores", con.execute("SELECT count(*) FROM rv").fetchone()[0], summary["totals"]["reviews"])
@@ -176,8 +184,10 @@ def main() -> None:
             "country": s["country"],
             "core": s["membership"] == "core",
             "ring": int(s["ring_id"]) if s["ring_id"] else -1,
+            "syncedRing": int(s["synced_ring_id"]) if s.get("synced_ring_id") else -1,
             "reviews": int(s["reviews_2025_plus"]),
             "apps": int(s["apps_2025_plus"]),
+            "devs": int(s["devs_2025_plus"]),
             "five": int(s["five_star_reviews"]),
             "one": int(s["one_star_reviews"]),
             "removed": int(s["removed_reviews"]),
@@ -189,22 +199,22 @@ def main() -> None:
             "hop": s["store_name"] in hop_names,
         })
 
-    # ---- Links: rule 1 pairs, and every pair of these stores that reviewed a small app within 7 days
+    # ---- Links: rule 1 pairs, and every pair of Tier-1 stores sharing >=1 developer (deg <= MAX_DEV_DEG)
     edge_rows = read_csv("ring_edges.csv")
     ring_edges = []
     for e in edge_rows:
         if e["both_in_set"] == "True":
-            ring_edges.append((sidx[e["store_1"]], sidx[e["store_2"]], int(e["shared_small_apps_within_7d"])))
+            ring_edges.append((sidx[e["store_1"]], sidx[e["store_2"]], int(e["shared_devs"])))
     pair_rows = con.execute(f"""
         WITH x AS (
-            SELECT sa.* FROM sa
-            WHERE app_handle IN (SELECT app_handle FROM app_sizes WHERE n <= {analyze.SMALL_APP})
-              AND store IN (SELECT store FROM mem)
+            SELECT sd.store, sd.dev_key
+            FROM sd
+            JOIN (SELECT dev_key FROM sd GROUP BY 1 HAVING count(*) BETWEEN 2 AND {analyze.MAX_DEV_DEG}) dv USING (dev_key)
+            WHERE sd.store IN (SELECT store FROM mem)
         )
         SELECT a.store, b.store, count(*) AS n
         FROM x a
-        JOIN x b ON a.app_handle = b.app_handle AND a.store < b.store
-                AND abs(date_diff('day', a.d, b.d)) <= {analyze.WINDOW}
+        JOIN x b ON a.dev_key = b.dev_key AND a.store < b.store
         GROUP BY 1, 2
     """).fetchall()
     together = [(sidx[a], sidx[b], n) for a, b, n in pair_rows]
@@ -214,16 +224,16 @@ def main() -> None:
         partners[b].append((a, n))
     for v in partners:
         partners[v].sort(key=lambda t: (-t[1], t[0]))
-    # Every rule-1 link must reappear with the same count.
+    # Every rule-1 link must reappear with the same shared-developer count.
     tmap = {(min(a, b), max(a, b)): n for a, b, n in together}
     bad = [(a, b, w) for a, b, w in ring_edges if tmap.get((min(a, b), max(a, b))) != w]
     check("rule-1 links reproduced", len(ring_edges) - len(bad), len(ring_edges))
-    # Rule-2 partner counts must match the published table.
-    core_set = {s["i"] for s in stores if s["core"]}
+    # Rule-2 partner counts within each synced store's followed ring must match ring_stores.csv.
     mism = 0
     for s, row in zip(stores, store_rows):
         if not s["core"]:
-            n_core = sum(1 for p, _ in partners[s["i"]] if p in core_set)
+            sr = s["syncedRing"]
+            n_core = sum(1 for p, _ in partners[s["i"]] if stores[p]["core"] and stores[p]["ring"] == sr)
             if n_core != int(row["synced_core_partners"]):
                 mism += 1
     check("rule-2 partner counts reproduced", mism, 0)
@@ -475,7 +485,9 @@ def main() -> None:
         "monthly": [{"m": m["month"], "n": int(m["reviews"]), "stores": int(m["active_stores"]), "apps": int(m["apps_reviewed"])} for m in read_csv("monthly_volume.csv")],
         "cohorts": [{"basis": c["denominator"], "year": int(c["launch_year"]), "apps": int(c["apps"]), "lean": int(c["leaning_30pct"]), "major": int(c["majority_50pct"])} for c in read_csv("cohorts.csv")],
         "sensitivity": read_csv("sensitivity.csv"),
-        "excluded": read_csv("excluded_single_dev_groups.csv"),
+        "ringGroups": read_csv("ring_groups.csv"),
+        "watchlistSingleDev": read_csv("watchlist_single_dev.csv"),
+        "watchlistSurges": read_csv("watchlist_surges.csv"),
         "trio": trio,
         "trioKeys": [sidx[k] for k in trio_keys],
         "confessions": confessions,

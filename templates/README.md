@@ -1,17 +1,18 @@
 # Shopify App Store review rings: data, method and checks
 
-This repository holds the data and code behind one finding: groups of Shopify stores review the same little-known apps in the same weeks, almost always with five stars. Every number below is recomputed from the files in `data/`, and the examples can be opened on apps.shopify.com.
+This repository holds the data and code behind one finding: groups of Shopify stores repeatedly review the same little-known developers, almost always with five stars. Every number below is recomputed from the files in `data/`, and the examples can be opened on apps.shopify.com.
 
 - **Snapshot:** `{{ S["snapshot"] }}`. {{ n(C["total_reviews_incl_removed"]) }} reviews of {{ n(C["apps"]) }} apps, captured from public pages. {{ n(C["period_reviews"]) }} of them are dated {{ P["since"] }} or later and were not seen removed.
-- **Result:** {{ n(T["stores"]) }} stores wrote {{ n(T["reviews"]) }} reviews that were not seen removed, on {{ n(T["apps"]) }} apps.
-- **Rechecked:** the crawler requested {{ recheck_scope }} by these stores again between {{ CAP["rechecked_since"][:10] }} and the snapshot. Of {{ n(PUB["reviews"]) }} captured, {{ n(PUB["seen_up"]) }} were up, {{ n(PUB["seen_removed"]) }} had been removed and {{ n(PUB["app_removed"]) }} are on apps that have left the store.
+- **Tier 1 result (high confidence):** {{ n(T["stores"]) }} stores in {{ T["rings"] }} groups wrote {{ n(T["reviews"]) }} reviews that were not seen removed, on {{ n(T["apps"]) }} apps from {{ n(T["developers"]) }} developers.
+- **Tier 2 watchlists (lower confidence, excluded from Tier 1):** {{ TIERS["tier2a_single_dev"]["developers"] }} single-developer multi-app clusters and {{ TIERS["tier2b_surges"]["apps"] }} single-app weekly surges are published in separate tables with explicit caveats — legitimate cross-sell, agencies or promo campaigns can produce similar patterns, so they are never counted in the headline numbers.
+- **Rechecked:** the crawler requested {{ recheck_scope }} by Tier 1 stores again between {{ CAP["rechecked_since"][:10] }} and the snapshot. Of {{ n(PUB["reviews"]) }} captured, {{ n(PUB["seen_up"]) }} were up, {{ n(PUB["seen_removed"]) }} had been removed and {{ n(PUB["app_removed"]) }} are on apps that have left the store.
 - **Stores drop out as their reviews are removed.** The stores are picked from reviews that are still up. Counting removed reviews too gives {{ n(ALL["stores"]) }} stores and {{ n(ALL["reviews"]) }} reviews, of which {{ n(gone(ALL)) }} are gone.
 
-## The numbers
+## The numbers (Tier 1, high confidence)
 
 {{ headline_table() }}
 
-"These stores" always means the {{ n(T["stores"]) }}. How they are picked is in [METHODOLOGY.md](METHODOLOGY.md). What the figures cannot show is at the end of this page.
+"Tier 1 stores" always means the {{ n(T["stores"]) }}. How they are picked — and why Tier 2 is kept separate — is in [METHODOLOGY.md](METHODOLOGY.md). What the figures cannot show is at the end of this page.
 
 ## Check it without trusting us
 
@@ -31,25 +32,36 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # duckdb, networkx and numpy, pinned
 (cd data && shasum -a 256 -c SHA256SUMS.txt)
 python scripts/verify.py                   # under a minute
-python scripts/verify.py --full            # about five minutes: also redoes the chance test (1,300 random versions)
+python scripts/verify.py --full            # about six minutes: also redoes the 400 reshuffles
 ```
 
-`verify.py` checks the checksums, rebuilds every file in `results/` from `data/` and compares, confirms that these documents match the results, and scans the published files for unmasked contact details. It has been run on Python 3.12 and 3.15 on macOS.
+`verify.py` checks the checksums, rebuilds every file in `results/` from `data/` and compares, confirms that these documents match the results, and scans the published files for unmasked contact details.
 
 ## How the stores are picked
 
-Three facts per review are used: which store, which app, which day. Stars, text and time since install are not, so they can serve as checks afterwards.
+### Tier 1 — High-confidence multi-developer rings
 
-1. Take reviews dated {{ P["since"] }} or later that are still up, on small apps only ({{ P["small_app"] }} reviews or fewer). Leave out stores with a default name such as "My Store".
-2. **Rule 1.** Link two stores when they reviewed at least {{ P["min_shared"] }} of the same small apps, each within {{ P["window"] }} days of the other. Keep linked groups of {{ P["group_min"] }} or more stores, unless one developer has more than {{ round(100 * P["top_dev_share"]) }}% of the group's reviews.
-3. **Rule 2.** Add any other store that reviewed at least {{ P["follow_min_apps"] }} small apps within {{ P["window"] }} days of at least {{ P["follow_min_partners"] }} different stores from rule 1.
+Only two facts per review are used: **which store** wrote it, and **which developer** made the app. Stars, text, time since install, review dates and removals are never used, so they can serve as independent checks afterwards.
+
+1. Take live reviews dated {{ P["since"] }} or later, leaving out generic default store names such as "My Store". Collapse multiple apps by the same developer into one `(store, developer)` review — so a developer sending real customers across its own apps can never link two stores together.
+2. **Rule 1 (core groups).** Link two stores when they reviewed at least {{ P["min_shared_devs"] }} of the same developers, and the chance of that exact overlap happening at random — given how many developers each store reviewed and how popular each developer is — is less than 1 in 30 million (`-log10(p) >= {{ P["core_surprise_min"] }}`). Keep connected groups of {{ P["group_min"] }} or more stores.
+3. **Rule 2 (synced stores).** Add any store outside the groups that reviewed at least {{ P["follow_min_devs"] }} developers targeted by a core group (developers reviewed by {{ P["target_core_hits"] }}+ core stores in that group), at random-overlap odds worse than 1 in 1 million (`-log10(p) >= {{ P["follow_surprise_min"] }}`).
+
+No small-app size cliff, no 7-day window, and no single-developer percentage cutoff are needed: giant developers like Judge.me or Klaviyo carry almost no surprise automatically, hyper-active stores are penalized automatically, and staggered/long-usage operations are caught by the exact same rule as bursty ones.
+
+### Tier 2 — Lower-confidence watchlists (separate, not in headline)
+
+Two other patterns are published separately in `results/` and [METHODOLOGY.md §8](METHODOLOGY.md#8-lower-confidence-watchlists-tier-2):
+
+- **Tier 2A (`results/watchlist_single_dev.csv`):** developers whose ratio of 3+-app reviewers to 1-app reviewers is unusually high (`>= 0.15×`). *Why lower confidence:* an agency installing its suite on multi-region client stores looks structurally identical to a single-developer self-farm.
+- **Tier 2B (`results/watchlist_surges.csv`):** apps with a weekly review spike `>= 7×` their baseline (`>= 95%` five stars, plus short install age or non-US single-country concentration). *Why lower confidence:* a real community launch, email blast or aggressive onboarding popup can look identical to a single-app review dump.
 
 ## What is here
 
 ```text
 README.md, METHODOLOGY.md, VERIFICATION.md   generated from templates/ by scripts/render_docs.py
 data/        the snapshot: one zipped CSV of apps, one of reviews per year, checksums, masking record
-results/     everything computed from data/: summary.json and the tables behind each figure
+results/     everything computed from data/: summary.json, Tier 1 ring tables and Tier 2 watchlists
 evidence/    the reviews in which stores say they are owed money for reviews
 scripts/
   analyze.py          data/ -> results/
@@ -69,8 +81,9 @@ explorer/    a dashboard of the results (open explorer/index.html) and the slide
 
 - **Who paid whom.** An app can receive these reviews without having ordered them. Where a review names an app owner or a middleman, that is the reviewer's claim.
 - **That every one of these stores is paid.** {{ S["said"]["ring_stores"] }} say so themselves. The rest are tied to them by the pattern.
-- **How many there are in all.** Stores with fewer than three matching reviews are not picked up, nor are groups around a single developer, nor stores with default names. The stores are picked from reviews that are still up, so {{ ALL["stores_not_in_published_set"] }} more appear when removed reviews are counted too.
+- **Multi-handle studios.** Collapsing by `developer_handle` prevents single-account cross-sell, but if one company runs three or more separate developer handles, its cross-promoted customers can still form a small group (annotated transparently in `results/ring_groups.csv`).
+- **How many there are in all.** Tier 1 is a floor. Left out are single-developer self-farms and single-app surges (moved to Tier 2), stores with fewer than two matching developers, stores with default names, and stores whose reviews have been removed ({{ ALL["stores_not_in_published_set"] }} more appear when removed reviews are counted too).
 - **Who removed a review.** A review that is gone returns 404. That does not say whether Shopify or its author took it down.
-- **"Still up" is as of the last request.** Each review is held as the crawler last saw it. For these stores that was after {{ CAP["rechecked_since"][:10] }}; for most other reviews it was when they were first captured.
+- **"Still up" is as of the last request.** Each review is held as the crawler last saw it. For Tier 1 stores that was after {{ CAP["rechecked_since"][:10] }}; for most other reviews it was when they were first captured.
 
 Phone numbers and email addresses in review texts and in store, developer and app names are masked, and so is the name of a person in two reviews. [data/README.md](data/README.md) says exactly what was changed.

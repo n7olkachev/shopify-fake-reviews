@@ -66,7 +66,7 @@ python scripts/verify.py --full
 
 1. the files in `data/` match `data/SHA256SUMS.txt`;
 2. nothing that `scripts/masking.py` recognises as an email address or phone number is left in `data/`, `results/`, `evidence/` or `explorer/`, and the reviews that carry tokens still carry them;
-3. `scripts/analyze.py`, run on `data/`, reproduces every CSV in `results/` byte for byte and every number in `summary.json`. Without `--full` the 1,300 reshuffles of the chance test are skipped; with it they are redone and compared too;
+3. `scripts/analyze.py`, run on `data/`, reproduces every CSV in `results/` byte for byte and every number in `summary.json`. Without `--full` the 400 reshuffles of the chance test are skipped; with it they are redone and compared too;
 4. the tables agree with each other: the groups rebuilt from `ring_edges.csv` with networkx, row counts against `summary.json`, and so on;
 5. the documents, this one included, are exactly what `scripts/render_docs.py` produces from `results/`.
 
@@ -81,7 +81,7 @@ print(con.execute(\"SELECT count(*) FROM read_csv('/tmp/shopify_csv/reviews_*.cs
 "
 ```
 
-That prints {{ C["reviews"] }}, the number of live reviews. The groups of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of {{ P["group_min"] }} or more. There are {{ S["all_groups"]["groups"] }}, with {{ n(S["all_groups"]["stores"]) }} stores.
+That prints {{ C["reviews"] }}, the number of live reviews. The groups of rule 1 can be rebuilt without any of our code: load the {{ n(K["pairs"]) }} pairs of `results/ring_edges.csv` into a graph tool and take the connected groups of {{ P["group_min"] }} or more. There are {{ T["rings"] }}, with {{ n(T["core_stores"]) }} core stores.
 
 ## 3. Collect the data again
 
@@ -90,4 +90,4 @@ That prints {{ C["reviews"] }}, the number of live reviews. The groups of rule 1
 3. Reviews: `https://apps.shopify.com/<handle>/reviews?sort_by=newest&page=N`, ten per page. Each review card carries its id (`data-review-id`), stars (`aria-label="N out of 5 stars"`), date (with "Edited" in front when edited), text, store name, country and time since install.
 4. Write them in the layout described in [`data/README.md`](data/README.md) and run `python scripts/analyze.py --data-dir <yours> --out-dir <yours>`.
 
-We have not done this end to end. `analyze.py` expects the whole store: the small-app limit counts an app's lifetime reviews, and the worked examples (three named stores, the app `{{ A.EXAMPLE_APP }}`) are written into it. The limit Shopify allowed us was about one request every two to three seconds per address, and less at some hours.
+We have not done this end to end. `analyze.py` expects the whole store: the configuration-model odds use every store's and developer's total review count, and the worked examples (three named stores, the app `{{ A.EXAMPLE_APP }}`) are written into it. The limit Shopify allowed us was about one request every two to three seconds per address, and less at some hours.

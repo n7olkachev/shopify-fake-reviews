@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-03T06:08Z",
+  "snapshot": "2026-12-04T18:02Z",
   "confessions": [
     {
       "review_id": 2047258,
@@ -37,7 +37,7 @@
     {
       "review_id": 2261957,
       "app_handle": "buddify-ai-discount-negotiator",
-      "app_name": "Buddy AI: Agentic Commerce",
+      "app_name": "Birdie AI: Agentic Commerce",
       "store_name": "Woody Paper",
       "country": "United Kingdom",
       "rating": 1,
@@ -64,7 +64,7 @@
       "country": "Pakistan",
       "rating": 1,
       "reviewed_on": "2026-09-10",
-      "in_set": true,
+      "in_set": false,
       "seen_removed": false
     },
     {
@@ -151,17 +151,69 @@
       "usage_2": "7 days using the app"
     },
     {
-      "app_handle": "rich-quantity-breaks",
-      "app_name": "Rich Quantity Breaks",
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
       "days_apart": 1,
-      "review_id_1": 2409656,
-      "store_1": "pavortyy @ United Kingdom",
-      "date_1": "2026-10-27",
-      "usage_1": "1 day using the app",
-      "review_id_2": 2411126,
-      "store_2": "Zatachron @ United States",
-      "date_2": "2026-10-28",
-      "usage_2": "4 days using the app"
+      "review_id_1": 2378884,
+      "store_1": "crisptheory.shop @ United States",
+      "date_1": "2026-09-30",
+      "usage_1": "28 days using the app",
+      "review_id_2": 2380217,
+      "store_2": "Solestice Health @ United States",
+      "date_2": "2026-10-01",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "catalogace",
+      "app_name": "Catalog PDF Maker ‑ AceCatalog",
+      "days_apart": 4,
+      "review_id_1": 2439862,
+      "store_1": "fielddayoutfitters.com @ United States",
+      "date_1": "2026-11-24",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2444714,
+      "store_2": "relicrow.online @ United States",
+      "date_2": "2026-11-28",
+      "usage_2": "2 months using the app"
+    },
+    {
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
+      "days_apart": 3,
+      "review_id_1": 2438181,
+      "store_1": "paperkitestudio.app @ United States",
+      "date_1": "2026-11-22",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2442128,
+      "store_2": "heritagethread.ink @ United States",
+      "date_2": "2026-11-25",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2301809,
+      "store_1": "Hourfield @ United States",
+      "date_1": "2026-07-29",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2303411,
+      "store_2": "Kilnclay Shop @ United States",
+      "date_2": "2026-07-30",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "deeplumen-ai-seo-optimizer",
+      "app_name": "DeepLumen: AI Sales, AEO & SEO",
+      "days_apart": 3,
+      "review_id_1": 2322432,
+      "store_1": "BREAK YA NECK @ Martinique",
+      "date_1": "2026-08-14",
+      "usage_1": "17 days using the app",
+      "review_id_2": 2324898,
+      "store_2": "One Street Shop @ Pakistan",
+      "date_2": "2026-08-17",
+      "usage_2": "20 days using the app"
     },
     {
       "app_handle": "otp-plus-social-login",
@@ -203,8 +255,34 @@
       "usage_2": "1 day using the app"
     },
     {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 5,
+      "review_id_1": 2306875,
+      "store_1": "Clear Sight Co @ United States",
+      "date_1": "2026-08-01",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2313204,
+      "store_2": "Originoak Fit @ United States",
+      "date_2": "2026-08-06",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 5,
+      "review_id_1": 2303417,
+      "store_1": "Deskline Online @ United States",
+      "date_1": "2026-07-30",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2309487,
+      "store_2": "Originoak Fit @ United States",
+      "date_2": "2026-08-04",
+      "usage_2": "About 2 months using the app"
+    },
+    {
       "app_handle": "buddify-ai-discount-negotiator",
-      "app_name": "Buddy AI: Agentic Commerce",
+      "app_name": "Birdie AI: Agentic Commerce",
       "days_apart": 4,
       "review_id_1": 2416271,
       "store_1": "Rugverse @ India",
@@ -214,6 +292,110 @@
       "store_2": "Vibe & Variety @ United Arab Emirates",
       "date_2": "2026-11-06",
       "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2444726,
+      "store_1": "firstwatchco.watch @ United States",
+      "date_1": "2026-11-28",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2446082,
+      "store_2": "secondskinathletics.com @ United States",
+      "date_2": "2026-11-29",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 4,
+      "review_id_1": 2359102,
+      "store_1": "Glowlittles @ United States",
+      "date_1": "2026-09-13",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2363519,
+      "store_2": "Foragefuel Energy @ United States",
+      "date_2": "2026-09-17",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2407801,
+      "store_1": "vitalinklabs.com @ United States",
+      "date_1": "2026-10-26",
+      "usage_1": "2 months using the app",
+      "review_id_2": 2410411,
+      "store_2": "emberhollow.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2407801,
+      "store_1": "vitalinklabs.com @ United States",
+      "date_1": "2026-10-26",
+      "usage_1": "2 months using the app",
+      "review_id_2": 2410414,
+      "store_2": "crisptheory.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 0,
+      "review_id_1": 2410411,
+      "store_1": "emberhollow.shop @ United States",
+      "date_1": "2026-10-28",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2410414,
+      "store_2": "crisptheory.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "branvas",
+      "app_name": "Branvas Private Label Jewelry",
+      "days_apart": 2,
+      "review_id_1": 2216904,
+      "store_1": "A1 Mega Mart @ United States",
+      "date_1": "2026-05-31",
+      "usage_1": "2 minutes using the app",
+      "review_id_2": 2228643,
+      "store_2": "Tech 14 @ United States",
+      "date_2": "2026-06-02",
+      "usage_2": "2 minutes using the app"
+    },
+    {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 3,
+      "review_id_1": 2292882,
+      "store_1": "Hourfield @ United States",
+      "date_1": "2026-07-21",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2296155,
+      "store_2": "Foliage Lane @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 0,
+      "review_id_1": 2278787,
+      "store_1": "Sole Mates @ United States",
+      "date_1": "2026-07-10",
+      "usage_1": "21 days using the app",
+      "review_id_2": 2279929,
+      "store_2": "Deskline Online @ United States",
+      "date_2": "2026-07-10",
+      "usage_2": "About 1 month using the app"
     },
     {
       "app_handle": "visibility-mesh",
@@ -229,6 +411,32 @@
       "usage_2": "15 minutes using the app"
     },
     {
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
+      "days_apart": 8,
+      "review_id_1": 2307693,
+      "store_1": "Kilnclay Shop @ United States",
+      "date_1": "2026-08-02",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2316515,
+      "store_2": "Clear Sight Co @ United States",
+      "date_2": "2026-08-10",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 7,
+      "review_id_1": 2432172,
+      "store_1": "fuelfield.online @ United States",
+      "date_1": "2026-11-17",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2439858,
+      "store_2": "manestreet.online @ United States",
+      "date_2": "2026-11-24",
+      "usage_2": "About 1 month using the app"
+    },
+    {
       "app_handle": "aisalebot-1",
       "app_name": "AISaleBot",
       "days_apart": 3,
@@ -240,6 +448,84 @@
       "store_2": "TinyBlues @ Pakistan",
       "date_2": "2026-06-13",
       "usage_2": "9 minutes using the app"
+    },
+    {
+      "app_handle": "bestapper-mergify",
+      "app_name": "Mergify: Combine, Merge Orders",
+      "days_apart": 4,
+      "review_id_1": 2280508,
+      "store_1": "Genovix @ United States",
+      "date_1": "2026-07-11",
+      "usage_1": "8 days using the app",
+      "review_id_2": 2285599,
+      "store_2": "Net Deals Online @ United States",
+      "date_2": "2026-07-15",
+      "usage_2": "2 days using the app"
+    },
+    {
+      "app_handle": "smart-product-sorter-1",
+      "app_name": "Collection & Product Sort SMRT",
+      "days_apart": 2,
+      "review_id_1": 2394868,
+      "store_1": "Foragefuel Energy @ United States",
+      "date_1": "2026-10-14",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2397741,
+      "store_2": "Grainhaus Store @ United States",
+      "date_2": "2026-10-16",
+      "usage_2": "3 months using the app"
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 3,
+      "review_id_1": 2322256,
+      "store_1": "Clear Sight Co @ United States",
+      "date_1": "2026-08-14",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2324771,
+      "store_2": "Tenderfield Land @ United States",
+      "date_2": "2026-08-17",
+      "usage_2": "About 2 months using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2291384,
+      "store_1": "Inspire art @ United States",
+      "date_1": "2026-07-20",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2294361,
+      "store_2": "Verdant Table Store @ United States",
+      "date_2": "2026-07-22",
+      "usage_2": "About 1 month using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 4,
+      "review_id_1": 2291384,
+      "store_1": "Inspire art @ United States",
+      "date_1": "2026-07-20",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2296093,
+      "store_2": "Plantopia Corner @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "16 days using the app"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2294361,
+      "store_1": "Verdant Table Store @ United States",
+      "date_1": "2026-07-22",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2296093,
+      "store_2": "Plantopia Corner @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "16 days using the app"
     },
     {
       "app_handle": "vip-club",
@@ -268,6 +554,19 @@
       "usage_2": "6 days using the app"
     },
     {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2447339,
+      "store_1": "Trailmark Design @ United States",
+      "date_1": "2026-11-30",
+      "usage_1": "4 months using the app",
+      "review_id_2": 2447684,
+      "store_2": "brewbarrel.coffee @ United States",
+      "date_2": "2026-12-01",
+      "usage_2": "2 months using the app"
+    },
+    {
       "app_handle": "uptonica",
       "app_name": "Uptonica ‑ AI Chat & WhatsApp",
       "days_apart": 4,
@@ -278,6 +577,19 @@
       "review_id_2": 2446909,
       "store_2": "AVEMIX @ United States",
       "date_2": "2026-11-30",
+      "usage_2": "1 day using the app"
+    },
+    {
+      "app_handle": "deeplumen-ai-seo-optimizer",
+      "app_name": "DeepLumen: AI Sales, AEO & SEO",
+      "days_apart": 8,
+      "review_id_1": 2335376,
+      "store_1": "Keebs with Marianne @ United States",
+      "date_1": "2026-08-25",
+      "usage_1": "About 24 hours using the app",
+      "review_id_2": 2345826,
+      "store_2": "NEWY Supps @ United States",
+      "date_2": "2026-09-02",
       "usage_2": "1 day using the app"
     },
     {
@@ -317,7 +629,7 @@
     },
     {
       "app_handle": "buddify-ai-discount-negotiator",
-      "app_name": "Buddy AI: Agentic Commerce",
+      "app_name": "Birdie AI: Agentic Commerce",
       "date": "2026-10-24",
       "usage_text": "4 days using the app",
       "reviews": [
@@ -421,7 +733,7 @@
   "listings": [
     "multipixel",
     "bundlemax-bundles-upsells",
-    "shopwa-1",
-    "neo-pdf-flipbook"
+    "bundlesync-bundles-upsells",
+    "shopwa-1"
   ]
 }

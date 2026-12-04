@@ -1,336 +1,607 @@
-store,store_name,country,membership,ring_id,reviews_2025_plus,apps_2025_plus,five_star_reviews,pct_five_star,one_star_reviews,removed_reviews,first_review_ever,first_review_2025_plus,last_review,core_edges,synced_core_partners,synced_small_apps
-The Sunnah Store @ Bangladesh,The Sunnah Store,Bangladesh,core,0,62,62,58,93.5,4,1,2025-09-13,2025-09-13,2026-12-02,24,110,43
-Keebs with Marianne @ United States,Keebs with Marianne,United States,core,0,53,53,53,100.0,0,0,2026-07-30,2026-07-30,2026-11-30,29,126,47
-Luxora Deals @ United States,Luxora Deals,United States,core,0,53,53,53,100.0,0,1,2026-07-29,2026-07-29,2026-12-02,23,115,47
-The Sunnah Store @ United Kingdom,The Sunnah Store,United Kingdom,core,0,46,46,44,95.7,2,0,2026-08-01,2026-08-01,2026-11-26,30,117,43
-Rachaello @ United States,Rachaello,United States,core,0,45,45,45,100.0,0,1,2026-08-04,2026-08-04,2026-12-01,28,123,40
-Thrift store @ United States,Thrift store,United States,core,0,44,43,43,97.7,1,3,2026-08-31,2026-08-31,2026-12-01,29,94,39
-My Bestie Store @ Canada,My Bestie Store,Canada,core,0,42,42,41,97.6,0,1,2026-09-22,2026-09-22,2026-12-01,27,112,37
-Pawzena @ United Kingdom,Pawzena,United Kingdom,core,0,36,36,36,100.0,0,0,2026-10-18,2026-10-18,2026-12-01,28,92,32
-Ziyai Store @ United States,Ziyai Store,United States,core,0,36,36,36,100.0,0,0,2026-08-08,2026-08-08,2026-10-14,9,57,26
-Bayhtreen Store @ Pakistan,Bayhtreen Store,Pakistan,core,0,35,35,35,100.0,0,0,2026-09-22,2026-09-22,2026-12-01,12,85,32
-D’Duchess Vault @ United States,D’Duchess Vault,United States,core,0,35,35,35,100.0,0,0,2026-05-21,2026-05-21,2026-12-01,15,87,27
-orizenhub.store @ United Arab Emirates,orizenhub.store,United Arab Emirates,core,0,35,35,35,100.0,0,0,2026-10-27,2026-10-27,2026-12-01,30,101,34
-Dandanaka @ Singapore,Dandanaka,Singapore,core,0,34,34,34,100.0,0,0,2024-07-10,2026-08-24,2026-11-27,20,102,31
-PUREBRONZE_TANNING @ United Kingdom,PUREBRONZE_TANNING,United Kingdom,core,0,33,33,32,97.0,0,0,2026-02-07,2026-02-07,2026-11-13,20,95,25
-StyleYourWayCreations @ Australia,StyleYourWayCreations,Australia,core,0,31,31,31,100.0,0,0,2026-09-22,2026-09-22,2026-12-01,12,99,27
-Phajo.store @ Saudi Arabia,Phajo.store,Saudi Arabia,core,0,26,26,26,100.0,0,0,2026-11-09,2026-11-09,2026-12-02,16,60,22
-Style Maniacs @ Bangladesh,Style Maniacs,Bangladesh,core,0,26,26,25,96.2,1,0,2026-04-02,2026-04-02,2026-12-02,17,82,23
-Ultimate Leather @ United Kingdom,Ultimate Leather,United Kingdom,core,0,24,24,24,100.0,0,0,2026-09-05,2026-09-05,2026-10-03,6,43,18
-Shadesbywoodpecker @ United Kingdom,Shadesbywoodpecker,United Kingdom,core,0,22,22,22,100.0,0,0,2026-05-03,2026-05-03,2026-11-30,6,51,16
-Nexvora Edge @ United States,Nexvora Edge,United States,core,0,21,21,20,95.2,1,0,2026-09-28,2026-09-28,2026-11-01,9,98,15
-OriMart.store @ United Arab Emirates,OriMart.store,United Arab Emirates,core,0,21,21,21,100.0,0,0,2026-10-28,2026-10-28,2026-11-30,18,81,19
-Lumina Hub @ United Kingdom,Lumina Hub,United Kingdom,core,0,20,20,20,100.0,0,0,2026-03-30,2026-03-30,2026-11-28,4,40,15
-Babyheat @ France,Babyheat,France,core,0,19,19,19,100.0,0,0,2026-01-31,2026-01-31,2026-11-07,5,23,16
-Marwatrends.store @ Qatar,Marwatrends.store,Qatar,core,0,19,19,19,100.0,0,0,2026-11-13,2026-11-13,2026-12-02,13,61,16
-Khalis Organo @ Pakistan,Khalis Organo,Pakistan,core,0,18,18,18,100.0,0,0,2026-09-25,2026-09-25,2026-12-01,10,91,16
-Michael Shoes @ United States,Michael Shoes,United States,core,0,18,18,17,94.4,1,4,2026-10-13,2026-10-13,2026-11-04,3,54,5
-IS Kicks @ Pakistan,IS Kicks,Pakistan,core,0,17,17,17,100.0,0,0,2026-11-24,2026-11-24,2026-12-01,3,17,17
-The Gadgets Gallery @ Pakistan,The Gadgets Gallery,Pakistan,core,0,17,17,17,100.0,0,0,2026-01-11,2026-01-11,2026-11-23,4,19,11
-Taken @ United States,Taken,United States,core,0,16,16,16,100.0,0,0,2026-07-28,2026-07-28,2026-12-01,5,41,12
-Anabia fatima @ United States,Anabia fatima,United States,core,0,15,15,15,100.0,0,0,2026-10-14,2026-10-14,2026-10-27,7,36,13
-Label By Mohita @ India,Label By Mohita,India,core,0,15,15,15,100.0,0,0,2025-01-08,2025-01-08,2026-11-05,6,56,11
-Royalintirors @ United States,Royalintirors,United States,core,0,15,15,15,100.0,0,1,2026-09-21,2026-09-21,2026-11-13,4,70,12
-owell.com @ United States,owell.com,United States,core,0,15,15,14,93.3,1,0,2026-05-07,2026-05-07,2026-09-28,4,30,13
-Héritage Lumiere @ France,Héritage Lumiere,France,core,0,13,13,13,100.0,0,0,2026-10-30,2026-10-30,2026-11-26,5,29,12
-Two Ponies Trading @ United States,Two Ponies Trading,United States,core,0,13,13,13,100.0,0,0,2026-06-20,2026-06-20,2026-08-31,2,19,7
-Carpet Planet @ India,Carpet Planet,India,core,0,12,10,12,100.0,0,0,2025-09-16,2025-09-16,2026-12-02,5,55,8
-Elitesouq @ United States,Elitesouq,United States,core,0,12,12,12,100.0,0,0,2026-10-21,2026-10-21,2026-10-23,4,31,9
-Hem Healer @ United States,Hem Healer,United States,core,0,12,12,12,100.0,0,0,2023-08-19,2026-10-15,2026-11-24,6,46,10
-Quality Home's Painting @ United States,Quality Home's Painting,United States,core,0,12,12,12,100.0,0,0,2026-10-17,2026-10-17,2026-12-01,7,41,12
-Rug Studio @ India,Rug Studio,India,core,0,12,12,11,91.7,0,0,2026-08-15,2026-08-15,2026-11-30,6,82,11
-autodrapes @ Pakistan,autodrapes,Pakistan,core,0,12,12,12,100.0,0,1,2026-09-02,2026-09-02,2026-11-26,7,47,11
-AUM @ India,AUM,India,core,0,11,11,11,100.0,0,0,2026-06-04,2026-06-04,2026-11-29,6,68,11
-Aovro @ Saudi Arabia,Aovro,Saudi Arabia,core,0,11,11,11,100.0,0,0,2026-06-21,2026-06-21,2026-11-28,2,35,11
-Bhadohi Carpets House @ India,Bhadohi Carpets House,India,core,0,11,11,11,100.0,0,0,2026-01-10,2026-01-10,2026-11-30,3,70,9
-Gulfiva @ United Arab Emirates,Gulfiva,United Arab Emirates,core,0,11,11,11,100.0,0,2,2026-10-19,2026-10-19,2026-11-22,3,41,11
-Nutty Yogi @ India,Nutty Yogi,India,core,0,11,11,11,100.0,0,0,2026-05-28,2026-05-28,2026-12-02,4,54,9
-OJ Sport @ Congo - Kinshasa,OJ Sport,Congo - Kinshasa,core,0,11,11,11,100.0,0,0,2025-12-31,2025-12-31,2026-09-03,5,27,9
-OM Jewelry @ Israel,OM Jewelry,Israel,core,0,11,11,11,100.0,0,0,2026-09-12,2026-09-12,2026-10-25,3,22,11
-Rugverse @ India,Rugverse,India,core,0,11,11,11,100.0,0,0,2025-10-23,2025-10-23,2026-11-30,5,74,10
-AVEMIX @ United States,AVEMIX,United States,core,0,10,10,10,100.0,0,0,2026-10-18,2026-10-18,2026-12-01,2,52,9
-Ambi @ India,Ambi,India,core,0,10,10,10,100.0,0,0,2026-07-03,2026-07-03,2026-11-30,4,63,7
-Ambi Divine @ India,Ambi Divine,India,core,0,10,10,10,100.0,0,0,2026-08-02,2026-08-02,2026-11-27,6,80,9
-Fakiha @ United States,Fakiha,United States,core,0,10,10,10,100.0,0,0,2026-10-18,2026-10-18,2026-10-22,4,25,9
-Fragrance Bazar @ Malaysia,Fragrance Bazar,Malaysia,core,0,10,10,10,100.0,0,0,2026-06-05,2026-06-05,2026-12-02,7,41,7
-Getravo @ Saudi Arabia,Getravo,Saudi Arabia,core,0,10,10,10,100.0,0,0,2026-09-20,2026-09-20,2026-11-29,5,36,10
-Indian Knots @ India,Indian Knots,India,core,0,10,10,10,100.0,0,0,2026-05-31,2026-05-31,2026-12-02,3,69,10
-Lamyra @ Saudi Arabia,Lamyra,Saudi Arabia,core,0,10,10,10,100.0,0,0,2026-09-30,2026-09-30,2026-11-28,5,40,9
-Layered @ United Arab Emirates,Layered,United Arab Emirates,core,0,10,10,10,100.0,0,0,2026-10-20,2026-10-20,2026-11-28,5,31,10
-Luxora @ United Arab Emirates,Luxora,United Arab Emirates,core,0,10,10,10,100.0,0,0,2026-07-04,2026-07-04,2026-10-30,6,42,9
-Muntaj Hub @ Saudi Arabia,Muntaj Hub,Saudi Arabia,core,0,10,10,10,100.0,0,0,2026-09-11,2026-09-11,2026-11-27,3,36,9
-NEX BRIT™ @ United Kingdom,NEX BRIT™,United Kingdom,core,0,10,10,10,100.0,0,0,2026-06-14,2026-06-14,2026-09-28,6,37,9
-Ostrich Shoes @ United States,Ostrich Shoes,United States,core,0,10,10,10,100.0,0,0,2026-10-02,2026-10-02,2026-11-29,4,48,9
-Pelvaira @ United Kingdom,Pelvaira,United Kingdom,core,0,10,10,10,100.0,0,0,2026-09-03,2026-09-03,2026-09-24,10,37,10
-Shahriar Premium @ Bangladesh,Shahriar Premium,Bangladesh,core,0,10,10,10,100.0,0,0,2026-06-12,2026-06-12,2026-09-28,1,17,3
-The Bed Store @ United Kingdom,The Bed Store,United Kingdom,core,0,10,10,10,100.0,0,0,2026-06-04,2026-06-04,2026-10-05,1,27,10
-UA Mobile trading @ United Arab Emirates,UA Mobile trading,United Arab Emirates,core,0,10,10,10,100.0,0,1,2026-11-13,2026-11-13,2026-11-30,5,41,9
-Zaineer @ India,Zaineer,India,core,0,10,10,10,100.0,0,0,2026-06-22,2026-06-22,2026-11-30,2,60,8
-Zenwarda @ Saudi Arabia,Zenwarda,Saudi Arabia,core,0,10,10,10,100.0,0,0,2026-08-10,2026-08-10,2026-11-27,3,24,7
-Bella Stitches @ United States,Bella Stitches,United States,core,0,9,9,9,100.0,0,0,2026-04-07,2026-04-07,2026-09-24,2,21,5
-DXT @ United States,DXT,United States,core,0,9,9,9,100.0,0,0,2026-07-28,2026-07-28,2026-11-30,3,37,8
-Ds zone @ United Kingdom,Ds zone,United Kingdom,core,0,9,9,9,100.0,0,1,2026-10-31,2026-10-31,2026-11-29,5,37,8
-Embrox @ Pakistan,Embrox,Pakistan,core,0,9,9,9,100.0,0,0,2025-11-23,2025-11-23,2026-12-02,3,31,7
-Flora Fuse Beauty @ United States,Flora Fuse Beauty,United States,core,0,9,9,9,100.0,0,0,2026-10-12,2026-10-12,2026-10-16,5,21,7
-HOMIX @ United Arab Emirates,HOMIX,United Arab Emirates,core,0,9,9,9,100.0,0,0,2026-11-25,2026-11-25,2026-12-02,3,32,7
-Hoor @ United States,Hoor,United States,core,0,9,9,9,100.0,0,0,2026-11-08,2026-11-08,2026-11-19,4,43,9
-Luxe District @ United States,Luxe District,United States,core,0,9,9,9,100.0,0,0,2026-11-04,2026-11-04,2026-11-17,4,40,8
-Maisa @ India,Maisa,India,core,0,9,9,9,100.0,0,0,2026-06-15,2026-06-15,2026-09-29,3,21,7
-Mimi Beds @ Canada,Mimi Beds,Canada,core,0,9,9,9,100.0,0,0,2024-07-30,2025-11-17,2026-10-16,2,31,7
-Pure Craft Wood @ United States,Pure Craft Wood,United States,core,0,9,9,9,100.0,0,0,2026-11-19,2026-11-19,2026-12-02,1,44,9
-Rug Room @ India,Rug Room,India,core,0,9,9,9,100.0,0,0,2025-08-28,2025-08-28,2026-10-31,4,43,5
-Swanie Store @ United States,Swanie Store,United States,core,0,9,9,9,100.0,0,0,2026-07-10,2026-07-10,2026-11-26,1,23,4
-TECSTR @ United States,TECSTR,United States,core,0,9,9,9,100.0,0,0,2026-10-16,2026-10-16,2026-11-14,6,40,8
-WEAR BLOOM @ United States,WEAR BLOOM,United States,core,0,9,9,9,100.0,0,0,2026-10-23,2026-10-23,2026-11-05,5,74,9
-WojskowySklep @ Poland,WojskowySklep,Poland,core,0,9,9,9,100.0,0,0,2026-09-14,2026-09-14,2026-10-07,4,12,7
-BalloonsDecors @ United Arab Emirates,BalloonsDecors,United Arab Emirates,core,0,8,8,8,100.0,0,0,2026-11-05,2026-11-05,2026-12-02,8,75,8
-Botzen Design @ United States,Botzen Design,United States,core,0,8,8,8,100.0,0,0,2026-10-02,2026-10-02,2026-11-18,4,31,8
-Bunat @ Pakistan,Bunat,Pakistan,core,0,8,8,8,100.0,0,0,2026-08-29,2026-08-29,2026-09-13,5,25,8
-Carpet Emporio @ India,Carpet Emporio,India,core,0,8,8,8,100.0,0,0,2025-10-18,2025-10-18,2026-12-02,2,18,8
-Dazzle Choice @ United Arab Emirates,Dazzle Choice,United Arab Emirates,core,0,8,8,8,100.0,0,0,2026-11-03,2026-11-03,2026-11-27,8,73,8
-Domowe Centrum @ Poland,Domowe Centrum,Poland,core,0,8,8,8,100.0,0,0,2026-10-15,2026-10-15,2026-10-26,2,23,8
-Fay Store @ United Kingdom,Fay Store,United Kingdom,core,0,8,8,8,100.0,0,1,2026-11-01,2026-11-01,2026-11-08,2,16,5
-Golden Glow Tanning @ United Kingdom,Golden Glow Tanning,United Kingdom,core,0,8,8,8,100.0,0,0,2026-11-22,2026-11-22,2026-12-02,2,22,6
-Grass Mart @ India,Grass Mart,India,core,0,8,8,8,100.0,0,0,2026-09-04,2026-09-04,2026-12-02,5,36,8
-NOVA GLOW @ Jamaica,NOVA GLOW,Jamaica,core,0,8,8,8,100.0,0,0,2026-10-07,2026-10-07,2026-11-30,4,24,7
-Rediinfinitefinds PTY LTD @ South Africa,Rediinfinitefinds PTY LTD,South Africa,core,0,8,8,8,100.0,0,0,2026-10-31,2026-10-31,2026-11-14,3,31,8
-S.F Prime Watches @ United Kingdom,S.F Prime Watches,United Kingdom,core,0,8,8,8,100.0,0,1,2026-11-14,2026-11-14,2026-11-30,5,38,8
-Sienna & Co. @ Poland,Sienna & Co.,Poland,core,0,8,8,8,100.0,0,0,2026-10-09,2026-10-09,2026-10-27,2,20,8
-ZEHVARA @ United Arab Emirates,ZEHVARA,United Arab Emirates,core,0,8,8,8,100.0,0,0,2026-09-27,2026-09-27,2026-11-23,10,73,8
-Aiko Belle @ Japan,Aiko Belle,Japan,core,0,7,7,7,100.0,0,0,2026-10-08,2026-10-08,2026-10-16,3,32,7
-Azvaar Shop @ United States,Azvaar Shop,United States,core,0,7,7,7,100.0,0,0,2026-08-01,2026-08-01,2026-11-11,3,54,6
-Chozn Society @ United States,Chozn Society,United States,core,0,7,7,7,100.0,0,0,2026-09-23,2026-09-23,2026-10-02,2,27,6
-Dewly @ Pakistan,Dewly,Pakistan,core,0,7,7,7,100.0,0,0,2026-09-03,2026-09-03,2026-10-28,3,7,5
-Diamond Blue @ Pakistan,Diamond Blue,Pakistan,core,0,7,7,7,100.0,0,0,2026-08-29,2026-08-29,2026-12-02,5,33,7
-Haul Junction @ Pakistan,Haul Junction,Pakistan,core,0,7,7,7,100.0,0,0,2026-04-22,2026-04-22,2026-08-24,1,10,5
-MAIDE APPAREL @ United States,MAIDE APPAREL,United States,core,0,7,7,7,100.0,0,0,2026-11-02,2026-11-02,2026-11-19,4,38,6
-Modebeauteparis @ France,Modebeauteparis,France,core,0,7,7,7,100.0,0,0,2026-11-06,2026-11-06,2026-11-27,1,25,5
-Nuvex Store @ United States,Nuvex Store,United States,core,0,7,7,7,100.0,0,1,2026-10-19,2026-10-19,2026-11-23,4,57,7
-Ollie @ United States,Ollie,United States,core,0,7,7,7,100.0,0,0,2026-08-11,2026-08-11,2026-11-26,6,40,6
-Pack & Port @ Poland,Pack & Port,Poland,core,0,7,7,7,100.0,0,0,2026-10-15,2026-10-15,2026-10-29,2,20,6
-Rahilo Store @ United States,Rahilo Store,United States,core,0,7,7,7,100.0,0,0,2026-10-03,2026-10-03,2026-10-27,1,43,7
-SFYLabs+ @ United States,SFYLabs+,United States,core,0,7,7,7,100.0,0,0,2026-10-29,2026-10-29,2026-11-28,6,39,5
-Simply Ginas Boutique @ United States,Simply Ginas Boutique,United States,core,0,7,7,7,100.0,0,0,2026-07-15,2026-07-15,2026-09-01,3,19,7
-THE BED STORE UK @ United Kingdom,THE BED STORE UK,United Kingdom,core,0,7,7,7,100.0,0,0,2026-10-20,2026-10-20,2026-11-23,7,65,7
-Wizard Trees Genetics @ United States,Wizard Trees Genetics,United States,core,0,7,7,6,85.7,0,0,2026-10-26,2026-10-26,2026-12-02,6,37,6
-Zainexa @ United States,Zainexa,United States,core,0,7,7,6,85.7,0,0,2026-07-18,2026-07-18,2026-11-16,6,59,6
-minimap.co @ United States,minimap.co,United States,core,0,7,7,7,100.0,0,0,2026-10-03,2026-10-03,2026-10-06,3,34,7
-Alexia-The-label @ Netherlands,Alexia-The-label,Netherlands,core,0,6,6,6,100.0,0,0,2026-10-28,2026-10-28,2026-11-10,3,29,6
-Bowlz @ United States,Bowlz,United States,core,0,6,6,6,100.0,0,1,2024-04-24,2026-10-05,2026-11-10,1,27,6
-Ghar Wali Shop GWS @ Pakistan,Ghar Wali Shop GWS,Pakistan,core,0,6,6,6,100.0,0,0,2026-11-17,2026-11-17,2026-11-26,2,27,5
-Luxurify Jewellery @ India,Luxurify Jewellery,India,core,0,6,6,6,100.0,0,0,2025-10-18,2025-10-18,2025-11-29,1,5,5
-Nexa Cart Hub @ United Kingdom,Nexa Cart Hub,United Kingdom,core,0,6,6,6,100.0,0,0,2026-09-17,2026-09-17,2026-09-26,3,11,4
-Prime Aluminum Kuwait @ Kuwait,Prime Aluminum Kuwait,Kuwait,core,0,6,6,5,83.3,1,0,2026-06-26,2026-06-26,2026-09-28,1,13,3
-Sevestron @ United States,Sevestron,United States,core,0,6,6,6,100.0,0,0,2026-11-23,2026-11-23,2026-12-01,3,21,6
-Stylzly @ United States,Stylzly,United States,core,0,6,6,6,100.0,0,0,2026-11-10,2026-11-10,2026-11-27,7,41,6
-Sufian Store @ United Kingdom,Sufian Store,United Kingdom,core,0,6,6,6,100.0,0,0,2026-10-16,2026-10-16,2026-11-05,6,68,6
-Waxlify @ Pakistan,Waxlify,Pakistan,core,0,6,6,6,100.0,0,0,2026-11-06,2026-11-06,2026-12-01,2,60,6
-An Awesome Day @ United Kingdom,An Awesome Day,United Kingdom,core,0,5,5,5,100.0,0,0,2026-03-29,2026-03-29,2026-04-27,1,4,4
-Andreamaack.com @ Iceland,Andreamaack.com,Iceland,core,0,5,5,5,100.0,0,0,2026-10-23,2026-10-23,2026-11-24,2,30,4
-Apna dealz old @ United Kingdom,Apna dealz old,United Kingdom,core,0,5,5,5,100.0,0,0,2026-11-20,2026-11-20,2026-11-30,2,30,5
-Ayeli Shop @ United States,Ayeli Shop,United States,core,0,5,5,5,100.0,0,0,2026-11-02,2026-11-02,2026-11-10,3,50,5
-Creek Store DxB @ United Arab Emirates,Creek Store DxB,United Arab Emirates,core,0,5,5,5,100.0,0,0,2026-06-13,2026-06-13,2026-06-16,1,8,4
-Desertora @ Saudi Arabia,Desertora,Saudi Arabia,core,0,5,5,5,100.0,0,0,2026-08-15,2026-08-15,2026-08-17,1,2,3
-GUGII @ Pakistan,GUGII,Pakistan,core,0,5,5,5,100.0,0,0,2026-09-18,2026-09-18,2026-10-02,4,17,5
-HNA MARTT @ United States,HNA MARTT,United States,core,0,5,5,5,100.0,0,0,2026-08-01,2026-08-01,2026-08-23,2,12,5
-LUMANIA @ Poland,LUMANIA,Poland,core,0,5,5,5,100.0,0,0,2026-09-20,2026-09-20,2026-09-26,3,26,5
-Luxescartel @ Saudi Arabia,Luxescartel,Saudi Arabia,core,0,5,5,5,100.0,0,0,2026-09-20,2026-09-20,2026-09-22,4,22,5
-MeltMe® @ United States,MeltMe®,United States,core,0,5,5,5,100.0,0,0,2026-10-25,2026-10-25,2026-11-15,2,31,4
-Nusqah.pk @ Pakistan,Nusqah.pk,Pakistan,core,0,5,5,5,100.0,0,0,2026-09-04,2026-09-04,2026-10-05,1,16,5
-Rehman wardrobe @ Germany,Rehman wardrobe,Germany,core,0,5,5,5,100.0,0,0,2026-10-29,2026-10-29,2026-11-21,2,19,5
-Tradeyard @ Saudi Arabia,Tradeyard,Saudi Arabia,core,0,5,5,5,100.0,0,0,2026-09-04,2026-09-04,2026-09-10,1,20,5
-XIXA UK @ United Kingdom,XIXA UK,United Kingdom,core,0,5,5,5,100.0,0,0,2026-01-30,2026-01-30,2026-02-16,1,1,4
-Zaid Cart @ United Arab Emirates,Zaid Cart,United Arab Emirates,core,0,5,5,5,100.0,0,0,2026-09-22,2026-09-22,2026-10-07,1,25,4
-BS Khalis Desi Ghee @ Pakistan,BS Khalis Desi Ghee,Pakistan,core,0,4,4,4,100.0,0,0,2026-11-10,2026-11-10,2026-11-20,1,8,4
-CarKit @ Pakistan,CarKit,Pakistan,core,0,4,4,4,100.0,0,0,2026-11-22,2026-11-22,2026-11-26,1,16,3
-Esra's @ United Kingdom,Esra's,United Kingdom,core,0,4,4,4,100.0,0,0,2026-09-20,2026-09-20,2026-09-23,1,21,3
-Fitifyy @ United States,Fitifyy,United States,core,0,4,4,4,100.0,0,0,2026-07-22,2026-07-22,2026-07-28,1,8,4
-MEMOOZA WEAR @ United Arab Emirates,MEMOOZA WEAR,United Arab Emirates,core,0,4,4,4,100.0,0,0,2026-11-17,2026-11-17,2026-11-30,2,32,3
-OrderECM @ United Kingdom,OrderECM,United Kingdom,core,0,4,4,4,100.0,0,0,2026-10-07,2026-10-07,2026-10-10,3,13,4
-Retro Rifle Tactical @ United States,Retro Rifle Tactical,United States,core,0,4,4,4,100.0,0,0,2026-10-30,2026-10-30,2026-11-11,4,37,4
-Zunah store @ Pakistan,Zunah store,Pakistan,core,0,4,4,4,100.0,0,0,2026-11-01,2026-11-01,2026-11-27,1,30,4
-rsapurchasemart @ United Kingdom,rsapurchasemart,United Kingdom,core,0,4,4,4,100.0,0,0,2026-09-14,2026-09-14,2026-09-15,4,13,4
-ShopVerse @ United Arab Emirates,ShopVerse,United Arab Emirates,core,0,3,3,3,100.0,0,1,2026-11-13,2026-11-13,2026-11-19,1,19,3
-Zatachron @ United States,Zatachron,United States,core,0,3,3,3,100.0,0,0,2026-10-28,2026-10-28,2026-10-28,1,11,3
-Jellawry Studio @ United States,Jellawry Studio,United States,core,1,6,6,6,100.0,0,0,2026-10-15,2026-10-15,2026-11-13,6,70,6
-Little Boutique @ United States,Little Boutique,United States,core,1,6,6,6,100.0,0,0,2026-10-10,2026-10-10,2026-10-15,4,21,6
-Arvella @ United States,Arvella,United States,core,1,5,5,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-15,4,19,5
-BellaVogue @ United States,BellaVogue,United States,core,1,5,5,5,100.0,0,0,2026-10-14,2026-10-14,2026-10-20,6,21,5
-Charmelle @ United States,Charmelle,United States,core,1,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-10-17,3,22,5
-Glow&Giggles @ United States,Glow&Giggles,United States,core,1,5,5,5,100.0,0,0,2026-10-16,2026-10-16,2026-10-19,3,23,5
-Haleeema store @ United Kingdom,Haleeema store,United Kingdom,core,1,5,5,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-29,2,18,4
-HappyTots @ United States,HappyTots,United States,core,1,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-06,5,26,5
-IUHUIHIHUIHUI @ Italy,IUHUIHIHUIHUI,Italy,core,1,5,5,5,100.0,0,0,2026-11-03,2026-11-03,2026-11-12,2,54,5
-Lavique @ United States,Lavique,United States,core,1,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-13,3,68,5
-Modren Style @ Italy,Modren Style,Italy,core,1,5,5,5,100.0,0,0,2026-11-03,2026-11-03,2026-11-14,2,54,5
-Noor lux @ United States,Noor lux,United States,core,1,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-10,3,68,5
-Royal vila @ United States,Royal vila,United States,core,1,5,5,5,100.0,0,0,2026-10-18,2026-10-18,2026-11-10,7,72,5
-SOLINA @ United States,SOLINA,United States,core,1,5,5,5,100.0,0,0,2026-10-16,2026-10-16,2026-10-19,3,22,5
-Trevix @ United States,Trevix,United States,core,1,5,5,5,100.0,0,0,2026-10-14,2026-10-14,2026-10-18,6,21,5
-WearNova @ United States,WearNova,United States,core,1,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-10-17,6,22,5
-princesshub @ United States,princesshub,United States,core,1,5,5,5,100.0,0,0,2026-10-06,2026-10-06,2026-10-14,3,32,5
-Chronelle @ United States,Chronelle,United States,core,1,4,4,4,100.0,0,0,2026-10-23,2026-10-23,2026-11-13,2,59,4
-Orlina @ United States,Orlina,United States,core,1,4,4,4,100.0,0,0,2026-10-04,2026-10-04,2026-10-19,2,25,4
-veloriaespaña @ Spain,veloriaespaña,Spain,core,2,17,17,17,100.0,0,0,2026-07-06,2026-07-06,2026-11-06,3,27,10
-Anume Naturals @ United States,Anume Naturals,United States,core,2,15,15,15,100.0,0,0,2026-05-19,2026-05-19,2026-10-11,1,11,7
-Metrobasket @ United States,Metrobasket,United States,core,2,13,13,12,92.3,1,0,2026-06-24,2026-06-24,2026-11-27,5,26,9
-Cuddleshield @ United Kingdom,Cuddleshield,United Kingdom,core,2,11,11,11,100.0,0,1,2026-08-11,2026-08-11,2026-10-30,5,29,10
-Gadgetz Vault @ United States,Gadgetz Vault,United States,core,2,11,11,11,100.0,0,1,2026-07-08,2026-07-08,2026-11-17,3,26,10
-Bilghaib @ Pakistan,Bilghaib,Pakistan,core,2,10,10,10,100.0,0,0,2026-05-25,2026-05-25,2026-10-17,2,12,7
-Mr. Barber Supply @ Canada,Mr. Barber Supply,Canada,core,2,6,6,6,100.0,0,0,2026-09-28,2026-09-28,2026-11-27,3,21,5
-Adam Afro Foods @ United Kingdom,Adam Afro Foods,United Kingdom,core,2,5,5,5,100.0,0,0,2026-09-15,2026-09-15,2026-10-24,2,22,5
-ZeeBrain Toys @ Pakistan,ZeeBrain Toys,Pakistan,core,2,5,5,5,100.0,0,0,2026-08-27,2026-08-27,2026-10-15,1,25,5
-Mr. Barber Franchisees @ Canada,Mr. Barber Franchisees,Canada,core,2,4,4,4,100.0,0,0,2026-09-28,2026-09-28,2026-10-16,3,21,4
-Bego Fashion @ Spain,Bego Fashion,Spain,core,3,15,15,14,93.3,0,0,2025-12-24,2025-12-24,2026-11-16,6,12,8
-puppylovebda @ United Kingdom,puppylovebda,United Kingdom,core,3,11,11,11,100.0,0,0,2024-11-20,2026-08-09,2026-11-17,7,7,8
-ChasingFireflies @ United States,ChasingFireflies,United States,core,3,10,10,10,100.0,0,0,2026-04-20,2026-04-20,2026-11-17,6,11,9
-Louise care @ United States,Louise care,United States,core,3,8,8,8,100.0,0,0,2026-10-01,2026-10-01,2026-11-06,7,7,8
-Velyora @ Mexico,Velyora,Mexico,core,3,8,8,8,100.0,0,0,2026-10-09,2026-10-09,2026-11-06,6,7,7
-Issania @ United States,Issania,United States,core,3,5,5,5,100.0,0,0,2024-11-13,2026-09-28,2026-11-09,7,7,5
-Pieces Of Love @ United States,Pieces Of Love,United States,core,3,4,4,4,100.0,0,0,2026-10-02,2026-10-02,2026-11-08,4,7,4
-Empower Girls @ United States,Empower Girls,United States,core,3,3,3,3,100.0,0,0,2026-09-29,2026-09-29,2026-11-05,5,7,3
-Red Dress Boutique @ Pakistan,Red Dress Boutique,Pakistan,core,4,6,6,6,100.0,0,0,2026-10-26,2026-10-26,2026-11-05,1,8,4
-Aurelisse @ United States,Aurelisse,United States,core,4,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-07,3,15,5
-KWC Watches @ United States,KWC Watches,United States,core,4,5,5,5,100.0,0,0,2026-10-25,2026-10-25,2026-11-12,3,14,4
-Rogue Theory @ United States,Rogue Theory,United States,core,4,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-08,2,9,5
-Sephora @ United States,Sephora,United States,core,4,5,5,5,100.0,0,0,2026-10-24,2026-10-24,2026-10-31,1,13,3
-Wearlux @ United States,Wearlux,United States,core,4,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-06,1,10,3
-Cult Beauty @ United Kingdom,Cult Beauty,United Kingdom,core,4,4,4,4,100.0,0,0,2026-10-26,2026-10-26,2026-11-03,1,7,3
-LittleAngelDreams @ United States,LittleAngelDreams,United States,core,5,24,24,24,100.0,0,0,2026-07-11,2026-07-11,2026-11-30,5,7,15
-Shop Fitness Metrics @ United States,Shop Fitness Metrics,United States,core,5,23,23,23,100.0,0,0,2026-05-25,2026-05-25,2026-12-02,6,7,10
-The Frazzled Flame @ United States,The Frazzled Flame,United States,core,5,18,18,18,100.0,0,0,2026-07-09,2026-07-09,2026-11-30,5,7,17
-Black Dove Apparel @ United States,Black Dove Apparel,United States,core,5,16,16,16,100.0,0,0,2021-04-04,2026-07-08,2026-12-01,5,7,15
-LaVon's Essentials @ United States,LaVon's Essentials,United States,core,5,14,14,14,100.0,0,0,2026-09-29,2026-09-29,2026-11-30,5,6,10
-noblehavenpetcare @ United States,noblehavenpetcare,United States,core,5,11,11,11,100.0,0,0,2026-07-08,2026-07-08,2026-11-23,5,6,10
-Bee Still Art Studio @ United States,Bee Still Art Studio,United States,core,5,3,3,3,100.0,0,0,2026-11-01,2026-11-01,2026-11-06,1,6,3
-Precious Tots @ United States,Precious Tots,United States,core,6,6,6,6,100.0,0,0,2026-10-22,2026-10-22,2026-11-09,5,32,4
-DogePeak @ United States,DogePeak,United States,core,6,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-12,5,35,4
-Little Royal @ United States,Little Royal,United States,core,6,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-09,5,35,4
-BrightHaven @ United Kingdom,BrightHaven,United Kingdom,core,6,4,4,4,100.0,0,0,2026-10-20,2026-10-20,2026-10-27,5,20,4
-Little Layers @ United States,Little Layers,United States,core,6,4,4,4,100.0,0,0,2026-10-25,2026-10-25,2026-10-28,5,12,3
-Northvale @ Australia,Northvale,Australia,core,6,4,4,4,100.0,0,0,2026-10-22,2026-10-22,2026-10-28,5,21,4
-VeloxLeather @ Pakistan,VeloxLeather,Pakistan,core,7,14,14,14,100.0,0,0,2026-06-02,2026-06-02,2026-10-31,3,52,10
-baltoroatelier @ Pakistan,baltoroatelier,Pakistan,core,7,14,14,14,100.0,0,0,2026-02-14,2026-02-14,2026-07-25,4,15,11
-zynaofficial @ Pakistan,zynaofficial,Pakistan,core,7,13,13,13,100.0,0,0,2025-08-31,2025-08-31,2026-07-21,4,8,9
-TinyBlues @ Pakistan,TinyBlues,Pakistan,core,7,12,12,11,91.7,1,0,2026-06-13,2026-06-13,2026-10-18,1,7,6
-Glow Space @ Pakistan,Glow Space,Pakistan,core,7,11,11,11,100.0,0,0,2026-02-05,2026-02-05,2026-07-21,3,12,8
-Decor Town @ Pakistan,Decor Town,Pakistan,core,7,6,6,6,100.0,0,0,2026-02-05,2026-02-05,2026-06-03,3,11,6
-FreshLoft @ United States,FreshLoft,United States,core,8,5,5,5,100.0,0,0,2026-10-01,2026-10-01,2026-10-05,2,15,3
-Glow Stride @ United States,Glow Stride,United States,core,8,5,5,5,100.0,0,0,2026-09-23,2026-09-23,2026-10-02,2,27,4
-Morra&Beauty @ United States,Morra&Beauty,United States,core,8,5,5,5,100.0,0,0,2026-09-28,2026-09-28,2026-09-29,2,11,3
-Urban Kicks @ United Arab Emirates,Urban Kicks,United Arab Emirates,core,8,5,5,5,100.0,0,0,2026-09-27,2026-09-27,2026-10-02,1,23,3
-Phantom Decor Co. @ United States,Phantom Decor Co.,United States,core,8,4,4,4,100.0,0,0,2026-10-08,2026-10-08,2026-10-10,1,24,4
-Velora Market @ United States,Velora Market,United States,core,8,4,4,4,100.0,0,0,2026-10-07,2026-10-07,2026-10-08,2,20,4
-Somnex Sleep @ United Kingdom,Somnex Sleep,United Kingdom,core,9,16,16,16,100.0,0,0,2026-01-05,2026-01-05,2026-11-05,3,58,14
-AR Beds @ United Kingdom,AR Beds,United Kingdom,core,9,15,15,15,100.0,0,0,2025-12-15,2025-12-15,2026-11-01,2,57,10
-Bsspoke @ United Kingdom,Bsspoke,United Kingdom,core,9,8,8,8,100.0,0,0,2025-11-29,2025-11-29,2026-11-01,1,47,4
-My Beds @ United Kingdom,My Beds,United Kingdom,core,9,8,8,8,100.0,0,0,2025-11-14,2025-11-14,2026-01-12,1,3,4
-HN Future Beds @ United Kingdom,HN Future Beds,United Kingdom,core,9,7,7,7,100.0,0,0,2025-12-01,2025-12-01,2026-11-05,3,54,6
-Evry Jewels Store @ United Kingdom,Evry Jewels Store,United Kingdom,core,10,6,6,6,100.0,0,0,2025-12-03,2025-12-03,2026-05-22,3,4,4
-Algérie Adresse @ United States,Algérie Adresse,United States,core,10,5,5,5,100.0,0,0,2026-05-19,2026-05-19,2026-05-20,3,4,4
-CTA Gear @ United States,CTA Gear,United States,core,10,5,5,5,100.0,0,0,2026-04-26,2026-04-26,2026-05-20,3,4,3
-Jelly cat @ United States,Jelly cat,United States,core,10,5,5,5,100.0,0,0,2026-05-15,2026-05-15,2026-05-21,4,4,5
-Mahhi @ Qatar,Mahhi,Qatar,core,10,5,5,5,100.0,0,0,2026-05-13,2026-05-13,2026-05-14,1,4,3
-Luxora Wall Decor @ United Kingdom,Luxora Wall Decor,United Kingdom,core,11,6,6,6,100.0,0,0,2026-11-22,2026-11-22,2026-12-01,4,18,6
-Tiny Bundled @ United States,Tiny Bundled,United States,core,11,6,6,6,100.0,0,0,2026-10-29,2026-10-29,2026-11-28,4,11,5
-Bloomora @ Canada,Bloomora,Canada,core,11,5,5,5,100.0,0,0,2026-11-24,2026-11-24,2026-11-30,4,17,5
-Glowvia @ Austria,Glowvia,Austria,core,11,5,5,5,100.0,0,0,2026-11-24,2026-11-24,2026-11-28,4,12,4
-Luxeora @ Australia,Luxeora,Australia,core,11,5,5,5,100.0,0,0,2026-11-22,2026-11-22,2026-11-30,4,18,5
-Yvissa @ United Kingdom,Yvissa,United Kingdom,core,12,13,13,13,100.0,0,0,2026-04-18,2026-04-18,2026-06-16,4,13,11
-Genzura @ United Arab Emirates,Genzura,United Arab Emirates,core,12,11,11,10,90.9,0,0,2026-03-03,2026-03-03,2026-05-11,2,7,6
-Tangled Hearts @ Canada,Tangled Hearts,Canada,core,12,8,8,8,100.0,0,0,2026-03-31,2026-03-31,2026-05-16,2,5,6
-WB Catalogue @ United Arab Emirates,WB Catalogue,United Arab Emirates,core,12,5,5,5,100.0,0,0,2026-06-03,2026-06-03,2026-06-17,2,3,5
-Wazeer Begum Bicycles @ United Arab Emirates,Wazeer Begum Bicycles,United Arab Emirates,core,12,5,5,5,100.0,0,0,2026-06-07,2026-06-07,2026-06-15,2,3,4
-Shrike @ United States,Shrike,United States,synced,,21,21,21,100.0,0,0,2026-03-30,2026-03-30,2026-09-07,0,7,4
-Artsy Framing @ Pakistan,Artsy Framing,Pakistan,synced,,18,18,17,94.4,1,0,2025-07-22,2025-07-22,2026-11-01,0,5,4
-FURBOUND @ United States,FURBOUND,United States,synced,,16,16,16,100.0,0,0,2026-07-30,2026-07-30,2026-11-26,0,10,5
-Woody Paper @ United Kingdom,Woody Paper,United Kingdom,synced,,16,16,15,93.8,1,0,2025-12-21,2025-12-21,2026-09-25,0,26,9
-"Harper Chase, Inc. @ United States","Harper Chase, Inc.",United States,synced,,15,15,15,100.0,0,0,2025-09-30,2025-09-30,2026-10-25,0,16,3
-Trendy Treasure Bargains @ United States,Trendy Treasure Bargains,United States,synced,,15,15,15,100.0,0,0,2025-08-24,2025-08-24,2026-05-16,0,8,4
-Raro @ United States,Raro,United States,synced,,14,14,14,100.0,0,0,2026-07-18,2026-07-18,2026-11-07,0,26,6
-Adornia.pk @ Pakistan,Adornia.pk,Pakistan,synced,,12,12,12,100.0,0,0,2026-07-14,2026-07-14,2026-11-30,0,26,8
-GetGN.shop @ United States,GetGN.shop,United States,synced,,12,12,12,100.0,0,0,2026-03-17,2026-03-17,2026-10-24,0,10,3
-WaggyWorld @ United Kingdom,WaggyWorld,United Kingdom,synced,,11,11,11,100.0,0,1,2026-07-28,2026-07-28,2026-11-13,0,42,10
-Bonanza Sleep @ United Kingdom,Bonanza Sleep,United Kingdom,synced,,10,10,10,100.0,0,0,2025-05-13,2025-05-13,2026-10-09,0,12,3
-Fazimart @ Canada,Fazimart,Canada,synced,,10,10,10,100.0,0,0,2026-07-11,2026-07-11,2026-12-01,0,9,3
-Luxeen @ United States,Luxeen,United States,synced,,10,10,10,100.0,0,0,2026-06-22,2026-06-22,2026-09-29,0,24,5
-LymphaVita @ United States,LymphaVita,United States,synced,,10,10,10,100.0,0,0,2026-09-07,2026-09-07,2026-10-30,0,12,3
-Urban Ziyaar @ Pakistan,Urban Ziyaar,Pakistan,synced,,10,10,10,100.0,0,0,2026-10-14,2026-10-14,2026-11-07,0,7,4
-Homistics @ Pakistan,Homistics,Pakistan,synced,,9,9,9,100.0,0,0,2026-07-04,2026-07-04,2026-11-26,0,9,5
-Qorixa @ Saudi Arabia,Qorixa,Saudi Arabia,synced,,9,9,9,100.0,0,0,2026-07-22,2026-07-22,2026-12-01,0,8,4
-kiomstore @ United Arab Emirates,kiomstore,United Arab Emirates,synced,,9,9,9,100.0,0,0,2026-06-22,2026-06-22,2026-11-27,0,11,4
-Capelli E Pelle @ United States,Capelli E Pelle,United States,synced,,8,8,8,100.0,0,0,2026-07-22,2026-07-22,2026-10-19,0,12,6
-Dehnee Perfumes @ United Arab Emirates,Dehnee Perfumes,United Arab Emirates,synced,,8,8,8,100.0,0,0,2026-06-02,2026-06-02,2026-07-01,0,11,4
-EZ Carthub @ United States,EZ Carthub,United States,synced,,8,8,8,100.0,0,15,2026-10-08,2026-10-08,2026-11-29,0,55,7
-MFORBIT @ United Arab Emirates,MFORBIT,United Arab Emirates,synced,,8,8,8,100.0,0,0,2026-05-21,2026-05-21,2026-11-18,0,21,6
-Scent Unlimited @ United States,Scent Unlimited,United States,synced,,8,8,8,100.0,0,0,2026-06-02,2026-06-02,2026-06-29,0,8,3
-ShahAspire @ Saudi Arabia,ShahAspire,Saudi Arabia,synced,,8,8,8,100.0,0,0,2026-08-28,2026-08-28,2026-11-03,0,5,3
-Vibe & Variety @ United Arab Emirates,Vibe & Variety,United Arab Emirates,synced,,8,8,8,100.0,0,0,2026-08-25,2026-08-25,2026-12-01,0,32,6
-Zivvii Shop @ United States,Zivvii Shop,United States,synced,,8,8,8,100.0,0,0,2026-06-18,2026-06-18,2026-07-08,0,12,5
-Al Aba'ati @ Pakistan,Al Aba'ati,Pakistan,synced,,7,7,7,100.0,0,0,2026-05-24,2026-05-24,2026-06-02,0,8,4
-Dietician Muntaha @ Pakistan,Dietician Muntaha,Pakistan,synced,,7,7,7,100.0,0,0,2026-07-02,2026-07-02,2026-07-25,0,9,4
-Reflections @ Pakistan,Reflections,Pakistan,synced,,7,7,7,100.0,0,0,2026-01-28,2026-01-28,2026-06-12,0,11,3
-RichMan @ United Arab Emirates,RichMan,United Arab Emirates,synced,,7,7,6,85.7,0,0,2025-11-05,2025-11-05,2026-10-23,0,23,3
-Bin Sultan Deco @ United Arab Emirates,Bin Sultan Deco,United Arab Emirates,synced,,6,6,6,100.0,0,0,2026-10-06,2026-10-06,2026-10-20,0,27,3
-HTT Mobiles @ United Kingdom,HTT Mobiles,United Kingdom,synced,,6,6,6,100.0,0,0,2026-01-26,2026-01-26,2026-06-05,0,9,3
-Homistics.pk @ Pakistan,Homistics.pk,Pakistan,synced,,6,6,6,100.0,0,0,2026-02-04,2026-02-04,2026-06-13,0,8,3
-Jimmy Choo @ United States,Jimmy Choo,United States,synced,,6,6,6,100.0,0,0,2026-09-07,2026-09-07,2026-09-27,0,30,3
-Lumivelle @ United Kingdom,Lumivelle,United Kingdom,synced,,6,6,6,100.0,0,1,2026-10-20,2026-10-20,2026-11-24,0,8,4
-Marwar Ki Rasoi @ India,Marwar Ki Rasoi,India,synced,,6,6,6,100.0,0,0,2026-09-07,2026-09-07,2026-11-30,0,69,6
-MossandMorrowStore @ United Kingdom,MossandMorrowStore,United Kingdom,synced,,6,6,6,100.0,0,0,2026-11-23,2026-11-23,2026-12-01,0,5,4
-Perfumeium @ United States,Perfumeium,United States,synced,,6,6,6,100.0,0,0,2026-05-28,2026-05-28,2026-06-07,0,9,3
-Polène @ France,Polène,France,synced,,6,6,6,100.0,0,0,2020-05-27,2026-11-06,2026-11-16,0,14,3
-Popus @ Pakistan,Popus,Pakistan,synced,,6,6,6,100.0,0,0,2026-09-06,2026-09-06,2026-11-01,0,5,3
-TinyTrend @ United States,TinyTrend,United States,synced,,6,6,6,100.0,0,0,2026-10-02,2026-10-02,2026-10-09,0,24,4
-BesLife4U @ United States,BesLife4U,United States,synced,,5,5,5,100.0,0,0,2026-06-08,2026-06-08,2026-11-09,0,7,4
-Crystal Bloom @ United States,Crystal Bloom,United States,synced,,5,5,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-22,0,25,3
-Evercres @ Canada,Evercres,Canada,synced,,5,5,5,100.0,0,1,2026-10-30,2026-10-30,2026-11-14,0,32,4
-Global cup kits @ United States,Global cup kits,United States,synced,,5,5,5,100.0,0,0,2026-04-09,2026-04-09,2026-09-22,0,12,3
-Golden Hour KSA @ Saudi Arabia,Golden Hour KSA,Saudi Arabia,synced,,5,5,5,100.0,0,0,2026-10-07,2026-10-07,2026-10-22,0,26,3
-GymHook @ United Kingdom,GymHook,United Kingdom,synced,,5,5,5,100.0,0,2,2026-11-11,2026-11-11,2026-11-14,0,31,4
-Hub Mart @ United States,Hub Mart,United States,synced,,5,5,5,100.0,0,0,2026-08-28,2026-08-28,2026-09-18,0,5,3
-National Gold Pakistan @ Pakistan,National Gold Pakistan,Pakistan,synced,,5,5,5,100.0,0,0,2026-09-01,2026-09-01,2026-10-09,0,10,4
-Net and Nine @ United States,Net and Nine,United States,synced,,5,5,4,80.0,1,0,2026-04-07,2026-04-07,2026-09-18,0,14,3
-PrettyTick @ United States,PrettyTick,United States,synced,,5,5,5,100.0,0,0,2026-10-06,2026-10-06,2026-10-14,0,13,4
-Sadeem @ Saudi Arabia,Sadeem,Saudi Arabia,synced,,5,5,5,100.0,0,0,2026-07-05,2026-07-05,2026-07-14,0,13,5
-Shopi Mart @ United Arab Emirates,Shopi Mart,United Arab Emirates,synced,,5,5,4,80.0,0,0,2026-08-26,2026-08-26,2026-10-02,0,9,4
-Shopixo Mart @ United States,Shopixo Mart,United States,synced,,5,5,5,100.0,0,0,2026-10-08,2026-10-08,2026-10-29,0,16,4
-Velmique Mart @ United States,Velmique Mart,United States,synced,,5,5,4,80.0,0,0,2026-10-14,2026-10-14,2026-10-27,0,14,5
-Westbrook @ Switzerland,Westbrook,Switzerland,synced,,5,5,5,100.0,0,1,2026-10-29,2026-10-29,2026-11-15,0,32,4
-decore delight @ India,decore delight,India,synced,,5,5,5,100.0,0,0,2026-10-26,2026-10-26,2026-11-03,0,11,4
-Almiftah @ United Arab Emirates,Almiftah,United Arab Emirates,synced,,4,4,4,100.0,0,0,2026-06-19,2026-06-19,2026-07-13,0,13,4
-Angelia Luxe @ United States,Angelia Luxe,United States,synced,,4,4,3,75.0,1,0,2026-11-02,2026-11-02,2026-11-23,0,7,3
-Apna dealz @ United Kingdom,Apna dealz,United Kingdom,synced,,4,4,4,100.0,0,0,2026-10-21,2026-10-21,2026-10-27,0,6,3
-Centelleo @ Pakistan,Centelleo,Pakistan,synced,,4,4,4,100.0,0,0,2026-08-25,2026-08-25,2026-09-27,0,10,3
-Elemis @ United Kingdom,Elemis,United Kingdom,synced,,4,4,4,100.0,0,0,2026-11-12,2026-11-12,2026-11-24,0,21,3
-Elite Soles @ United States,Elite Soles,United States,synced,,4,4,4,100.0,0,0,2026-10-18,2026-10-18,2026-11-12,0,54,4
-Glow Troupe @ United Arab Emirates,Glow Troupe,United Arab Emirates,synced,,4,4,4,100.0,0,0,2026-09-23,2026-09-23,2026-10-04,0,22,4
-Goowa collection @ United States,Goowa collection,United States,synced,,4,4,4,100.0,0,0,2026-09-03,2026-09-03,2026-09-05,0,8,3
-Herbymed @ Pakistan,Herbymed,Pakistan,synced,,4,4,4,100.0,0,0,2026-08-19,2026-08-19,2026-09-08,0,13,3
-HondaKing.pk @ Pakistan,HondaKing.pk,Pakistan,synced,,4,4,4,100.0,0,0,2026-08-22,2026-08-22,2026-09-08,0,21,4
-ILuvGym @ Australia,ILuvGym,Australia,synced,,4,4,4,100.0,0,0,2026-11-29,2026-11-29,2026-12-01,0,26,4
-Ikram Fabrics @ United Kingdom,Ikram Fabrics,United Kingdom,synced,,4,4,4,100.0,0,0,2026-11-10,2026-11-10,2026-11-16,0,28,3
-Ma-boutiquee @ Saudi Arabia,Ma-boutiquee,Saudi Arabia,synced,,4,4,4,100.0,0,0,2026-10-02,2026-10-02,2026-10-13,0,13,3
-Nyana Store @ Pakistan,Nyana Store,Pakistan,synced,,4,4,4,100.0,0,0,2026-09-22,2026-09-22,2026-10-06,0,10,4
-Oak & Main @ United States,Oak & Main,United States,synced,,4,4,4,100.0,0,0,2026-10-31,2026-10-31,2026-11-08,0,50,3
-Tenso Mart @ Pakistan,Tenso Mart,Pakistan,synced,,4,4,4,100.0,0,0,2026-10-30,2026-10-30,2026-11-14,0,20,4
-Tuhituart @ India,Tuhituart,India,synced,,4,4,3,75.0,1,0,2026-09-28,2026-09-28,2026-10-28,0,15,3
-pavortyy @ United Kingdom,pavortyy,United Kingdom,synced,,4,4,4,100.0,0,0,2026-10-27,2026-10-27,2026-10-30,0,11,4
-Al Athar Arts @ United Arab Emirates,Al Athar Arts,United Arab Emirates,synced,,3,3,3,100.0,0,0,2026-10-26,2026-10-26,2026-10-28,0,9,3
-Arabia @ Saudi Arabia,Arabia,Saudi Arabia,synced,,3,3,3,100.0,0,0,2026-09-09,2026-09-09,2026-09-09,0,18,3
-Comfora™ @ United States,Comfora™,United States,synced,,3,3,3,100.0,0,0,2026-11-17,2026-11-17,2026-11-18,0,18,3
-CozyNest @ United Kingdom,CozyNest,United Kingdom,synced,,3,3,3,100.0,0,0,2026-10-29,2026-10-29,2026-10-31,0,11,3
-Elitesouq @ United Arab Emirates,Elitesouq,United Arab Emirates,synced,,3,3,2,66.7,1,0,2026-08-10,2026-08-10,2026-11-18,0,51,3
-GeneralGoods Direct @ United Kingdom,GeneralGoods Direct,United Kingdom,synced,,3,3,3,100.0,0,0,2026-11-16,2026-11-16,2026-11-24,0,12,3
-Habshi Store @ Pakistan,Habshi Store,Pakistan,synced,,3,3,3,100.0,0,0,2026-09-02,2026-09-02,2026-09-05,0,19,3
-Houseoffasshion @ Pakistan,Houseoffasshion,Pakistan,synced,,3,3,3,100.0,0,0,2026-10-28,2026-10-28,2026-11-03,0,15,3
-JEAN PAUL GAULTIER LIMITED @ United States,JEAN PAUL GAULTIER LIMITED,United States,synced,,3,3,3,100.0,0,0,2026-09-12,2026-09-12,2026-09-17,0,14,3
-Kannauj @ Pakistan,Kannauj,Pakistan,synced,,3,3,3,100.0,0,0,2026-09-03,2026-09-03,2026-09-14,0,18,3
-Korean Glow Pk @ Pakistan,Korean Glow Pk,Pakistan,synced,,3,3,3,100.0,0,0,2026-11-01,2026-11-01,2026-11-13,0,16,3
-Paw Haven Essential @ Nigeria,Paw Haven Essential,Nigeria,synced,,3,3,3,100.0,0,0,2026-09-30,2026-09-30,2026-10-26,0,7,3
-PlufiQ @ Germany,PlufiQ,Germany,synced,,3,3,3,100.0,0,0,2026-08-14,2026-08-14,2026-08-15,0,10,3
-Prime Souqz @ Saudi Arabia,Prime Souqz,Saudi Arabia,synced,,3,3,3,100.0,0,0,2026-11-23,2026-11-23,2026-11-24,0,26,3
-Spesh Market @ Saudi Arabia,Spesh Market,Saudi Arabia,synced,,3,3,3,100.0,0,2,2026-08-29,2026-08-29,2026-09-08,0,10,3
-T.FOOTWEAR @ United Arab Emirates,T.FOOTWEAR,United Arab Emirates,synced,,3,3,3,100.0,0,0,2026-09-17,2026-09-17,2026-09-22,0,10,3
-Voydwear @ Pakistan,Voydwear,Pakistan,synced,,3,3,2,66.7,1,0,2026-09-08,2026-09-08,2026-09-10,0,18,3
-WilliWatches® @ Pakistan,WilliWatches®,Pakistan,synced,,3,3,3,100.0,0,0,2026-09-12,2026-09-12,2026-10-14,0,13,3
+store,store_name,country,membership,ring_id,synced_ring_id,follow_surprise_log10,reviews_2025_plus,apps_2025_plus,devs_2025_plus,five_star_reviews,pct_five_star,one_star_reviews,removed_reviews,first_review_ever,first_review_2025_plus,last_review,core_edges,synced_core_partners,synced_shared_devs
+The Sunnah Store @ Bangladesh,The Sunnah Store,Bangladesh,core,0,,,62,62,51,58,93.5,4,1,2025-09-13,2025-09-13,2026-12-02,53,323,46
+Keebs with Marianne @ United States,Keebs with Marianne,United States,core,0,,,53,53,42,53,100.0,0,0,2026-07-30,2026-07-30,2026-11-30,70,343,42
+Luxora Deals @ United States,Luxora Deals,United States,core,0,,,53,53,45,53,100.0,0,1,2026-07-29,2026-07-29,2026-12-02,74,344,44
+The Sunnah Store @ United Kingdom,The Sunnah Store,United Kingdom,core,0,,,50,50,45,48,96.0,2,0,2026-08-01,2026-08-01,2026-12-04,65,339,44
+Rachaello @ United States,Rachaello,United States,core,0,,,46,46,38,46,100.0,0,1,2026-08-04,2026-08-04,2026-12-04,64,334,38
+Thrift store @ United States,Thrift store,United States,core,0,,,44,43,40,43,97.7,1,3,2026-08-31,2026-08-31,2026-12-01,44,303,39
+My Bestie Store @ Canada,My Bestie Store,Canada,core,0,,,42,42,33,41,97.6,0,1,2026-09-22,2026-09-22,2026-12-01,37,327,32
+Pawzena @ United Kingdom,Pawzena,United Kingdom,core,0,,,37,37,34,37,100.0,0,0,2026-10-18,2026-10-18,2026-12-04,35,282,31
+D’Duchess Vault @ United States,D’Duchess Vault,United States,core,0,,,36,36,29,36,100.0,0,0,2026-05-21,2026-05-21,2026-12-03,38,300,27
+Ziyai Store @ United States,Ziyai Store,United States,core,0,,,36,36,35,36,100.0,0,0,2026-08-08,2026-08-08,2026-10-14,34,315,33
+Bayhtreen Store @ Pakistan,Bayhtreen Store,Pakistan,core,0,,,35,35,24,35,100.0,0,0,2026-09-22,2026-09-22,2026-12-01,20,277,24
+orizenhub.store @ United Arab Emirates,orizenhub.store,United Arab Emirates,core,0,,,35,35,31,35,100.0,0,0,2026-10-27,2026-10-27,2026-12-01,39,294,31
+Dandanaka @ Singapore,Dandanaka,Singapore,core,0,,,34,34,25,34,100.0,0,0,2024-07-10,2026-08-24,2026-11-27,46,276,25
+PUREBRONZE_TANNING @ United Kingdom,PUREBRONZE_TANNING,United Kingdom,core,0,,,33,33,25,32,97.0,0,0,2026-02-07,2026-02-07,2026-11-13,39,279,24
+StyleYourWayCreations @ Australia,StyleYourWayCreations,Australia,core,0,,,31,31,23,31,100.0,0,0,2026-09-22,2026-09-22,2026-12-01,11,251,22
+Phajo.store @ Saudi Arabia,Phajo.store,Saudi Arabia,core,0,,,26,26,20,26,100.0,0,0,2026-11-09,2026-11-09,2026-12-02,21,230,20
+Style Maniacs @ Bangladesh,Style Maniacs,Bangladesh,core,0,,,26,26,23,25,96.2,1,0,2026-04-02,2026-04-02,2026-12-02,47,315,22
+Ultimate Leather @ United Kingdom,Ultimate Leather,United Kingdom,core,0,,,24,24,24,24,100.0,0,0,2026-09-05,2026-09-05,2026-10-03,29,276,23
+Shadesbywoodpecker @ United Kingdom,Shadesbywoodpecker,United Kingdom,core,0,,,22,22,21,22,100.0,0,0,2026-05-03,2026-05-03,2026-11-30,21,248,19
+Lumina Hub @ United Kingdom,Lumina Hub,United Kingdom,core,0,,,21,21,20,21,100.0,0,0,2026-03-30,2026-03-30,2026-12-02,17,241,19
+Nexvora Edge @ United States,Nexvora Edge,United States,core,0,,,21,21,19,20,95.2,1,0,2026-09-28,2026-09-28,2026-11-01,25,296,18
+OriMart.store @ United Arab Emirates,OriMart.store,United Arab Emirates,core,0,,,21,21,20,21,100.0,0,0,2026-10-28,2026-10-28,2026-11-30,30,270,20
+Babyheat @ France,Babyheat,France,core,0,,,19,19,18,19,100.0,0,0,2026-01-31,2026-01-31,2026-11-07,13,140,18
+Khalis Organo @ Pakistan,Khalis Organo,Pakistan,core,0,,,19,19,16,19,100.0,0,0,2026-09-25,2026-09-25,2026-12-04,22,248,16
+Marwatrends.store @ Qatar,Marwatrends.store,Qatar,core,0,,,19,19,18,19,100.0,0,0,2026-11-13,2026-11-13,2026-12-02,25,170,18
+Artsy Framing @ Pakistan,Artsy Framing,Pakistan,core,0,,,18,18,15,17,94.4,1,0,2025-07-22,2025-07-22,2026-11-01,8,97,12
+Michael Shoes @ United States,Michael Shoes,United States,core,0,,,18,18,10,17,94.4,1,4,2026-10-13,2026-10-13,2026-11-04,7,100,7
+FURBOUND @ United States,FURBOUND,United States,core,0,,,17,17,17,17,100.0,0,0,2026-07-30,2026-07-30,2026-12-03,4,76,14
+IS Kicks @ Pakistan,IS Kicks,Pakistan,core,0,,,17,17,10,17,100.0,0,0,2026-11-24,2026-11-24,2026-12-01,4,161,10
+The Gadgets Gallery @ Pakistan,The Gadgets Gallery,Pakistan,core,0,,,17,17,15,17,100.0,0,0,2026-01-11,2026-01-11,2026-11-23,12,154,13
+veloriaespaña @ Spain,veloriaespaña,Spain,core,0,,,17,17,16,17,100.0,0,0,2026-07-06,2026-07-06,2026-11-06,12,163,15
+Somnex Sleep @ United Kingdom,Somnex Sleep,United Kingdom,core,0,,,16,16,15,16,100.0,0,0,2026-01-05,2026-01-05,2026-11-05,4,183,15
+Taken @ United States,Taken,United States,core,0,,,16,16,16,16,100.0,0,0,2026-07-28,2026-07-28,2026-12-01,15,198,14
+Woody Paper @ United Kingdom,Woody Paper,United Kingdom,core,0,,,16,16,15,15,93.8,1,0,2025-12-21,2025-12-21,2026-09-25,5,248,15
+AR Beds @ United Kingdom,AR Beds,United Kingdom,core,0,,,15,15,13,15,100.0,0,0,2025-12-15,2025-12-15,2026-11-01,6,213,12
+Anabia fatima @ United States,Anabia fatima,United States,core,0,,,15,15,13,15,100.0,0,0,2026-10-14,2026-10-14,2026-10-27,9,204,12
+Anume Naturals @ United States,Anume Naturals,United States,core,0,,,15,15,15,15,100.0,0,0,2026-05-19,2026-05-19,2026-10-11,8,125,14
+"Harper Chase, Inc. @ United States","Harper Chase, Inc.",United States,core,0,,,15,15,12,15,100.0,0,0,2025-09-30,2025-09-30,2026-10-25,6,89,12
+Label By Mohita @ India,Label By Mohita,India,core,0,,,15,15,14,15,100.0,0,0,2025-01-08,2025-01-08,2026-11-05,10,226,12
+Royalintirors @ United States,Royalintirors,United States,core,0,,,15,15,15,15,100.0,0,1,2026-09-21,2026-09-21,2026-11-13,12,222,14
+Trendy Treasure Bargains @ United States,Trendy Treasure Bargains,United States,core,0,,,15,15,12,15,100.0,0,0,2025-08-24,2025-08-24,2026-05-16,5,219,10
+owell.com @ United States,owell.com,United States,core,0,,,15,15,12,14,93.3,1,0,2026-05-07,2026-05-07,2026-09-28,14,230,12
+Raro @ United States,Raro,United States,core,0,,,14,14,14,14,100.0,0,0,2026-07-18,2026-07-18,2026-11-07,7,114,13
+VeloxLeather @ Pakistan,VeloxLeather,Pakistan,core,0,,,14,14,14,14,100.0,0,0,2026-06-02,2026-06-02,2026-10-31,7,193,13
+baltoroatelier @ Pakistan,baltoroatelier,Pakistan,core,0,,,14,14,14,14,100.0,0,0,2026-02-14,2026-02-14,2026-07-25,5,226,13
+Adornia.pk @ Pakistan,Adornia.pk,Pakistan,core,0,,,13,13,10,13,100.0,0,0,2026-07-14,2026-07-14,2026-11-30,19,209,10
+Héritage Lumiere @ France,Héritage Lumiere,France,core,0,,,13,13,10,13,100.0,0,0,2026-10-30,2026-10-30,2026-11-26,11,97,10
+Metrobasket @ United States,Metrobasket,United States,core,0,,,13,13,13,12,92.3,1,0,2026-06-24,2026-06-24,2026-11-27,10,137,12
+Rug Studio @ India,Rug Studio,India,core,0,,,13,13,12,12,92.3,0,0,2026-08-15,2026-08-15,2026-12-04,22,265,11
+Two Ponies Trading @ United States,Two Ponies Trading,United States,core,0,,,13,13,12,13,100.0,0,0,2026-06-20,2026-06-20,2026-08-31,9,151,11
+Yvissa @ United Kingdom,Yvissa,United Kingdom,core,0,,,13,13,13,13,100.0,0,0,2026-04-18,2026-04-18,2026-06-16,4,77,13
+zynaofficial @ Pakistan,zynaofficial,Pakistan,core,0,,,13,13,13,13,100.0,0,0,2025-08-31,2025-08-31,2026-07-21,6,160,13
+Carpet Planet @ India,Carpet Planet,India,core,0,,,12,10,10,12,100.0,0,0,2025-09-16,2025-09-16,2026-12-02,12,236,10
+Elitesouq @ United States,Elitesouq,United States,core,0,,,12,12,10,12,100.0,0,0,2026-10-21,2026-10-21,2026-10-23,5,207,10
+GetGN.shop @ United States,GetGN.shop,United States,core,0,,,12,12,11,12,100.0,0,0,2026-03-17,2026-03-17,2026-10-24,6,76,10
+Hem Healer @ United States,Hem Healer,United States,core,0,,,12,12,11,12,100.0,0,0,2023-08-19,2026-10-15,2026-11-24,15,200,11
+Quality Home's Painting @ United States,Quality Home's Painting,United States,core,0,,,12,12,10,12,100.0,0,0,2026-10-17,2026-10-17,2026-12-01,9,191,10
+TinyBlues @ Pakistan,TinyBlues,Pakistan,core,0,,,12,12,12,11,91.7,1,0,2026-06-13,2026-06-13,2026-10-18,10,188,11
+autodrapes @ Pakistan,autodrapes,Pakistan,core,0,,,12,12,10,12,100.0,0,1,2026-09-02,2026-09-02,2026-11-26,20,208,10
+AUM @ India,AUM,India,core,0,,,11,11,9,11,100.0,0,0,2026-06-04,2026-06-04,2026-11-29,15,202,9
+Aovro @ Saudi Arabia,Aovro,Saudi Arabia,core,0,,,11,11,11,11,100.0,0,0,2026-06-21,2026-06-21,2026-11-28,7,169,11
+Bhadohi Carpets House @ India,Bhadohi Carpets House,India,core,0,,,11,11,9,11,100.0,0,0,2026-01-10,2026-01-10,2026-11-30,22,227,9
+Cuddleshield @ United Kingdom,Cuddleshield,United Kingdom,core,0,,,11,11,10,11,100.0,0,1,2026-08-11,2026-08-11,2026-10-30,11,128,10
+Fragrance Bazar @ Malaysia,Fragrance Bazar,Malaysia,core,0,,,11,11,10,11,100.0,0,0,2026-06-05,2026-06-05,2026-12-03,17,185,9
+Gadgetz Vault @ United States,Gadgetz Vault,United States,core,0,,,11,11,11,11,100.0,0,1,2026-07-08,2026-07-08,2026-11-17,10,127,11
+Genzura @ United Arab Emirates,Genzura,United Arab Emirates,core,0,,,11,11,11,10,90.9,0,0,2026-03-03,2026-03-03,2026-05-11,3,33,9
+Glow Space @ Pakistan,Glow Space,Pakistan,core,0,,,11,11,11,11,100.0,0,0,2026-02-05,2026-02-05,2026-07-21,6,205,11
+Gulfiva @ United Arab Emirates,Gulfiva,United Arab Emirates,core,0,,,11,11,10,11,100.0,0,2,2026-10-19,2026-10-19,2026-11-22,14,152,10
+Nutty Yogi @ India,Nutty Yogi,India,core,0,,,11,11,9,11,100.0,0,0,2026-05-28,2026-05-28,2026-12-02,12,147,9
+OJ Sport @ Congo - Kinshasa,OJ Sport,Congo - Kinshasa,core,0,,,11,11,7,11,100.0,0,0,2025-12-31,2025-12-31,2026-09-03,9,135,6
+OM Jewelry @ Israel,OM Jewelry,Israel,core,0,,,11,11,10,11,100.0,0,0,2026-09-12,2026-09-12,2026-10-25,18,180,10
+Rugverse @ India,Rugverse,India,core,0,,,11,11,10,11,100.0,0,0,2025-10-23,2025-10-23,2026-11-30,13,227,9
+WaggyWorld @ United Kingdom,WaggyWorld,United Kingdom,core,0,,,11,11,10,11,100.0,0,1,2026-07-28,2026-07-28,2026-11-13,16,176,10
+Zaraf @ Pakistan,Zaraf,Pakistan,core,0,,,11,11,11,11,100.0,0,0,2025-09-30,2025-09-30,2026-04-11,4,135,11
+AVEMIX @ United States,AVEMIX,United States,core,0,,,10,10,8,10,100.0,0,0,2026-10-18,2026-10-18,2026-12-01,13,189,8
+Ambi @ India,Ambi,India,core,0,,,10,10,10,10,100.0,0,0,2026-07-03,2026-07-03,2026-11-30,12,212,9
+Ambi Divine @ India,Ambi Divine,India,core,0,,,10,10,10,10,100.0,0,0,2026-08-02,2026-08-02,2026-11-27,25,203,10
+Bilghaib @ Pakistan,Bilghaib,Pakistan,core,0,,,10,10,10,10,100.0,0,0,2026-05-25,2026-05-25,2026-10-17,6,66,10
+Bonanza Sleep @ United Kingdom,Bonanza Sleep,United Kingdom,core,0,,,10,10,7,10,100.0,0,0,2025-05-13,2025-05-13,2026-10-09,3,30,6
+Fakiha @ United States,Fakiha,United States,core,0,,,10,10,10,10,100.0,0,0,2026-10-18,2026-10-18,2026-10-22,7,192,10
+Fazimart @ Canada,Fazimart,Canada,core,0,,,10,10,9,10,100.0,0,0,2026-07-11,2026-07-11,2026-12-01,6,135,9
+Get Home Safe Book Store @ United States,Get Home Safe Book Store,United States,core,0,,,10,10,10,10,100.0,0,0,2026-07-08,2026-07-08,2026-11-06,4,98,9
+Getravo @ Saudi Arabia,Getravo,Saudi Arabia,core,0,,,10,10,10,10,100.0,0,0,2026-09-20,2026-09-20,2026-11-29,18,193,10
+Homistics @ Pakistan,Homistics,Pakistan,core,0,,,10,10,8,10,100.0,0,0,2026-07-04,2026-07-04,2026-12-01,12,62,7
+Indian Knots @ India,Indian Knots,India,core,0,,,10,10,6,10,100.0,0,0,2026-05-31,2026-05-31,2026-12-02,21,235,6
+Lamyra @ Saudi Arabia,Lamyra,Saudi Arabia,core,0,,,10,10,10,10,100.0,0,0,2026-09-30,2026-09-30,2026-11-28,17,228,10
+Layered @ United Arab Emirates,Layered,United Arab Emirates,core,0,,,10,10,9,10,100.0,0,0,2026-10-20,2026-10-20,2026-11-28,11,139,9
+Luxeen @ United States,Luxeen,United States,core,0,,,10,10,9,10,100.0,0,0,2026-06-22,2026-06-22,2026-09-29,2,179,9
+Luxora @ United Arab Emirates,Luxora,United Arab Emirates,core,0,,,10,10,10,10,100.0,0,0,2026-07-04,2026-07-04,2026-10-30,3,204,10
+LymphaVita @ United States,LymphaVita,United States,core,0,,,10,10,9,10,100.0,0,0,2026-09-07,2026-09-07,2026-10-30,7,52,9
+Muntaj Hub @ Saudi Arabia,Muntaj Hub,Saudi Arabia,core,0,,,10,10,10,10,100.0,0,0,2026-09-11,2026-09-11,2026-11-27,13,227,10
+NEX BRIT™ @ United Kingdom,NEX BRIT™,United Kingdom,core,0,,,10,10,9,10,100.0,0,0,2026-06-14,2026-06-14,2026-09-28,6,165,9
+Ostrich Shoes @ United States,Ostrich Shoes,United States,core,0,,,10,10,10,10,100.0,0,0,2026-10-02,2026-10-02,2026-11-29,19,234,10
+Pelvaira @ United Kingdom,Pelvaira,United Kingdom,core,0,,,10,10,7,10,100.0,0,0,2026-09-03,2026-09-03,2026-09-24,15,188,7
+Rug Room @ India,Rug Room,India,core,0,,,10,10,9,10,100.0,0,0,2025-08-28,2025-08-28,2026-12-04,5,177,9
+Shahriar Premium @ Bangladesh,Shahriar Premium,Bangladesh,core,0,,,10,10,10,10,100.0,0,0,2026-06-12,2026-06-12,2026-09-28,1,83,7
+The Bed Store @ United Kingdom,The Bed Store,United Kingdom,core,0,,,10,10,8,10,100.0,0,0,2026-06-04,2026-06-04,2026-10-05,20,114,8
+UA Mobile trading @ United Arab Emirates,UA Mobile trading,United Arab Emirates,core,0,,,10,10,10,10,100.0,0,1,2026-11-13,2026-11-13,2026-11-30,17,129,10
+V's kitchen @ United States,V's kitchen,United States,core,0,,,10,10,10,10,100.0,0,0,2026-01-10,2026-01-10,2026-03-24,2,20,7
+Zaineer @ India,Zaineer,India,core,0,,,10,10,9,10,100.0,0,0,2026-06-22,2026-06-22,2026-11-30,14,202,9
+Zenwarda @ Saudi Arabia,Zenwarda,Saudi Arabia,core,0,,,10,10,10,10,100.0,0,0,2026-08-10,2026-08-10,2026-11-27,14,162,10
+Bella Stitches @ United States,Bella Stitches,United States,core,0,,,9,9,7,9,100.0,0,0,2026-04-07,2026-04-07,2026-09-24,1,121,6
+DXT @ United States,DXT,United States,core,0,,,9,9,8,9,100.0,0,0,2026-07-28,2026-07-28,2026-11-30,11,161,7
+Ds zone @ United Kingdom,Ds zone,United Kingdom,core,0,,,9,9,8,9,100.0,0,1,2026-10-31,2026-10-31,2026-11-29,12,115,8
+Embrox @ Pakistan,Embrox,Pakistan,core,0,,,9,9,8,9,100.0,0,0,2025-11-23,2025-11-23,2026-12-02,7,100,6
+Flairscords @ United States,Flairscords,United States,core,0,,,9,9,9,9,100.0,0,0,2026-07-12,2026-07-12,2026-09-20,4,67,8
+Flora Fuse Beauty @ United States,Flora Fuse Beauty,United States,core,0,,,9,9,8,9,100.0,0,0,2026-10-12,2026-10-12,2026-10-16,6,155,8
+HOMIX @ United Arab Emirates,HOMIX,United Arab Emirates,core,0,,,9,9,9,9,100.0,0,0,2026-11-25,2026-11-25,2026-12-02,6,66,9
+Hoor @ United States,Hoor,United States,core,0,,,9,9,9,9,100.0,0,0,2026-11-08,2026-11-08,2026-11-19,18,213,9
+Kin @ United States,Kin,United States,core,0,,,9,9,9,9,100.0,0,0,2026-03-03,2026-03-03,2026-09-17,6,69,9
+Luxe District @ United States,Luxe District,United States,core,0,,,9,9,9,9,100.0,0,0,2026-11-04,2026-11-04,2026-11-17,6,182,9
+Maisa @ India,Maisa,India,core,0,,,9,9,8,9,100.0,0,0,2026-06-15,2026-06-15,2026-09-29,9,123,8
+Mimi Beds @ Canada,Mimi Beds,Canada,core,0,,,9,9,8,9,100.0,0,0,2024-07-30,2025-11-17,2026-10-16,10,148,6
+Pure Craft Wood @ United States,Pure Craft Wood,United States,core,0,,,9,9,7,9,100.0,0,0,2026-11-19,2026-11-19,2026-12-02,5,185,7
+Purely Homemade @ Canada,Purely Homemade,Canada,core,0,,,9,9,9,9,100.0,0,0,2025-01-22,2025-01-22,2026-10-14,2,112,7
+Qorixa @ Saudi Arabia,Qorixa,Saudi Arabia,core,0,,,9,9,9,9,100.0,0,0,2026-07-22,2026-07-22,2026-12-01,8,135,9
+Swanie Store @ United States,Swanie Store,United States,core,0,,,9,9,9,9,100.0,0,0,2026-07-10,2026-07-10,2026-11-26,1,79,8
+TECSTR @ United States,TECSTR,United States,core,0,,,9,9,9,9,100.0,0,0,2026-10-16,2026-10-16,2026-11-14,16,197,9
+WEAR BLOOM @ United States,WEAR BLOOM,United States,core,0,,,9,9,9,9,100.0,0,0,2026-10-23,2026-10-23,2026-11-05,18,221,9
+WojskowySklep @ Poland,WojskowySklep,Poland,core,0,,,9,9,8,9,100.0,0,0,2026-09-14,2026-09-14,2026-10-07,11,152,8
+kiomstore @ United Arab Emirates,kiomstore,United Arab Emirates,core,0,,,9,9,9,9,100.0,0,0,2026-06-22,2026-06-22,2026-11-27,2,98,8
+AEKONIK PH @ Philippines,AEKONIK PH,Philippines,core,0,,,8,8,8,8,100.0,0,0,2026-06-11,2026-06-11,2026-09-22,2,15,6
+Bakealicious By Gabriela @ Australia,Bakealicious By Gabriela,Australia,core,0,,,8,8,6,8,100.0,0,0,2022-05-18,2025-12-08,2026-03-09,3,89,5
+BalloonsDecors @ United Arab Emirates,BalloonsDecors,United Arab Emirates,core,0,,,8,8,8,8,100.0,0,0,2026-11-05,2026-11-05,2026-12-02,17,168,8
+Botzen Design @ United States,Botzen Design,United States,core,0,,,8,8,8,8,100.0,0,0,2026-10-02,2026-10-02,2026-11-18,15,194,8
+Bsspoke @ United Kingdom,Bsspoke,United Kingdom,core,0,,,8,8,8,8,100.0,0,0,2025-11-29,2025-11-29,2026-11-01,4,208,8
+Bunat @ Pakistan,Bunat,Pakistan,core,0,,,8,8,6,8,100.0,0,0,2026-08-29,2026-08-29,2026-09-13,12,188,6
+Capelli E Pelle @ United States,Capelli E Pelle,United States,core,0,,,8,8,8,8,100.0,0,0,2026-07-22,2026-07-22,2026-10-19,12,152,8
+Carpet Emporio @ India,Carpet Emporio,India,core,0,,,8,8,8,8,100.0,0,0,2025-10-18,2025-10-18,2026-12-02,8,197,8
+Dazzle Choice @ United Arab Emirates,Dazzle Choice,United Arab Emirates,core,0,,,8,8,8,8,100.0,0,0,2026-11-03,2026-11-03,2026-11-27,15,233,8
+Dehnee Perfumes @ United Arab Emirates,Dehnee Perfumes,United Arab Emirates,core,0,,,8,8,6,8,100.0,0,0,2026-06-02,2026-06-02,2026-07-01,3,114,6
+Domowe Centrum @ Poland,Domowe Centrum,Poland,core,0,,,8,8,8,8,100.0,0,0,2026-10-15,2026-10-15,2026-10-26,8,111,8
+EZ Carthub @ United States,EZ Carthub,United States,core,0,,,8,8,8,8,100.0,0,15,2026-10-08,2026-10-08,2026-11-29,2,209,8
+FLERIXE AE @ United Arab Emirates,FLERIXE AE,United Arab Emirates,core,0,,,8,8,8,8,100.0,0,0,2026-05-01,2026-05-01,2026-06-27,5,54,8
+Fay Store @ United Kingdom,Fay Store,United Kingdom,core,0,,,8,8,8,8,100.0,0,1,2026-11-01,2026-11-01,2026-11-08,5,75,8
+Golden Glow Tanning @ United Kingdom,Golden Glow Tanning,United Kingdom,core,0,,,8,8,8,8,100.0,0,0,2026-11-22,2026-11-22,2026-12-02,3,64,8
+Grass Mart @ India,Grass Mart,India,core,0,,,8,8,7,8,100.0,0,0,2026-09-04,2026-09-04,2026-12-02,5,209,7
+MFORBIT @ United Arab Emirates,MFORBIT,United Arab Emirates,core,0,,,8,8,7,8,100.0,0,0,2026-05-21,2026-05-21,2026-11-18,5,141,5
+Mint Plates @ United Kingdom,Mint Plates,United Kingdom,core,0,,,8,8,5,8,100.0,0,0,2026-04-07,2026-04-07,2026-07-09,3,139,5
+My Beds @ United Kingdom,My Beds,United Kingdom,core,0,,,8,8,6,8,100.0,0,0,2025-11-14,2025-11-14,2026-01-12,2,188,6
+NOVA GLOW @ Jamaica,NOVA GLOW,Jamaica,core,0,,,8,8,8,8,100.0,0,0,2026-10-07,2026-10-07,2026-11-30,7,34,7
+Ollie @ United States,Ollie,United States,core,0,,,8,8,8,8,100.0,0,0,2026-08-11,2026-08-11,2026-12-04,8,193,7
+Rediinfinitefinds PTY LTD @ South Africa,Rediinfinitefinds PTY LTD,South Africa,core,0,,,8,8,8,8,100.0,0,0,2026-10-31,2026-10-31,2026-11-14,11,151,8
+S.F Prime Watches @ United Kingdom,S.F Prime Watches,United Kingdom,core,0,,,8,8,8,8,100.0,0,1,2026-11-14,2026-11-14,2026-11-30,7,205,8
+Scent Unlimited @ United States,Scent Unlimited,United States,core,0,,,8,8,6,8,100.0,0,0,2026-06-02,2026-06-02,2026-06-29,6,195,6
+ShahAspire @ Saudi Arabia,ShahAspire,Saudi Arabia,core,0,,,8,8,6,8,100.0,0,0,2026-08-28,2026-08-28,2026-11-03,6,179,6
+Sienna & Co. @ Poland,Sienna & Co.,Poland,core,0,,,8,8,7,8,100.0,0,0,2026-10-09,2026-10-09,2026-10-27,5,82,7
+Souk-Cart @ United Arab Emirates,Souk-Cart,United Arab Emirates,core,0,,,8,8,8,8,100.0,0,0,2025-03-03,2025-03-03,2025-09-15,4,133,7
+THE BED STORE UK @ United Kingdom,THE BED STORE UK,United Kingdom,core,0,,,8,8,8,8,100.0,0,0,2026-10-20,2026-10-20,2026-12-04,14,219,8
+Tangled Hearts @ Canada,Tangled Hearts,Canada,core,0,,,8,8,8,8,100.0,0,0,2026-03-31,2026-03-31,2026-05-16,4,93,7
+Vibe & Variety @ United Arab Emirates,Vibe & Variety,United Arab Emirates,core,0,,,8,8,7,8,100.0,0,0,2026-08-25,2026-08-25,2026-12-01,9,222,7
+Vollks @ Australia,Vollks,Australia,core,0,,,8,8,8,8,100.0,0,0,2025-07-28,2025-07-28,2025-10-19,5,136,7
+Wizard Trees Genetics @ United States,Wizard Trees Genetics,United States,core,0,,,8,8,8,7,87.5,0,0,2026-10-26,2026-10-26,2026-12-04,10,211,8
+ZEHVARA @ United Arab Emirates,ZEHVARA,United Arab Emirates,core,0,,,8,8,8,8,100.0,0,0,2026-09-27,2026-09-27,2026-11-23,16,153,8
+Zivvii Shop @ United States,Zivvii Shop,United States,core,0,,,8,8,6,8,100.0,0,0,2026-06-18,2026-06-18,2026-07-08,9,158,6
+chokbox @ United Kingdom,chokbox,United Kingdom,core,0,,,8,8,8,8,100.0,0,0,2025-11-26,2025-11-26,2026-05-28,4,62,8
+Aiko Belle @ Japan,Aiko Belle,Japan,core,0,,,7,7,7,7,100.0,0,0,2026-10-08,2026-10-08,2026-10-16,6,172,7
+Al Aba'ati @ Pakistan,Al Aba'ati,Pakistan,core,0,,,7,7,7,7,100.0,0,0,2026-05-24,2026-05-24,2026-06-02,14,216,7
+Amirah Boutique @ United Kingdom,Amirah Boutique,United Kingdom,core,0,,,7,7,7,7,100.0,0,0,2025-11-26,2025-11-26,2026-04-28,2,53,7
+Azvaar Shop @ United States,Azvaar Shop,United States,core,0,,,7,7,7,7,100.0,0,0,2026-08-01,2026-08-01,2026-11-11,5,105,7
+Chawla Fabrics @ Pakistan,Chawla Fabrics,Pakistan,core,0,,,7,7,6,7,100.0,0,0,2025-10-09,2025-10-09,2026-06-06,2,193,6
+Chozn Society @ United States,Chozn Society,United States,core,0,,,7,7,7,7,100.0,0,0,2026-09-23,2026-09-23,2026-10-02,14,207,7
+Dewly @ Pakistan,Dewly,Pakistan,core,0,,,7,7,7,7,100.0,0,0,2026-09-03,2026-09-03,2026-10-28,8,13,6
+Diamond Blue @ Pakistan,Diamond Blue,Pakistan,core,0,,,7,7,6,7,100.0,0,0,2026-08-29,2026-08-29,2026-12-02,17,120,6
+Dietician Muntaha @ Pakistan,Dietician Muntaha,Pakistan,core,0,,,7,7,6,7,100.0,0,0,2026-07-02,2026-07-02,2026-07-25,2,186,5
+Everything Tall Girl @ United States,Everything Tall Girl,United States,core,0,,,7,7,7,7,100.0,0,0,2025-11-06,2025-11-06,2026-04-02,3,176,7
+HN Future Beds @ United Kingdom,HN Future Beds,United Kingdom,core,0,,,7,7,7,7,100.0,0,0,2025-12-01,2025-12-01,2026-11-05,4,113,7
+Haul Junction @ Pakistan,Haul Junction,Pakistan,core,0,,,7,7,7,7,100.0,0,0,2026-04-22,2026-04-22,2026-08-24,4,177,7
+Havenly Lux @ United States,Havenly Lux,United States,core,0,,,7,7,5,7,100.0,0,0,2026-07-09,2026-07-09,2026-09-03,2,73,5
+High Society 420 @ United States,High Society 420,United States,core,0,,,7,7,6,7,100.0,0,0,2026-06-09,2026-06-09,2026-09-08,2,177,4
+Jesco Pakistan @ Pakistan,Jesco Pakistan,Pakistan,core,0,,,7,7,7,7,100.0,0,0,2025-04-12,2025-04-12,2025-07-12,2,31,5
+Ladyfingercosmetics.com @ United States,Ladyfingercosmetics.com,United States,core,0,,,7,7,7,7,100.0,0,0,2025-08-03,2025-08-03,2025-10-07,2,124,5
+MAIDE APPAREL @ United States,MAIDE APPAREL,United States,core,0,,,7,7,6,7,100.0,0,0,2026-11-02,2026-11-02,2026-11-19,3,102,6
+Modebeauteparis @ France,Modebeauteparis,France,core,0,,,7,7,7,7,100.0,0,0,2026-11-06,2026-11-06,2026-11-27,10,80,7
+Nuvex Store @ United States,Nuvex Store,United States,core,0,,,7,7,7,7,100.0,0,1,2026-10-19,2026-10-19,2026-11-23,6,123,7
+Pack & Port @ Poland,Pack & Port,Poland,core,0,,,7,7,7,7,100.0,0,0,2026-10-15,2026-10-15,2026-10-29,5,84,7
+Rahilo Store @ United States,Rahilo Store,United States,core,0,,,7,7,7,7,100.0,0,0,2026-10-03,2026-10-03,2026-10-27,3,155,7
+Reflections @ Pakistan,Reflections,Pakistan,core,0,,,7,7,7,7,100.0,0,0,2026-01-28,2026-01-28,2026-06-12,2,51,5
+RichMan @ United Arab Emirates,RichMan,United Arab Emirates,core,0,,,7,7,6,6,85.7,0,0,2025-11-05,2025-11-05,2026-10-23,2,173,5
+SFYLabs+ @ United States,SFYLabs+,United States,core,0,,,7,7,6,7,100.0,0,0,2026-10-29,2026-10-29,2026-11-28,9,169,6
+Saunamo @ Portugal,Saunamo,Portugal,core,0,,,7,7,7,6,85.7,1,0,2025-05-15,2025-05-15,2025-11-06,3,37,6
+Simply Ginas Boutique @ United States,Simply Ginas Boutique,United States,core,0,,,7,7,6,7,100.0,0,0,2026-07-15,2026-07-15,2026-09-01,17,120,6
+THE BED BOSS @ United Kingdom,THE BED BOSS,United Kingdom,core,0,,,7,7,7,7,100.0,0,0,2026-01-16,2026-01-16,2026-04-11,3,196,6
+Zainexa @ United States,Zainexa,United States,core,0,,,7,7,7,6,85.7,0,0,2026-07-18,2026-07-18,2026-11-16,10,205,6
+minimap.co @ United States,minimap.co,United States,core,0,,,7,7,7,7,100.0,0,0,2026-10-03,2026-10-03,2026-10-06,10,246,7
+sorbos-cz @ Czechia,sorbos-cz,Czechia,core,0,,,7,7,5,7,100.0,0,0,2026-02-13,2026-02-13,2026-08-01,3,47,5
+Alexia-The-label @ Netherlands,Alexia-The-label,Netherlands,core,0,,,6,6,5,6,100.0,0,0,2026-10-28,2026-10-28,2026-11-10,2,77,5
+Andreamaack.com @ Iceland,Andreamaack.com,Iceland,core,0,,,6,6,6,6,100.0,0,0,2026-10-23,2026-10-23,2026-12-04,9,148,6
+Antiquecut @ United States,Antiquecut,United States,core,0,,,6,6,5,5,83.3,1,0,2025-07-04,2025-07-04,2026-10-28,2,25,4
+BWY Fragrances @ Pakistan,BWY Fragrances,Pakistan,core,0,,,6,6,6,6,100.0,0,1,2026-06-01,2026-06-01,2026-08-28,7,95,6
+Bin Sultan Deco @ United Arab Emirates,Bin Sultan Deco,United Arab Emirates,core,0,,,6,6,6,6,100.0,0,0,2026-10-06,2026-10-06,2026-10-20,13,126,6
+Bowlz @ United States,Bowlz,United States,core,0,,,6,6,6,6,100.0,0,1,2024-04-24,2026-10-05,2026-11-10,7,169,6
+Decor Town @ Pakistan,Decor Town,Pakistan,core,0,,,6,6,6,6,100.0,0,0,2026-02-05,2026-02-05,2026-06-03,5,197,6
+Elysium Skin Sciences @ Pakistan,Elysium Skin Sciences,Pakistan,core,0,,,6,6,5,6,100.0,0,0,2026-03-25,2026-03-25,2026-08-24,4,54,5
+Evry Jewels Store @ United Kingdom,Evry Jewels Store,United Kingdom,core,0,,,6,6,5,6,100.0,0,0,2025-12-03,2025-12-03,2026-05-22,6,59,4
+Ghar Wali Shop GWS @ Pakistan,Ghar Wali Shop GWS,Pakistan,core,0,,,6,6,6,6,100.0,0,0,2026-11-17,2026-11-17,2026-11-26,8,145,6
+HTH Signs @ United States,HTH Signs,United States,core,0,,,6,6,6,6,100.0,0,0,2025-07-04,2025-07-04,2026-04-07,1,159,3
+HTT Mobiles @ United Kingdom,HTT Mobiles,United Kingdom,core,0,,,6,6,5,6,100.0,0,0,2026-01-26,2026-01-26,2026-06-05,2,142,4
+Homistics.pk @ Pakistan,Homistics.pk,Pakistan,core,0,,,6,6,6,6,100.0,0,0,2026-02-04,2026-02-04,2026-06-13,4,118,6
+Invitation House @ United States,Invitation House,United States,core,0,,,6,6,6,6,100.0,0,0,2025-08-23,2025-08-23,2025-09-08,5,173,6
+Jellawry Studio @ United States,Jellawry Studio,United States,core,0,,,6,6,6,6,100.0,0,0,2026-10-15,2026-10-15,2026-11-13,6,124,6
+LegitRetro @ United States,LegitRetro,United States,core,0,,,6,6,4,6,100.0,0,0,2026-02-06,2026-02-06,2026-03-14,5,136,4
+Little Boutique @ United States,Little Boutique,United States,core,0,,,6,6,6,6,100.0,0,0,2026-10-10,2026-10-10,2026-10-15,6,82,6
+Lumivelle @ United Kingdom,Lumivelle,United Kingdom,core,0,,,6,6,5,6,100.0,0,1,2026-10-20,2026-10-20,2026-11-24,8,94,4
+Luxurify Jewellery @ India,Luxurify Jewellery,India,core,0,,,6,6,6,6,100.0,0,0,2025-10-18,2025-10-18,2025-11-29,3,92,6
+MYK DEALS @ Pakistan,MYK DEALS,Pakistan,core,0,,,6,6,5,6,100.0,0,1,2025-12-07,2025-12-07,2026-09-28,2,66,5
+Marwar Ki Rasoi @ India,Marwar Ki Rasoi,India,core,0,,,6,6,6,6,100.0,0,0,2026-09-07,2026-09-07,2026-11-30,10,233,6
+Mr. Barber Supply @ Canada,Mr. Barber Supply,Canada,core,0,,,6,6,6,6,100.0,0,0,2026-09-28,2026-09-28,2026-11-27,5,88,6
+NK Accessoires @ Germany,NK Accessoires,Germany,core,0,,,6,6,4,6,100.0,0,0,2025-10-19,2025-10-19,2026-05-15,1,45,4
+Nexa Cart Hub @ United Kingdom,Nexa Cart Hub,United Kingdom,core,0,,,6,6,6,6,100.0,0,0,2026-09-17,2026-09-17,2026-09-26,7,104,5
+PAMU 8 @ United States,PAMU 8,United States,core,0,,,6,6,4,6,100.0,0,0,2026-01-04,2026-01-04,2026-03-18,1,80,3
+PHOTON MART @ Australia,PHOTON MART,Australia,core,0,,,6,6,4,6,100.0,0,0,2026-09-01,2026-09-01,2026-09-12,6,124,3
+Perfumeium @ United States,Perfumeium,United States,core,0,,,6,6,5,6,100.0,0,0,2026-05-28,2026-05-28,2026-06-07,2,164,5
+Pesach Care @ United States,Pesach Care,United States,core,0,,,6,6,6,6,100.0,0,0,2026-07-03,2026-07-03,2026-07-21,2,101,5
+Polène @ France,Polène,France,core,0,,,6,6,6,6,100.0,0,0,2020-05-27,2026-11-06,2026-11-16,10,177,6
+Popus @ Pakistan,Popus,Pakistan,core,0,,,6,6,5,6,100.0,0,0,2026-09-06,2026-09-06,2026-11-01,9,54,5
+Precious Tots @ United States,Precious Tots,United States,core,0,,,6,6,6,6,100.0,0,0,2026-10-22,2026-10-22,2026-11-09,16,177,6
+Prime Aluminum Kuwait @ Kuwait,Prime Aluminum Kuwait,Kuwait,core,0,,,6,6,6,5,83.3,1,0,2026-06-26,2026-06-26,2026-09-28,1,97,6
+Pylon Tech @ Germany,Pylon Tech,Germany,core,0,,,6,6,6,6,100.0,0,0,2026-04-18,2026-04-18,2026-07-21,6,178,6
+Red Dress Boutique @ Pakistan,Red Dress Boutique,Pakistan,core,0,,,6,6,4,6,100.0,0,0,2026-10-26,2026-10-26,2026-11-05,8,41,4
+Ruby's Kitchen @ United States,Ruby's Kitchen,United States,core,0,,,6,6,6,6,100.0,0,0,2025-09-06,2025-09-06,2026-07-14,3,197,6
+SabrosoSauce @ United States,SabrosoSauce,United States,core,0,,,6,6,6,5,83.3,1,0,2021-08-24,2026-04-01,2026-06-26,2,29,5
+Sevestron @ United States,Sevestron,United States,core,0,,,6,6,6,6,100.0,0,0,2026-11-23,2026-11-23,2026-12-01,7,82,6
+Stylewar @ United Kingdom,Stylewar,United Kingdom,core,0,,,6,6,6,6,100.0,0,0,2024-07-18,2026-03-15,2026-03-30,2,176,6
+Stylzly @ United States,Stylzly,United States,core,0,,,6,6,6,6,100.0,0,0,2026-11-10,2026-11-10,2026-11-27,22,147,6
+Sufian Store @ United Kingdom,Sufian Store,United Kingdom,core,0,,,6,6,6,6,100.0,0,0,2026-10-16,2026-10-16,2026-11-05,12,166,6
+Teens With Vision @ Germany,Teens With Vision,Germany,core,0,,,6,6,6,6,100.0,0,0,2026-01-09,2026-01-09,2026-02-04,7,203,5
+Waxlify @ Pakistan,Waxlify,Pakistan,core,0,,,6,6,6,6,100.0,0,0,2026-11-06,2026-11-06,2026-12-01,7,97,6
+Wurtzite Nanotechnology @ Australia,Wurtzite Nanotechnology,Australia,core,0,,,6,6,5,6,100.0,0,0,2026-05-05,2026-05-05,2026-05-12,1,97,5
+5 Bottles @ United States,5 Bottles,United States,core,0,,,5,5,4,4,80.0,1,0,2025-12-09,2025-12-09,2025-12-27,1,62,3
+ABRA Malta @ Malta,ABRA Malta,Malta,core,0,,,5,5,5,5,100.0,0,0,2026-01-08,2026-01-08,2026-01-13,3,156,5
+Adam Afro Foods @ United Kingdom,Adam Afro Foods,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2026-09-15,2026-09-15,2026-10-24,8,84,5
+Algérie Adresse @ United States,Algérie Adresse,United States,core,0,,,5,5,3,5,100.0,0,0,2026-05-19,2026-05-19,2026-05-20,6,58,3
+Apna dealz old @ United Kingdom,Apna dealz old,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2026-11-20,2026-11-20,2026-11-30,4,62,5
+Arvella @ United States,Arvella,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-15,6,39,5
+Atharbloom @ Saudi Arabia,Atharbloom,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-07-16,2026-07-16,2026-07-22,2,109,5
+Aurelisse @ United States,Aurelisse,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-07,9,69,5
+Ayeli Shop @ United States,Ayeli Shop,United States,core,0,,,5,5,5,5,100.0,0,0,2026-11-02,2026-11-02,2026-11-10,6,85,5
+BURI @ Bangladesh,BURI,Bangladesh,core,0,,,5,5,5,5,100.0,0,0,2025-12-28,2025-12-28,2026-02-15,1,103,5
+BellaVogue @ United States,BellaVogue,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-14,2026-10-14,2026-10-20,7,44,5
+BesLife4U @ United States,BesLife4U,United States,core,0,,,5,5,5,5,100.0,0,0,2026-06-08,2026-06-08,2026-11-09,6,118,4
+Blue Rose Jewelers @ United States,Blue Rose Jewelers,United States,core,0,,,5,5,5,5,100.0,0,0,2026-01-02,2026-01-02,2026-01-22,1,155,5
+BuyLoom @ United States,BuyLoom,United States,core,0,,,5,5,3,5,100.0,0,0,2026-10-08,2026-10-08,2026-10-08,4,40,3
+CTA Gear @ United States,CTA Gear,United States,core,0,,,5,5,5,5,100.0,0,0,2026-04-26,2026-04-26,2026-05-20,7,169,4
+Captain's Cut @ Malta,Captain's Cut,Malta,core,0,,,5,5,5,5,100.0,0,0,2024-01-23,2026-01-22,2026-01-23,8,210,4
+Charmelle @ United States,Charmelle,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-10-17,7,41,5
+Crystal Bloom @ United States,Crystal Bloom,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-22,12,126,5
+DSKK BLADE @ United States,DSKK BLADE,United States,core,0,,,5,5,5,5,100.0,0,0,2026-07-07,2026-07-07,2026-07-14,6,112,5
+Desertora @ Saudi Arabia,Desertora,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-08-15,2026-08-15,2026-08-17,8,97,5
+DogePeak @ United States,DogePeak,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-12,15,177,5
+Everform @ United Kingdom,Everform,United Kingdom,core,0,,,5,5,5,4,80.0,1,0,2025-10-09,2025-10-09,2025-11-17,1,45,5
+FreshLoft @ United States,FreshLoft,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-01,2026-10-01,2026-10-05,10,184,5
+GUGII @ Pakistan,GUGII,Pakistan,core,0,,,5,5,3,5,100.0,0,0,2026-09-18,2026-09-18,2026-10-02,4,119,3
+Genovix @ United States,Genovix,United States,core,0,,,5,5,5,5,100.0,0,0,2026-06-04,2026-06-04,2026-07-21,2,175,5
+Global cup kits @ United States,Global cup kits,United States,core,0,,,5,5,5,5,100.0,0,0,2026-04-09,2026-04-09,2026-09-22,3,146,5
+Glow Stride @ United States,Glow Stride,United States,core,0,,,5,5,5,5,100.0,0,0,2026-09-23,2026-09-23,2026-10-02,18,211,5
+Glow&Giggles @ United States,Glow&Giggles,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-16,2026-10-16,2026-10-19,8,55,5
+Golden Hour KSA @ Saudi Arabia,Golden Hour KSA,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-10-07,2026-10-07,2026-10-22,11,116,5
+GymHook @ United Kingdom,GymHook,United Kingdom,core,0,,,5,5,5,5,100.0,0,2,2026-11-11,2026-11-11,2026-11-14,2,103,5
+HNA MARTT @ United States,HNA MARTT,United States,core,0,,,5,5,5,5,100.0,0,0,2026-08-01,2026-08-01,2026-08-23,14,120,5
+Haleeema store @ United Kingdom,Haleeema store,United Kingdom,core,0,,,5,5,4,5,100.0,0,0,2026-10-09,2026-10-09,2026-10-29,1,51,4
+HappyTots @ United States,HappyTots,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-06,17,95,5
+Hub Mart @ United States,Hub Mart,United States,core,0,,,5,5,5,5,100.0,0,0,2026-08-28,2026-08-28,2026-09-18,1,39,5
+IUHUIHIHUIHUI @ Italy,IUHUIHIHUIHUI,Italy,core,0,,,5,5,5,5,100.0,0,0,2026-11-03,2026-11-03,2026-11-12,2,171,5
+Jelly cat @ United States,Jelly cat,United States,core,0,,,5,5,4,5,100.0,0,0,2026-05-15,2026-05-15,2026-05-21,7,59,4
+KWC Watches @ United States,KWC Watches,United States,core,0,,,5,5,4,5,100.0,0,0,2026-10-25,2026-10-25,2026-11-12,8,66,4
+LUMANIA @ Poland,LUMANIA,Poland,core,0,,,5,5,5,5,100.0,0,0,2026-09-20,2026-09-20,2026-09-26,3,188,5
+Lavique @ United States,Lavique,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-13,4,124,5
+Little Royal @ United States,Little Royal,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-09,16,181,5
+Los Angeles Hat Co @ United States,Los Angeles Hat Co,United States,core,0,,,5,5,4,4,80.0,1,0,2026-04-17,2026-04-17,2026-04-23,2,98,3
+Lucky Engineering @ Pakistan,Lucky Engineering,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2024-12-25,2025-04-24,2025-10-16,3,10,5
+Luxescartel @ Saudi Arabia,Luxescartel,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-09-20,2026-09-20,2026-09-22,12,145,5
+Luxivio @ Canada,Luxivio,Canada,core,0,,,5,5,5,5,100.0,0,0,2026-06-17,2026-06-17,2026-07-20,3,62,5
+MM LONDON @ United Kingdom,MM LONDON,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2021-07-12,2025-11-10,2025-11-12,3,176,5
+Madi International @ United Kingdom,Madi International,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2026-07-06,2026-07-06,2026-07-15,2,102,5
+Mahhi @ Qatar,Mahhi,Qatar,core,0,,,5,5,5,5,100.0,0,0,2026-05-13,2026-05-13,2026-05-14,3,67,5
+MeltMe® @ United States,MeltMe®,United States,core,0,,,5,5,4,5,100.0,0,0,2026-10-25,2026-10-25,2026-11-15,9,148,4
+Melvina A. Smith @ United States,Melvina A. Smith,United States,core,0,,,5,5,5,5,100.0,0,0,2026-05-02,2026-05-02,2026-06-18,2,15,5
+ModaSphere @ United States,ModaSphere,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-04,2026-10-04,2026-10-12,2,79,5
+Modren Style @ Italy,Modren Style,Italy,core,0,,,5,5,5,5,100.0,0,0,2026-11-03,2026-11-03,2026-11-14,2,171,5
+Morra&Beauty @ United States,Morra&Beauty,United States,core,0,,,5,5,4,5,100.0,0,0,2026-09-28,2026-09-28,2026-09-29,11,184,4
+National Gold Pakistan @ Pakistan,National Gold Pakistan,Pakistan,core,0,,,5,5,4,5,100.0,0,0,2026-09-01,2026-09-01,2026-10-09,7,84,4
+Naura Skin Essentials @ Pakistan,Naura Skin Essentials,Pakistan,core,0,,,5,5,4,5,100.0,0,0,2026-03-17,2026-03-17,2026-03-20,8,77,4
+Net and Nine @ United States,Net and Nine,United States,core,0,,,5,5,5,4,80.0,1,0,2026-04-07,2026-04-07,2026-09-18,3,105,5
+Noor lux @ United States,Noor lux,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-10-15,2026-11-10,4,133,5
+Nusqah.pk @ Pakistan,Nusqah.pk,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2026-09-04,2026-09-04,2026-10-05,2,188,5
+One Street Shop @ Pakistan,One Street Shop,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2026-07-27,2026-07-27,2026-09-26,1,149,4
+Opalsouq @ Saudi Arabia,Opalsouq,Saudi Arabia,core,0,,,5,5,4,5,100.0,0,1,2026-09-06,2026-09-06,2026-11-29,8,40,4
+Perfume Plus @ Pakistan,Perfume Plus,Pakistan,core,0,,,5,5,4,5,100.0,0,0,2026-08-17,2026-08-17,2026-08-21,8,143,4
+Qamar Tea @ Pakistan,Qamar Tea,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2025-10-11,2025-10-11,2026-05-23,2,170,4
+Rehman wardrobe @ Germany,Rehman wardrobe,Germany,core,0,,,5,5,4,5,100.0,0,0,2026-10-29,2026-10-29,2026-11-21,4,71,4
+Rogue Theory @ United States,Rogue Theory,United States,core,0,,,5,5,4,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-08,8,41,4
+Royal vila @ United States,Royal vila,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-18,2026-10-18,2026-11-10,16,158,5
+SHOP CHILL CHEFS @ United States,SHOP CHILL CHEFS,United States,core,0,,,5,5,4,5,100.0,0,0,2026-03-10,2026-03-10,2026-03-14,5,35,3
+SOLINA @ United States,SOLINA,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-16,2026-10-16,2026-10-19,7,41,5
+Sadeem @ Saudi Arabia,Sadeem,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-07-05,2026-07-05,2026-07-14,1,61,5
+Screedex @ Australia,Screedex,Australia,core,0,,,5,5,5,5,100.0,0,0,2025-08-29,2025-08-29,2025-09-08,7,174,5
+Sephora @ United States,Sephora,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-24,2026-10-24,2026-10-31,10,67,5
+Shopi Mart @ United Arab Emirates,Shopi Mart,United Arab Emirates,core,0,,,5,5,5,4,80.0,0,0,2026-08-26,2026-08-26,2026-10-02,2,73,5
+Soeurs Wellness @ United States,Soeurs Wellness,United States,core,0,,,5,5,5,5,100.0,0,0,2025-10-21,2025-10-21,2025-10-22,3,161,4
+SolaMAX @ Canada,SolaMAX,Canada,core,0,,,5,5,5,5,100.0,0,0,2025-09-01,2025-09-01,2025-09-03,4,130,4
+Stacy Claude Design @ United States,Stacy Claude Design,United States,core,0,,,5,5,5,5,100.0,0,0,2026-02-07,2026-02-07,2026-03-20,1,23,4
+Tech 14 @ United States,Tech 14,United States,core,0,,,5,5,5,5,100.0,0,0,2026-05-29,2026-05-29,2026-06-05,3,182,5
+The Athletic Side Of Us- TASOU @ United States,The Athletic Side Of Us- TASOU,United States,core,0,,,5,5,5,5,100.0,0,0,2025-03-13,2025-03-13,2025-04-02,2,100,4
+Theia Systems @ United States,Theia Systems,United States,core,0,,,5,5,5,5,100.0,0,0,2025-12-22,2025-12-22,2025-12-26,9,199,5
+TinyTrend @ United States,TinyTrend,United States,core,0,,,5,5,5,5,100.0,0,1,2026-10-05,2026-10-05,2026-10-09,2,171,5
+Top 4 Less @ United States,Top 4 Less,United States,core,0,,,5,5,5,5,100.0,0,0,2025-08-08,2025-08-08,2026-06-01,3,111,4
+Trevix @ United States,Trevix,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-14,2026-10-14,2026-10-18,9,43,5
+Urban Kicks @ United Arab Emirates,Urban Kicks,United Arab Emirates,core,0,,,5,5,4,5,100.0,0,0,2026-09-27,2026-09-27,2026-10-02,5,147,4
+Velmique Mart @ United States,Velmique Mart,United States,core,0,,,5,5,5,4,80.0,0,0,2026-10-14,2026-10-14,2026-10-27,4,83,5
+WB Catalogue @ United Arab Emirates,WB Catalogue,United Arab Emirates,core,0,,,5,5,5,5,100.0,0,0,2026-06-03,2026-06-03,2026-06-17,2,46,5
+Wajha Hub @ Saudi Arabia,Wajha Hub,Saudi Arabia,core,0,,,5,5,5,5,100.0,0,0,2026-08-18,2026-08-18,2026-08-29,1,127,5
+Wall Mart @ United Kingdom,Wall Mart,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2025-10-31,2025-10-31,2025-11-02,6,170,5
+Wazeer Begum Bicycles @ United Arab Emirates,Wazeer Begum Bicycles,United Arab Emirates,core,0,,,5,5,5,5,100.0,0,0,2026-06-07,2026-06-07,2026-06-15,2,46,5
+WearNova @ United States,WearNova,United States,core,0,,,5,5,4,5,100.0,0,0,2026-10-15,2026-10-15,2026-10-17,5,43,4
+Wearlux @ United States,Wearlux,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-10-22,2026-11-06,10,42,5
+XIXA UK @ United Kingdom,XIXA UK,United Kingdom,core,0,,,5,5,5,5,100.0,0,0,2026-01-30,2026-01-30,2026-02-16,1,52,5
+Zaid Cart @ United Arab Emirates,Zaid Cart,United Arab Emirates,core,0,,,5,5,5,5,100.0,0,0,2026-09-22,2026-09-22,2026-10-07,2,131,5
+ZeeBrain Toys @ Pakistan,ZeeBrain Toys,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2026-08-27,2026-08-27,2026-10-15,6,120,5
+luxeglowoffical @ Pakistan,luxeglowoffical,Pakistan,core,0,,,5,5,5,5,100.0,0,0,2026-08-24,2026-08-24,2026-12-04,12,39,4
+maxwellorganics @ Canada,maxwellorganics,Canada,core,0,,,5,5,5,5,100.0,0,0,2025-11-27,2025-11-27,2025-12-06,1,48,5
+princesshub @ United States,princesshub,United States,core,0,,,5,5,5,5,100.0,0,0,2026-10-06,2026-10-06,2026-10-14,9,150,5
+sorbos-bg @ Czechia,sorbos-bg,Czechia,core,0,,,5,5,4,5,100.0,0,0,2026-02-08,2026-02-08,2026-03-16,5,31,4
+Almiftah @ United Arab Emirates,Almiftah,United Arab Emirates,core,0,,,4,4,4,4,100.0,0,0,2026-06-19,2026-06-19,2026-07-13,7,103,4
+Angelia Luxe @ United States,Angelia Luxe,United States,core,0,,,4,4,4,3,75.0,1,0,2026-11-02,2026-11-02,2026-11-23,1,66,4
+Apna dealz @ United Kingdom,Apna dealz,United Kingdom,core,0,,,4,4,3,4,100.0,0,0,2026-10-21,2026-10-21,2026-10-27,2,39,3
+BREAK YA NECK @ Martinique,BREAK YA NECK,Martinique,core,0,,,4,4,4,4,100.0,0,0,2026-03-29,2026-03-29,2026-08-14,1,59,4
+BS Khalis Desi Ghee @ Pakistan,BS Khalis Desi Ghee,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-11-10,2026-11-10,2026-11-20,2,49,4
+BrightHaven @ United Kingdom,BrightHaven,United Kingdom,core,0,,,4,4,4,4,100.0,0,0,2026-10-20,2026-10-20,2026-10-27,15,94,4
+CarKit @ Pakistan,CarKit,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-11-22,2026-11-22,2026-11-26,4,125,4
+Centelleo @ Pakistan,Centelleo,Pakistan,core,0,,,4,4,3,4,100.0,0,0,2026-08-25,2026-08-25,2026-09-27,1,86,3
+Chronelle @ United States,Chronelle,United States,core,0,,,4,4,4,4,100.0,0,0,2026-10-23,2026-10-23,2026-11-13,13,147,4
+Cinema Promo @ United States,Cinema Promo,United States,core,0,,,4,4,4,4,100.0,0,0,2025-12-15,2025-12-15,2025-12-27,6,190,3
+Cult Beauty @ United Kingdom,Cult Beauty,United Kingdom,core,0,,,4,4,3,4,100.0,0,0,2026-10-26,2026-10-26,2026-11-03,4,37,3
+Elitesouq @ United Arab Emirates,Elitesouq,United Arab Emirates,core,0,,,4,4,4,3,75.0,1,0,2026-08-10,2026-08-10,2026-12-03,5,118,4
+Esra's @ United Kingdom,Esra's,United Kingdom,core,0,,,4,4,4,4,100.0,0,0,2026-09-20,2026-09-20,2026-09-23,2,137,4
+Fitifyy @ United States,Fitifyy,United States,core,0,,,4,4,4,4,100.0,0,0,2026-07-22,2026-07-22,2026-07-28,2,89,4
+Furniture City (Lahore) @ Pakistan,Furniture City (Lahore),Pakistan,core,0,,,4,4,4,4,100.0,0,0,2022-05-08,2025-09-01,2026-10-14,1,69,4
+GANGAANI LLC @ United States,GANGAANI LLC,United States,core,0,,,4,4,4,4,100.0,0,0,2025-10-13,2025-10-13,2025-10-21,6,162,4
+Glow Troupe @ United Arab Emirates,Glow Troupe,United Arab Emirates,core,0,,,4,4,4,4,100.0,0,0,2026-09-23,2026-09-23,2026-10-04,2,98,4
+Goowa collection @ United States,Goowa collection,United States,core,0,,,4,4,4,4,100.0,0,0,2026-09-03,2026-09-03,2026-09-05,3,165,4
+HAUS VNTG @ United States,HAUS VNTG,United States,core,0,,,4,4,4,4,100.0,0,0,2025-08-09,2025-08-09,2025-09-05,2,124,4
+HerboGate @ Pakistan,HerboGate,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2025-11-06,2025-11-06,2025-11-08,9,198,4
+Herbymed @ Pakistan,Herbymed,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-08-19,2026-08-19,2026-09-08,2,183,4
+HomeStop @ Pakistan,HomeStop,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-07-25,2026-07-25,2026-09-01,2,170,4
+HondaKing.pk @ Pakistan,HondaKing.pk,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-08-22,2026-08-22,2026-09-08,8,189,4
+ILuvGym @ Australia,ILuvGym,Australia,core,0,,,4,4,4,4,100.0,0,0,2026-11-29,2026-11-29,2026-12-01,2,83,4
+Ikram Fabrics @ United Kingdom,Ikram Fabrics,United Kingdom,core,0,,,4,4,4,4,100.0,0,0,2026-11-10,2026-11-10,2026-11-16,1,66,4
+Jimmy Choo @ United States,Jimmy Choo,United States,core,0,,,4,4,4,4,100.0,0,2,2026-09-07,2026-09-07,2026-09-21,2,189,4
+Khaleej Treasure @ United Arab Emirates,Khaleej Treasure,United Arab Emirates,core,0,,,4,4,4,4,100.0,0,0,2025-10-07,2025-10-07,2025-10-09,2,81,4
+Lara Official @ United States,Lara Official,United States,core,0,,,4,4,4,4,100.0,0,0,2026-09-29,2026-09-29,2026-10-03,6,56,4
+Little Layers @ United States,Little Layers,United States,core,0,,,4,4,4,4,100.0,0,0,2026-10-25,2026-10-25,2026-10-28,15,94,4
+Luna's Collection @ New Zealand,Luna's Collection,New Zealand,core,0,,,4,4,4,4,100.0,0,0,2026-06-17,2026-06-17,2026-08-18,3,144,4
+MEMOOZA WEAR @ United Arab Emirates,MEMOOZA WEAR,United Arab Emirates,core,0,,,4,4,4,4,100.0,0,0,2026-11-17,2026-11-17,2026-11-30,5,71,4
+MYWAY Unlimited @ United States,MYWAY Unlimited,United States,core,0,,,4,4,4,3,75.0,1,0,2026-08-14,2026-08-14,2026-08-16,2,56,4
+Majestic Mart @ United Arab Emirates,Majestic Mart,United Arab Emirates,core,0,,,4,4,4,4,100.0,0,0,2026-06-30,2026-06-30,2026-07-05,1,52,4
+Mr. Barber Franchisees @ Canada,Mr. Barber Franchisees,Canada,core,0,,,4,4,4,4,100.0,0,0,2026-09-28,2026-09-28,2026-10-16,4,84,4
+Net Deals Online @ United States,Net Deals Online,United States,core,0,,,4,4,4,4,100.0,0,0,2026-07-10,2026-07-10,2026-07-15,2,76,4
+Northvale @ Australia,Northvale,Australia,core,0,,,4,4,4,4,100.0,0,0,2026-10-22,2026-10-22,2026-10-28,15,94,4
+Nyana Store @ Pakistan,Nyana Store,Pakistan,core,0,,,4,4,3,4,100.0,0,0,2026-09-22,2026-09-22,2026-10-06,1,71,3
+Oblivion Beauty @ Pakistan,Oblivion Beauty,Pakistan,core,0,,,4,4,3,4,100.0,0,0,2026-07-21,2026-07-21,2026-07-27,7,91,3
+OrderECM @ United Kingdom,OrderECM,United Kingdom,core,0,,,4,4,4,4,100.0,0,0,2026-10-07,2026-10-07,2026-10-10,9,98,4
+Pax & Beneficia @ United States,Pax & Beneficia,United States,core,0,,,4,4,3,4,100.0,0,0,2026-05-14,2026-05-14,2026-07-27,1,6,3
+Phantom Decor Co. @ United States,Phantom Decor Co.,United States,core,0,,,4,4,4,4,100.0,0,0,2026-10-08,2026-10-08,2026-10-10,6,175,4
+Premier Pick Shop @ Canada,Premier Pick Shop,Canada,core,0,,,4,4,4,4,100.0,0,0,2026-05-17,2026-05-17,2026-06-15,2,165,3
+Pretty Glitterfic @ United Kingdom,Pretty Glitterfic,United Kingdom,core,0,,,4,4,3,4,100.0,0,1,2026-07-22,2026-07-22,2026-07-22,6,58,3
+Rehuzi @ United States,Rehuzi,United States,core,0,,,4,4,3,4,100.0,0,0,2025-04-07,2025-04-07,2025-08-22,1,47,3
+Retro Rifle Tactical @ United States,Retro Rifle Tactical,United States,core,0,,,4,4,4,4,100.0,0,0,2026-10-30,2026-10-30,2026-11-11,10,173,4
+Tenso Mart @ Pakistan,Tenso Mart,Pakistan,core,0,,,4,4,3,4,100.0,0,0,2026-10-30,2026-10-30,2026-11-14,2,97,3
+Top Lucks @ Pakistan,Top Lucks,Pakistan,core,0,,,4,4,3,4,100.0,0,0,2026-09-25,2026-09-25,2026-11-04,1,58,3
+Trendora @ Australia,Trendora,Australia,core,0,,,4,4,4,4,100.0,0,0,2026-10-03,2026-10-03,2026-10-05,3,87,4
+Velora Market @ United States,Velora Market,United States,core,0,,,4,4,4,4,100.0,0,0,2026-10-07,2026-10-07,2026-10-08,6,175,4
+Whiz Biz Shop @ United States,Whiz Biz Shop,United States,core,0,,,4,4,4,4,100.0,0,0,2025-11-06,2025-11-06,2026-01-07,1,161,4
+Willow & Bloom Coffee @ United States,Willow & Bloom Coffee,United States,core,0,,,4,4,4,4,100.0,0,0,2025-03-16,2025-03-16,2025-03-31,2,100,4
+Zunah store @ Pakistan,Zunah store,Pakistan,core,0,,,4,4,4,4,100.0,0,0,2026-11-01,2026-11-01,2026-11-27,12,91,4
+ayurdoré @ France,ayurdoré,France,core,0,,,4,4,4,4,100.0,0,0,2025-12-24,2025-12-24,2025-12-24,7,194,4
+rsapurchasemart @ United Kingdom,rsapurchasemart,United Kingdom,core,0,,,4,4,3,4,100.0,0,0,2026-09-14,2026-09-14,2026-09-15,4,119,3
+the cloud bag @ Saudi Arabia,the cloud bag,Saudi Arabia,core,0,,,4,4,4,4,100.0,0,0,2026-08-26,2026-08-26,2026-08-28,3,65,4
+zingostores @ United Arab Emirates,zingostores,United Arab Emirates,core,0,,,4,4,3,4,100.0,0,0,2026-09-04,2026-09-04,2026-11-04,2,37,3
+بيبي بلوم @ Kuwait,بيبي بلوم,Kuwait,core,0,,,4,4,4,4,100.0,0,0,2025-12-25,2025-12-25,2026-04-03,6,88,4
+A1 Mega Mart @ United States,A1 Mega Mart,United States,core,0,,,3,3,3,3,100.0,0,0,2026-05-26,2026-05-26,2026-06-01,3,108,3
+AVAZONE @ United Kingdom,AVAZONE,United Kingdom,core,0,,,3,3,3,3,100.0,0,0,2026-08-09,2026-08-09,2026-08-13,3,35,3
+Awfa Intense @ Pakistan,Awfa Intense,Pakistan,core,0,,,3,3,3,3,100.0,0,0,2026-07-07,2026-07-07,2026-07-10,1,98,3
+Comfora™ @ United States,Comfora™,United States,core,0,,,3,3,3,3,100.0,0,0,2026-11-17,2026-11-17,2026-11-18,1,73,3
+DEBNQRK @ United Kingdom,DEBNQRK,United Kingdom,core,0,,,3,3,3,2,66.7,0,0,2026-10-11,2026-10-11,2026-10-13,3,77,3
+GeneralGoods Direct @ United Kingdom,GeneralGoods Direct,United Kingdom,core,0,,,3,3,3,3,100.0,0,0,2026-11-16,2026-11-16,2026-11-24,1,51,3
+Houseoffasshion @ Pakistan,Houseoffasshion,Pakistan,core,0,,,3,3,3,3,100.0,0,0,2026-10-28,2026-10-28,2026-11-03,2,77,3
+JA Marketplace GULF @ United Arab Emirates,JA Marketplace GULF,United Arab Emirates,core,0,,,3,3,3,3,100.0,0,1,2026-11-18,2026-11-18,2026-12-04,2,35,3
+Korean Glow Pk @ Pakistan,Korean Glow Pk,Pakistan,core,0,,,3,3,3,3,100.0,0,0,2026-11-01,2026-11-01,2026-11-13,4,86,3
+PlufiQ @ Germany,PlufiQ,Germany,core,0,,,3,3,3,3,100.0,0,0,2026-08-14,2026-08-14,2026-08-15,1,70,3
+ShopVerse @ United Arab Emirates,ShopVerse,United Arab Emirates,core,0,,,3,3,3,3,100.0,0,1,2026-11-13,2026-11-13,2026-11-19,1,75,3
+Soft Apparel @ Pakistan,Soft Apparel,Pakistan,core,0,,,3,3,3,3,100.0,0,0,2026-11-16,2026-11-16,2026-12-04,2,35,3
+T.FOOTWEAR @ United Arab Emirates,T.FOOTWEAR,United Arab Emirates,core,0,,,3,3,3,3,100.0,0,0,2026-09-17,2026-09-17,2026-09-22,4,119,3
+Urban Finds @ Pakistan,Urban Finds,Pakistan,core,0,,,3,3,3,2,66.7,1,0,2026-11-26,2026-11-26,2026-12-04,1,97,3
+ViXELZ @ Germany,ViXELZ,Germany,core,0,,,3,3,3,3,100.0,0,0,2026-08-24,2026-08-24,2026-09-15,2,8,3
+WilliWatches® @ Pakistan,WilliWatches®,Pakistan,core,0,,,3,3,3,3,100.0,0,0,2026-09-12,2026-09-12,2026-10-14,2,77,3
+Zayvoro @ Pakistan,Zayvoro,Pakistan,core,0,,,3,3,3,3,100.0,0,1,2026-10-27,2026-10-27,2026-10-31,1,29,3
+Wrapfield Shop @ United States,Wrapfield Shop,United States,core,1,,,12,12,8,12,100.0,0,0,2026-07-27,2026-07-27,2026-08-23,17,65,4
+Deskline Online @ United States,Deskline Online,United States,core,1,,,11,11,7,11,100.0,0,0,2026-07-10,2026-07-10,2026-08-04,6,65,4
+Kilnclay Shop @ United States,Kilnclay Shop,United States,core,1,,,11,11,7,11,100.0,0,0,2026-07-30,2026-07-30,2026-08-26,25,65,4
+Originoak Fit @ United States,Originoak Fit,United States,core,1,,,11,11,7,11,100.0,0,0,2026-07-14,2026-07-14,2026-08-06,25,65,3
+Foliage Lane @ United States,Foliage Lane,United States,core,1,,,10,10,7,10,100.0,0,0,2026-07-19,2026-07-19,2026-08-14,7,65,3
+Hourfield @ United States,Hourfield,United States,core,1,,,10,10,7,10,100.0,0,0,2026-07-21,2026-07-21,2026-08-14,26,65,5
+NestNook Online @ United States,NestNook Online,United States,core,1,,,10,10,8,10,100.0,0,0,2026-09-05,2026-09-05,2026-11-24,19,65,3
+Rootbound Shop @ United States,Rootbound Shop,United States,core,1,,,10,10,7,10,100.0,0,0,2026-08-17,2026-08-17,2026-09-21,25,65,5
+Clear Sight Co @ United States,Clear Sight Co,United States,core,1,,,9,9,6,9,100.0,0,0,2026-08-01,2026-08-01,2026-08-27,26,65,5
+Coreline Health @ United States,Coreline Health,United States,core,1,,,9,9,5,9,100.0,0,0,2026-07-30,2026-07-30,2026-08-26,1,65,3
+Pocketforge Online @ United States,Pocketforge Online,United States,core,1,,,9,9,7,9,100.0,0,0,2026-08-17,2026-08-17,2026-09-16,59,65,6
+Prepstack Store @ United States,Prepstack Store,United States,core,1,,,9,9,7,9,100.0,0,0,2026-08-07,2026-08-07,2026-10-16,47,65,6
+Velocraft Online @ United States,Velocraft Online,United States,core,1,,,9,9,7,9,100.0,0,0,2026-09-05,2026-09-05,2026-10-19,47,65,6
+Velvetritual Health @ United States,Velvetritual Health,United States,core,1,,,9,9,7,9,100.0,0,0,2026-09-05,2026-09-05,2026-10-06,47,65,4
+Verdant Table Store @ United States,Verdant Table Store,United States,core,1,,,9,9,6,9,100.0,0,0,2026-07-22,2026-07-22,2026-08-17,7,65,4
+threadnoble.com @ United States,threadnoble.com,United States,core,1,,,9,9,7,9,100.0,0,0,2026-09-02,2026-09-02,2026-10-08,48,65,5
+Bloom Fort Kids Biz @ United States,Bloom Fort Kids Biz,United States,core,1,,,8,8,6,8,100.0,0,0,2026-01-03,2026-01-03,2026-01-06,7,65,3
+Emberkitchen Design @ United States,Emberkitchen Design,United States,core,1,,,8,8,4,8,100.0,0,0,2026-09-03,2026-09-03,2026-10-19,1,65,3
+Emberlane Health @ United States,Emberlane Health,United States,core,1,,,8,8,7,8,100.0,0,0,2026-08-13,2026-08-13,2026-09-03,38,65,5
+Foragefuel Energy @ United States,Foragefuel Energy,United States,core,1,,,8,8,4,8,100.0,0,0,2026-09-13,2026-09-13,2026-10-14,25,65,4
+Grainhaus Store @ United States,Grainhaus Store,United States,core,1,,,8,8,6,8,100.0,0,0,2026-08-23,2026-08-23,2026-10-16,49,65,5
+Sablesteam Energy @ United States,Sablesteam Energy,United States,core,1,,,8,8,6,8,100.0,0,0,2026-08-19,2026-08-19,2026-09-17,6,65,3
+Solestice Health @ United States,Solestice Health,United States,core,1,,,8,8,4,8,100.0,0,0,2026-09-25,2026-09-25,2026-10-30,6,65,3
+Tidepoolkids Online @ United States,Tidepoolkids Online,United States,core,1,,,8,8,6,8,100.0,0,0,2026-08-23,2026-08-23,2026-10-16,4,65,4
+Trailmark Design @ United States,Trailmark Design,United States,core,1,,,8,8,5,8,100.0,0,4,2026-09-05,2026-09-05,2026-11-30,25,65,3
+Bloomthread @ United States,Bloomthread,United States,core,1,,,7,7,5,7,100.0,0,0,2026-09-21,2026-09-21,2026-11-04,26,65,4
+Packridge Best @ United States,Packridge Best,United States,core,1,,,7,7,4,7,100.0,0,0,2026-08-13,2026-08-13,2026-09-10,7,65,3
+Platinum Spaces @ United States,Platinum Spaces,United States,core,1,,,7,7,4,7,100.0,0,0,2024-06-06,2026-06-16,2026-07-15,19,65,3
+Ridgeline Basecamp Design @ United States,Ridgeline Basecamp Design,United States,core,1,,,7,7,4,7,100.0,0,7,2026-11-18,2026-11-18,2026-11-18,49,65,4
+Roamready @ United States,Roamready,United States,core,1,,,7,7,4,7,100.0,0,0,2026-11-30,2026-11-30,2026-11-30,28,65,4
+Saltedwave Shop @ United States,Saltedwave Shop,United States,core,1,,,7,7,4,7,100.0,0,0,2026-09-03,2026-09-03,2026-10-08,7,65,4
+Sole Mates @ United States,Sole Mates,United States,core,1,,,7,7,5,7,100.0,0,0,2024-06-13,2026-06-10,2026-07-10,1,65,3
+Stonevault Art @ United States,Stonevault Art,United States,core,1,,,7,7,5,7,100.0,0,0,2026-09-22,2026-09-22,2026-10-26,49,65,4
+Tenderfield Land @ United States,Tenderfield Land,United States,core,1,,,7,7,4,7,100.0,0,0,2026-08-02,2026-08-02,2026-08-27,25,65,3
+Tendling Shop @ United States,Tendling Shop,United States,core,1,,,7,7,4,7,100.0,0,0,2026-06-22,2026-06-22,2026-06-26,7,65,3
+coilhouse.shop @ United States,coilhouse.shop,United States,core,1,,,7,7,4,7,100.0,0,0,2026-10-01,2026-10-01,2026-11-10,49,65,4
+thirdrailcoffeeco.club @ United States,thirdrailcoffeeco.club,United States,core,1,,,7,7,3,7,100.0,0,0,2026-09-24,2026-09-24,2026-10-25,1,65,3
+Fur Real Tech @ United States,Fur Real Tech,United States,core,1,,,6,6,5,6,100.0,0,0,2026-04-05,2026-04-05,2026-04-07,26,65,4
+Glowlittles @ United States,Glowlittles,United States,core,1,,,6,6,5,6,100.0,0,0,2026-09-08,2026-09-08,2026-11-02,49,65,5
+Lumenclay.com @ United States,Lumenclay.com,United States,core,1,,,6,6,3,6,100.0,0,0,2026-09-21,2026-09-21,2026-11-21,26,65,3
+fairwaystandard.shop @ United States,fairwaystandard.shop,United States,core,1,,,6,6,3,6,100.0,0,0,2026-10-14,2026-10-14,2026-11-28,19,65,3
+happytailsco.world @ United States,happytailsco.world,United States,core,1,,,6,6,4,6,100.0,0,0,2026-10-30,2026-10-30,2026-12-04,49,65,4
+secondseason.design @ United States,secondseason.design,United States,core,1,,,6,6,3,6,100.0,0,0,2026-10-06,2026-10-06,2026-11-18,25,65,3
+willowweft.com @ United States,willowweft.com,United States,core,1,,,6,6,4,6,100.0,0,0,2026-09-28,2026-09-28,2026-11-11,26,65,4
+BabyHugy @ Morocco,BabyHugy,Morocco,core,1,,,5,5,4,5,100.0,0,0,2026-08-19,2026-08-19,2026-09-06,20,65,4
+Loopleaf Tech @ United States,Loopleaf Tech,United States,core,1,,,5,5,4,5,100.0,0,0,2025-11-12,2025-11-12,2026-07-17,27,65,4
+Pixel Porch @ United States,Pixel Porch,United States,core,1,,,5,5,3,5,100.0,0,0,2024-05-28,2026-05-03,2026-06-11,19,65,3
+Plantopia Corner @ United States,Plantopia Corner,United States,core,1,,,5,5,5,5,100.0,0,0,2024-06-05,2026-06-12,2026-07-24,19,65,3
+Tinycompass Store @ United States,Tinycompass Store,United States,core,1,,,5,5,4,5,100.0,0,3,2026-12-01,2026-12-01,2026-12-01,49,65,4
+fuelfield.online @ United States,fuelfield.online,United States,core,1,,,5,5,3,5,100.0,0,0,2026-11-08,2026-11-08,2026-11-25,19,65,3
+gritgable.com @ United States,gritgable.com,United States,core,1,,,5,5,3,5,100.0,0,0,2026-10-05,2026-10-05,2026-11-03,3,65,3
+relicrow.online @ United States,relicrow.online,United States,core,1,,,5,5,3,5,100.0,0,0,2026-10-22,2026-10-22,2026-12-01,25,65,3
+saltmark swim @ United States,saltmark swim,United States,core,1,,,5,5,3,5,100.0,0,0,2026-10-20,2026-10-20,2026-12-04,26,65,3
+vitalinklabs.com @ United States,vitalinklabs.com,United States,core,1,,,5,5,3,5,100.0,0,0,2026-09-24,2026-09-24,2026-10-26,26,65,3
+Casual Wear Corner Online @ United States,Casual Wear Corner Online,United States,core,1,,,4,4,3,4,100.0,0,0,2026-05-11,2026-05-11,2026-05-12,7,65,3
+Foldecx @ United States,Foldecx,United States,core,1,,,4,4,4,4,100.0,0,0,2026-08-20,2026-08-20,2026-09-02,25,65,3
+Inspire art @ United States,Inspire art,United States,core,1,,,4,4,3,4,100.0,0,0,2024-06-11,2026-06-17,2026-07-20,25,65,3
+Satin Boudoir @ United States,Satin Boudoir,United States,core,1,,,4,4,4,4,100.0,0,0,2026-08-20,2026-08-20,2026-09-16,14,65,4
+crisptheory.shop @ United States,crisptheory.shop,United States,core,1,,,4,4,3,4,100.0,0,0,2026-09-30,2026-09-30,2026-11-04,25,65,3
+glowtheory.one @ United States,glowtheory.one,United States,core,1,,,4,4,3,4,100.0,0,0,2026-10-26,2026-10-26,2026-11-29,26,65,3
+ironcrestkitchen.com @ United States,ironcrestkitchen.com,United States,core,1,,,4,4,3,4,100.0,0,0,2026-09-28,2026-09-28,2026-11-15,26,65,3
+portsidetech.wine @ United States,portsidetech.wine,United States,core,1,,,4,4,3,4,100.0,0,0,2026-10-22,2026-10-22,2026-11-28,26,65,3
+stridesupply.ink @ United States,stridesupply.ink,United States,core,1,,,4,4,3,4,100.0,0,0,2026-10-30,2026-10-30,2026-12-01,25,65,3
+fielddayoutfitters.com @ United States,fielddayoutfitters.com,United States,core,1,,,3,3,3,3,100.0,0,0,2026-11-24,2026-11-24,2026-12-02,25,65,3
+firstwatchco.watch @ United States,firstwatchco.watch,United States,core,1,,,3,3,3,3,100.0,0,0,2026-11-25,2026-11-25,2026-12-02,19,65,3
+paperkitestudio.app @ United States,paperkitestudio.app,United States,core,1,,,3,3,3,3,100.0,0,0,2026-11-12,2026-11-12,2026-11-24,25,65,3
+LittleAngelDreams @ United States,LittleAngelDreams,United States,core,2,,,25,25,22,25,100.0,0,0,2026-07-11,2026-07-11,2026-12-03,7,9,17
+Shop Fitness Metrics @ United States,Shop Fitness Metrics,United States,core,2,,,23,23,18,23,100.0,0,0,2026-05-25,2026-05-25,2026-12-02,6,9,13
+The Frazzled Flame @ United States,The Frazzled Flame,United States,core,2,,,18,18,16,18,100.0,0,0,2026-07-09,2026-07-09,2026-11-30,7,9,16
+Black Dove Apparel @ United States,Black Dove Apparel,United States,core,2,,,16,16,14,16,100.0,0,0,2021-04-04,2026-07-08,2026-12-01,5,8,13
+LaVon's Essentials @ United States,LaVon's Essentials,United States,core,2,,,14,14,13,14,100.0,0,0,2026-09-29,2026-09-29,2026-11-30,7,9,13
+noblehavenpetcare @ United States,noblehavenpetcare,United States,core,2,,,11,11,10,11,100.0,0,0,2026-07-08,2026-07-08,2026-11-23,5,8,10
+MossandMorrowStore @ United Kingdom,MossandMorrowStore,United Kingdom,core,2,,,7,7,7,7,100.0,0,0,2026-11-23,2026-11-23,2026-12-03,5,8,7
+Pawsibly Everything @ United States,Pawsibly Everything,United States,core,2,,,6,6,6,6,100.0,0,0,2026-11-03,2026-11-03,2026-11-24,1,6,4
+Trilipiderm @ United States,Trilipiderm,United States,core,2,,,5,5,5,5,100.0,0,0,2025-09-18,2025-09-18,2026-11-30,4,9,4
+Bee Still Art Studio @ United States,Bee Still Art Studio,United States,core,2,,,3,3,3,3,100.0,0,0,2026-11-01,2026-11-01,2026-11-06,1,7,3
+BASICSS @ United Kingdom,BASICSS,United Kingdom,core,3,,,11,9,8,11,100.0,0,0,2025-12-08,2025-12-08,2026-08-19,2,8,3
+Born One @ Brazil,Born One,Brazil,core,3,,,7,7,6,7,100.0,0,0,2025-09-02,2025-09-02,2026-05-21,4,8,4
+360 Sports @ Philippines,360 Sports,Philippines,core,3,,,6,6,5,6,100.0,0,0,2025-04-20,2025-04-20,2026-02-26,5,8,3
+Nestify @ Hong Kong SAR,Nestify,Hong Kong SAR,core,3,,,6,6,5,6,100.0,0,0,2026-01-31,2026-01-31,2026-03-01,5,8,3
+Caribioty @ Martinique,Caribioty,Martinique,core,3,,,5,5,5,4,80.0,0,0,2025-09-27,2025-09-27,2026-02-04,5,8,3
+lalevanatural @ United States,lalevanatural,United States,core,3,,,5,5,4,5,100.0,0,0,2025-06-06,2025-06-06,2026-05-19,6,8,3
+ByQline @ Czechia,ByQline,Czechia,core,3,,,3,3,3,3,100.0,0,0,2026-03-08,2026-03-08,2026-03-11,7,8,3
+Soul Curiosity @ United States,Soul Curiosity,United States,core,3,,,3,3,3,3,100.0,0,0,2017-05-05,2025-01-30,2026-03-27,7,8,3
+Wuddayah @ France,Wuddayah,France,core,3,,,3,3,3,3,100.0,0,0,2026-01-27,2026-01-27,2026-03-25,1,8,3
+Bego Fashion @ Spain,Bego Fashion,Spain,core,4,,,15,15,12,14,93.3,0,0,2025-12-24,2025-12-24,2026-11-16,8,8,5
+puppylovebda @ United Kingdom,puppylovebda,United Kingdom,core,4,,,11,11,8,11,100.0,0,0,2024-11-20,2026-08-09,2026-11-17,8,8,6
+ChasingFireflies @ United States,ChasingFireflies,United States,core,4,,,10,10,8,10,100.0,0,0,2026-04-20,2026-04-20,2026-11-17,8,8,6
+Louise care @ United States,Louise care,United States,core,4,,,8,8,5,8,100.0,0,0,2026-10-01,2026-10-01,2026-11-06,8,8,5
+Velyora @ Mexico,Velyora,Mexico,core,4,,,8,8,5,8,100.0,0,0,2026-10-09,2026-10-09,2026-11-06,8,8,5
+trendyvault @ United Kingdom,trendyvault,United Kingdom,core,4,,,6,6,6,6,100.0,0,0,2026-11-08,2026-11-08,2026-12-01,8,8,5
+Issania @ United States,Issania,United States,core,4,,,5,5,5,5,100.0,0,0,2024-11-13,2026-09-28,2026-11-09,8,8,5
+Pieces Of Love @ United States,Pieces Of Love,United States,core,4,,,4,4,4,4,100.0,0,0,2026-10-02,2026-10-02,2026-11-08,7,8,4
+Empower Girls @ United States,Empower Girls,United States,core,4,,,3,3,3,3,100.0,0,0,2026-09-29,2026-09-29,2026-11-05,7,8,3
+Bloomora @ Canada,Bloomora,Canada,core,5,,,7,7,7,7,100.0,0,0,2026-11-24,2026-11-24,2026-12-04,7,8,7
+Luxora Wall Decor @ United Kingdom,Luxora Wall Decor,United Kingdom,core,5,,,7,7,7,7,100.0,0,0,2026-11-22,2026-11-22,2026-12-04,6,8,7
+Tiny Bundled @ United States,Tiny Bundled,United States,core,5,,,7,7,6,7,100.0,0,0,2026-10-29,2026-10-29,2026-12-04,4,8,5
+Glowvia @ Austria,Glowvia,Austria,core,5,,,6,6,6,6,100.0,0,0,2026-11-24,2026-11-24,2026-12-04,4,8,5
+Luxeora @ Australia,Luxeora,Australia,core,5,,,6,6,6,6,100.0,0,0,2026-11-22,2026-11-22,2026-12-04,6,8,6
+Evercres @ Canada,Evercres,Canada,core,5,,,5,5,5,5,100.0,0,1,2026-10-30,2026-10-30,2026-11-14,5,8,5
+Westbrook @ Switzerland,Westbrook,Switzerland,core,5,,,5,5,5,5,100.0,0,1,2026-10-29,2026-10-29,2026-11-15,5,8,5
+Oak & Main @ United States,Oak & Main,United States,core,5,,,4,4,4,4,100.0,0,0,2026-10-31,2026-10-31,2026-11-08,2,8,3
+Zingo Stores @ United Arab Emirates,Zingo Stores,United Arab Emirates,core,5,,,3,3,3,3,100.0,0,0,2026-02-05,2026-02-05,2026-02-15,1,8,3
+One roof shopping @ United States,One roof shopping,United States,core,6,,,15,15,13,15,100.0,0,0,2026-06-08,2026-06-08,2026-11-21,5,7,6
+Eman Collection @ Pakistan,Eman Collection,Pakistan,core,6,,,8,8,6,8,100.0,0,0,2026-09-04,2026-09-04,2026-11-17,3,7,4
+Planet Kilo @ United States,Planet Kilo,United States,core,6,,,8,8,6,8,100.0,0,0,2026-10-13,2026-10-13,2026-11-13,6,7,5
+WYNFLARE @ United States,WYNFLARE,United States,core,6,,,8,8,8,8,100.0,0,0,2026-09-12,2026-09-12,2026-11-05,5,7,5
+Jetwintech By JetmarqDMCorp @ Philippines,Jetwintech By JetmarqDMCorp,Philippines,core,6,,,6,6,4,6,100.0,0,0,2026-09-04,2026-09-04,2026-09-05,1,6,3
+The Happy Baby Store @ United States,The Happy Baby Store,United States,core,6,,,5,5,4,5,100.0,0,0,2026-08-07,2026-08-07,2026-10-07,2,6,3
+SNS Casting @ United States,SNS Casting,United States,core,6,,,4,4,4,4,100.0,0,0,2026-05-22,2026-05-22,2026-09-20,4,7,3
+Simply Amazing @ United States,Simply Amazing,United States,core,6,,,4,4,4,4,100.0,0,0,2026-10-01,2026-10-01,2026-10-16,4,7,3
+Paula und Paul @ Germany,Paula und Paul,Germany,core,7,,,6,6,3,6,100.0,0,0,2026-08-03,2026-08-03,2026-10-03,5,5,3
+CATTOLOGY SMART PET SOLUTIONS @ United Kingdom,CATTOLOGY SMART PET SOLUTIONS,United Kingdom,core,7,,,5,5,3,5,100.0,0,0,2026-09-07,2026-09-07,2026-10-05,5,5,3
+METUKKA @ Israel,METUKKA,Israel,core,7,,,5,5,3,5,100.0,0,0,2026-03-02,2026-03-02,2026-06-13,5,5,3
+NeuraLed @ France,NeuraLed,France,core,7,,,5,5,3,5,100.0,0,0,2026-07-08,2026-07-08,2026-07-15,5,5,3
+MakeSquid @ United States,MakeSquid,United States,core,7,,,4,4,3,4,100.0,0,0,2026-06-17,2026-06-17,2026-07-12,5,5,3
+Caribekit @ Curaçao,Caribekit,Curaçao,core,7,,,3,3,3,3,100.0,0,0,2026-07-02,2026-07-02,2026-07-05,5,5,3
+TheMatchaTokyo @ Canada,TheMatchaTokyo,Canada,core,8,,,6,6,6,6,100.0,0,0,2026-02-20,2026-02-20,2026-03-03,4,4,6
+Venlu @ Germany,Venlu,Germany,core,8,,,6,6,6,6,100.0,0,0,2026-02-26,2026-02-26,2026-03-11,3,4,3
+Asra Luxury @ United Arab Emirates,Asra Luxury,United Arab Emirates,core,8,,,5,5,5,4,80.0,0,0,2026-02-11,2026-02-11,2026-02-24,2,4,4
+BEJOU @ United States,BEJOU,United States,core,8,,,5,5,5,5,100.0,0,0,2026-02-17,2026-02-17,2026-03-04,4,4,5
+Seikis @ Germany,Seikis,Germany,core,8,,,4,4,4,4,100.0,0,0,2026-02-24,2026-02-24,2026-03-02,3,4,4
+Shrike @ United States,Shrike,United States,synced,,0,7.316,21,21,14,21,100.0,0,0,2026-03-30,2026-03-30,2026-09-07,0,35,8
+Aries x Rose @ Australia,Aries x Rose,Australia,synced,,0,7.302,11,11,8,11,100.0,0,0,2025-05-22,2025-05-22,2026-11-01,0,43,6
+Beauty Queens Cosmetics @ United Kingdom,Beauty Queens Cosmetics,United Kingdom,synced,,0,8.272,8,8,6,8,100.0,0,0,2026-03-31,2026-03-31,2026-04-06,0,148,6
+Hair Sweden @ Sweden,Hair Sweden,Sweden,synced,,0,8.039,7,7,7,7,100.0,0,0,2026-05-26,2026-05-26,2026-08-05,0,196,5
+Ringova.pk @ Pakistan,Ringova.pk,Pakistan,synced,,0,6.96,6,6,6,6,100.0,0,0,2026-07-08,2026-07-08,2026-07-25,0,128,4
+Tasty Fruits @ Denmark,Tasty Fruits,Denmark,synced,,0,9.489,6,6,6,6,100.0,0,0,2026-03-06,2026-03-06,2026-05-22,0,59,5
+Don’t Get Comfy Apparel @ United Kingdom,Don’t Get Comfy Apparel,United Kingdom,synced,,0,6.147,5,5,4,5,100.0,0,0,2026-05-08,2026-05-08,2026-05-08,0,28,4
+GUGII GLOW @ Pakistan,GUGII GLOW,Pakistan,synced,,0,6.724,5,5,5,4,80.0,0,0,2026-03-24,2026-03-24,2026-06-30,0,135,5
+Nature Pure Remedies @ United States,Nature Pure Remedies,United States,synced,,0,9.361,5,5,5,5,100.0,0,0,2026-06-01,2026-06-01,2026-06-06,0,144,5
+P&G VAN BODY PARTS @ United Kingdom,P&G VAN BODY PARTS,United Kingdom,synced,,0,6.79,5,5,5,5,100.0,0,0,2025-05-26,2025-05-26,2026-06-09,0,176,5
+Shopixo Mart @ United States,Shopixo Mart,United States,synced,,0,7.03,5,5,5,5,100.0,0,0,2026-10-08,2026-10-08,2026-10-29,0,85,5
+Snapcart.pk @ Pakistan,Snapcart.pk,Pakistan,synced,,0,7.281,5,5,5,5,100.0,0,0,2024-11-29,2026-01-05,2026-05-13,0,96,4
+Divine Aura @ Pakistan,Divine Aura,Pakistan,synced,,0,8.324,4,4,4,4,100.0,0,0,2026-06-25,2026-06-25,2026-08-26,0,74,4
+Elite Soles @ United States,Elite Soles,United States,synced,,0,8.136,4,4,4,4,100.0,0,0,2026-10-18,2026-10-18,2026-11-12,0,106,4
+FitSlim Store @ Australia,FitSlim Store,Australia,synced,,0,7.489,4,4,4,4,100.0,0,0,2026-07-08,2026-07-08,2026-07-16,0,97,4
+Japan Auto Parts Store @ United States,Japan Auto Parts Store,United States,synced,,0,7.489,4,4,4,4,100.0,0,0,2026-06-23,2026-06-23,2026-06-29,0,79,4
+Just Be Creative by Ateljee @ Belgium,Just Be Creative by Ateljee,Belgium,synced,,0,7.489,4,4,4,4,100.0,0,0,2026-03-10,2026-03-10,2026-05-16,0,103,4
+NEWY Supps @ United States,NEWY Supps,United States,synced,,0,8.324,4,4,4,4,100.0,0,0,2026-09-02,2026-09-02,2026-09-17,0,55,4
+PrettyTick @ United States,PrettyTick,United States,synced,,0,7.819,4,4,4,4,100.0,0,1,2026-10-08,2026-10-08,2026-10-14,0,72,4
+The Handworker @ Germany,The Handworker,Germany,synced,,0,6.16,4,4,3,4,100.0,0,0,2026-06-01,2026-06-01,2026-07-04,0,58,3
+jaymedlifesciences @ Pakistan,jaymedlifesciences,Pakistan,synced,,0,6.147,4,4,4,4,100.0,0,0,2026-04-14,2026-04-14,2026-04-16,0,48,3
+pavortyy @ United Kingdom,pavortyy,United Kingdom,synced,,0,7.101,4,4,4,4,100.0,0,0,2026-10-27,2026-10-27,2026-10-30,0,95,4
+usclothing @ United Kingdom,usclothing,United Kingdom,synced,,0,7.489,4,4,4,4,100.0,0,0,2026-05-23,2026-05-23,2026-07-06,0,107,4
+Clavix @ United Kingdom,Clavix,United Kingdom,synced,,0,6.215,3,3,3,3,100.0,0,0,2026-08-24,2026-08-24,2026-09-09,0,64,3
+Faith and Happiness Store @ United States,Faith and Happiness Store,United States,synced,,0,6.749,3,3,3,3,100.0,0,0,2022-05-18,2026-04-27,2026-05-05,0,46,3
+GLAMMSNAP @ Pakistan,GLAMMSNAP,Pakistan,synced,,0,6.188,3,3,3,3,100.0,0,0,2025-10-29,2025-10-29,2025-11-26,0,28,3
+"Kids Toys, Adult Issues @ United States","Kids Toys, Adult Issues",United States,synced,,0,6.188,3,3,3,3,100.0,0,0,2025-10-01,2025-10-01,2025-10-03,0,21,3
+Kuratd Studio @ United Kingdom,Kuratd Studio,United Kingdom,synced,,0,6.073,3,3,3,3,100.0,0,0,2025-09-28,2025-09-28,2025-10-06,0,102,3
+Loris Healthcare @ Pakistan,Loris Healthcare,Pakistan,synced,,0,6.27,3,3,3,3,100.0,0,0,2026-03-03,2026-03-03,2026-03-05,0,70,3
+Nata Portuguese Bakery @ New Zealand,Nata Portuguese Bakery,New Zealand,synced,,0,6.014,3,3,3,3,100.0,0,0,2026-05-31,2026-05-31,2026-06-28,0,112,3
+Zabi Drops @ United Kingdom,Zabi Drops,United Kingdom,synced,,0,6.749,3,3,3,3,100.0,0,0,2026-08-11,2026-08-11,2026-08-17,0,45,3
+Clean Living Shop @ United States,Clean Living Shop,United States,synced,,1,6.368,5,5,2,5,100.0,0,0,2026-05-18,2026-05-18,2026-05-21,0,66,2
+brewbarrel.coffee @ United States,brewbarrel.coffee,United States,synced,,1,6.368,5,5,2,5,100.0,0,0,2026-11-04,2026-11-04,2026-12-04,0,66,2
+heritagethread.ink @ United States,heritagethread.ink,United States,synced,,1,6.368,5,5,2,5,100.0,0,0,2026-11-03,2026-11-03,2026-12-04,0,66,2
+Glowgrove US @ United States,Glowgrove US,United States,synced,,1,6.368,4,4,2,4,100.0,0,0,2026-06-04,2026-06-04,2026-06-10,0,66,2
+Inkdesk VIP @ United States,Inkdesk VIP,United States,synced,,1,6.368,4,4,2,4,100.0,0,0,2026-11-30,2026-11-30,2026-11-30,0,66,2
+duskwell.ink @ United States,duskwell.ink,United States,synced,,1,6.368,4,4,2,4,100.0,0,0,2026-10-22,2026-10-22,2026-12-04,0,66,2
+marginnotes.shop @ United States,marginnotes.shop,United States,synced,,1,6.368,4,4,2,4,100.0,0,0,2026-10-10,2026-10-10,2026-11-18,0,66,2
+pinemossplay.com @ United States,pinemossplay.com,United States,synced,,1,6.368,4,4,2,4,100.0,0,0,2026-10-06,2026-10-06,2026-11-21,0,66,2
+EyewearMix.com @ United States,EyewearMix.com,United States,synced,,1,6.256,3,3,3,3,100.0,0,0,2023-11-13,2026-07-06,2026-07-06,0,59,2
+Green Porch Co. @ United States,Green Porch Co.,United States,synced,,1,6.368,3,3,2,3,100.0,0,0,2026-10-25,2026-10-25,2026-11-29,0,66,2
+emberhollow.shop @ United States,emberhollow.shop,United States,synced,,1,6.368,3,3,2,3,100.0,0,0,2026-10-06,2026-10-06,2026-10-28,0,66,2
+saddlestitch.online @ United States,saddlestitch.online,United States,synced,,1,6.368,3,3,2,3,100.0,0,0,2026-10-25,2026-10-25,2026-11-29,0,66,2
+secondskinathletics.com @ United States,secondskinathletics.com,United States,synced,,1,6.368,3,3,2,3,100.0,0,0,2026-11-29,2026-11-29,2026-12-02,0,66,2
+trailheadoutfitters.fit @ United States,trailheadoutfitters.fit,United States,synced,,1,6.368,3,3,2,3,100.0,0,0,2026-11-12,2026-11-12,2026-11-24,0,66,2
+Fitness Tech Zone (Password: 1) @ United States,Fitness Tech Zone (Password: 1),United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-08-19,2026-08-19,2026-08-27,0,66,2
+Notivio Ink @ United States,Notivio Ink,United States,synced,,1,6.734,2,2,2,2,100.0,0,0,2025-09-29,2025-09-29,2025-09-29,0,59,2
+Pocket Tech Co. @ United States,Pocket Tech Co.,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-08,2026-11-08,2026-11-17,0,66,2
+Smartflowlabs @ Canada,Smartflowlabs,Canada,synced,,1,6.368,2,2,2,2,100.0,0,0,2025-08-21,2025-08-21,2026-01-14,0,66,2
+The Bookworm Shack @ United States,The Bookworm Shack,United States,synced,,1,6.734,2,2,2,2,100.0,0,0,2024-06-09,2026-06-17,2026-06-17,0,59,2
+brassbloom.club @ United States,brassbloom.club,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-22,2026-11-22,2026-12-02,0,66,2
+brightlittleminds.world @ United States,brightlittleminds.world,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-17,2026-11-17,2026-11-21,0,66,2
+calmharbor.design @ United States,calmharbor.design,United States,synced,,1,6.734,2,2,2,2,100.0,0,0,2026-11-10,2026-11-10,2026-11-18,0,59,2
+castreel.shop @ United States,castreel.shop,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-21,2026-11-21,2026-11-25,0,66,2
+evergreengoods.design @ United States,evergreengoods.design,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-15,2026-11-15,2026-11-24,0,66,2
+littleharborkids.com @ United States,littleharborkids.com,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-10-21,2026-10-21,2026-11-15,0,66,2
+manestreet.online @ United States,manestreet.online,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-17,2026-11-17,2026-11-24,0,66,2
+spicetrailpantry.kitchen @ United States,spicetrailpantry.kitchen,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-02,2026-11-02,2026-11-25,0,66,2
+steepfoldtea.com @ United States,steepfoldtea.com,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-10,2026-11-10,2026-12-01,0,66,2
+summitsupplyco.design @ United States,summitsupplyco.design,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-17,2026-11-17,2026-11-21,0,66,2
+trailtreatsco.com @ United States,trailtreatsco.com,United States,synced,,1,6.368,2,2,2,2,100.0,0,0,2026-11-29,2026-11-29,2026-12-02,0,66,2
+Ireibita Store @ United States,Ireibita Store,United States,synced,,2,6.853,2,2,2,2,100.0,0,0,2024-02-18,2026-07-11,2026-07-11,0,6,2
+Keepsake Carpets @ United States,Keepsake Carpets,United States,synced,,2,6.465,2,2,2,2,100.0,0,0,2026-11-05,2026-11-05,2026-11-05,0,10,2
+Vibe Wear Fashions @ United States,Vibe Wear Fashions,United States,synced,,2,7.519,2,2,2,2,100.0,0,0,2026-11-24,2026-11-24,2026-11-30,0,7,2
+The Sen @ Australia,The Sen,Australia,synced,,3,6.545,3,3,2,3,100.0,0,0,2025-08-17,2025-08-17,2026-03-14,0,9,2
+Kings Cups @ United States,Kings Cups,United States,synced,,3,6.545,2,2,2,2,100.0,0,0,2025-12-20,2025-12-20,2026-01-30,0,9,2
+Studio Barre Store @ Czechia,Studio Barre Store,Czechia,synced,,3,6.545,2,2,2,2,100.0,0,0,2024-12-11,2025-09-15,2026-02-02,0,9,2
+Trendora @ United Kingdom,Trendora,United Kingdom,synced,,4,6.019,2,2,2,2,100.0,0,0,2026-10-01,2026-10-01,2026-10-13,0,9,2
+Arabia @ Saudi Arabia,Arabia,Saudi Arabia,synced,,5,6.074,3,3,3,3,100.0,0,0,2026-09-09,2026-09-09,2026-09-09,0,9,2
+Silhouette & Silk @ United Kingdom,Silhouette & Silk,United Kingdom,synced,,5,7.262,3,3,3,3,100.0,0,0,2026-11-04,2026-11-04,2026-11-15,0,8,3
+Tradeyard @ Saudi Arabia,Tradeyard,Saudi Arabia,synced,,5,6.074,3,3,3,3,100.0,0,2,2026-09-04,2026-09-04,2026-09-09,0,9,2
+AR AM ACCESSORIES @ United States,AR AM ACCESSORIES,United States,synced,,7,6.219,6,6,4,6,100.0,0,0,2026-09-24,2026-09-24,2026-12-01,0,6,2
+AJB Interiors @ United Kingdom,AJB Interiors,United Kingdom,synced,,7,6.997,5,5,2,5,100.0,0,0,2026-07-13,2026-07-13,2026-08-27,0,6,2
+Aire Valley Golf Balls @ United Kingdom,Aire Valley Golf Balls,United Kingdom,synced,,7,6.997,4,4,2,4,100.0,0,0,2026-07-15,2026-07-15,2026-07-28,0,6,2
+Carrick Dog Shop @ United Kingdom,Carrick Dog Shop,United Kingdom,synced,,7,6.997,4,4,2,4,100.0,0,0,2026-08-17,2026-08-17,2026-08-26,0,6,2
+KitClub @ Netherlands,KitClub,Netherlands,synced,,7,6.997,4,4,2,4,100.0,0,0,2026-08-19,2026-08-19,2026-09-12,0,6,2
+Leo Lash Range @ United Kingdom,Leo Lash Range,United Kingdom,synced,,7,6.997,4,4,2,4,100.0,0,0,2026-07-15,2026-07-15,2026-07-30,0,6,2
+RouteGuard @ United States,RouteGuard,United States,synced,,7,6.997,4,4,2,4,100.0,0,0,2026-07-07,2026-07-07,2026-07-08,0,6,2
+VALCREST™ @ United States,VALCREST™,United States,synced,,7,6.52,4,4,3,4,100.0,0,0,2026-06-06,2026-06-06,2026-08-14,0,6,2
+gummy TECH @ Canada,gummy TECH,Canada,synced,,7,6.52,4,4,3,4,100.0,0,0,2026-04-21,2026-04-21,2026-07-30,0,6,2
+Backtosomalia @ United States,Backtosomalia,United States,synced,,7,6.997,3,3,2,3,100.0,0,0,2026-05-17,2026-05-17,2026-06-29,0,6,2
+CANCER WON'T STEAL MY SHINE @ United States,CANCER WON'T STEAL MY SHINE,United States,synced,,7,6.997,3,3,2,3,100.0,0,0,2026-07-28,2026-07-28,2026-07-30,0,6,2
+Lipoelastic @ South Africa,Lipoelastic,South Africa,synced,,7,6.997,3,3,2,3,100.0,0,0,2026-07-08,2026-07-08,2026-07-12,0,6,2
+OEM Originally Equipped Male @ United States,OEM Originally Equipped Male,United States,synced,,7,6.997,3,3,2,3,100.0,0,0,2026-07-28,2026-07-28,2026-07-29,0,6,2
+Black Girls Golf Lifestyle @ United States,Black Girls Golf Lifestyle,United States,synced,,7,6.997,2,2,2,2,100.0,0,0,2026-08-11,2026-08-11,2026-08-17,0,6,2
+LOUÉE MONAÉ @ United Kingdom,LOUÉE MONAÉ,United Kingdom,synced,,7,6.997,2,2,2,2,100.0,0,0,2026-08-17,2026-08-17,2026-08-18,0,6,2
+UK Revolutions Limited @ United Kingdom,UK Revolutions Limited,United Kingdom,synced,,7,8.174,2,2,2,2,100.0,0,0,2026-05-10,2026-05-10,2026-05-24,0,6,2

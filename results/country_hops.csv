@@ -1,39 +1,41 @@
 store_name,total_reviews,num_countries,country,country_reviews,first_review,last_review,sample_review_id,sample_date,sample_url
-The Sunnah Store,108,2,Bangladesh,62,2025-09-13,2026-12-02,1877264,2025-09-13,https://apps.shopify.com/reviews/1877264
-The Sunnah Store,108,2,United Kingdom,46,2026-08-01,2026-11-26,2306265,2026-08-01,https://apps.shopify.com/reviews/2306265
+The Sunnah Store,112,2,Bangladesh,62,2025-09-13,2026-12-02,1877264,2025-09-13,https://apps.shopify.com/reviews/1877264
+The Sunnah Store,112,2,United Kingdom,50,2026-08-01,2026-12-04,2306265,2026-08-01,https://apps.shopify.com/reviews/2306265
 Thrift store,45,2,United States,44,2026-08-31,2026-12-01,2342795,2026-08-31,https://apps.shopify.com/reviews/2342795
 Thrift store,45,2,Pakistan,1,2026-10-19,2026-10-19,2400809,2026-10-19,https://apps.shopify.com/reviews/2400809
-Pawzena,38,2,United States,2,2026-08-22,2026-08-28,2332470,2026-08-22,https://apps.shopify.com/reviews/2332470
-Pawzena,38,2,United Kingdom,36,2026-10-18,2026-12-01,2399792,2026-10-18,https://apps.shopify.com/reviews/2399792
+Pawzena,39,2,United States,2,2026-08-22,2026-08-28,2332470,2026-08-22,https://apps.shopify.com/reviews/2332470
+Pawzena,39,2,United Kingdom,37,2026-10-18,2026-12-04,2399792,2026-10-18,https://apps.shopify.com/reviews/2399792
 Ultimate Leather,25,2,United Kingdom,24,2026-09-05,2026-10-03,2349697,2026-09-05,https://apps.shopify.com/reviews/2349697
 Ultimate Leather,25,2,Pakistan,1,2026-09-07,2026-09-07,2350858,2026-09-07,https://apps.shopify.com/reviews/2350858
+Luxora,18,5,United States,5,2025-01-21,2026-12-03,1655925,2025-01-21,https://apps.shopify.com/reviews/1655925
+Luxora,18,5,Malta,1,2025-07-05,2025-07-05,1788558,2025-07-05,https://apps.shopify.com/reviews/1788558
+Luxora,18,5,South Africa,1,2026-04-22,2026-04-22,2173428,2026-04-22,https://apps.shopify.com/reviews/2173428
+Luxora,18,5,United Arab Emirates,10,2026-07-04,2026-10-30,2271565,2026-07-04,https://apps.shopify.com/reviews/2271565
+Luxora,18,5,Australia,1,2026-07-24,2026-07-24,1224756,2026-07-24,https://apps.shopify.com/reviews/1224756
 baltoroatelier,18,4,Pakistan,14,2026-02-14,2026-07-25,2081562,2026-02-14,https://apps.shopify.com/reviews/2081562
 baltoroatelier,18,4,Belgium,1,2026-02-18,2026-02-18,2086206,2026-02-18,https://apps.shopify.com/reviews/2086206
 baltoroatelier,18,4,Mexico,1,2026-05-11,2026-05-11,2199331,2026-05-11,https://apps.shopify.com/reviews/2199331
 baltoroatelier,18,4,Australia,2,2026-10-17,2026-10-28,2398733,2026-10-17,https://apps.shopify.com/reviews/2398733
-Luxora,16,5,United States,3,2025-01-21,2026-09-14,1655925,2025-01-21,https://apps.shopify.com/reviews/1655925
-Luxora,16,5,Malta,1,2025-07-05,2025-07-05,1788558,2025-07-05,https://apps.shopify.com/reviews/1788558
-Luxora,16,5,South Africa,1,2026-04-22,2026-04-22,2173428,2026-04-22,https://apps.shopify.com/reviews/2173428
-Luxora,16,5,United Arab Emirates,10,2026-07-04,2026-10-30,2271565,2026-07-04,https://apps.shopify.com/reviews/2271565
-Luxora,16,5,Australia,1,2026-07-24,2026-07-24,1224756,2026-07-24,https://apps.shopify.com/reviews/1224756
-Elitesouq,15,2,United Arab Emirates,3,2026-08-10,2026-11-18,2313613,2026-08-10,https://apps.shopify.com/reviews/2313613
-Elitesouq,15,2,United States,12,2026-10-21,2026-10-23,2402683,2026-10-21,https://apps.shopify.com/reviews/2402683
+Elitesouq,16,2,United Arab Emirates,4,2026-08-10,2026-12-03,2313613,2026-08-10,https://apps.shopify.com/reviews/2313613
+Elitesouq,16,2,United States,12,2026-10-21,2026-10-23,2402683,2026-10-21,https://apps.shopify.com/reviews/2402683
 Layered,13,2,Sweden,3,2025-02-07,2025-04-25,1667667,2025-02-07,https://apps.shopify.com/reviews/1667667
 Layered,13,2,United Arab Emirates,10,2026-10-20,2026-11-28,2401629,2026-10-20,https://apps.shopify.com/reviews/2401629
+Flairscords,11,2,United Arab Emirates,2,2026-07-06,2026-07-10,2271165,2026-07-06,https://apps.shopify.com/reviews/2271165
+Flairscords,11,2,United States,9,2026-07-12,2026-09-20,2277404,2026-07-12,https://apps.shopify.com/reviews/2277404
 Maisa,11,2,India,9,2026-06-15,2026-09-29,2245042,2026-06-15,https://apps.shopify.com/reviews/2245042
 Maisa,11,2,Spain,2,2026-10-16,2026-10-18,2398078,2026-10-16,https://apps.shopify.com/reviews/2398078
 Ostrich Shoes,11,2,Pakistan,1,2026-09-30,2026-09-30,2379335,2026-09-30,https://apps.shopify.com/reviews/2379335
 Ostrich Shoes,11,2,United States,10,2026-10-02,2026-11-29,2381851,2026-10-02,https://apps.shopify.com/reviews/2381851
 WEAR BLOOM,10,2,Pakistan,1,2026-07-27,2026-07-27,2299165,2026-07-27,https://apps.shopify.com/reviews/2299165
 WEAR BLOOM,10,2,United States,9,2026-10-23,2026-11-05,2405733,2026-10-23,https://apps.shopify.com/reviews/2405733
+Ollie,9,2,Hungary,1,2026-04-08,2026-04-08,2154372,2026-04-08,https://apps.shopify.com/reviews/2154372
+Ollie,9,2,United States,8,2026-08-11,2026-12-04,2318272,2026-08-11,https://apps.shopify.com/reviews/2318272
 S.F Prime Watches,9,2,Pakistan,1,2026-11-12,2026-11-12,2427456,2026-11-12,https://apps.shopify.com/reviews/2427456
 S.F Prime Watches,9,2,United Kingdom,8,2026-11-14,2026-11-30,2427558,2026-11-14,https://apps.shopify.com/reviews/2427558
 ZEHVARA,9,2,Pakistan,1,2026-09-22,2026-09-22,2369283,2026-09-22,https://apps.shopify.com/reviews/2369283
 ZEHVARA,9,2,United Arab Emirates,8,2026-09-27,2026-11-23,2375188,2026-09-27,https://apps.shopify.com/reviews/2375188
 minimap.co,9,2,Pakistan,2,2026-10-02,2026-10-02,2381729,2026-10-02,https://apps.shopify.com/reviews/2381729
 minimap.co,9,2,United States,7,2026-10-03,2026-10-06,2383148,2026-10-03,https://apps.shopify.com/reviews/2383148
-Ollie,8,2,Hungary,1,2026-04-08,2026-04-08,2154372,2026-04-08,https://apps.shopify.com/reviews/2154372
-Ollie,8,2,United States,7,2026-08-11,2026-11-26,2318272,2026-08-11,https://apps.shopify.com/reviews/2318272
 Reflections,8,2,Pakistan,7,2026-01-28,2026-06-12,2056299,2026-01-28,https://apps.shopify.com/reviews/2056299
 Reflections,8,2,United States,1,2026-08-31,2026-08-31,2343449,2026-08-31,https://apps.shopify.com/reviews/2343449
 Zainexa,8,2,United Kingdom,1,2026-01-04,2026-01-04,2023687,2026-01-04,https://apps.shopify.com/reviews/2023687
@@ -46,24 +48,33 @@ Golden Hour KSA,6,2,Pakistan,1,2026-10-06,2026-10-06,2385520,2026-10-06,https://
 Golden Hour KSA,6,2,Saudi Arabia,5,2026-10-07,2026-10-22,2386667,2026-10-07,https://apps.shopify.com/reviews/2386667
 Little Royal,6,2,United States,5,2026-10-22,2026-11-09,2404078,2026-10-22,https://apps.shopify.com/reviews/2404078
 Little Royal,6,2,Saudi Arabia,1,2026-11-23,2026-11-23,2429265,2026-11-23,https://apps.shopify.com/reviews/2429265
+Majestic Mart,6,3,United States,1,2026-06-29,2026-06-29,2265110,2026-06-29,https://apps.shopify.com/reviews/2265110
+Majestic Mart,6,3,United Arab Emirates,4,2026-06-30,2026-07-05,2266565,2026-06-30,https://apps.shopify.com/reviews/2266565
+Majestic Mart,6,3,Pakistan,1,2026-08-29,2026-08-29,2340893,2026-08-29,https://apps.shopify.com/reviews/2340893
 Oak & Main,6,2,United States,4,2026-10-31,2026-11-08,2414183,2026-10-31,https://apps.shopify.com/reviews/2414183
 Oak & Main,6,2,Kuwait,2,2026-11-14,2026-11-23,2429531,2026-11-14,https://apps.shopify.com/reviews/2429531
-Orlina,6,2,India,2,2026-09-14,2026-11-13,2355671,2026-09-14,https://apps.shopify.com/reviews/2355671
-Orlina,6,2,United States,4,2026-10-04,2026-10-19,2383823,2026-10-04,https://apps.shopify.com/reviews/2383823
 Sadeem,6,2,Saudi Arabia,5,2026-07-05,2026-07-14,2272331,2026-07-05,https://apps.shopify.com/reviews/2272331
 Sadeem,6,2,Kuwait,1,2026-07-07,2026-07-07,2275436,2026-07-07,https://apps.shopify.com/reviews/2275436
 Chronelle,5,2,United States,4,2026-10-23,2026-11-13,2405268,2026-10-23,https://apps.shopify.com/reviews/2405268
 Chronelle,5,2,Saudi Arabia,1,2026-11-14,2026-11-14,2429328,2026-11-14,https://apps.shopify.com/reviews/2429328
 Elite Soles,5,2,Pakistan,1,2026-10-17,2026-10-17,2398288,2026-10-17,https://apps.shopify.com/reviews/2398288
 Elite Soles,5,2,United States,4,2026-10-18,2026-11-12,2399485,2026-10-18,https://apps.shopify.com/reviews/2399485
+Furniture City (Lahore),5,2,Pakistan,4,2025-09-01,2026-10-14,1861505,2025-09-01,https://apps.shopify.com/reviews/1861505
+Furniture City (Lahore),5,2,Albania,1,2026-09-25,2026-09-25,2373666,2026-09-25,https://apps.shopify.com/reviews/2373666
 Ikram Fabrics,5,2,Pakistan,1,2026-11-10,2026-11-10,2424505,2026-11-10,https://apps.shopify.com/reviews/2424505
 Ikram Fabrics,5,2,United Kingdom,4,2026-11-10,2026-11-16,2424508,2026-11-10,https://apps.shopify.com/reviews/2424508
 MEMOOZA WEAR,5,2,Pakistan,1,2026-09-20,2026-09-20,2367177,2026-09-20,https://apps.shopify.com/reviews/2367177
 MEMOOZA WEAR,5,2,United Arab Emirates,4,2026-11-17,2026-11-30,2432011,2026-11-17,https://apps.shopify.com/reviews/2432011
-Ma-boutiquee,5,2,Pakistan,1,2026-10-02,2026-10-02,2381606,2026-10-02,https://apps.shopify.com/reviews/2381606
-Ma-boutiquee,5,2,Saudi Arabia,4,2026-10-02,2026-10-13,2381712,2026-10-02,https://apps.shopify.com/reviews/2381712
 Nyana Store,5,2,Spain,1,2026-01-21,2026-01-21,2047000,2026-01-21,https://apps.shopify.com/reviews/2047000
 Nyana Store,5,2,Pakistan,4,2026-09-22,2026-10-06,2369249,2026-09-22,https://apps.shopify.com/reviews/2369249
 ShopVerse,5,3,Spain,1,2026-01-11,2026-01-11,2033063,2026-01-11,https://apps.shopify.com/reviews/2033063
 ShopVerse,5,3,Pakistan,1,2026-11-11,2026-11-11,2425750,2026-11-11,https://apps.shopify.com/reviews/2425750
 ShopVerse,5,3,United Arab Emirates,3,2026-11-13,2026-11-19,2428323,2026-11-13,https://apps.shopify.com/reviews/2428323
+Top Lucks,5,2,Pakistan,4,2026-09-25,2026-11-04,2374277,2026-09-25,https://apps.shopify.com/reviews/2374277
+Top Lucks,5,2,United States,1,2026-09-29,2026-09-29,2378597,2026-09-29,https://apps.shopify.com/reviews/2378597
+Zayvoro,5,2,Pakistan,3,2026-10-27,2026-10-31,2410193,2026-10-27,https://apps.shopify.com/reviews/2410193
+Zayvoro,5,2,United Kingdom,2,2026-11-04,2026-11-23,2418930,2026-11-04,https://apps.shopify.com/reviews/2418930
+zingostores,5,2,United Arab Emirates,4,2026-09-04,2026-11-04,2348558,2026-09-04,https://apps.shopify.com/reviews/2348558
+zingostores,5,2,Australia,1,2026-11-16,2026-11-16,2418761,2026-11-16,https://apps.shopify.com/reviews/2418761
+Zabi Drops,4,2,United States,1,2026-07-04,2026-07-04,2271426,2026-07-04,https://apps.shopify.com/reviews/2271426
+Zabi Drops,4,2,United Kingdom,3,2026-08-11,2026-08-17,2321605,2026-08-13,https://apps.shopify.com/reviews/2321605
