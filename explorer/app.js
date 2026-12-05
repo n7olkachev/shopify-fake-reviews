@@ -369,7 +369,7 @@
     return `
       <section class="sec" id="sec-how">
         <div class="sec-h">
-          <div class="sec-k"><b>How we found the ${T.stores} stores</b><span class="sep">·</span>Plain English, step by step</div>
+          <div class="sec-k"><b>How we found the ${T.stores} stores</b></div>
           <h2>We only looked at who reviewed which developer — never the stars, text, or dates</h2>
           <p>We checked ${fmt(SUM.corpus.period_reviews)} public Shopify app reviews from 2025–2026 without reading a single word or checking a single star rating. Two strangers both reviewing a giant like Judge.me proves nothing — but two stores repeatedly reviewing the exact same tiny developers does.</p>
         </div>
@@ -489,7 +489,7 @@
           <div><b>${n2}</b><span>stores in Network 2 — a stealth US farm targeting 5 Hong Kong-linked developer accounts</span></div>
           <div><b class="red">${T.stores_started_2026} of ${T.stores}</b><span>stores only started leaving reviews in 2026</span></div>
         </div>
-        <p class="foot"><a href="#/networks">Explore all ${T.networks} networks with plain-English notes and activity charts →</a></p>
+        <p class="foot"><a href="#/networks">Explore all ${T.networks} networks, store lists, and activity charts →</a></p>
       </section>`;
   }
 
@@ -1226,7 +1226,7 @@
           <h3>Check every number yourself</h3>
           <p>Every network, app, store, and review is open to inspect right here — with direct links straight to the live reviews on apps.shopify.com.</p>
           <div class="verify-grid">
-            <a class="verify-card" href="#/networks"><b>${T.networks} networks</b><span>Interactive map, plain-English notes &amp; stats for every network</span><em>Open networks →</em></a>
+            <a class="verify-card" href="#/networks"><b>${T.networks} networks</b><span>Interactive map, breakdown &amp; stats for every network</span><em>Open networks →</em></a>
             <a class="verify-card" href="#/apps"><b>${fmt(liveApps)} apps</b><span>Filter by Built for Shopify, new in 2026, or 30%+ network share</span><em>Open apps →</em></a>
             <a class="verify-card" href="#/stores"><b>${T.stores} stores</b><span>Every store, claimed country, and who it moves with</span><em>Open stores →</em></a>
             <a class="verify-card" href="#/reviews"><b>${fmt(R.length)} reviews</b><span>Search review text and jump straight to live Shopify links</span><em>Open reviews →</em></a>
@@ -1948,7 +1948,7 @@
       <header class="ph">
         <div class="sec-k"><b>Method, checks &amp; watchlists</b></div>
         <h1>How we found them — what is high confidence vs. what is less certain</h1>
-        <p>Everything on the rest of this site uses only our <b>high-confidence networks</b> (${T.stores} stores — near-zero chance of luck across ${fmt(totRuns)} random scrambles). Below you can read the exact rules in plain English, see all ${T.networks} networks with notes, and inspect our <b>separate lower-confidence watchlists</b> that we deliberately leave out of the headline numbers. Full technical write-up: ${repoLink('METHODOLOGY.md')}.</p>
+        <p>Everything on the rest of this site uses only our <b>high-confidence networks</b> (${T.stores} stores — near-zero chance of luck across ${fmt(totRuns)} random scrambles). Below are the exact detection rules, a breakdown of all ${T.networks} networks, and our <b>separate lower-confidence watchlists</b> that we deliberately leave out of the headline numbers. Full technical write-up: ${repoLink('METHODOLOGY.md')}.</p>
       </header>
       <div class="prose">
         <h2>1. What data we looked at</h2>
@@ -1984,7 +1984,7 @@
         <p>Every network returned by the exact rule above is shown below — none were hand-picked or silently deleted. Notice that <b>Network 1</b> and <b>Network 2</b> account for nearly 90% of all stores, and <b>Network 4</b> is openly flagged with a caution note because three separate developer accounts belong to one Hanoi studio:</p>
       </div>
       <table class="t dense">
-        <thead><tr><th>Network</th><th class="r">Stores<br><span class="k">core+alongside</span></th><th class="r">Reviews</th><th class="r">Developers</th><th class="r">5★</th><th class="r">≤7d</th><th class="r">≥4w</th><th>Top developers</th><th>Plain-English note</th></tr></thead>
+        <thead><tr><th>Network</th><th class="r">Stores<br><span class="k">core+alongside</span></th><th class="r">Reviews</th><th class="r">Developers</th><th class="r">5★</th><th class="r">≤7d</th><th class="r">≥4w</th><th>Top developers</th><th>Note</th></tr></thead>
         <tbody>${(SFR.networkGroups || []).map(g => `<tr><td><b>Network ${+g.network_id + 1}</b></td><td class="r"><b>${g.total_stores}</b> <span class="k">(${g.core_stores}+${g.synced_stores})</span></td><td class="r">${fmt(+g.reviews)}</td><td class="r">${g.developers}</td><td class="r">${g.pct_five_star}%</td><td class="r">${g.pct_le_7d}%</td><td class="r">${g.pct_ge_4w}%</td><td>${esc(g.top_developers)}</td><td class="muted">${esc(g.note || '')}</td></tr>`).join('')}</tbody>
       </table>
       <div class="prose">

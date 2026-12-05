@@ -524,7 +524,7 @@
     },
     // 2 · STEP-BY-STEP METHOD (PLAIN ENGLISH) ----------------------------------------------------
     {
-      kicker: `<b>How we found the ${T.stores} stores</b><span class="sep">·</span>Plain English, step by step`,
+      kicker: `<b>How we found the ${T.stores} stores</b>`,
       next: 'Could it be coincidence?',
       html: `
         <h1 class="h">We only looked at who reviewed which developer — never the stars, text, or dates</h1>
