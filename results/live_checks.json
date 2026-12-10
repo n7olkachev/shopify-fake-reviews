@@ -1,0 +1,829 @@
+{
+  "snapshot": "2026-12-04T18:49Z",
+  "confessions": [
+    {
+      "review_id": 2047258,
+      "app_handle": "blogseo-ai",
+      "app_name": "BlogSEO: AI Blog & AI SEO App",
+      "store_name": "Souk Gulf",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-01-21",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2047273,
+      "app_handle": "blogseo-ai",
+      "app_name": "BlogSEO: AI Blog & AI SEO App",
+      "store_name": "IVORYSOUQ",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-01-21",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2152241,
+      "app_handle": "sp-recovery-monkey",
+      "app_name": "CartKeeper: AI Cart Recovery",
+      "store_name": "Net and Nine",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-04-12",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2261957,
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Birdie AI: Agentic Commerce",
+      "store_name": "Woody Paper",
+      "country": "United Kingdom",
+      "rating": 1,
+      "reviewed_on": "2026-07-26",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2313613,
+      "app_handle": "chatifai",
+      "app_name": "Chatifai AI Chatbot & Support",
+      "store_name": "Elitesouq",
+      "country": "United Arab Emirates",
+      "rating": 1,
+      "reviewed_on": "2026-08-10",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2351015,
+      "app_handle": "dropsure",
+      "app_name": "DropSure ‑ Dropshipping & POD",
+      "store_name": "Voydwear",
+      "country": "Pakistan",
+      "rating": 1,
+      "reviewed_on": "2026-09-10",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2382014,
+      "app_handle": "decionis-checkout-gate",
+      "app_name": "Decionis Checkout Gate",
+      "store_name": "Nexvora Edge",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-16",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2388812,
+      "app_handle": "klify-package-protection",
+      "app_name": "Klify ‑ Shipping Protection",
+      "store_name": "Bowlz",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-22",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": true
+    },
+    {
+      "review_id": 2407872,
+      "app_handle": "thunder-upsells",
+      "app_name": "Thunder Sliding Cart Upsell",
+      "store_name": "Michael Shoes",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-30",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2414158,
+      "app_handle": "klify-verify-age-terms",
+      "app_name": "Klify ‑ Age Verification Popup",
+      "store_name": "Michael Shoes",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-10-31",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": true
+    },
+    {
+      "review_id": 2430766,
+      "app_handle": "klify-shipping-bar-deals",
+      "app_name": "Klify ‑ BFCM & Bulk Discounts",
+      "store_name": "Thrift store",
+      "country": "United States",
+      "rating": 1,
+      "reviewed_on": "2026-11-17",
+      "in_set": true,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2446748,
+      "app_handle": "dondo-ai",
+      "app_name": "Dondo: SEO, AI Search & Photos",
+      "store_name": "Blue OAK",
+      "country": "New Zealand",
+      "rating": 1,
+      "reviewed_on": "2026-11-30",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2446753,
+      "app_handle": "dondo-ai",
+      "app_name": "Dondo: SEO, AI Search & Photos",
+      "store_name": "Merlino",
+      "country": "Australia",
+      "rating": 1,
+      "reviewed_on": "2026-11-30",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2447569,
+      "app_handle": "dondo-ai",
+      "app_name": "Dondo: SEO, AI Search & Photos",
+      "store_name": "Richemont",
+      "country": "Germany",
+      "rating": 1,
+      "reviewed_on": "2026-12-01",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2449470,
+      "app_handle": "glam-you-up-app",
+      "app_name": "Glam You Up",
+      "store_name": "Gulfy Trend",
+      "country": "Saudi Arabia",
+      "rating": 1,
+      "reviewed_on": "2026-12-03",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    },
+    {
+      "review_id": 2450783,
+      "app_handle": "dondo-ai",
+      "app_name": "Dondo: SEO, AI Search & Photos",
+      "store_name": "MoreCore",
+      "country": "Italy",
+      "rating": 1,
+      "reviewed_on": "2026-12-03",
+      "in_set": false,
+      "claim_type": "unpaid_payment_claimed",
+      "seen_removed": false
+    }
+  ],
+  "identical_pairs": [
+    {
+      "app_handle": "truecogs",
+      "app_name": "True COGS: Cost of Goods Sold",
+      "days_apart": 2,
+      "review_id_1": 2341910,
+      "store_1": "Thrift store @ United States",
+      "date_1": "2026-09-02",
+      "usage_1": "3 days using the app",
+      "review_id_2": 2348517,
+      "store_2": "Nusqah.pk @ Pakistan",
+      "date_2": "2026-09-04",
+      "usage_2": "About 23 hours using the app",
+      "excerpt": "I installed this expecting another cost field. What I got is a ledger — every price I pay written once and kept permanently. So March's margin still reads as March's margin when I look in September. The freight and duty "
+    },
+    {
+      "app_handle": "nihao-dropshipping",
+      "app_name": "Dropshipping AI ‑ Fulfillment",
+      "days_apart": 6,
+      "review_id_1": 1926175,
+      "store_1": "Label By Mohita @ India",
+      "date_1": "2025-10-22",
+      "usage_1": "About 9 hours using the app",
+      "review_id_2": 1934931,
+      "store_2": "Luxurify Jewellery @ India",
+      "date_2": "2025-10-28",
+      "usage_2": "7 days using the app",
+      "excerpt": "NH Dropshipping-AI Fulfillment has truly transformed my business. The AI tools simplify the process of locating trustworthy suppliers, and the factory-direct pricing enables me to maintain healthy profit margins. I also "
+    },
+    {
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
+      "days_apart": 1,
+      "review_id_1": 2378884,
+      "store_1": "crisptheory.shop @ United States",
+      "date_1": "2026-09-30",
+      "usage_1": "28 days using the app",
+      "review_id_2": 2380217,
+      "store_2": "Solestice Health @ United States",
+      "date_2": "2026-10-01",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "I was a little worried about accessibility since I’m not very technical, but this made things much easier. The screen reader settings were simple to work with, and the keyboard navigation definitely feels better now. Bei"
+    },
+    {
+      "app_handle": "catalogace",
+      "app_name": "Catalog PDF Maker ‑ AceCatalog",
+      "days_apart": 4,
+      "review_id_1": 2439862,
+      "store_1": "fielddayoutfitters.com @ United States",
+      "date_1": "2026-11-24",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2444714,
+      "store_2": "relicrow.online @ United States",
+      "date_2": "2026-11-28",
+      "usage_2": "2 months using the app",
+      "excerpt": "I manage purchasing for a small clothing business and we send updated line sheets to stores every season. This has made that job much less painful. I like being able to sort products before exporting and adjust the layou"
+    },
+    {
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
+      "days_apart": 3,
+      "review_id_1": 2438181,
+      "store_1": "paperkitestudio.app @ United States",
+      "date_1": "2026-11-22",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2442128,
+      "store_2": "heritagethread.ink @ United States",
+      "date_2": "2026-11-25",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "The first thing I noticed was that the keyboard navigation no longer feels like an afterthought. Our team also likes being able to change the widget colors and layout to match the store. The daily checks are reassuring a"
+    },
+    {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2301809,
+      "store_1": "Hourfield @ United States",
+      "date_1": "2026-07-29",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2303411,
+      "store_2": "Kilnclay Shop @ United States",
+      "date_2": "2026-07-30",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "Been running my garden supply store for years and durning busy season people would clear out my whole stock in one go which left regulars with nothing. Now I cap how much anyone can grab and it has calmed everything down"
+    },
+    {
+      "app_handle": "deeplumen-ai-seo-optimizer",
+      "app_name": "DeepLumen: AI Sales, AEO & SEO",
+      "days_apart": 3,
+      "review_id_1": 2322432,
+      "store_1": "BREAK YA NECK @ Martinique",
+      "date_1": "2026-08-14",
+      "usage_1": "17 days using the app",
+      "review_id_2": 2324898,
+      "store_2": "One Street Shop @ Pakistan",
+      "date_2": "2026-08-17",
+      "usage_2": "20 days using the app",
+      "excerpt": "Our AI-page orders average $480. Everything else in the store averages $265. Same products, same prices — the difference is that the buyer turns up already decided. Ten of those orders so far, $4,798, roughly 3% of our v"
+    },
+    {
+      "app_handle": "otp-plus-social-login",
+      "app_name": "OTP+ Phone, SMS & Social Login",
+      "days_apart": 2,
+      "review_id_1": 2343859,
+      "store_1": "Cuddleshield @ United Kingdom",
+      "date_1": "2026-09-01",
+      "usage_1": "2 days using the app",
+      "review_id_2": 2347711,
+      "store_2": "veloriaespaña @ Spain",
+      "date_2": "2026-09-03",
+      "usage_2": "3 days using the app",
+      "excerpt": "We wanted phone verification on returns, not just login — to make sure the person requesting the return actually placed the order. Support confirmed the API supports custom trigger points and helped us hook the verificat"
+    },
+    {
+      "app_handle": "ss-store-builder",
+      "app_name": "AIStartStore: AI Store Builder",
+      "days_apart": 3,
+      "review_id_1": 2417413,
+      "store_1": "PUREBRONZE_TANNING @ United Kingdom",
+      "date_1": "2026-11-03",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2420981,
+      "store_2": "Dandanaka @ Singapore",
+      "date_2": "2026-11-06",
+      "usage_2": "1 day using the app",
+      "excerpt": "Really impressed with this AI store builder It makes building a Shopify store much simpler than doing everything manually. The AI branding features help create a professional looking storefront and the product creation t"
+    },
+    {
+      "app_handle": "order-editing-post-upsell-pro",
+      "app_name": "Order Editing Post Upsell Pro",
+      "days_apart": 5,
+      "review_id_1": 2440209,
+      "store_1": "The Sunnah Store @ United Kingdom",
+      "date_1": "2026-11-24",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2445559,
+      "store_2": "Phajo.store @ Saudi Arabia",
+      "date_2": "2026-11-29",
+      "usage_2": "1 day using the app",
+      "excerpt": "My experience with the Order Editing team has been fantastic has made a great addition to our stack. Particularly for managing address changes, cancellation and upsells from big pre-order campaigns. It has reduced manual"
+    },
+    {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 5,
+      "review_id_1": 2306875,
+      "store_1": "Clear Sight Co @ United States",
+      "date_1": "2026-08-01",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2313204,
+      "store_2": "Originoak Fit @ United States",
+      "date_2": "2026-08-06",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "The instant pings straight into our Slack channel mean the whole team sees a low count at the same moment, it also does the math on how much to reorder which used to be guesswork for us. Running three warehouses is final"
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 5,
+      "review_id_1": 2303417,
+      "store_1": "Deskline Online @ United States",
+      "date_1": "2026-07-30",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2309487,
+      "store_2": "Originoak Fit @ United States",
+      "date_2": "2026-08-04",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "Not someone who usually leaves reviews but this has been useful. I can set different offers based on previous purchases, which saves me a lot of manual work. The reporting section gives me enough detail to make decisions"
+    },
+    {
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Birdie AI: Agentic Commerce",
+      "days_apart": 4,
+      "review_id_1": 2416271,
+      "store_1": "Rugverse @ India",
+      "date_1": "2026-11-02",
+      "usage_1": "4 months using the app",
+      "review_id_2": 2421184,
+      "store_2": "Vibe & Variety @ United Arab Emirates",
+      "date_2": "2026-11-06",
+      "usage_2": "1 day using the app",
+      "excerpt": "What caught our attention was the discount negotiation feature. Instead of giving everyone the same discount, Buddy AI can make offers to customers who might need that extra push. It's a pretty interesting approach and s"
+    },
+    {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2444726,
+      "store_1": "firstwatchco.watch @ United States",
+      "date_1": "2026-11-28",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2446082,
+      "store_2": "secondskinathletics.com @ United States",
+      "date_2": "2026-11-29",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "Our team uses minimum values for some orders and maximum quantities for others. Having both in one place makes things much easier to manage. Draft rules are useful when we're planning changes but aren't ready to publish "
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 4,
+      "review_id_1": 2359102,
+      "store_1": "Glowlittles @ United States",
+      "date_1": "2026-09-13",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2363519,
+      "store_2": "Foragefuel Energy @ United States",
+      "date_2": "2026-09-17",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "Bounce rate on product pages came down about 9% over the first month, cant prove it was all this but the timing lines up. Also nice that when we add a new app it gets handled without me poking at anything. Would like the"
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2407801,
+      "store_1": "vitalinklabs.com @ United States",
+      "date_1": "2026-10-26",
+      "usage_1": "2 months using the app",
+      "review_id_2": 2410411,
+      "store_2": "emberhollow.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "It's nice having several speed optimization tools in one app instead of dealing with everything separately. The CSS and JavaScript features are useful, though I'd suggest checking your storefront after making changes to "
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2407801,
+      "store_1": "vitalinklabs.com @ United States",
+      "date_1": "2026-10-26",
+      "usage_1": "2 months using the app",
+      "review_id_2": 2410414,
+      "store_2": "crisptheory.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "It's nice having several speed optimization tools in one app instead of dealing with everything separately. The CSS and JavaScript features are useful, though I'd suggest checking your storefront after making changes to "
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 0,
+      "review_id_1": 2410411,
+      "store_1": "emberhollow.shop @ United States",
+      "date_1": "2026-10-28",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2410414,
+      "store_2": "crisptheory.shop @ United States",
+      "date_2": "2026-10-28",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "It's nice having several speed optimization tools in one app instead of dealing with everything separately. The CSS and JavaScript features are useful, though I'd suggest checking your storefront after making changes to "
+    },
+    {
+      "app_handle": "branvas",
+      "app_name": "Branvas Private Label Jewelry",
+      "days_apart": 2,
+      "review_id_1": 2216904,
+      "store_1": "A1 Mega Mart @ United States",
+      "date_1": "2026-05-31",
+      "usage_1": "2 minutes using the app",
+      "review_id_2": 2228643,
+      "store_2": "Tech 14 @ United States",
+      "date_2": "2026-06-02",
+      "usage_2": "2 minutes using the app",
+      "excerpt": "The filters in the catalog make it easy to find exactly what Im looking for. Can sort by material, style, price range, collection. Little things like this save so much time when youre managing a store...."
+    },
+    {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 3,
+      "review_id_1": 2292882,
+      "store_1": "Hourfield @ United States",
+      "date_1": "2026-07-21",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2296155,
+      "store_2": "Foliage Lane @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "After trying two other inventory apps, this one finally clicked for our team. The custom thresholds are flexible and the exports save time during supplier meetings, especially at the end of each month."
+    },
+    {
+      "app_handle": "outofstocklabs",
+      "app_name": "Out Of Stock Alert Restock Lab",
+      "days_apart": 0,
+      "review_id_1": 2278787,
+      "store_1": "Sole Mates @ United States",
+      "date_1": "2026-07-10",
+      "usage_1": "21 days using the app",
+      "review_id_2": 2279929,
+      "store_2": "Deskline Online @ United States",
+      "date_2": "2026-07-10",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "We sell seasonal products and stock moves fast sometimes. This tool catches low inventory before customers start emailing us about missing items, which honestly removed a lot of stress from my week."
+    },
+    {
+      "app_handle": "visibility-mesh",
+      "app_name": "Visibility Mesh: AI SEO & GEO",
+      "days_apart": 8,
+      "review_id_1": 2321783,
+      "store_1": "veloriaespaña @ Spain",
+      "date_1": "2026-08-13",
+      "usage_1": "24 days using the app",
+      "review_id_2": 2330850,
+      "store_2": "Ziyai Store @ United States",
+      "date_2": "2026-08-21",
+      "usage_2": "15 minutes using the app",
+      "excerpt": "What stood out to me was how everything is explained in simple language. I don't have a technical background, but I was still able to improve my store without touching code. Definitely worth using."
+    },
+    {
+      "app_handle": "accessibilityspark",
+      "app_name": "Accessibility Spark ADA & WCAG",
+      "days_apart": 8,
+      "review_id_1": 2307693,
+      "store_1": "Kilnclay Shop @ United States",
+      "date_1": "2026-08-02",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2316515,
+      "store_2": "Clear Sight Co @ United States",
+      "date_2": "2026-08-10",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "What sold me was how it reads out my product photos on its own, the image recognition is smarter than I expected. I also like getting the daily checks so I know nothing broke overnight."
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 7,
+      "review_id_1": 2432172,
+      "store_1": "fuelfield.online @ United States",
+      "date_1": "2026-11-17",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2439858,
+      "store_2": "manestreet.online @ United States",
+      "date_2": "2026-11-24",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "The quantity limits are useful for my limited-stock products. I also like that I can adjust shipping settings for specific offers instead of treating every upsell the same way."
+    },
+    {
+      "app_handle": "aisalebot-1",
+      "app_name": "AISaleBot",
+      "days_apart": 3,
+      "review_id_1": 2239370,
+      "store_1": "VeloxLeather @ Pakistan",
+      "date_1": "2026-06-10",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2243617,
+      "store_2": "TinyBlues @ Pakistan",
+      "date_2": "2026-06-13",
+      "usage_2": "9 minutes using the app",
+      "excerpt": "AISaleBot works as Sales agent…. It has AI Brain so it can learn any business domains. It has Custom tools connecting eco-systems of Mernchants to do business operations."
+    },
+    {
+      "app_handle": "bestapper-mergify",
+      "app_name": "Mergify: Combine, Merge Orders",
+      "days_apart": 4,
+      "review_id_1": 2280508,
+      "store_1": "Genovix @ United States",
+      "date_1": "2026-07-11",
+      "usage_1": "8 days using the app",
+      "review_id_2": 2285599,
+      "store_2": "Net Deals Online @ United States",
+      "date_2": "2026-07-15",
+      "usage_2": "2 days using the app",
+      "excerpt": "I like that it does not feel overcomplicated. We can merge orders manually when we want to check everything ourselves, and use suggestions when we want to move faster."
+    },
+    {
+      "app_handle": "smart-product-sorter-1",
+      "app_name": "Collection & Product Sort SMRT",
+      "days_apart": 2,
+      "review_id_1": 2394868,
+      "store_1": "Foragefuel Energy @ United States",
+      "date_1": "2026-10-14",
+      "usage_1": "About 2 months using the app",
+      "review_id_2": 2397741,
+      "store_2": "Grainhaus Store @ United States",
+      "date_2": "2026-10-16",
+      "usage_2": "3 months using the app",
+      "excerpt": "I don’t spend a ton of time on merchandising, so having an easy way to rearrange products has been really useful for my store. Makes those little updates much quicker."
+    },
+    {
+      "app_handle": "smartflow",
+      "app_name": "Upsell & Cross‑Sell SmartFlow",
+      "days_apart": 3,
+      "review_id_1": 2322256,
+      "store_1": "Clear Sight Co @ United States",
+      "date_1": "2026-08-14",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2324771,
+      "store_2": "Tenderfield Land @ United States",
+      "date_2": "2026-08-17",
+      "usage_2": "About 2 months using the app",
+      "excerpt": "I mainly installed it for offer targeting, but the analytics ended up being just as valuable. Seeing revenue tied to individual funnels makes decisions a lot easier."
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2291384,
+      "store_1": "Inspire art @ United States",
+      "date_1": "2026-07-20",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2294361,
+      "store_2": "Verdant Table Store @ United States",
+      "date_2": "2026-07-22",
+      "usage_2": "About 1 month using the app",
+      "excerpt": "Pages just open quicker than they used to, customers have even mentioned it. Not much else to say, it does the job it promised and I havent had any issues."
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 4,
+      "review_id_1": 2291384,
+      "store_1": "Inspire art @ United States",
+      "date_1": "2026-07-20",
+      "usage_1": "4 days using the app",
+      "review_id_2": 2296093,
+      "store_2": "Plantopia Corner @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "16 days using the app",
+      "excerpt": "Pages just open quicker than they used to, customers have even mentioned it. Not much else to say, it does the job it promised and I havent had any issues."
+    },
+    {
+      "app_handle": "crazyload",
+      "app_name": "Crazyload Page Speed Optimizer",
+      "days_apart": 2,
+      "review_id_1": 2294361,
+      "store_1": "Verdant Table Store @ United States",
+      "date_1": "2026-07-22",
+      "usage_1": "About 1 month using the app",
+      "review_id_2": 2296093,
+      "store_2": "Plantopia Corner @ United States",
+      "date_2": "2026-07-24",
+      "usage_2": "16 days using the app",
+      "excerpt": "Pages just open quicker than they used to, customers have even mentioned it. Not much else to say, it does the job it promised and I havent had any issues."
+    },
+    {
+      "app_handle": "vip-club",
+      "app_name": "VIP Club: Loyalty & Rewards",
+      "days_apart": 1,
+      "review_id_1": 2423349,
+      "store_1": "orizenhub.store @ United Arab Emirates",
+      "date_1": "2026-11-09",
+      "usage_1": "About 20 hours using the app",
+      "review_id_2": 2424871,
+      "store_2": "BalloonsDecors @ United Arab Emirates",
+      "date_2": "2026-11-10",
+      "usage_2": "About 23 hours using the app",
+      "excerpt": "VIP Club is a useful addition to our Shopify store. It makes rewarding loyal customers much easier and helps create a better shopping experience."
+    },
+    {
+      "app_handle": "bipeye-orders-analytics",
+      "app_name": "BIPEYE AI Analytics & Reports",
+      "days_apart": 9,
+      "review_id_1": 2335649,
+      "store_1": "Dandanaka @ Singapore",
+      "date_1": "2026-08-25",
+      "usage_1": "1 day using the app",
+      "review_id_2": 2347425,
+      "store_2": "Ambi @ India",
+      "date_2": "2026-09-03",
+      "usage_2": "6 days using the app",
+      "excerpt": "Very useful for analyzing returns. We can understand which products are being returned, identify patterns, and drill into the underlying orders."
+    },
+    {
+      "app_handle": "smartorderlimit",
+      "app_name": "Order Limits Quantity Smarter",
+      "days_apart": 1,
+      "review_id_1": 2447339,
+      "store_1": "Trailmark Design @ United States",
+      "date_1": "2026-11-30",
+      "usage_1": "4 months using the app",
+      "review_id_2": 2447684,
+      "store_2": "brewbarrel.coffee @ United States",
+      "date_2": "2026-12-01",
+      "usage_2": "2 months using the app",
+      "excerpt": "I barely touch the settings now. The limits do their job in the background and customers can correct their carts before reaching checkout."
+    },
+    {
+      "app_handle": "uptonica",
+      "app_name": "Uptonica ‑ AI Chat & WhatsApp",
+      "days_apart": 4,
+      "review_id_1": 2442681,
+      "store_1": "Style Maniacs @ Bangladesh",
+      "date_1": "2026-11-26",
+      "usage_1": "About 21 hours using the app",
+      "review_id_2": 2446909,
+      "store_2": "AVEMIX @ United States",
+      "date_2": "2026-11-30",
+      "usage_2": "1 day using the app",
+      "excerpt": "I like that it can handle both shopping questions and basic support requests. It makes the customer journey feel more seamless."
+    },
+    {
+      "app_handle": "deeplumen-ai-seo-optimizer",
+      "app_name": "DeepLumen: AI Sales, AEO & SEO",
+      "days_apart": 8,
+      "review_id_1": 2335376,
+      "store_1": "Keebs with Marianne @ United States",
+      "date_1": "2026-08-25",
+      "usage_1": "About 24 hours using the app",
+      "review_id_2": 2345826,
+      "store_2": "NEWY Supps @ United States",
+      "date_2": "2026-09-02",
+      "usage_2": "1 day using the app",
+      "excerpt": "New products are AI-readable the moment we publish them. No extra steps, no waiting. Set and forget."
+    },
+    {
+      "app_handle": "thunder",
+      "app_name": "Thunder Page Speed Optimizer",
+      "days_apart": 5,
+      "review_id_1": 2366693,
+      "store_1": "Keebs with Marianne @ United States",
+      "date_1": "2026-09-20",
+      "usage_1": "11 days using the app",
+      "review_id_2": 2374122,
+      "store_2": "D’Duchess Vault @ United States",
+      "date_2": "2026-09-25",
+      "usage_2": "About 11 hours using the app",
+      "excerpt": "Really simple to use and works smoothly. Great app with useful features. Highly recommended!"
+    }
+  ],
+  "same_day_trio": [
+    {
+      "app_handle": "supplykit",
+      "app_name": "SupplyKit: Purchase Orders",
+      "date": "2026-10-20",
+      "usage_text": "3 days using the app",
+      "all_edited": false,
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2401695,
+          "edited": false
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2401555,
+          "edited": false
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2402193,
+          "edited": false
+        }
+      ]
+    },
+    {
+      "app_handle": "buddify-ai-discount-negotiator",
+      "app_name": "Birdie AI: Agentic Commerce",
+      "date": "2026-10-24",
+      "usage_text": "4 days using the app",
+      "all_edited": false,
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2406689,
+          "edited": false
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2406619,
+          "edited": false
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2406693,
+          "edited": false
+        }
+      ]
+    },
+    {
+      "app_handle": "thunder-upsells",
+      "app_name": "Thunder Sliding Cart Upsell",
+      "date": "2026-10-30",
+      "usage_text": "7 days using the app",
+      "all_edited": true,
+      "reviews": [
+        {
+          "store": "Luxora Deals @ United States",
+          "review_id": 2406666,
+          "edited": true
+        },
+        {
+          "store": "Keebs with Marianne @ United States",
+          "review_id": 2408241,
+          "edited": true
+        },
+        {
+          "store": "Rachaello @ United States",
+          "review_id": 2407219,
+          "edited": true
+        }
+      ]
+    }
+  ],
+  "country_hops": [
+    {
+      "store_name": "The Sunnah Store",
+      "reviews": [
+        {
+          "review_id": 1877264,
+          "country": "Bangladesh",
+          "date": "2025-09-13"
+        },
+        {
+          "review_id": 2306265,
+          "country": "United Kingdom",
+          "date": "2026-08-01"
+        }
+      ]
+    },
+    {
+      "store_name": "Elitesouq",
+      "reviews": [
+        {
+          "review_id": 2313613,
+          "country": "United Arab Emirates",
+          "date": "2026-08-10"
+        },
+        {
+          "review_id": 2402683,
+          "country": "United States",
+          "date": "2026-10-21"
+        }
+      ]
+    }
+  ],
+  "listings": [
+    "multipixel",
+    "bundlemax-bundles-upsells",
+    "bundlesync-bundles-upsells",
+    "shopwa-1"
+  ]
+}

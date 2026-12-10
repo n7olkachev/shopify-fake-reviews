@@ -1,0 +1,47 @@
+MIT License (Code & Scripts)
+
+Copyright (c) 2026 Nikita Tolkachev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Documentation, Methodology, Report Graphics & Derived Results
+
+The original prose, documentation, methodology, templates, Open Graph card
+(explorer/og-card.png), and derived aggregate tables under results/ and
+evidence/ are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Source code under scripts/
+and explorer/ (excluding third-party review texts and display names embedded
+in explorer/data.js) is licensed under the MIT License above. Bundled fonts
+under explorer/fonts/ are licensed under the SIL Open Font License 1.1 (see
+explorer/fonts/OFL-Inter.txt and explorer/fonts/OFL-Newsreader.txt).
+
+Third-party review texts, excerpts, and store, app, and developer names
+reproduced in data/, results/, evidence/, and explorer/data.js are excluded
+from both the MIT and CC BY 4.0 grants above and remain the copyright of
+their respective authors.
+
+Raw Snapshot Data (data/)
+
+Files under data/ are review and app listing data collected from the public
+pages of https://apps.shopify.com/ and are provided so that the results can be
+checked and recomputed. Review texts remain the copyright of their authors.
+Email addresses, phone numbers, and bank details found by best-effort pattern
+and targeted rules were masked before publication (see data/README.md).

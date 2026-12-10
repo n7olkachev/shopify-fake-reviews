@@ -1,0 +1,2943 @@
+{
+  "snapshot": "2026-12-04T18:49Z",
+  "params": {
+    "min_shared_devs": 3,
+    "core_surprise_min": 7.5,
+    "group_min": 5,
+    "group_merge_overlap": 0.5,
+    "follow_min_devs": 2,
+    "follow_surprise_min": 6.0,
+    "target_core_hits": 4,
+    "max_dev_deg": 2000,
+    "small_app": 300,
+    "since": "2025-01-01",
+    "crackdown": "2026-07-06",
+    "rechecked_since": "2026-12-01 01:26:00+00"
+  },
+  "corpus": {
+    "reviews": 968731,
+    "apps": 12032,
+    "stores": 545843,
+    "first": "2012-09-25",
+    "last": "2026-12-04",
+    "total_reviews_incl_removed": 971570,
+    "total_apps_with_reviews": 12086,
+    "total_stores_incl_removed": 547192,
+    "total_apps_catalog": 32700,
+    "period_reviews": 506269,
+    "period_stores": 332910,
+    "period_store_dev_edges": 488691,
+    "period_developers": 6998,
+    "small_apps": 11467,
+    "listed_apps": 26617,
+    "listed_apps_without_launch_date": 1883,
+    "first_removal_seen": "2026-11-09T20:05:47.989000Z",
+    "period_reviews_on_removed_apps": 2927,
+    "removed_apps_with_period_reviews": 647,
+    "self_review_edges_excluded": 9
+  },
+  "totals": {
+    "stores": 539,
+    "core_stores": 477,
+    "synced_stores": 62,
+    "reviews": 4224,
+    "apps": 721,
+    "developers": 533,
+    "countries": 37,
+    "five_star": 4185,
+    "three_or_less": 29,
+    "since_crackdown": 3157,
+    "since_crackdown_listed": 3069,
+    "since_crackdown_delisted": 88,
+    "in_2026": 3911,
+    "bfs_apps_touched": 240,
+    "networks": 2,
+    "largest_network": 411,
+    "network_sizes": [
+      411,
+      66
+    ],
+    "network_total_sizes": [
+      444,
+      95
+    ],
+    "reviews_on_removed_apps": 136,
+    "removed_apps": 38,
+    "removed": 69,
+    "since_crackdown_listed_orig_date": 3050
+  },
+  "all_groups": {
+    "raw_groups": 9,
+    "stage1_groups": 7,
+    "stage1_core_stores": 519,
+    "stage1_synced_stores": 85,
+    "stage1_total_stores": 604,
+    "groups": 2,
+    "stores": 477,
+    "reviews": 3972,
+    "excluded_groups": [
+      {
+        "stage1_group_id": 2,
+        "core_stores": 10,
+        "synced_stores": 3,
+        "total_stores": 13,
+        "reviews": 135,
+        "developers": 40,
+        "target_devs_count": 14,
+        "target_dev_countries": "3 VN, 2 GB, 2 IN, 2 US, 1 ?, 1 CA, 1 DE, 1 IL, 1 IT",
+        "us_store_days": 109,
+        "note": "Excluded Stage-1 cluster (13 stores; 14 target developer accounts (3 VN, 2 GB, 2 IN, 2 US, 1 ?, 1 CA, 1 DE, 1 IL, 1 IT)): no unpaid-review complaint, identical 5★ copy, or >=30 off-hours US store-days (same-week overlap 67.9% vs 50.0% permuted [1.36×]; median gap 5.0d; 109 US store-days (42.2% Asia, 31.2% peak)). Not named."
+      },
+      {
+        "stage1_group_id": 3,
+        "core_stores": 9,
+        "synced_stores": 3,
+        "total_stores": 12,
+        "reviews": 56,
+        "developers": 18,
+        "target_devs_count": 3,
+        "target_dev_countries": "3 VN",
+        "us_store_days": 8,
+        "note": "Excluded Stage-1 cluster (12 stores; 3 target developer accounts (3 VN)): no unpaid-review complaint, identical 5★ copy, or >=30 off-hours US store-days (same-week overlap 9.5% vs 5.2% permuted [1.85×]; median gap 52.5d; 8 US store-days (37.5% Asia, 62.5% peak)). Not named."
+      },
+      {
+        "stage1_group_id": 4,
+        "core_stores": 9,
+        "synced_stores": 1,
+        "total_stores": 10,
+        "reviews": 72,
+        "developers": 18,
+        "target_devs_count": 6,
+        "target_dev_countries": "5 US, 1 IL",
+        "us_store_days": 26,
+        "note": "Excluded Stage-1 cluster (10 stores; 6 target developer accounts (5 US, 1 IL)): no unpaid-review complaint, identical 5★ copy, or >=30 off-hours US store-days (same-week overlap 72.8% vs 36.1% permuted [2.01×]; median gap 5.5d; 26 US store-days (42.3% Asia, 46.2% peak)). Not named."
+      },
+      {
+        "stage1_group_id": 5,
+        "core_stores": 8,
+        "synced_stores": 0,
+        "total_stores": 8,
+        "reviews": 58,
+        "developers": 16,
+        "target_devs_count": 5,
+        "target_dev_countries": "5 US",
+        "us_store_days": 26,
+        "note": "Excluded Stage-1 cluster (8 stores; 5 target developer accounts (5 US)): no unpaid-review complaint, identical 5★ copy, or >=30 off-hours US store-days (same-week overlap 13.5% vs 13.9% permuted [0.97×]; median gap 1.0d; 26 US store-days (42.3% Asia, 38.5% peak)). Not named."
+      },
+      {
+        "stage1_group_id": 6,
+        "core_stores": 6,
+        "synced_stores": 16,
+        "total_stores": 22,
+        "reviews": 85,
+        "developers": 7,
+        "target_devs_count": 3,
+        "target_dev_countries": "3 BD",
+        "us_store_days": 23,
+        "note": "Excluded Stage-1 cluster (22 stores; 3 target developer accounts (3 BD)): no unpaid-review complaint, identical 5★ copy, or >=30 off-hours US store-days (same-week overlap 15.6% vs 8.1% permuted [1.93×]; median gap 6.0d; 23 US store-days (91.3% Asia, 4.3% peak)). Not named."
+      }
+    ]
+  },
+  "tiers": {
+    "tier1": {
+      "groups": 2,
+      "core_stores": 477,
+      "synced_stores": 62,
+      "stores": 539,
+      "reviews": 4224
+    }
+  },
+  "apps_counts": {
+    "any_network": 721,
+    "five_plus": 238,
+    "leaning": 192,
+    "majority": 164,
+    "bfs_any": 240,
+    "leaning_bfs": 53,
+    "leaning_bfs_no_min5": 73,
+    "majority_bfs": 37,
+    "bfs_total": 1997
+  },
+  "bfs_2026": {
+    "total_10p": 144,
+    "any_network": 38,
+    "leaning": 23,
+    "leaning_no_min5": 24,
+    "majority": 16,
+    "non_net_10p_total": 128,
+    "non_net_10p_leaning": 9
+  },
+  "new_app_share": {
+    "total": 5732,
+    "network": 961,
+    "core_only": 944,
+    "stage1_all_network": 1081,
+    "apps_2026_any_review": 1642,
+    "apps_2026_network_review": 198,
+    "top50_apps_share_pct": 59.4,
+    "windows": {
+      "oct_nov": {
+        "total": 5732,
+        "network": 961,
+        "share_pct": 16.8
+      },
+      "sep_nov": {
+        "total": 8129,
+        "network": 1215,
+        "share_pct": 14.9
+      },
+      "jul_nov": {
+        "total": 11389,
+        "network": 1470,
+        "share_pct": 12.9
+      },
+      "all_2026": {
+        "total": 17450,
+        "network": 1724,
+        "share_pct": 9.9
+      },
+      "age_le_90d_oct": {
+        "total": 907,
+        "network": 173,
+        "share_pct": 19.1
+      },
+      "age_le_90d_nov": {
+        "total": 1160,
+        "network": 247,
+        "share_pct": 21.3
+      },
+      "all_apps_oct_nov": {
+        "total": 47356,
+        "network": 1932,
+        "share_pct": 4.1
+      }
+    },
+    "corroborated": 469,
+    "two_families": 241,
+    "monthly_2026": [
+      {
+        "month": "2026-01",
+        "total": 53,
+        "network": 4,
+        "corroborated": 2,
+        "share_pct": 7.5,
+        "corroborated_pct": 3.8,
+        "partial": false
+      },
+      {
+        "month": "2026-02",
+        "total": 146,
+        "network": 4,
+        "corroborated": 0,
+        "share_pct": 2.7,
+        "corroborated_pct": 0.0,
+        "partial": false
+      },
+      {
+        "month": "2026-03",
+        "total": 303,
+        "network": 11,
+        "corroborated": 0,
+        "share_pct": 3.6,
+        "corroborated_pct": 0.0,
+        "partial": false
+      },
+      {
+        "month": "2026-04",
+        "total": 484,
+        "network": 25,
+        "corroborated": 3,
+        "share_pct": 5.2,
+        "corroborated_pct": 0.6,
+        "partial": false
+      },
+      {
+        "month": "2026-05",
+        "total": 910,
+        "network": 49,
+        "corroborated": 1,
+        "share_pct": 5.4,
+        "corroborated_pct": 0.1,
+        "partial": false
+      },
+      {
+        "month": "2026-06",
+        "total": 3882,
+        "network": 109,
+        "corroborated": 32,
+        "share_pct": 2.8,
+        "corroborated_pct": 0.8,
+        "partial": false
+      },
+      {
+        "month": "2026-07",
+        "total": 1513,
+        "network": 116,
+        "corroborated": 40,
+        "share_pct": 7.7,
+        "corroborated_pct": 2.6,
+        "partial": false
+      },
+      {
+        "month": "2026-08",
+        "total": 1747,
+        "network": 139,
+        "corroborated": 41,
+        "share_pct": 8.0,
+        "corroborated_pct": 2.3,
+        "partial": false
+      },
+      {
+        "month": "2026-09",
+        "total": 2397,
+        "network": 254,
+        "corroborated": 98,
+        "share_pct": 10.6,
+        "corroborated_pct": 4.1,
+        "partial": false
+      },
+      {
+        "month": "2026-10",
+        "total": 2669,
+        "network": 468,
+        "corroborated": 166,
+        "share_pct": 17.5,
+        "corroborated_pct": 6.2,
+        "partial": false
+      },
+      {
+        "month": "2026-11",
+        "total": 3063,
+        "network": 493,
+        "corroborated": 303,
+        "share_pct": 16.1,
+        "corroborated_pct": 9.9,
+        "partial": false
+      },
+      {
+        "month": "2026-12",
+        "total": 283,
+        "network": 52,
+        "corroborated": 22,
+        "share_pct": 18.4,
+        "corroborated_pct": 7.8,
+        "partial": true
+      }
+    ],
+    "pre_oct_holdout": {
+      "fit_until": "2026-10-01",
+      "validated_networks": 2,
+      "validated_stores": 299,
+      "oct_nov_network_reviews": 265,
+      "oct_nov_total_reviews": 5732,
+      "oct_nov_share_pct": 4.62
+    }
+  },
+  "cohort": [
+    {
+      "year": 2021,
+      "apps": 353,
+      "leaning": 6,
+      "majority": 4
+    },
+    {
+      "year": 2022,
+      "apps": 342,
+      "leaning": 1,
+      "majority": 0
+    },
+    {
+      "year": 2023,
+      "apps": 373,
+      "leaning": 7,
+      "majority": 7
+    },
+    {
+      "year": 2024,
+      "apps": 467,
+      "leaning": 10,
+      "majority": 5
+    },
+    {
+      "year": 2025,
+      "apps": 412,
+      "leaning": 23,
+      "majority": 17
+    },
+    {
+      "year": 2026,
+      "apps": 283,
+      "leaning": 68,
+      "majority": 56
+    }
+  ],
+  "cohort_non_net_10p": [
+    {
+      "year": 2021,
+      "apps": 352,
+      "leaning": 5,
+      "majority": 3
+    },
+    {
+      "year": 2022,
+      "apps": 342,
+      "leaning": 1,
+      "majority": 0
+    },
+    {
+      "year": 2023,
+      "apps": 369,
+      "leaning": 3,
+      "majority": 3
+    },
+    {
+      "year": 2024,
+      "apps": 463,
+      "leaning": 6,
+      "majority": 2
+    },
+    {
+      "year": 2025,
+      "apps": 395,
+      "leaning": 10,
+      "majority": 7
+    },
+    {
+      "year": 2026,
+      "apps": 224,
+      "leaning": 11,
+      "majority": 6
+    }
+  ],
+  "cohort_2026_detail": {
+    "total_10p": 283,
+    "leaning": 68,
+    "leaning_lt10_non_net": 57,
+    "leaning_lt5_non_net": 29
+  },
+  "cohort_2026": [
+    {
+      "year": 2021,
+      "apps": 117,
+      "leaning": 8,
+      "majority": 6
+    },
+    {
+      "year": 2022,
+      "apps": 127,
+      "leaning": 3,
+      "majority": 2
+    },
+    {
+      "year": 2023,
+      "apps": 169,
+      "leaning": 9,
+      "majority": 9
+    },
+    {
+      "year": 2024,
+      "apps": 274,
+      "leaning": 11,
+      "majority": 7
+    },
+    {
+      "year": 2025,
+      "apps": 320,
+      "leaning": 22,
+      "majority": 18
+    },
+    {
+      "year": 2026,
+      "apps": 283,
+      "leaning": 68,
+      "majority": 56
+    }
+  ],
+  "cohort_sep_2026": [
+    {
+      "year": 2021,
+      "apps": 58,
+      "leaning": 4,
+      "majority": 4
+    },
+    {
+      "year": 2022,
+      "apps": 52,
+      "leaning": 2,
+      "majority": 2
+    },
+    {
+      "year": 2023,
+      "apps": 78,
+      "leaning": 6,
+      "majority": 6
+    },
+    {
+      "year": 2024,
+      "apps": 117,
+      "leaning": 6,
+      "majority": 4
+    },
+    {
+      "year": 2025,
+      "apps": 125,
+      "leaning": 11,
+      "majority": 11
+    },
+    {
+      "year": 2026,
+      "apps": 165,
+      "leaning": 45,
+      "majority": 41
+    }
+  ],
+  "writing": {
+    "network": {
+      "n": 4011,
+      "pct_brochure": 9.573672400897532,
+      "pct_support": 20.069808027923212,
+      "pct_thanks": 2.468212415856395,
+      "pct_exclam": 18.524058838194964,
+      "pct_1_7_days": 50.91136079900125,
+      "pct_within_month": 85.3932584269663
+    },
+    "everyone": {
+      "n": 262488,
+      "pct_brochure": 0.6895553320532748,
+      "pct_support": 52.755173569839386,
+      "pct_thanks": 15.92034683490293,
+      "pct_exclam": 44.15439943921246,
+      "pct_1_7_days": 12.701703571020238,
+      "pct_within_month": 50.80071649071992
+    },
+    "matched": {
+      "network": {
+        "n": 1453,
+        "pct_brochure": 11.837577426015141,
+        "pct_support": 14.659325533379215,
+        "pct_thanks": 2.064693737095664,
+        "pct_exclam": 20.922229869236062,
+        "pct_1_7_days": 60.70199587061253,
+        "pct_within_month": 92.15416379903648
+      },
+      "everyone": {
+        "n": 6415,
+        "pct_brochure": 3.367108339828527,
+        "pct_support": 39.95323460639127,
+        "pct_thanks": 9.259547934528449,
+        "pct_exclam": 42.44738893219018,
+        "pct_1_7_days": 20.2622541367468,
+        "pct_within_month": 73.94630034342804
+      }
+    },
+    "app_month_overlap": {
+      "cells": 668,
+      "network_reviews_covered": 2405,
+      "other_reviews_in_cells": 4479,
+      "network": {
+        "n": 2405,
+        "pct_brochure": 9.7,
+        "pct_support": 20.1,
+        "pct_thanks": 2.5,
+        "pct_exclam": 17.8,
+        "pct_1_7_days": 52.3,
+        "pct_within_month": 85.7
+      },
+      "everyone_weighted": {
+        "n": 2405,
+        "pct_brochure": 6.1,
+        "pct_support": 23.2,
+        "pct_thanks": 4.8,
+        "pct_exclam": 25.0,
+        "pct_1_7_days": 39.8,
+        "pct_within_month": 79.0
+      }
+    }
+  },
+  "copies": {
+    "network": {
+      "pairs_compared": 11283,
+      "shared": 94,
+      "identical": 37,
+      "identical_on_listed_apps": 37
+    },
+    "everyone": {
+      "pairs_compared": 3341411,
+      "shared": 483,
+      "identical": 127
+    },
+    "same_apps": {
+      "apps": 175,
+      "network_pairs_compared": 8582,
+      "network_shared": 70,
+      "network_identical": 22,
+      "everyone_pairs_compared": 4197,
+      "everyone_shared": 17,
+      "everyone_identical": 5,
+      "mh_or_shared": 0.74,
+      "mh_or_identical": 1.01
+    }
+  },
+  "country_hops_count": 2,
+  "country_hops_count_all": 36,
+  "removed": {
+    "network": {
+      "n": 4293,
+      "removed": 69
+    },
+    "everyone": {
+      "n": 503750,
+      "removed": 1705
+    },
+    "watching_since": "2026-11-09T20:05:47.989000Z",
+    "network_live_never_seen_again": 286
+  },
+  "captured": {
+    "rechecked_since": "2026-12-01 01:26:00+00",
+    "published_set": {
+      "stores": 539,
+      "reviews": 4293,
+      "seen_removed": 69,
+      "app_removed": 136,
+      "seen_up": 4088,
+      "first_seen_in_recheck_window": 165,
+      "not_requested_again": 0
+    },
+    "with_removed": {
+      "stores": 581,
+      "reviews": 4583,
+      "seen_removed": 327,
+      "app_removed": 140,
+      "seen_up": 4116,
+      "first_seen_in_recheck_window": 170,
+      "not_requested_again": 0,
+      "core_stores": 512,
+      "synced_stores": 69,
+      "networks": 2,
+      "stage1_networks": 8,
+      "stores_not_in_published_set": 45,
+      "published_stores_not_in_it": 3
+    },
+    "removed_apps": {
+      "these_stores": {
+        "apps_reviewed": 733,
+        "apps_removed": 39,
+        "reviews": 4583,
+        "reviews_on_removed_apps": 140
+      },
+      "everyone_else": {
+        "apps_reviewed": 10321,
+        "apps_removed": 631,
+        "reviews": 503460,
+        "reviews_on_removed_apps": 2791
+      }
+    },
+    "same_apps": {
+      "apps": 620,
+      "network_reviews": 4337,
+      "network_removed": 325,
+      "other_reviews": 13597,
+      "other_removed": 247,
+      "raw_ratio": 4.13,
+      "expected_network_removed_month_adj": 125.3,
+      "month_adjusted_ratio": 2.59,
+      "same_app_obs": 283,
+      "same_app_exp": 231.1,
+      "same_app_covered": 3928,
+      "same_app_ratio": 1.22,
+      "mantel_haenszel_or": 1.66,
+      "same_app_10p_obs": 140,
+      "same_app_10p_exp": 69.1,
+      "same_app_10p_covered": 1896,
+      "same_app_10p_ratio": 2.03,
+      "same_app_month_obs": 217,
+      "same_app_month_exp": 236.3,
+      "same_app_month_covered": 2866,
+      "same_app_month_ratio": 0.92,
+      "low_share_lt10": {
+        "network_removed": 8,
+        "network_reviews": 180,
+        "other_removed": 118,
+        "other_reviews": 10096
+      },
+      "high_share_ge50": {
+        "network_removed": 264,
+        "network_reviews": 3294,
+        "other_removed": 64,
+        "other_reviews": 1082
+      },
+      "live_tier1_survivorship": {
+        "apps": 611,
+        "network_reviews": 4053,
+        "network_removed": 68,
+        "other_reviews": 13844,
+        "other_removed": 492
+      },
+      "by_month": [
+        {
+          "bucket": "2025-01",
+          "network_reviews": 1,
+          "network_removed": 0,
+          "other_reviews": 304,
+          "other_removed": 3
+        },
+        {
+          "bucket": "2025-02",
+          "network_reviews": 0,
+          "network_removed": 0,
+          "other_reviews": 300,
+          "other_removed": 2
+        },
+        {
+          "bucket": "2025-03",
+          "network_reviews": 11,
+          "network_removed": 0,
+          "other_reviews": 350,
+          "other_removed": 4
+        },
+        {
+          "bucket": "2025-04",
+          "network_reviews": 8,
+          "network_removed": 0,
+          "other_reviews": 303,
+          "other_removed": 2
+        },
+        {
+          "bucket": "2025-05",
+          "network_reviews": 1,
+          "network_removed": 0,
+          "other_reviews": 313,
+          "other_removed": 1
+        },
+        {
+          "bucket": "2025-06",
+          "network_reviews": 1,
+          "network_removed": 0,
+          "other_reviews": 390,
+          "other_removed": 3
+        },
+        {
+          "bucket": "2025-07",
+          "network_reviews": 11,
+          "network_removed": 0,
+          "other_reviews": 598,
+          "other_removed": 3
+        },
+        {
+          "bucket": "2025-08",
+          "network_reviews": 19,
+          "network_removed": 0,
+          "other_reviews": 542,
+          "other_removed": 5
+        },
+        {
+          "bucket": "2025-09",
+          "network_reviews": 33,
+          "network_removed": 0,
+          "other_reviews": 544,
+          "other_removed": 5
+        },
+        {
+          "bucket": "2025-10",
+          "network_reviews": 75,
+          "network_removed": 0,
+          "other_reviews": 592,
+          "other_removed": 6
+        },
+        {
+          "bucket": "2025-11",
+          "network_reviews": 56,
+          "network_removed": 0,
+          "other_reviews": 636,
+          "other_removed": 8
+        },
+        {
+          "bucket": "2025-12",
+          "network_reviews": 55,
+          "network_removed": 0,
+          "other_reviews": 537,
+          "other_removed": 10
+        },
+        {
+          "bucket": "2026-01",
+          "network_reviews": 64,
+          "network_removed": 0,
+          "other_reviews": 676,
+          "other_removed": 13
+        },
+        {
+          "bucket": "2026-02",
+          "network_reviews": 60,
+          "network_removed": 0,
+          "other_reviews": 646,
+          "other_removed": 8
+        },
+        {
+          "bucket": "2026-03",
+          "network_reviews": 83,
+          "network_removed": 3,
+          "other_reviews": 654,
+          "other_removed": 9
+        },
+        {
+          "bucket": "2026-04",
+          "network_reviews": 103,
+          "network_removed": 9,
+          "other_reviews": 783,
+          "other_removed": 21
+        },
+        {
+          "bucket": "2026-05",
+          "network_reviews": 144,
+          "network_removed": 7,
+          "other_reviews": 728,
+          "other_removed": 10
+        },
+        {
+          "bucket": "2026-06",
+          "network_reviews": 240,
+          "network_removed": 6,
+          "other_reviews": 854,
+          "other_removed": 20
+        },
+        {
+          "bucket": "2026-07",
+          "network_reviews": 291,
+          "network_removed": 10,
+          "other_reviews": 764,
+          "other_removed": 19
+        },
+        {
+          "bucket": "2026-08",
+          "network_reviews": 277,
+          "network_removed": 9,
+          "other_reviews": 741,
+          "other_removed": 21
+        },
+        {
+          "bucket": "2026-09",
+          "network_reviews": 635,
+          "network_removed": 102,
+          "other_reviews": 786,
+          "other_removed": 18
+        },
+        {
+          "bucket": "2026-10",
+          "network_reviews": 1020,
+          "network_removed": 116,
+          "other_reviews": 727,
+          "other_removed": 35
+        },
+        {
+          "bucket": "2026-11",
+          "network_reviews": 1055,
+          "network_removed": 63,
+          "other_reviews": 742,
+          "other_removed": 21
+        },
+        {
+          "bucket": "2026-12",
+          "network_reviews": 94,
+          "network_removed": 0,
+          "other_reviews": 87,
+          "other_removed": 0
+        }
+      ]
+    },
+    "copies": {
+      "pairs_compared": 13854,
+      "shared": 121,
+      "identical": 49,
+      "identical_with_a_side_removed": 12
+    }
+  },
+  "one_star_totals": {
+    "total": 29,
+    "confessions": 8,
+    "raid_or_dispute": 9,
+    "unpaid_install_or_incentive": 4
+  },
+  "one_star_together": [
+    {
+      "app_handle": "ai-autocomplete",
+      "app_name": "AI Search, by Intent‑1",
+      "stores": 3,
+      "first": "2026-09-22",
+      "last": "2026-09-22"
+    },
+    {
+      "app_handle": "chatifai",
+      "app_name": "Chatifai AI Chatbot & Support",
+      "stores": 3,
+      "first": "2026-10-18",
+      "last": "2026-10-20"
+    }
+  ],
+  "said": {
+    "total_reviews": 16,
+    "total_stores": 15,
+    "stores_with_3p_devs": 11,
+    "network_reviews": 8,
+    "network_stores": 7,
+    "other_reviews": 8,
+    "other_stores": 8,
+    "unpaid_explicit_reviews": 16,
+    "unpaid_explicit_stores": 15,
+    "unpaid_explicit_network_stores": 7,
+    "solicitation_only_reviews": 0,
+    "expected_by_chance_matched": 1.15,
+    "expected_by_chance_uniform": 0.02,
+    "removed_at_snapshot": 2,
+    "numbered_phone_reviews": 12,
+    "distinct_phone_tokens": 11,
+    "pakistani_phone_reviews": 11,
+    "generic_masked_phone_reviews": 0,
+    "no_phone_reviews": 4,
+    "shared_phone_tokens": [
+      {
+        "token": "PHONE-01",
+        "stores": [
+          "IVORYSOUQ @ United Arab Emirates",
+          "Souk Gulf @ United Arab Emirates"
+        ]
+      },
+      {
+        "token": "PHONE-02",
+        "stores": [
+          "Net and Nine @ United States",
+          "Nexvora Edge @ United States"
+        ]
+      },
+      {
+        "token": "PHONE-06",
+        "stores": [
+          "Elitesouq @ United Arab Emirates",
+          "Thrift store @ United States"
+        ]
+      }
+    ]
+  },
+  "trio": {
+    "stores": [
+      {
+        "store": "Luxora Deals @ United States",
+        "name": "Luxora Deals",
+        "country": "United States",
+        "reviews": 53,
+        "apps": 53,
+        "five_star": 53,
+        "first": "2026-07-29",
+        "last": "2026-12-02"
+      },
+      {
+        "store": "Keebs with Marianne @ United States",
+        "name": "Keebs with Marianne",
+        "country": "United States",
+        "reviews": 53,
+        "apps": 53,
+        "five_star": 53,
+        "first": "2026-07-30",
+        "last": "2026-11-30"
+      },
+      {
+        "store": "Rachaello @ United States",
+        "name": "Rachaello",
+        "country": "United States",
+        "reviews": 46,
+        "apps": 46,
+        "five_star": 46,
+        "first": "2026-08-04",
+        "last": "2026-12-04"
+      }
+    ],
+    "total_distinct_apps": 70,
+    "shared_by_all": 32,
+    "all3_within_7_days": 19,
+    "all3_same_day_same_install": 3,
+    "all3_same_day_unedited": 2,
+    "all3_same_day_edited_sync": 1
+  },
+  "example_app": {
+    "handle": "multipixel",
+    "name": "MultiPixels: Meta Pixel & CAPI",
+    "developer_name": "MultiPixels",
+    "launched_on": "2019-02-11",
+    "rating": 5.0,
+    "rating_count": 56,
+    "built_for_shopify": false,
+    "held_live_reviews": 56,
+    "reviews_before_2026": 5,
+    "one_star_before_2026": 2,
+    "reviews_in_2026_11": 45,
+    "network_reviews_in_2026_11": 42,
+    "total_network_reviews": 46
+  },
+  "legacy_comparison": {
+    "params": {
+      "small_app": 300,
+      "min_shared_apps": 3,
+      "window_days": 7,
+      "group_min": 5,
+      "top_dev_share": 0.35,
+      "follow_min_apps": 3,
+      "follow_min_partners": 5
+    },
+    "legacy_edges": 1218,
+    "legacy_raw_groups": 24,
+    "legacy_kept_groups": 13,
+    "legacy_excluded_groups": 11,
+    "legacy_excluded_stores": 116,
+    "legacy_core_stores": 242,
+    "legacy_synced_stores": 93,
+    "legacy_total_stores": 335,
+    "legacy_reviews": 3190,
+    "legacy_apps": 601,
+    "legacy_pct_five_star": 99.0,
+    "legacy_bfs_2026_leaning": 21,
+    "legacy_new_2026_leaning": 66,
+    "overlap_stores": 297,
+    "overlap_pct_of_legacy": 88.7,
+    "overlap_pct_of_bicm": 55.1,
+    "bicm_only_stores": 242,
+    "bicm_in_legacy_excluded": 19,
+    "legacy_only_stores": 38,
+    "legacy_only_core": 20,
+    "legacy_only_synced": 18,
+    "legacy_only_reviews": 269,
+    "legacy_only_pct_five_star": 98.9,
+    "legacy_only_pct_le_7d": 92.2,
+    "legacy_only_pct_brochure": 8.9,
+    "legacy_only_confessions": 1,
+    "union_stores": 577,
+    "union_reviews": 4493,
+    "union_apps": 783,
+    "union_bfs_2026_leaning": 25,
+    "union_bfs_2026_apps": 144,
+    "union_new_2026_leaning": 73,
+    "union_new_2026_apps": 283,
+    "union_bfs_all_leaning": 56
+  },
+  "timing": {
+    "shuffles": 200,
+    "window_days": 7,
+    "overall_cross": {
+      "core_edges": 2494,
+      "dev_overlaps": 10522,
+      "le7d_count": 3659,
+      "le7d_pct": 34.8,
+      "null_le7d_mean": 1765.62,
+      "null_le7d_pct": 16.8,
+      "null_le7d_max": 1882,
+      "ratio_vs_null": 2.07,
+      "z_score": 45.9,
+      "edges_3p_le7d": 568,
+      "null_edges_3p_le7d_mean": 125.33,
+      "null_edges_3p_le7d_max": 151
+    },
+    "ordinary_3p_dev_pairs": {
+      "pairs": 1207,
+      "dev_overlaps": 3810,
+      "le7d_count": 481,
+      "le7d_pct": 12.6,
+      "null_le7d_mean": 292.21,
+      "null_le7d_pct": 7.7,
+      "null_le7d_max": 338,
+      "ratio_vs_null": 1.65,
+      "z_score": 14.1
+    },
+    "net1_bicm_only_edges": {
+      "core_edges": 117,
+      "dev_overlaps": 364,
+      "le7d_count": 135,
+      "le7d_pct": 37.1,
+      "null_le7d_mean": 34.34,
+      "null_le7d_pct": 9.4,
+      "null_le7d_max": 50,
+      "ratio_vs_null": 3.93,
+      "z_score": 19.1
+    },
+    "intra_others": {
+      "nid": -1,
+      "stores_k3p": 33395,
+      "gaps": 97337,
+      "median_days": 53.0,
+      "pct_le_1d": 6.7,
+      "pct_le_7d": 17.1
+    },
+    "intra_tier1": {
+      "stores_k3p": 511,
+      "gaps": 3157,
+      "median_days": 2.0,
+      "pct_le_1d": 39.6,
+      "pct_le_7d": 75.6
+    },
+    "intra_by_degree": [
+      {
+        "bucket": "3",
+        "others": {
+          "stores": 18767,
+          "gaps": 37534,
+          "median_days": 71.0,
+          "pct_le_1d": 5.8,
+          "pct_le_7d": 14.3
+        },
+        "network": {
+          "stores": 63,
+          "gaps": 126,
+          "median_days": 4.0,
+          "pct_le_1d": 27.0,
+          "pct_le_7d": 66.7
+        }
+      },
+      {
+        "bucket": "4",
+        "others": {
+          "stores": 7703,
+          "gaps": 23109,
+          "median_days": 60.0,
+          "pct_le_1d": 6.2,
+          "pct_le_7d": 15.7
+        },
+        "network": {
+          "stores": 98,
+          "gaps": 294,
+          "median_days": 2.0,
+          "pct_le_1d": 47.3,
+          "pct_le_7d": 77.6
+        }
+      },
+      {
+        "bucket": "5",
+        "others": {
+          "stores": 3398,
+          "gaps": 13592,
+          "median_days": 49.0,
+          "pct_le_1d": 6.5,
+          "pct_le_7d": 16.8
+        },
+        "network": {
+          "stores": 104,
+          "gaps": 416,
+          "median_days": 2.0,
+          "pct_le_1d": 44.7,
+          "pct_le_7d": 79.1
+        }
+      },
+      {
+        "bucket": "6-10",
+        "others": {
+          "stores": 3210,
+          "gaps": 19061,
+          "median_days": 35.0,
+          "pct_le_1d": 8.0,
+          "pct_le_7d": 21.1
+        },
+        "network": {
+          "stores": 189,
+          "gaps": 1236,
+          "median_days": 3.0,
+          "pct_le_1d": 36.9,
+          "pct_le_7d": 71.9
+        }
+      },
+      {
+        "bucket": "11-20",
+        "others": {
+          "stores": 297,
+          "gaps": 3531,
+          "median_days": 19.0,
+          "pct_le_1d": 12.0,
+          "pct_le_7d": 31.0
+        },
+        "network": {
+          "stores": 39,
+          "gaps": 515,
+          "median_days": 4.0,
+          "pct_le_1d": 28.3,
+          "pct_le_7d": 65.8
+        }
+      },
+      {
+        "bucket": "21+",
+        "others": {
+          "stores": 20,
+          "gaps": 510,
+          "median_days": 9.0,
+          "pct_le_1d": 21.0,
+          "pct_le_7d": 46.9
+        },
+        "network": {
+          "stores": 18,
+          "gaps": 570,
+          "median_days": 1.0,
+          "pct_le_1d": 50.7,
+          "pct_le_7d": 91.1
+        }
+      }
+    ]
+  },
+  "bicm_crosscheck": {
+    "unique_store_degrees": 38,
+    "unique_dev_degrees": 467,
+    "solver_iterations": 16,
+    "max_degree_error": 4.37e-11,
+    "max_exact_p": 0.8535,
+    "max_chung_lu_ratio": 3.687,
+    "vanilla_unweighted_at_7_5": {
+      "edges": 24,
+      "networks_5p": 0,
+      "core_stores": 0
+    },
+    "exact_rarity_stratified_at_7_5": {
+      "edges": 4061,
+      "networks": 9,
+      "core_stores": 553,
+      "overlap_with_published_core": 516,
+      "overlap_pct": 99.4,
+      "extra_stores": 37
+    },
+    "exact_rarity_stratified_at_9_0": {
+      "edges": 3123,
+      "networks": 7,
+      "core_stores": 507,
+      "overlap_with_published_core": 503,
+      "overlap_pct": 96.9,
+      "extra_stores": 4
+    },
+    "published_more_conservative_edge_pct": 96.3,
+    "median_surprise_diff_log10": 2.24
+  },
+  "id_forensics": {
+    "calibration": {
+      "by_year": [
+        {
+          "yr": 2025,
+          "days": 365,
+          "avg_ids_per_day": 1033.8,
+          "avg_ids_per_min": 0.72,
+          "capture_pct": 54.8
+        },
+        {
+          "yr": 2026,
+          "days": 337,
+          "avg_ids_per_day": 1277.0,
+          "avg_ids_per_min": 0.89,
+          "capture_pct": 63.6
+        }
+      ],
+      "monotonic_unedited_2025_plus": {
+        "total": 481146,
+        "inversions": 983,
+        "monotonic_pct": 99.8
+      },
+      "date_rollover_tz": "America/Toronto (assumed; consistent with DST check)",
+      "dst_check": [
+        {
+          "country": "Germany",
+          "winter_med_df": 0.377,
+          "summer_med_df": 0.373,
+          "shift_df": -0.004
+        },
+        {
+          "country": "Hong Kong SAR",
+          "winter_med_df": 0.21,
+          "summer_med_df": 0.246,
+          "shift_df": 0.036
+        },
+        {
+          "country": "India",
+          "winter_med_df": 0.231,
+          "summer_med_df": 0.274,
+          "shift_df": 0.043
+        },
+        {
+          "country": "Pakistan",
+          "winter_med_df": 0.312,
+          "summer_med_df": 0.367,
+          "shift_df": 0.055
+        },
+        {
+          "country": "United Kingdom",
+          "winter_med_df": 0.413,
+          "summer_med_df": 0.397,
+          "shift_df": -0.015
+        },
+        {
+          "country": "United States",
+          "winter_med_df": 0.658,
+          "summer_med_df": 0.656,
+          "shift_df": -0.001
+        }
+      ],
+      "publication_delay_utc": [
+        {
+          "utc_hour": 4,
+          "total": 104,
+          "prev_day": 104,
+          "same_day": 0
+        },
+        {
+          "utc_hour": 5,
+          "total": 154,
+          "prev_day": 154,
+          "same_day": 0
+        },
+        {
+          "utc_hour": 6,
+          "total": 163,
+          "prev_day": 162,
+          "same_day": 1
+        },
+        {
+          "utc_hour": 7,
+          "total": 129,
+          "prev_day": 80,
+          "same_day": 49
+        },
+        {
+          "utc_hour": 8,
+          "total": 53,
+          "prev_day": 22,
+          "same_day": 31
+        }
+      ],
+      "unedited_later_than_id_date": {
+        "total_unedited": 479465,
+        "later_any": 1101,
+        "later_gt1d": 521
+      }
+    },
+    "timezone_baseline_countries": {
+      "United States": {
+        "n": 158988,
+        "bins_sixth_day": [
+          10.5,
+          6.3,
+          13.5,
+          21.7,
+          24.6,
+          23.5
+        ],
+        "pct_early_third": 16.8,
+        "pct_midday_peak": 46.3,
+        "pct_asia_window": 40.3,
+        "store_days": 154617,
+        "sd_pct_early_third": 16.5,
+        "sd_pct_midday_peak": 46.5,
+        "sd_pct_asia_window": 39.9
+      },
+      "United Kingdom": {
+        "n": 39345,
+        "bins_sixth_day": [
+          10.9,
+          27.5,
+          24.9,
+          17.2,
+          12.8,
+          6.6
+        ],
+        "pct_early_third": 38.4,
+        "pct_midday_peak": 30.0,
+        "pct_asia_window": 45.0,
+        "store_days": 38232,
+        "sd_pct_early_third": 38.3,
+        "sd_pct_midday_peak": 30.1,
+        "sd_pct_asia_window": 44.9
+      },
+      "Pakistan": {
+        "n": 4932,
+        "bins_sixth_day": [
+          22.0,
+          26.5,
+          19.3,
+          14.1,
+          12.5,
+          5.7
+        ],
+        "pct_early_third": 48.5,
+        "pct_midday_peak": 26.6,
+        "pct_asia_window": 54.2,
+        "store_days": 4672,
+        "sd_pct_early_third": 48.5,
+        "sd_pct_midday_peak": 26.7,
+        "sd_pct_asia_window": 54.3
+      },
+      "China": {
+        "n": 4055,
+        "bins_sixth_day": [
+          39.4,
+          22.2,
+          8.5,
+          3.6,
+          1.4,
+          25.0
+        ],
+        "pct_early_third": 61.6,
+        "pct_midday_peak": 5.0,
+        "pct_asia_window": 86.6,
+        "store_days": 3870,
+        "sd_pct_early_third": 62.2,
+        "sd_pct_midday_peak": 5.1,
+        "sd_pct_asia_window": 86.5
+      },
+      "Hong Kong SAR": {
+        "n": 8758,
+        "bins_sixth_day": [
+          37.3,
+          24.4,
+          8.8,
+          5.2,
+          2.7,
+          21.6
+        ],
+        "pct_early_third": 61.7,
+        "pct_midday_peak": 7.9,
+        "pct_asia_window": 83.3,
+        "store_days": 8484,
+        "sd_pct_early_third": 61.6,
+        "sd_pct_midday_peak": 8.0,
+        "sd_pct_asia_window": 83.2
+      },
+      "Bangladesh": {
+        "n": 418,
+        "bins_sixth_day": [
+          30.9,
+          20.8,
+          19.9,
+          15.1,
+          8.6,
+          4.8
+        ],
+        "pct_early_third": 51.7,
+        "pct_midday_peak": 23.7,
+        "pct_asia_window": 56.5,
+        "store_days": 402,
+        "sd_pct_early_third": 51.0,
+        "sd_pct_midday_peak": 23.9,
+        "sd_pct_asia_window": 55.7
+      },
+      "India": {
+        "n": 22670,
+        "bins_sixth_day": [
+          33.9,
+          30.3,
+          17.4,
+          9.6,
+          4.9,
+          3.9
+        ],
+        "pct_early_third": 64.2,
+        "pct_midday_peak": 14.5,
+        "pct_asia_window": 68.1,
+        "store_days": 21838,
+        "sd_pct_early_third": 64.3,
+        "sd_pct_midday_peak": 14.4,
+        "sd_pct_asia_window": 68.2
+      }
+    },
+    "timezone_us_by_network": [
+      {
+        "network_id": 0,
+        "us_reviews": 1234,
+        "us_stores": 160,
+        "us_store_days": 996,
+        "bins_sixth_day": [
+          20.4,
+          22.4,
+          18.6,
+          17.8,
+          15.1,
+          5.7
+        ],
+        "pct_early_third": 42.8,
+        "pct_midday_peak": 32.9,
+        "pct_asia_window": 48.5,
+        "sd_pct_early_third": 42.4,
+        "sd_pct_midday_peak": 32.1,
+        "sd_pct_asia_window": 47.2,
+        "target_devs_control": {
+          "target_devs_count": 201,
+          "net_store_days": 867,
+          "net_stores": 160,
+          "net_pct_early_third": 42.8,
+          "net_pct_midday_peak": 32.5,
+          "net_pct_asia_window": 47.6,
+          "other_store_days": 1622,
+          "other_stores": 1493,
+          "other_pct_early_third": 21.1,
+          "other_pct_midday_peak": 45.8,
+          "other_pct_asia_window": 39.0
+        }
+      },
+      {
+        "network_id": 1,
+        "us_reviews": 528,
+        "us_stores": 94,
+        "us_store_days": 387,
+        "bins_sixth_day": [
+          32.0,
+          18.4,
+          8.1,
+          2.8,
+          1.3,
+          37.3
+        ],
+        "pct_early_third": 50.4,
+        "pct_midday_peak": 4.1,
+        "pct_asia_window": 87.7,
+        "sd_pct_early_third": 53.2,
+        "sd_pct_midday_peak": 4.7,
+        "sd_pct_asia_window": 85.5,
+        "target_devs_control": {
+          "target_devs_count": 5,
+          "net_store_days": 371,
+          "net_stores": 94,
+          "net_pct_early_third": 53.1,
+          "net_pct_midday_peak": 4.9,
+          "net_pct_asia_window": 85.4,
+          "other_store_days": 56,
+          "other_stores": 30,
+          "other_pct_early_third": 41.1,
+          "other_pct_midday_peak": 10.7,
+          "other_pct_asia_window": 82.1
+        }
+      }
+    ],
+    "intra_store_rapid_3p_devs": {
+      "tier1": {
+        "is_tier1": true,
+        "n_gaps": 3401,
+        "le5": 290,
+        "pct_le5": 8.53,
+        "le15": 372,
+        "pct_le15": 10.94,
+        "med_did_sameday": 19.0
+      },
+      "others": {
+        "is_tier1": false,
+        "n_gaps": 96544,
+        "le5": 812,
+        "pct_le5": 0.84,
+        "le15": 1281,
+        "pct_le15": 1.33,
+        "med_did_sameday": 52.0
+      },
+      "by_network": [
+        {
+          "network_id": 0,
+          "n_gaps": 3078,
+          "le5": 185,
+          "pct_le5": 6.0,
+          "le15": 255,
+          "pct_le15": 8.3,
+          "sameday_gaps": 644,
+          "med_did_sameday": 70.5
+        },
+        {
+          "network_id": 1,
+          "n_gaps": 360,
+          "le5": 110,
+          "pct_le5": 30.6,
+          "le15": 123,
+          "pct_le15": 34.2,
+          "sameday_gaps": 127,
+          "med_did_sameday": 2.0
+        }
+      ]
+    },
+    "cross_store_b2b_small_apps": {
+      "both_tier1": {
+        "pair_type": "both_tier1",
+        "n_pairs": 2799,
+        "eq1": 62,
+        "pct_eq1": 2.22,
+        "le5": 212,
+        "pct_le5": 7.57,
+        "le15": 286,
+        "pct_le15": 10.22,
+        "same_day": 786,
+        "pct_le15_given_sameday": 36.4
+      },
+      "neither_tier1": {
+        "pair_type": "neither_tier1",
+        "n_pairs": 146515,
+        "eq1": 285,
+        "pct_eq1": 0.19,
+        "le5": 1085,
+        "pct_le5": 0.74,
+        "le15": 2197,
+        "pct_le15": 1.5,
+        "same_day": 22286,
+        "pct_le15_given_sameday": 9.8
+      },
+      "one_tier1": {
+        "pair_type": "one_tier1",
+        "n_pairs": 2075,
+        "eq1": 7,
+        "pct_eq1": 0.34,
+        "le5": 30,
+        "pct_le5": 1.45,
+        "le15": 54,
+        "pct_le15": 2.6,
+        "same_day": 304,
+        "pct_le15_given_sameday": 17.8
+      }
+    },
+    "operator_pods": {
+      "max_did": 15,
+      "min_days": 3,
+      "shuffles": 50,
+      "schedule_shuffles": 200,
+      "real_pairs": 56,
+      "real_pairs_by_network": {
+        "0": 49,
+        "1": 7
+      },
+      "real_diff_dev_pairs": 21,
+      "real_diff_dev_by_network": {
+        "0": 18,
+        "1": 3
+      },
+      "real_5p_day_pairs": 13,
+      "real_5p_day_by_network": {
+        "0": 13,
+        "1": 0
+      },
+      "excess_networks": [
+        0
+      ],
+      "real_stores": 75,
+      "real_pods": 28,
+      "null_pairs_mean": 2.44,
+      "null_pairs_max": 6,
+      "null_diff_dev_mean": 1.64,
+      "null_diff_dev_max": 4,
+      "null_5p_day_mean": 0.04,
+      "null_5p_day_max": 1,
+      "sched_intact_null_mean": 7.64,
+      "sched_intact_by_network": {
+        "0": 4.79,
+        "1": 2.85
+      },
+      "sched_slot_null_mean": 19.29,
+      "sched_slot_by_network": {
+        "0": 11.69,
+        "1": 7.61
+      },
+      "top_pairs": [
+        {
+          "network_id": 0,
+          "store_1": "Pawzena @ United Kingdom",
+          "store_2": "Thrift store @ United States",
+          "country_1": "United Kingdom",
+          "country_2": "United States",
+          "distinct_days": 15,
+          "diff_dev_days": 9,
+          "events": 18,
+          "avg_did": 3.4,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "The Sunnah Store @ Bangladesh",
+          "store_2": "The Sunnah Store @ United Kingdom",
+          "country_1": "Bangladesh",
+          "country_2": "United Kingdom",
+          "distinct_days": 13,
+          "diff_dev_days": 3,
+          "events": 18,
+          "avg_did": 3.3,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Bayhtreen Store @ Pakistan",
+          "store_2": "StyleYourWayCreations @ Australia",
+          "country_1": "Pakistan",
+          "country_2": "Australia",
+          "distinct_days": 9,
+          "diff_dev_days": 4,
+          "events": 15,
+          "avg_did": 6.9,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Dandanaka @ Singapore",
+          "store_2": "PUREBRONZE_TANNING @ United Kingdom",
+          "country_1": "Singapore",
+          "country_2": "United Kingdom",
+          "distinct_days": 8,
+          "diff_dev_days": 2,
+          "events": 9,
+          "avg_did": 4.1,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Bayhtreen Store @ Pakistan",
+          "store_2": "My Bestie Store @ Canada",
+          "country_1": "Pakistan",
+          "country_2": "Canada",
+          "distinct_days": 7,
+          "diff_dev_days": 3,
+          "events": 17,
+          "avg_did": 6.0,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Dandanaka @ Singapore",
+          "store_2": "Khalis Organo @ Pakistan",
+          "country_1": "Singapore",
+          "country_2": "Pakistan",
+          "distinct_days": 6,
+          "diff_dev_days": 3,
+          "events": 10,
+          "avg_did": 5.8,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Phajo.store @ Saudi Arabia",
+          "store_2": "orizenhub.store @ United Arab Emirates",
+          "country_1": "Saudi Arabia",
+          "country_2": "United Arab Emirates",
+          "distinct_days": 6,
+          "diff_dev_days": 2,
+          "events": 7,
+          "avg_did": 4.0,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Keebs with Marianne @ United States",
+          "store_2": "Rachaello @ United States",
+          "country_1": "United States",
+          "country_2": "United States",
+          "distinct_days": 6,
+          "diff_dev_days": 2,
+          "events": 7,
+          "avg_did": 4.1,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Keebs with Marianne @ United States",
+          "store_2": "Luxora Deals @ United States",
+          "country_1": "United States",
+          "country_2": "United States",
+          "distinct_days": 6,
+          "diff_dev_days": 2,
+          "events": 7,
+          "avg_did": 5.1,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "My Bestie Store @ Canada",
+          "store_2": "StyleYourWayCreations @ Australia",
+          "country_1": "Canada",
+          "country_2": "Australia",
+          "distinct_days": 6,
+          "diff_dev_days": 2,
+          "events": 10,
+          "avg_did": 5.7,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "Marwatrends.store @ Qatar",
+          "store_2": "Phajo.store @ Saudi Arabia",
+          "country_1": "Qatar",
+          "country_2": "Saudi Arabia",
+          "distinct_days": 5,
+          "diff_dev_days": 5,
+          "events": 9,
+          "avg_did": 4.9,
+          "min_did": 1
+        },
+        {
+          "network_id": 0,
+          "store_1": "OriMart.store @ United Arab Emirates",
+          "store_2": "orizenhub.store @ United Arab Emirates",
+          "country_1": "United Arab Emirates",
+          "country_2": "United Arab Emirates",
+          "distinct_days": 5,
+          "diff_dev_days": 0,
+          "events": 6,
+          "avg_did": 2.7,
+          "min_did": 1
+        }
+      ]
+    },
+    "edited_recovery": {
+      "tier1": {
+        "is_tier1": true,
+        "n": 4222,
+        "n_edited": 288,
+        "pct_edited": 6.82,
+        "n_1star": 27,
+        "n_1star_shift_14p": 7,
+        "pct_1star_shift_14p": 25.9
+      },
+      "others": {
+        "is_tier1": false,
+        "n": 493406,
+        "n_edited": 17875,
+        "pct_edited": 3.62,
+        "n_1star": 11862,
+        "n_1star_shift_14p": 590,
+        "pct_1star_shift_14p": 5.0
+      },
+      "all_2025_plus": {
+        "tier1": {
+          "is_tier1": true,
+          "n": 4224,
+          "n_edited": 290,
+          "pct_edited": 6.87,
+          "n_1star": 27,
+          "n_1star_shift_14p": 7,
+          "pct_1star_shift_14p": 25.9
+        },
+        "others": {
+          "is_tier1": false,
+          "n": 502045,
+          "n_edited": 26506,
+          "pct_edited": 5.28,
+          "n_1star": 12357,
+          "n_1star_shift_14p": 1084,
+          "pct_1star_shift_14p": 8.8
+        }
+      },
+      "confessions_shifted_count": 9,
+      "confessions_total": 16,
+      "confessions_max_delay_days": 30,
+      "confessions": [
+        {
+          "review_id": 2047258,
+          "store": "Souk Gulf @ United Arab Emirates",
+          "app_handle": "blogseo-ai",
+          "edited": false,
+          "orig_id_date": "2026-01-21",
+          "reviewed_on": "2026-01-21",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2047273,
+          "store": "IVORYSOUQ @ United Arab Emirates",
+          "app_handle": "blogseo-ai",
+          "edited": false,
+          "orig_id_date": "2026-01-21",
+          "reviewed_on": "2026-01-21",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2152241,
+          "store": "Net and Nine @ United States",
+          "app_handle": "sp-recovery-monkey",
+          "edited": true,
+          "orig_id_date": "2026-04-07",
+          "reviewed_on": "2026-04-12",
+          "delay_days": 5
+        },
+        {
+          "review_id": 2261957,
+          "store": "Woody Paper @ United Kingdom",
+          "app_handle": "buddify-ai-discount-negotiator",
+          "edited": true,
+          "orig_id_date": "2026-06-26",
+          "reviewed_on": "2026-07-26",
+          "delay_days": 30
+        },
+        {
+          "review_id": 2313613,
+          "store": "Elitesouq @ United Arab Emirates",
+          "app_handle": "chatifai",
+          "edited": true,
+          "orig_id_date": "2026-08-07",
+          "reviewed_on": "2026-08-10",
+          "delay_days": 3
+        },
+        {
+          "review_id": 2351015,
+          "store": "Voydwear @ Pakistan",
+          "app_handle": "dropsure",
+          "edited": true,
+          "orig_id_date": "2026-09-07",
+          "reviewed_on": "2026-09-10",
+          "delay_days": 3
+        },
+        {
+          "review_id": 2382014,
+          "store": "Nexvora Edge @ United States",
+          "app_handle": "decionis-checkout-gate",
+          "edited": true,
+          "orig_id_date": "2026-10-02",
+          "reviewed_on": "2026-10-16",
+          "delay_days": 14
+        },
+        {
+          "review_id": 2388812,
+          "store": "Bowlz @ United States",
+          "app_handle": "klify-package-protection",
+          "edited": true,
+          "orig_id_date": "2026-10-08",
+          "reviewed_on": "2026-10-22",
+          "delay_days": 14
+        },
+        {
+          "review_id": 2407872,
+          "store": "Michael Shoes @ United States",
+          "app_handle": "thunder-upsells",
+          "edited": true,
+          "orig_id_date": "2026-10-26",
+          "reviewed_on": "2026-10-30",
+          "delay_days": 4
+        },
+        {
+          "review_id": 2414158,
+          "store": "Michael Shoes @ United States",
+          "app_handle": "klify-verify-age-terms",
+          "edited": false,
+          "orig_id_date": "2026-10-31",
+          "reviewed_on": "2026-10-31",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2430766,
+          "store": "Thrift store @ United States",
+          "app_handle": "klify-shipping-bar-deals",
+          "edited": true,
+          "orig_id_date": "2026-11-16",
+          "reviewed_on": "2026-11-17",
+          "delay_days": 1
+        },
+        {
+          "review_id": 2446748,
+          "store": "Blue OAK @ New Zealand",
+          "app_handle": "dondo-ai",
+          "edited": false,
+          "orig_id_date": "2026-11-30",
+          "reviewed_on": "2026-11-30",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2446753,
+          "store": "Merlino @ Australia",
+          "app_handle": "dondo-ai",
+          "edited": false,
+          "orig_id_date": "2026-11-30",
+          "reviewed_on": "2026-11-30",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2447569,
+          "store": "Richemont @ Germany",
+          "app_handle": "dondo-ai",
+          "edited": false,
+          "orig_id_date": "2026-12-01",
+          "reviewed_on": "2026-12-01",
+          "delay_days": 0
+        },
+        {
+          "review_id": 2449470,
+          "store": "Gulfy Trend @ Saudi Arabia",
+          "app_handle": "glam-you-up-app",
+          "edited": true,
+          "orig_id_date": "2026-12-02",
+          "reviewed_on": "2026-12-03",
+          "delay_days": 1
+        },
+        {
+          "review_id": 2450783,
+          "store": "MoreCore @ Italy",
+          "app_handle": "dondo-ai",
+          "edited": false,
+          "orig_id_date": "2026-12-03",
+          "reviewed_on": "2026-12-03",
+          "delay_days": 0
+        }
+      ]
+    }
+  },
+  "campaigns": {
+    "params": {
+      "gap_days": 14,
+      "min_reviews": 5,
+      "regularity_min_n": 8,
+      "regularity_min_span_days": 7,
+      "mature_app_min_age_days": 60,
+      "flank_days": 60,
+      "matched_organic_k": 5
+    },
+    "catalog": {
+      "total_campaigns": 226,
+      "total_campaign_reviews": 2563,
+      "total_campaign_reviews_pct": 60.7,
+      "organic_waves_5p": 5458,
+      "organic_short_blast_campaigns": 169,
+      "organic_short_blast_pct": 3.1,
+      "by_network": {
+        "0": {
+          "campaigns": 208,
+          "reviews": 2181,
+          "reviews_pct": 59.1,
+          "apps": 166,
+          "developers": 126,
+          "multi_wave_apps": 30,
+          "max_waves_on_app": 4,
+          "short_blast_campaigns": 46,
+          "short_blast_pct": 22.1,
+          "median_reviews": 7.0,
+          "median_window_days": 17.0,
+          "median_rate": 0.55,
+          "cadence_counts": {
+            "short_blast": 46,
+            "drip_feed": 45,
+            "steady": 77,
+            "bursty": 40
+          }
+        },
+        "1": {
+          "campaigns": 18,
+          "reviews": 382,
+          "reviews_pct": 71.7,
+          "apps": 11,
+          "developers": 5,
+          "multi_wave_apps": 6,
+          "max_waves_on_app": 3,
+          "short_blast_campaigns": 0,
+          "short_blast_pct": 0.0,
+          "median_reviews": 18.5,
+          "median_window_days": 52.5,
+          "median_rate": 0.29,
+          "cadence_counts": {
+            "short_blast": 0,
+            "drip_feed": 4,
+            "steady": 12,
+            "bursty": 2
+          }
+        }
+      },
+      "developer_level": {
+        "0": {
+          "campaigns": 187,
+          "reviews": 2458,
+          "reviews_pct": 66.6,
+          "multi_app_developers_5p": 29
+        },
+        "1": {
+          "campaigns": 8,
+          "reviews": 407,
+          "reviews_pct": 76.4,
+          "multi_app_developers_5p": 2
+        }
+      },
+      "gap_sensitivity": [
+        {
+          "gap_days": 10,
+          "app_level": {
+            "0": {
+              "campaigns": 188,
+              "reviews": 1978,
+              "reviews_pct": 53.6,
+              "median_reviews": 7.0,
+              "median_window_days": 12.5
+            },
+            "1": {
+              "campaigns": 24,
+              "reviews": 346,
+              "reviews_pct": 64.9,
+              "median_reviews": 12.5,
+              "median_window_days": 36.0
+            }
+          },
+          "dev_level": {
+            "0": {
+              "campaigns": 185,
+              "reviews": 2284,
+              "reviews_pct": 61.9
+            },
+            "1": {
+              "campaigns": 14,
+              "reviews": 391,
+              "reviews_pct": 73.4
+            }
+          }
+        },
+        {
+          "gap_days": 14,
+          "app_level": {
+            "0": {
+              "campaigns": 208,
+              "reviews": 2181,
+              "reviews_pct": 59.1,
+              "median_reviews": 7.0,
+              "median_window_days": 17.0
+            },
+            "1": {
+              "campaigns": 18,
+              "reviews": 382,
+              "reviews_pct": 71.7,
+              "median_reviews": 18.5,
+              "median_window_days": 52.5
+            }
+          },
+          "dev_level": {
+            "0": {
+              "campaigns": 187,
+              "reviews": 2458,
+              "reviews_pct": 66.6
+            },
+            "1": {
+              "campaigns": 8,
+              "reviews": 407,
+              "reviews_pct": 76.4
+            }
+          }
+        },
+        {
+          "gap_days": 21,
+          "app_level": {
+            "0": {
+              "campaigns": 210,
+              "reviews": 2346,
+              "reviews_pct": 63.6,
+              "median_reviews": 8.0,
+              "median_window_days": 22.5
+            },
+            "1": {
+              "campaigns": 13,
+              "reviews": 396,
+              "reviews_pct": 74.3,
+              "median_reviews": 33,
+              "median_window_days": 141
+            }
+          },
+          "dev_level": {
+            "0": {
+              "campaigns": 181,
+              "reviews": 2645,
+              "reviews_pct": 71.7
+            },
+            "1": {
+              "campaigns": 6,
+              "reviews": 410,
+              "reviews_pct": 76.9
+            }
+          }
+        }
+      ]
+    },
+    "regularity_vs_matched_organic": {
+      "0": {
+        "waves": 90,
+        "matched_organic_waves": 450,
+        "median_n": 13.0,
+        "median_span_days": 24.0,
+        "median_rate": 0.52,
+        "metrics": {
+          "fano_daily": {
+            "net_median": 1.0,
+            "org_median": 1.06,
+            "mwu_p": 0.0192
+          },
+          "fano_weekly": {
+            "net_median": 0.81,
+            "org_median": 0.76,
+            "mwu_p": 0.6314
+          },
+          "cv_id_gap": {
+            "net_median": 1.12,
+            "org_median": 1.19,
+            "mwu_p": 0.0212
+          },
+          "cv_cont": {
+            "net_median": 1.11,
+            "org_median": 1.1,
+            "mwu_p": 0.6039
+          },
+          "same_day_gap_pct": {
+            "net_median": 28.6,
+            "org_median": 29.2,
+            "mwu_p": 0.2085
+          },
+          "unique_days_pct": {
+            "net_median": 74.3,
+            "org_median": 72.7,
+            "mwu_p": 0.2201
+          },
+          "ks_uniform": {
+            "net_median": 0.276,
+            "org_median": 0.31,
+            "mwu_p": 0.1086
+          },
+          "weekend_pct": {
+            "net_median": 27.9,
+            "org_median": 9.1,
+            "mwu_p": 2.66e-20
+          }
+        },
+        "fano_buckets_net": {
+          "pct_drip_lt075": 22.2,
+          "pct_mid_075_125": 44.4,
+          "pct_burst_gt125": 33.3
+        },
+        "fano_buckets_org": {
+          "pct_drip_lt075": 12.2,
+          "pct_mid_075_125": 47.8,
+          "pct_burst_gt125": 40.0
+        }
+      },
+      "1": {
+        "waves": 13,
+        "matched_organic_waves": 65,
+        "median_n": 30,
+        "median_span_days": 106,
+        "median_rate": 0.28,
+        "metrics": {
+          "fano_daily": {
+            "net_median": 0.82,
+            "org_median": 1.01,
+            "mwu_p": 1.39e-05
+          },
+          "fano_weekly": {
+            "net_median": 0.55,
+            "org_median": 0.86,
+            "mwu_p": 0.0319
+          },
+          "cv_id_gap": {
+            "net_median": 0.8,
+            "org_median": 0.9,
+            "mwu_p": 0.0008
+          },
+          "cv_cont": {
+            "net_median": 0.82,
+            "org_median": 0.84,
+            "mwu_p": 0.0106
+          },
+          "same_day_gap_pct": {
+            "net_median": 4.2,
+            "org_median": 14.3,
+            "mwu_p": 0.0006
+          },
+          "unique_days_pct": {
+            "net_median": 96.0,
+            "org_median": 86.1,
+            "mwu_p": 0.0006
+          },
+          "ks_uniform": {
+            "net_median": 0.17,
+            "org_median": 0.187,
+            "mwu_p": 0.9947
+          },
+          "weekend_pct": {
+            "net_median": 23.3,
+            "org_median": 12.5,
+            "mwu_p": 0.0072
+          }
+        },
+        "fano_buckets_net": {
+          "pct_drip_lt075": 15.4,
+          "pct_mid_075_125": 84.6,
+          "pct_burst_gt125": 0.0
+        },
+        "fano_buckets_org": {
+          "pct_drip_lt075": 0.0,
+          "pct_mid_075_125": 86.2,
+          "pct_burst_gt125": 13.8
+        }
+      }
+    },
+    "network2_vs_bernoulli_cap": {
+      "waves": 13,
+      "waves_fano_lt_1": 13,
+      "waves_fano_lt_092": 13,
+      "max_fano_observed": 0.91,
+      "median_fano_obs": 0.82,
+      "median_fano_uniform": 0.98,
+      "median_fano_bernoulli_1day": 0.72,
+      "median_cv_obs": 0.82,
+      "median_cv_uniform": 0.96,
+      "median_cv_bernoulli_1day": 0.82,
+      "waves_p_uniform_le_005": 3,
+      "mc_trials": 300
+    },
+    "day_of_week": {
+      "net0": {
+        "total": 3691,
+        "counts": [
+          555,
+          577,
+          488,
+          578,
+          517,
+          504,
+          472
+        ],
+        "pcts": [
+          15.0,
+          15.6,
+          13.2,
+          15.7,
+          14.0,
+          13.7,
+          12.8
+        ],
+        "weekend_pct": 26.4
+      },
+      "net1": {
+        "total": 533,
+        "counts": [
+          86,
+          122,
+          80,
+          81,
+          46,
+          45,
+          73
+        ],
+        "pcts": [
+          16.1,
+          22.9,
+          15.0,
+          15.2,
+          8.6,
+          8.4,
+          13.7
+        ],
+        "weekend_pct": 22.1
+      },
+      "organic_all": {
+        "total": 367687,
+        "counts": [
+          59877,
+          65515,
+          67007,
+          65791,
+          54053,
+          27835,
+          27609
+        ],
+        "pcts": [
+          16.3,
+          17.8,
+          18.2,
+          17.9,
+          14.7,
+          7.6,
+          7.5
+        ],
+        "weekend_pct": 15.1
+      },
+      "organic_us": {
+        "total": 121154,
+        "counts": [
+          19444,
+          21720,
+          22226,
+          21402,
+          17978,
+          9218,
+          9166
+        ],
+        "pcts": [
+          16.0,
+          17.9,
+          18.3,
+          17.7,
+          14.8,
+          7.6,
+          7.6
+        ],
+        "weekend_pct": 15.2
+      },
+      "labels": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "net2_by_id_band": {
+        "early_third": [
+          53,
+          43,
+          37,
+          59,
+          38,
+          26,
+          11
+        ],
+        "mid": [
+          2,
+          17,
+          11,
+          3,
+          4,
+          4,
+          24
+        ],
+        "late_sixth": [
+          31,
+          62,
+          32,
+          19,
+          4,
+          15,
+          38
+        ]
+      }
+    },
+    "install_cohort_mature": {
+      "0": {
+        "waves": 67,
+        "matched_organic_waves": 335,
+        "metrics": {
+          "install_spread_ratio": {
+            "net_median": 1.08,
+            "org_median": 18.67,
+            "mwu_p": 3.14e-28
+          },
+          "usage_date_corr": {
+            "net_median": 0.09,
+            "org_median": -0.02,
+            "mwu_p": 0.0274
+          },
+          "med_usage_days": {
+            "net_median": 2.0,
+            "org_median": 60.0,
+            "mwu_p": 2.36e-16
+          }
+        },
+        "ramp_gt05_net": 7,
+        "ramp_gt05_net_pct": 10.4,
+        "ramp_gt05_org": 22,
+        "ramp_gt05_org_pct": 6.6
+      },
+      "1": {
+        "waves": 13,
+        "matched_organic_waves": 65,
+        "metrics": {
+          "install_spread_ratio": {
+            "net_median": 1.02,
+            "org_median": 5.34,
+            "mwu_p": 1.75e-06
+          },
+          "usage_date_corr": {
+            "net_median": 0.43,
+            "org_median": -0.04,
+            "mwu_p": 0.0002
+          },
+          "med_usage_days": {
+            "net_median": 60.0,
+            "org_median": 7.0,
+            "mwu_p": 0.1097
+          }
+        },
+        "ramp_gt05_net": 3,
+        "ramp_gt05_net_pct": 23.1,
+        "ramp_gt05_org": 3,
+        "ramp_gt05_org_pct": 4.6
+      }
+    },
+    "local_spillover_mature": {
+      "apps_tested": 116,
+      "flank_days_each_side": 60,
+      "inside_non_t1_reviews": 337,
+      "inside_days": 3186,
+      "inside_rate_per_100d": 10.58,
+      "flank_non_t1_reviews": 528,
+      "flank_days": 12776,
+      "flank_rate_per_100d": 4.13,
+      "spillover_ratio": 2.56,
+      "inside_pct_5star": 95.0,
+      "flank_pct_5star": 91.3,
+      "inside_pct_le7d": 70.0,
+      "flank_pct_le7d": 59.4
+    },
+    "package_size_check": {
+      "completed_cutoff": "2026-11-20",
+      "size_range": [
+        12,
+        60
+      ],
+      "net1_n": 52,
+      "net1_mod5_count": 16,
+      "net1_mod5_pct": 30.8,
+      "net1_mod5_p": 0.0436,
+      "net1_mod10_count": 9,
+      "net1_mod10_pct": 17.3,
+      "net1_mod10_p": 0.0712,
+      "net1_exact_20_count": 7,
+      "org_n": 1408,
+      "org_mod5_pct": 18.5,
+      "org_mod10_pct": 6.7
+    },
+    "unsupervised_boundary_check": {
+      "eligible_mature_waves": 1687,
+      "known_tier1_waves": 84,
+      "base_rate_pct": 5.0,
+      "four_feature_passing": 34,
+      "four_feature_known_tier1": 22,
+      "four_feature_non_tier1": 12,
+      "four_feature_precision_pct": 64.7,
+      "four_feature_recall_pct": 26.2,
+      "plus_fano_passing": 9,
+      "plus_fano_known_tier1": 3,
+      "plus_fano_precision_pct": 33.3
+    },
+    "examples": {
+      "net1_drip_feed": [
+        {
+          "campaign_id": "N1-027",
+          "app_handle": "outline-2",
+          "app_name": "Outline: Upsell & Free Gift",
+          "start_date": "2026-11-23",
+          "end_date": "2026-12-02",
+          "window_days": 10,
+          "network_reviews": 17,
+          "fano_daily": 0.24,
+          "max_per_day": 3
+        },
+        {
+          "campaign_id": "N1-019",
+          "app_handle": "snoopie",
+          "app_name": "Snoopie: Competitor Tracking",
+          "start_date": "2026-09-27",
+          "end_date": "2026-10-27",
+          "window_days": 31,
+          "network_reviews": 20,
+          "fano_daily": 0.55,
+          "max_per_day": 2
+        },
+        {
+          "campaign_id": "N1-061",
+          "app_handle": "easy-block-customer-ip-country",
+          "app_name": "Securify: IP & Country Blocker",
+          "start_date": "2026-10-05",
+          "end_date": "2026-10-27",
+          "window_days": 23,
+          "network_reviews": 10,
+          "fano_daily": 0.57,
+          "max_per_day": 1
+        },
+        {
+          "campaign_id": "N1-062",
+          "app_handle": "priceboostai",
+          "app_name": "PriceBoostAI: AI Pricing",
+          "start_date": "2026-10-08",
+          "end_date": "2026-10-19",
+          "window_days": 12,
+          "network_reviews": 10,
+          "fano_daily": 0.57,
+          "max_per_day": 2
+        },
+        {
+          "campaign_id": "N1-057",
+          "app_handle": "sl-auto-add-to-cart-free-gift",
+          "app_name": "SL Auto Add to Cart Free Gift",
+          "start_date": "2026-11-21",
+          "end_date": "2026-12-04",
+          "window_days": 14,
+          "network_reviews": 11,
+          "fano_daily": 0.58,
+          "max_per_day": 2
+        }
+      ],
+      "net1_bursty": [
+        {
+          "campaign_id": "N1-003",
+          "app_handle": "buyscout",
+          "app_name": "BuyScout AI Store Agent",
+          "start_date": "2026-10-23",
+          "end_date": "2026-11-07",
+          "window_days": 16,
+          "network_reviews": 52,
+          "fano_daily": 3.29,
+          "max_per_day": 10
+        },
+        {
+          "campaign_id": "N1-017",
+          "app_handle": "glmall-sales-channel",
+          "app_name": "GLMall Sales Channel",
+          "start_date": "2026-08-31",
+          "end_date": "2026-10-23",
+          "window_days": 54,
+          "network_reviews": 23,
+          "fano_daily": 2.49,
+          "max_per_day": 5
+        },
+        {
+          "campaign_id": "N1-025",
+          "app_handle": "dondo-ai",
+          "app_name": "Dondo: SEO, AI Search & Photos",
+          "start_date": "2025-09-28",
+          "end_date": "2025-11-15",
+          "window_days": 49,
+          "network_reviews": 18,
+          "fano_daily": 2.41,
+          "max_per_day": 6
+        },
+        {
+          "campaign_id": "N1-008",
+          "app_handle": "buddify-ai-discount-negotiator",
+          "app_name": "Birdie AI: Agentic Commerce",
+          "start_date": "2026-10-24",
+          "end_date": "2026-11-16",
+          "window_days": 24,
+          "network_reviews": 29,
+          "fano_daily": 2.14,
+          "max_per_day": 6
+        },
+        {
+          "campaign_id": "N1-011",
+          "app_handle": "recoverly",
+          "app_name": "Reco: WhatsApp Chat, Cart & AI",
+          "start_date": "2026-10-04",
+          "end_date": "2026-10-25",
+          "window_days": 22,
+          "network_reviews": 27,
+          "fano_daily": 1.99,
+          "max_per_day": 6
+        }
+      ],
+      "net1_batch_install_ramp": [
+        {
+          "campaign_id": "N1-053",
+          "app_handle": "neo-pdf-flipbook",
+          "app_name": "Neo Product Catalog & Flipbook",
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-15",
+          "window_days": 19,
+          "network_reviews": 12,
+          "usage_date_corr": 0.84,
+          "install_spread_ratio": 0.59
+        },
+        {
+          "campaign_id": "N1-031",
+          "app_handle": "supplykit",
+          "app_name": "SupplyKit: Purchase Orders",
+          "start_date": "2026-10-18",
+          "end_date": "2026-10-27",
+          "window_days": 10,
+          "network_reviews": 16,
+          "usage_date_corr": 0.77,
+          "install_spread_ratio": 0.65
+        },
+        {
+          "campaign_id": "N1-055",
+          "app_handle": "airo-sku-barcode-generator",
+          "app_name": "Airo Barcode Labels Generator",
+          "start_date": "2026-05-05",
+          "end_date": "2026-05-30",
+          "window_days": 26,
+          "network_reviews": 11,
+          "usage_date_corr": 0.69,
+          "install_spread_ratio": 0.83
+        },
+        {
+          "campaign_id": "N1-056",
+          "app_handle": "chatbase",
+          "app_name": "Chatbase: AI Support & Chat",
+          "start_date": "2026-05-15",
+          "end_date": "2026-06-14",
+          "window_days": 31,
+          "network_reviews": 11,
+          "usage_date_corr": 0.66,
+          "install_spread_ratio": 0.81
+        },
+        {
+          "campaign_id": "N1-039",
+          "app_handle": "bipeye-orders-analytics",
+          "app_name": "BIPEYE AI Analytics & Reports",
+          "start_date": "2026-08-20",
+          "end_date": "2026-09-04",
+          "window_days": 16,
+          "network_reviews": 14,
+          "usage_date_corr": 0.6,
+          "install_spread_ratio": 0.8
+        }
+      ]
+    }
+  },
+  "actionable": {
+    "marker_counts": {
+      "verbatim_copy": 57,
+      "back_to_back_app": 165,
+      "cofiring_pair": 75,
+      "rapid_multi_dev": 180,
+      "confession": 7,
+      "off_hours_us": 42
+    },
+    "strong_marker_counts": {
+      "verbatim_copy": 57,
+      "cofiring_pair": 61,
+      "confession": 7
+    },
+    "family_counts": {
+      "verbatim_copy": 57,
+      "id_proximity": 299,
+      "confession": 7,
+      "off_hours_us": 42
+    },
+    "corroborated_stores": 108,
+    "any_marker_stores": 327,
+    "two_family_stores": 66,
+    "corroborated_live_reviews": 1472,
+    "like_for_like_3m_by_degree": [
+      {
+        "bucket": "3",
+        "tier1_stores": 63,
+        "tier1_1p": 25,
+        "tier1_1p_pct": 39.7,
+        "tier1_2p": 0,
+        "tier1_2p_pct": 0.0,
+        "ordinary_stores": 18767,
+        "ordinary_1p": 464,
+        "ordinary_1p_pct": 2.47,
+        "ordinary_2p": 7,
+        "ordinary_2p_pct": 0.04
+      },
+      {
+        "bucket": "4-5",
+        "tier1_stores": 202,
+        "tier1_1p": 104,
+        "tier1_1p_pct": 51.5,
+        "tier1_2p": 14,
+        "tier1_2p_pct": 6.9,
+        "ordinary_stores": 11101,
+        "ordinary_1p": 469,
+        "ordinary_1p_pct": 4.22,
+        "ordinary_2p": 8,
+        "ordinary_2p_pct": 0.07
+      },
+      {
+        "bucket": "6-10",
+        "tier1_stores": 189,
+        "tier1_1p": 124,
+        "tier1_1p_pct": 65.6,
+        "tier1_2p": 38,
+        "tier1_2p_pct": 20.1,
+        "ordinary_stores": 3210,
+        "ordinary_1p": 258,
+        "ordinary_1p_pct": 8.04,
+        "ordinary_2p": 6,
+        "ordinary_2p_pct": 0.19
+      },
+      {
+        "bucket": "11+",
+        "tier1_stores": 57,
+        "tier1_1p": 45,
+        "tier1_1p_pct": 78.9,
+        "tier1_2p": 26,
+        "tier1_2p_pct": 45.6,
+        "ordinary_stores": 317,
+        "ordinary_1p": 55,
+        "ordinary_1p_pct": 17.35,
+        "ordinary_2p": 5,
+        "ordinary_2p_pct": 1.58
+      },
+      {
+        "bucket": "All 3+",
+        "tier1_stores": 511,
+        "tier1_1p": 298,
+        "tier1_1p_pct": 58.3,
+        "tier1_2p": 78,
+        "tier1_2p_pct": 15.3,
+        "ordinary_stores": 33395,
+        "ordinary_1p": 1246,
+        "ordinary_1p_pct": 3.73,
+        "ordinary_2p": 26,
+        "ordinary_2p_pct": 0.08
+      }
+    ],
+    "by_network": [
+      {
+        "network_id": 0,
+        "total_stores": 444,
+        "corroborated_stores": 80,
+        "any_marker_stores": 261,
+        "two_family_stores": 38,
+        "corroborated_reviews": 1294,
+        "total_reviews": 3691
+      },
+      {
+        "network_id": 1,
+        "total_stores": 95,
+        "corroborated_stores": 28,
+        "any_marker_stores": 66,
+        "two_family_stores": 28,
+        "corroborated_reviews": 178,
+        "total_reviews": 533
+      }
+    ],
+    "priority_audit_apps": 102,
+    "priority_audit_bfs_apps": 22,
+    "priority_audit_reviews": 2095,
+    "incidental_1_2_review_apps": 360
+  },
+  "checks": {
+    "snapshot": "2026-12-04T18:49Z",
+    "shuffle_hash": "independent_order_hash",
+    "real": {
+      "one": 83770329,
+      "two": 118810,
+      "three_raw": 5518,
+      "pairs": 2698,
+      "raw_groups": 9,
+      "groups": 7,
+      "group_stores": 519,
+      "most": 34
+    },
+    "pairs": 2698,
+    "shuffled": {
+      "runs": 100,
+      "pct_edges_moved": 98.8,
+      "mean": 0.35,
+      "max": 2,
+      "runs_with_none": 70,
+      "runs_with_any": 30,
+      "groups_runs_with_any": 0,
+      "groups_max": 0,
+      "group_stores_mean": 0.0,
+      "group_stores_max": 0,
+      "most": 4,
+      "pairs_distribution": {
+        "0": 70,
+        "1": 25,
+        "2": 5
+      }
+    },
+    "shuffled_same_kind": {
+      "runs": 100,
+      "pct_edges_moved": 79.4,
+      "mean": 0.91,
+      "max": 4,
+      "runs_with_none": 39,
+      "runs_with_any": 61,
+      "groups_runs_with_any": 0,
+      "groups_max": 0,
+      "group_stores_mean": 0.0,
+      "group_stores_max": 0,
+      "most": 6,
+      "pairs_distribution": {
+        "0": 39,
+        "1": 38,
+        "2": 17,
+        "3": 5,
+        "4": 1
+      }
+    },
+    "shuffled_same_country": {
+      "runs": 100,
+      "pct_edges_moved": 98.5,
+      "mean": 3.39,
+      "max": 10,
+      "runs_with_none": 3,
+      "runs_with_any": 97,
+      "groups_runs_with_any": 2,
+      "groups_max": 1,
+      "group_stores_mean": 0.11,
+      "group_stores_max": 6,
+      "most": 6,
+      "pairs_distribution": {
+        "0": 3,
+        "1": 10,
+        "2": 23,
+        "3": 23,
+        "4": 16,
+        "5": 11,
+        "6": 7,
+        "7": 5,
+        "8": 1,
+        "10": 1
+      }
+    },
+    "shuffled_same_country_cat": {
+      "runs": 100,
+      "pct_edges_moved": 74.6,
+      "mean": 5.35,
+      "max": 13,
+      "runs_with_none": 0,
+      "runs_with_any": 100,
+      "groups_runs_with_any": 0,
+      "groups_max": 0,
+      "group_stores_mean": 0.0,
+      "group_stores_max": 0,
+      "most": 8,
+      "pairs_distribution": {
+        "1": 4,
+        "2": 4,
+        "3": 14,
+        "4": 15,
+        "5": 21,
+        "6": 14,
+        "7": 11,
+        "8": 7,
+        "9": 5,
+        "10": 3,
+        "11": 1,
+        "13": 1
+      }
+    },
+    "shuffled_follow": {
+      "runs": 100,
+      "mean": 0.27,
+      "max": 2,
+      "runs_with_none": 75,
+      "hits_distribution": {
+        "0": 75,
+        "1": 23,
+        "2": 2
+      }
+    },
+    "shuffled_follow_same_kind": {
+      "runs": 100,
+      "mean": 0.31,
+      "max": 2,
+      "runs_with_none": 71,
+      "hits_distribution": {
+        "0": 71,
+        "1": 27,
+        "2": 2
+      }
+    },
+    "shuffled_follow_same_country": {
+      "runs": 100,
+      "mean": 1.11,
+      "max": 4,
+      "runs_with_none": 38,
+      "hits_distribution": {
+        "0": 38,
+        "1": 29,
+        "2": 22,
+        "3": 6,
+        "4": 5
+      }
+    },
+    "shuffled_follow_same_country_cat": {
+      "runs": 100,
+      "mean": 1.48,
+      "max": 6,
+      "runs_with_none": 26,
+      "hits_distribution": {
+        "0": 26,
+        "1": 31,
+        "2": 22,
+        "3": 13,
+        "4": 7,
+        "6": 1
+      }
+    },
+    "strict": {
+      "groups": 7,
+      "stores": 269,
+      "reviews": 2958
+    }
+  },
+  "unreviewed_confession_candidates": 0
+}

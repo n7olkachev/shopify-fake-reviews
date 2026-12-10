@@ -1,0 +1,540 @@
+store,store_name,country,display_name_redacted,membership,network_id,synced_network_id,follow_surprise_log10,reviews_2025_plus,apps_2025_plus,devs_2025_plus,five_star_reviews,pct_five_star,one_star_reviews,removed_reviews,first_review_2025_plus,last_review,core_edges,synced_core_partners,synced_shared_devs,strong_markers_count,strong_markers,forensic_markers_count,forensic_markers,evidence_families_count,corroborated,pod_partners
+The Sunnah Store @ Bangladesh,The Sunnah Store,Bangladesh,False,core,0,,,62,62,51,58,93.5,4,1,2025-09-13,2026-12-02,53,334,46,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,2
+Keebs with Marianne @ United States,Keebs with Marianne,United States,False,core,0,,,53,53,42,53,100.0,0,0,2026-07-30,2026-11-30,70,354,42,2,verbatim_copy;cofiring_pair,5,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app;off_hours_us,3,True,3
+Luxora Deals @ United States,Luxora Deals,United States,False,core,0,,,53,53,45,53,100.0,0,1,2026-07-29,2026-12-02,74,355,44,1,cofiring_pair,4,cofiring_pair;rapid_multi_dev;back_to_back_app;off_hours_us,2,True,2
+The Sunnah Store @ United Kingdom,The Sunnah Store,United Kingdom,False,core,0,,,50,50,45,48,96.0,2,0,2026-08-01,2026-12-04,65,350,44,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,1
+Rachaello @ United States,Rachaello,United States,False,core,0,,,46,46,38,46,100.0,0,1,2026-08-04,2026-12-04,64,345,38,1,cofiring_pair,4,cofiring_pair;rapid_multi_dev;back_to_back_app;off_hours_us,2,True,3
+Thrift store @ United States,Thrift store,United States,False,core,0,,,44,43,40,43,97.7,1,3,2026-08-31,2026-12-01,44,316,39,3,confession;verbatim_copy;cofiring_pair,6,confession;verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app;off_hours_us,4,True,1
+My Bestie Store @ Canada,My Bestie Store,Canada,False,core,0,,,42,42,33,41,97.6,0,1,2026-09-22,2026-12-01,37,339,32,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,3
+Pawzena @ United Kingdom,Pawzena,United Kingdom,False,core,0,,,37,37,34,37,100.0,0,0,2026-10-18,2026-12-04,34,295,31,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+D’Duchess Vault @ United States,D’Duchess Vault,United States,False,core,0,,,36,36,29,36,100.0,0,0,2026-05-21,2026-12-03,38,309,27,2,verbatim_copy;cofiring_pair,5,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app;off_hours_us,3,True,2
+Ziyai Store @ United States,Ziyai Store,United States,False,core,0,,,36,36,35,36,100.0,0,0,2026-08-08,2026-10-14,34,324,33,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,1
+Bayhtreen Store @ Pakistan,Bayhtreen Store,Pakistan,False,core,0,,,35,35,24,35,100.0,0,0,2026-09-22,2026-12-01,20,281,24,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,3
+orizenhub.store @ United Arab Emirates,orizenhub.store,United Arab Emirates,False,core,0,,,35,35,31,35,100.0,0,0,2026-10-27,2026-12-01,39,305,31,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,3
+Dandanaka @ Singapore,Dandanaka,Singapore,False,core,0,,,34,34,25,34,100.0,0,0,2026-08-24,2026-11-27,46,285,25,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,3
+PUREBRONZE_TANNING @ United Kingdom,PUREBRONZE_TANNING,United Kingdom,False,core,0,,,33,33,25,32,97.0,0,0,2026-02-07,2026-11-13,39,288,24,2,verbatim_copy;cofiring_pair,3,verbatim_copy;cofiring_pair;back_to_back_app,2,True,3
+StyleYourWayCreations @ Australia,StyleYourWayCreations,Australia,False,core,0,,,31,31,23,31,100.0,0,0,2026-09-22,2026-12-01,11,255,22,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,2
+Phajo.store @ Saudi Arabia,Phajo.store,Saudi Arabia,False,core,0,,,26,26,20,26,100.0,0,0,2026-11-09,2026-12-02,21,237,20,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,4
+Style Maniacs @ Bangladesh,Style Maniacs,Bangladesh,False,core,0,,,26,26,23,25,96.2,1,0,2026-04-02,2026-12-02,47,328,22,2,verbatim_copy;cofiring_pair,2,verbatim_copy;cofiring_pair,2,True,1
+Ultimate Leather @ United Kingdom,Ultimate Leather,United Kingdom,False,core,0,,,24,24,24,24,100.0,0,0,2026-09-05,2026-10-03,29,282,23,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Shadesbywoodpecker @ United Kingdom,Shadesbywoodpecker,United Kingdom,False,core,0,,,22,22,21,22,100.0,0,0,2026-05-03,2026-11-30,21,256,19,0,,0,,0,False,0
+Lumina Hub @ United Kingdom,Lumina Hub,United Kingdom,False,core,0,,,21,21,20,21,100.0,0,0,2026-03-30,2026-12-02,17,245,19,0,,0,,0,False,0
+Nexvora Edge @ United States,Nexvora Edge,United States,False,core,0,,,21,21,19,20,95.2,1,0,2026-09-28,2026-11-01,25,308,18,1,confession,3,confession;rapid_multi_dev;back_to_back_app,2,True,0
+OriMart.store @ United Arab Emirates,OriMart.store,United Arab Emirates,False,core,0,,,21,21,20,21,100.0,0,0,2026-10-28,2026-11-30,30,279,20,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+Babyheat @ France,Babyheat,France,False,core,0,,,19,19,18,19,100.0,0,0,2026-01-31,2026-11-07,13,140,18,0,,0,,0,False,0
+Khalis Organo @ Pakistan,Khalis Organo,Pakistan,False,core,0,,,19,19,16,19,100.0,0,0,2026-09-25,2026-12-04,22,252,16,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+Marwatrends.store @ Qatar,Marwatrends.store,Qatar,False,core,0,,,19,19,18,19,100.0,0,0,2026-11-13,2026-12-02,25,177,18,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,2
+Artsy Framing @ Pakistan,Artsy Framing,Pakistan,False,core,0,,,18,18,15,17,94.4,1,0,2025-07-22,2026-11-01,8,103,12,0,,0,,0,False,0
+Michael Shoes @ United States,Michael Shoes,United States,False,core,0,,,18,18,10,17,94.4,1,4,2026-10-13,2026-11-04,7,101,7,1,confession,3,confession;rapid_multi_dev;off_hours_us,3,True,0
+FURBOUND @ United States,FURBOUND,United States,False,core,0,,,17,17,17,17,100.0,0,0,2026-07-30,2026-12-03,4,81,14,0,,0,,0,False,0
+IS Kicks @ Pakistan,IS Kicks,Pakistan,False,core,0,,,17,17,10,17,100.0,0,0,2026-11-24,2026-12-01,4,164,10,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+The Gadgets Gallery @ Pakistan,The Gadgets Gallery,Pakistan,False,core,0,,,17,17,15,17,100.0,0,0,2026-01-11,2026-11-23,12,155,13,0,,0,,0,False,0
+veloriaespaña @ Spain,veloriaespaña,Spain,False,core,0,,,17,17,16,17,100.0,0,0,2026-07-06,2026-11-06,12,169,15,2,verbatim_copy;cofiring_pair,3,verbatim_copy;cofiring_pair;back_to_back_app,2,True,2
+Somnex Sleep @ United Kingdom,Somnex Sleep,United Kingdom,False,core,0,,,16,16,15,16,100.0,0,0,2026-01-05,2026-11-05,4,190,15,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+Taken @ United States,Taken,United States,False,core,0,,,16,16,16,16,100.0,0,0,2026-07-28,2026-12-01,15,201,14,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+Woody Paper @ United Kingdom,Woody Paper,United Kingdom,False,core,0,,,16,16,15,15,93.8,1,0,2025-12-21,2026-09-25,5,260,15,1,confession,3,confession;rapid_multi_dev;back_to_back_app,2,True,0
+AR Beds @ United Kingdom,AR Beds,United Kingdom,False,core,0,,,15,15,13,15,100.0,0,0,2025-12-15,2026-11-01,6,217,12,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Anabia fatima @ United States,Anabia fatima,United States,False,core,0,,,15,15,13,15,100.0,0,0,2026-10-14,2026-10-27,9,209,12,0,,1,rapid_multi_dev,1,False,0
+Anume Naturals @ United States,Anume Naturals,United States,False,core,0,,,15,15,15,15,100.0,0,0,2026-05-19,2026-10-11,8,126,14,0,,1,back_to_back_app,1,False,0
+"Harper Chase, Inc. @ United States","Harper Chase, Inc.",United States,False,core,0,,,15,15,12,15,100.0,0,0,2025-09-30,2026-10-25,6,95,12,0,,0,,0,False,0
+Label By Mohita @ India,Label By Mohita,India,False,core,0,,,15,15,14,15,100.0,0,0,2025-01-08,2026-11-05,10,235,12,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;back_to_back_app,2,True,0
+Royalintirors @ United States,Royalintirors,United States,False,core,0,,,15,15,15,15,100.0,0,1,2026-09-21,2026-11-13,12,227,14,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Trendy Treasure Bargains @ United States,Trendy Treasure Bargains,United States,False,core,0,,,15,15,12,15,100.0,0,0,2025-08-24,2026-05-16,5,222,10,0,,0,,0,False,0
+owell.com @ United States,owell.com,United States,False,core,0,,,15,15,12,14,93.3,1,0,2026-05-07,2026-09-28,14,233,12,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Raro @ United States,Raro,United States,False,core,0,,,14,14,14,14,100.0,0,0,2026-07-18,2026-11-07,7,116,13,0,,1,off_hours_us,1,False,0
+VeloxLeather @ Pakistan,VeloxLeather,Pakistan,False,core,0,,,14,14,14,14,100.0,0,0,2026-06-02,2026-10-31,7,194,13,2,verbatim_copy;cofiring_pair,2,verbatim_copy;cofiring_pair,2,True,1
+baltoroatelier @ Pakistan,baltoroatelier,Pakistan,False,core,0,,,14,14,14,14,100.0,0,0,2026-02-14,2026-07-25,5,230,13,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+Adornia.pk @ Pakistan,Adornia.pk,Pakistan,False,core,0,,,13,13,10,13,100.0,0,0,2026-07-14,2026-11-30,19,212,10,0,,0,,0,False,0
+Héritage Lumiere @ France,Héritage Lumiere,France,False,core,0,,,13,13,10,13,100.0,0,0,2026-10-30,2026-11-26,11,97,10,0,,0,,0,False,0
+Metrobasket @ United States,Metrobasket,United States,False,core,0,,,13,13,13,12,92.3,1,0,2026-06-24,2026-11-27,10,138,12,0,,1,back_to_back_app,1,False,0
+Rug Studio @ India,Rug Studio,India,False,core,0,,,13,13,12,12,92.3,0,0,2026-08-15,2026-12-04,22,269,11,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Two Ponies Trading @ United States,Two Ponies Trading,United States,False,core,0,,,13,13,12,13,100.0,0,0,2026-06-20,2026-08-31,9,156,11,0,,0,,0,False,0
+Yvissa @ United Kingdom,Yvissa,United Kingdom,False,core,0,,,13,13,13,13,100.0,0,0,2026-04-18,2026-06-16,4,82,13,0,,1,back_to_back_app,1,False,0
+zynaofficial @ Pakistan,zynaofficial,Pakistan,False,core,0,,,13,13,13,13,100.0,0,0,2025-08-31,2026-07-21,6,160,13,0,,0,,0,False,0
+Carpet Planet @ India,Carpet Planet,India,False,core,0,,,12,10,10,12,100.0,0,0,2025-09-16,2026-12-02,12,242,10,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Elitesouq @ United States,Elitesouq,United States,False,core,0,,,12,12,10,12,100.0,0,0,2026-10-21,2026-10-23,5,210,10,0,,0,,0,False,0
+GetGN.shop @ United States,GetGN.shop,United States,False,core,0,,,12,12,11,12,100.0,0,0,2026-03-17,2026-10-24,6,81,10,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Hem Healer @ United States,Hem Healer,United States,False,core,0,,,12,12,11,12,100.0,0,0,2026-10-15,2026-11-24,15,206,11,0,,1,back_to_back_app,1,False,0
+Quality Home's Painting @ United States,Quality Home's Painting,United States,False,core,0,,,12,12,10,12,100.0,0,0,2026-10-17,2026-12-01,9,194,10,1,cofiring_pair,3,cofiring_pair;back_to_back_app;off_hours_us,2,True,1
+TinyBlues @ Pakistan,TinyBlues,Pakistan,False,core,0,,,12,12,12,11,91.7,1,0,2026-06-13,2026-10-18,10,194,11,2,verbatim_copy;cofiring_pair,3,verbatim_copy;cofiring_pair;back_to_back_app,2,True,1
+autodrapes @ Pakistan,autodrapes,Pakistan,False,core,0,,,12,12,10,12,100.0,0,1,2026-09-02,2026-11-26,20,213,10,0,,1,back_to_back_app,1,False,0
+AUM @ India,AUM,India,False,core,0,,,11,11,9,11,100.0,0,0,2026-06-04,2026-11-29,15,214,9,0,,1,back_to_back_app,1,False,0
+Aovro @ Saudi Arabia,Aovro,Saudi Arabia,False,core,0,,,11,11,11,11,100.0,0,0,2026-06-21,2026-11-28,7,181,11,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Bhadohi Carpets House @ India,Bhadohi Carpets House,India,False,core,0,,,11,11,9,11,100.0,0,0,2026-01-10,2026-11-30,22,231,9,0,,1,back_to_back_app,1,False,0
+Cuddleshield @ United Kingdom,Cuddleshield,United Kingdom,False,core,0,,,11,11,10,11,100.0,0,1,2026-08-11,2026-10-30,11,129,10,2,verbatim_copy;cofiring_pair,2,verbatim_copy;cofiring_pair,2,True,2
+Fragrance Bazar @ Malaysia,Fragrance Bazar,Malaysia,False,core,0,,,11,11,10,11,100.0,0,0,2026-06-05,2026-12-03,17,190,9,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Gadgetz Vault @ United States,Gadgetz Vault,United States,False,core,0,,,11,11,11,11,100.0,0,1,2026-07-08,2026-11-17,10,128,11,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,3
+Genzura @ United Arab Emirates,Genzura,United Arab Emirates,False,core,0,,,11,11,11,10,90.9,0,0,2026-03-03,2026-05-11,3,38,11,0,,1,back_to_back_app,1,False,0
+Glow Space @ Pakistan,Glow Space,Pakistan,False,core,0,,,11,11,11,11,100.0,0,0,2026-02-05,2026-07-21,6,208,11,0,,1,back_to_back_app,1,False,0
+Gulfiva @ United Arab Emirates,Gulfiva,United Arab Emirates,False,core,0,,,11,11,10,11,100.0,0,2,2026-10-19,2026-11-22,14,157,10,0,,1,back_to_back_app,1,False,0
+Nutty Yogi @ India,Nutty Yogi,India,False,core,0,,,11,11,9,11,100.0,0,0,2026-05-28,2026-12-02,12,150,9,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+OJ Sport @ Congo - Kinshasa,OJ Sport,Congo - Kinshasa,False,core,0,,,11,11,7,11,100.0,0,0,2025-12-31,2026-09-03,9,140,6,0,,1,rapid_multi_dev,1,False,0
+OM Jewelry @ Israel,OM Jewelry,Israel,False,core,0,,,11,11,10,11,100.0,0,0,2026-09-12,2026-10-25,18,183,10,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Rugverse @ India,Rugverse,India,False,core,0,,,11,11,10,11,100.0,0,0,2025-10-23,2026-11-30,13,236,9,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+WaggyWorld @ United Kingdom,WaggyWorld,United Kingdom,False,core,0,,,11,11,10,11,100.0,0,1,2026-07-28,2026-11-13,16,176,10,0,,0,,0,False,0
+Zaraf @ Pakistan,Zaraf,Pakistan,False,core,0,,,11,11,11,11,100.0,0,0,2025-09-30,2026-04-11,4,147,11,0,,1,rapid_multi_dev,1,False,0
+AVEMIX @ United States,AVEMIX,United States,False,core,0,,,10,10,8,10,100.0,0,0,2026-10-18,2026-12-01,13,192,8,2,verbatim_copy;cofiring_pair,3,verbatim_copy;cofiring_pair;back_to_back_app,2,True,1
+Ambi @ India,Ambi,India,False,core,0,,,10,10,10,10,100.0,0,0,2026-07-03,2026-11-30,12,218,9,2,verbatim_copy;cofiring_pair,4,verbatim_copy;cofiring_pair;rapid_multi_dev;back_to_back_app,2,True,1
+Ambi Divine @ India,Ambi Divine,India,False,core,0,,,10,10,10,10,100.0,0,0,2026-08-02,2026-11-27,25,215,10,0,,1,back_to_back_app,1,False,0
+Bilghaib @ Pakistan,Bilghaib,Pakistan,False,core,0,,,10,10,10,10,100.0,0,0,2026-05-25,2026-10-17,6,71,10,0,,0,,0,False,0
+Bonanza Sleep @ United Kingdom,Bonanza Sleep,United Kingdom,False,core,0,,,10,10,7,10,100.0,0,0,2025-05-13,2026-10-09,3,36,6,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Fakiha @ United States,Fakiha,United States,False,core,0,,,10,10,10,10,100.0,0,0,2026-10-18,2026-10-22,7,195,10,0,,1,rapid_multi_dev,1,False,0
+Fazimart @ Canada,Fazimart,Canada,False,core,0,,,10,10,9,10,100.0,0,0,2026-07-11,2026-12-01,6,135,9,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+Get Home Safe Book Store @ United States,Get Home Safe Book Store,United States,False,core,0,,,10,10,10,10,100.0,0,0,2026-07-08,2026-11-06,4,99,9,0,,0,,0,False,0
+Getravo @ Saudi Arabia,Getravo,Saudi Arabia,False,core,0,,,10,10,10,10,100.0,0,0,2026-09-20,2026-11-29,18,205,10,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Homistics @ Pakistan,Homistics,Pakistan,False,core,0,,,10,10,8,10,100.0,0,0,2026-07-04,2026-12-01,12,62,7,0,,0,,0,False,0
+Indian Knots @ India,Indian Knots,India,False,core,0,,,10,10,6,10,100.0,0,0,2026-05-31,2026-12-02,21,247,6,0,,1,back_to_back_app,1,False,0
+Lamyra @ Saudi Arabia,Lamyra,Saudi Arabia,False,core,0,,,10,10,10,10,100.0,0,0,2026-09-30,2026-11-28,16,240,10,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Layered @ United Arab Emirates,Layered,United Arab Emirates,False,core,0,,,10,10,9,10,100.0,0,0,2026-10-20,2026-11-28,11,144,9,1,cofiring_pair,1,cofiring_pair,1,True,1
+Luxeen @ United States,Luxeen,United States,False,core,0,,,10,10,9,10,100.0,0,0,2026-06-22,2026-09-29,2,184,9,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Luxora @ United Arab Emirates,Luxora,United Arab Emirates,False,core,0,,,10,10,10,10,100.0,0,0,2026-07-04,2026-10-30,3,207,10,0,,0,,0,False,0
+LymphaVita @ United States,LymphaVita,United States,False,core,0,,,10,10,9,10,100.0,0,0,2026-09-07,2026-10-30,7,57,9,0,,1,back_to_back_app,1,False,0
+Muntaj Hub @ Saudi Arabia,Muntaj Hub,Saudi Arabia,False,core,0,,,10,10,10,10,100.0,0,0,2026-09-11,2026-11-27,12,239,10,0,,1,back_to_back_app,1,False,0
+NEX BRIT™ @ United Kingdom,NEX BRIT™,United Kingdom,False,core,0,,,10,10,9,10,100.0,0,0,2026-06-14,2026-09-28,6,165,9,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Ostrich Shoes @ United States,Ostrich Shoes,United States,False,core,0,,,10,10,10,10,100.0,0,0,2026-10-02,2026-11-29,19,238,10,0,,1,back_to_back_app,1,False,0
+Pelvaira @ United Kingdom,Pelvaira,United Kingdom,False,core,0,,,10,10,7,10,100.0,0,0,2026-09-03,2026-09-24,15,196,7,0,,1,back_to_back_app,1,False,0
+Rug Room @ India,Rug Room,India,False,core,0,,,10,10,9,10,100.0,0,0,2025-08-28,2026-12-04,5,180,9,0,,1,back_to_back_app,1,False,0
+Shahriar Premium @ Bangladesh,Shahriar Premium,Bangladesh,False,core,0,,,10,10,10,10,100.0,0,0,2026-06-12,2026-09-28,1,91,7,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+The Bed Store @ United Kingdom,The Bed Store,United Kingdom,False,core,0,,,10,10,8,10,100.0,0,0,2026-06-04,2026-10-05,20,114,8,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+UA Mobile trading @ United Arab Emirates,UA Mobile trading,United Arab Emirates,False,core,0,,,10,10,10,10,100.0,0,1,2026-11-13,2026-11-30,17,129,10,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,2
+V's kitchen @ United States,V's kitchen,United States,False,core,0,,,10,10,10,10,100.0,0,0,2026-01-10,2026-03-24,2,20,7,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+Zaineer @ India,Zaineer,India,False,core,0,,,10,10,9,10,100.0,0,0,2026-06-22,2026-11-30,14,214,9,0,,1,back_to_back_app,1,False,0
+Zenwarda @ Saudi Arabia,Zenwarda,Saudi Arabia,False,core,0,,,10,10,10,10,100.0,0,0,2026-08-10,2026-11-27,14,162,10,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Bella Stitches @ United States,Bella Stitches,United States,False,core,0,,,9,9,7,9,100.0,0,0,2026-04-07,2026-09-24,1,126,6,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+DXT @ United States,DXT,United States,False,core,0,,,9,9,8,9,100.0,0,0,2026-07-28,2026-11-30,11,161,7,0,,1,off_hours_us,1,False,0
+Ds zone @ United Kingdom,Ds zone,United Kingdom,False,core,0,,,9,9,8,9,100.0,0,1,2026-10-31,2026-11-29,12,115,8,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Embrox @ Pakistan,Embrox,Pakistan,False,core,0,,,9,9,8,9,100.0,0,0,2025-11-23,2026-12-02,7,105,6,0,,1,back_to_back_app,1,False,0
+Flairscords @ United States,Flairscords,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-07-12,2026-09-20,4,67,8,0,,0,,0,False,0
+Flora Fuse Beauty @ United States,Flora Fuse Beauty,United States,False,core,0,,,9,9,8,9,100.0,0,0,2026-10-12,2026-10-16,6,158,8,0,,0,,0,False,0
+HOMIX @ United Arab Emirates,HOMIX,United Arab Emirates,False,core,0,,,9,9,9,9,100.0,0,0,2026-11-25,2026-12-02,6,66,9,0,,0,,0,False,0
+Hoor @ United States,Hoor,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-11-08,2026-11-19,18,218,9,0,,1,rapid_multi_dev,1,False,0
+Kin @ United States,Kin,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-03-03,2026-09-17,6,79,9,0,,1,back_to_back_app,1,False,0
+Luxe District @ United States,Luxe District,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-11-04,2026-11-17,6,186,9,0,,2,back_to_back_app;off_hours_us,2,False,0
+Maisa @ India,Maisa,India,False,core,0,,,9,9,8,9,100.0,0,0,2026-06-15,2026-09-29,9,123,8,0,,0,,0,False,0
+Mimi Beds @ Canada,Mimi Beds,Canada,False,core,0,,,9,9,8,9,100.0,0,0,2025-11-17,2026-10-16,10,151,6,0,,0,,0,False,0
+Pure Craft Wood @ United States,Pure Craft Wood,United States,False,core,0,,,9,9,7,9,100.0,0,0,2026-11-19,2026-12-02,5,188,7,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Purely Homemade @ Canada,Purely Homemade,Canada,False,core,0,,,9,9,9,9,100.0,0,0,2025-01-22,2026-10-14,2,112,7,0,,0,,0,False,0
+Qorixa @ Saudi Arabia,Qorixa,Saudi Arabia,False,core,0,,,9,9,9,9,100.0,0,0,2026-07-22,2026-12-01,8,140,9,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Swanie Store @ United States,Swanie Store,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-07-10,2026-11-26,1,85,8,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+TECSTR @ United States,TECSTR,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-10-16,2026-11-14,16,200,9,1,cofiring_pair,3,cofiring_pair;back_to_back_app;off_hours_us,2,True,2
+WEAR BLOOM @ United States,WEAR BLOOM,United States,False,core,0,,,9,9,9,9,100.0,0,0,2026-10-23,2026-11-05,18,227,9,0,,1,back_to_back_app,1,False,0
+WojskowySklep @ Poland,WojskowySklep,Poland,False,core,0,,,9,9,8,9,100.0,0,0,2026-09-14,2026-10-07,11,155,8,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+kiomstore @ United Arab Emirates,kiomstore,United Arab Emirates,False,core,0,,,9,9,9,9,100.0,0,0,2026-06-22,2026-11-27,2,98,8,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+AEKONIK PH @ Philippines,AEKONIK PH,Philippines,False,core,0,,,8,8,8,8,100.0,0,0,2026-06-11,2026-09-22,2,15,6,0,,0,,0,False,0
+Bakealicious By Gabriela @ Australia,Bakealicious By Gabriela,Australia,False,core,0,,,8,8,6,8,100.0,0,0,2025-12-08,2026-03-09,3,102,5,0,,0,,0,False,0
+BalloonsDecors @ United Arab Emirates,BalloonsDecors,United Arab Emirates,False,core,0,,,8,8,8,8,100.0,0,0,2026-11-05,2026-12-02,17,176,8,1,verbatim_copy,1,verbatim_copy,1,True,0
+Botzen Design @ United States,Botzen Design,United States,False,core,0,,,8,8,8,8,100.0,0,0,2026-10-02,2026-11-18,15,197,8,0,,1,back_to_back_app,1,False,0
+Bsspoke @ United Kingdom,Bsspoke,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,0,2025-11-29,2026-11-01,4,220,8,0,,1,back_to_back_app,1,False,0
+Bunat @ Pakistan,Bunat,Pakistan,False,core,0,,,8,8,6,8,100.0,0,0,2026-08-29,2026-09-13,12,196,6,0,,1,back_to_back_app,1,False,0
+Capelli E Pelle @ United States,Capelli E Pelle,United States,False,core,0,,,8,8,8,8,100.0,0,0,2026-07-22,2026-10-19,12,155,8,0,,0,,0,False,0
+Carpet Emporio @ India,Carpet Emporio,India,False,core,0,,,8,8,8,8,100.0,0,0,2025-10-18,2026-12-02,8,210,8,0,,1,back_to_back_app,1,False,0
+Dazzle Choice @ United Arab Emirates,Dazzle Choice,United Arab Emirates,False,core,0,,,8,8,8,8,100.0,0,0,2026-11-03,2026-11-27,15,242,8,0,,1,back_to_back_app,1,False,0
+Dehnee Perfumes @ United Arab Emirates,Dehnee Perfumes,United Arab Emirates,False,core,0,,,8,8,6,8,100.0,0,0,2026-06-02,2026-07-01,3,114,6,1,cofiring_pair,1,cofiring_pair,1,True,1
+Domowe Centrum @ Poland,Domowe Centrum,Poland,False,core,0,,,8,8,8,8,100.0,0,0,2026-10-15,2026-10-26,8,111,8,0,,0,,0,False,0
+EZ Carthub @ United States,EZ Carthub,United States,False,core,0,,,8,8,8,8,100.0,0,15,2026-10-08,2026-11-29,2,210,8,0,,1,back_to_back_app,1,False,0
+FLERIXE AE @ United Arab Emirates,FLERIXE AE,United Arab Emirates,False,core,0,,,8,8,8,8,100.0,0,0,2026-05-01,2026-06-27,5,54,8,0,,1,rapid_multi_dev,1,False,0
+Fay Store @ United Kingdom,Fay Store,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,1,2026-11-01,2026-11-08,5,75,8,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Golden Glow Tanning @ United Kingdom,Golden Glow Tanning,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,0,2026-11-22,2026-12-02,3,64,8,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Grass Mart @ India,Grass Mart,India,False,core,0,,,8,8,7,8,100.0,0,0,2026-09-04,2026-12-02,5,221,7,0,,0,,0,False,0
+MFORBIT @ United Arab Emirates,MFORBIT,United Arab Emirates,False,core,0,,,8,8,7,8,100.0,0,0,2026-05-21,2026-11-18,5,141,5,0,,1,back_to_back_app,1,False,0
+Mint Plates @ United Kingdom,Mint Plates,United Kingdom,False,core,0,,,8,8,5,8,100.0,0,0,2026-04-07,2026-07-09,3,139,5,0,,0,,0,False,0
+My Beds @ United Kingdom,My Beds,United Kingdom,False,core,0,,,8,8,6,8,100.0,0,0,2025-11-14,2026-01-12,2,191,6,0,,0,,0,False,0
+NOVA GLOW @ Jamaica,NOVA GLOW,Jamaica,False,core,0,,,8,8,8,8,100.0,0,0,2026-10-07,2026-11-30,6,34,7,0,,1,back_to_back_app,1,False,0
+Ollie @ United States,Ollie,United States,False,core,0,,,8,8,8,8,100.0,0,0,2026-08-11,2026-12-04,8,196,7,0,,0,,0,False,0
+Rediinfinitefinds PTY LTD @ South Africa,Rediinfinitefinds PTY LTD,South Africa,False,core,0,,,8,8,8,8,100.0,0,0,2026-10-31,2026-11-14,11,151,8,0,,0,,0,False,0
+S.F Prime Watches @ United Kingdom,S.F Prime Watches,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,1,2026-11-14,2026-11-30,7,208,8,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Scent Unlimited @ United States,Scent Unlimited,United States,False,core,0,,,8,8,6,8,100.0,0,0,2026-06-02,2026-06-29,6,195,6,1,cofiring_pair,1,cofiring_pair,1,True,1
+ShahAspire @ Saudi Arabia,ShahAspire,Saudi Arabia,False,core,0,,,8,8,6,8,100.0,0,0,2026-08-28,2026-11-03,6,182,6,0,,1,back_to_back_app,1,False,0
+Sienna & Co. @ Poland,Sienna & Co.,Poland,False,core,0,,,8,8,7,8,100.0,0,0,2026-10-09,2026-10-27,5,82,7,0,,0,,0,False,0
+Souk-Cart @ United Arab Emirates,Souk-Cart,United Arab Emirates,False,core,0,,,8,8,8,8,100.0,0,0,2025-03-03,2025-09-15,4,145,7,0,,1,rapid_multi_dev,1,False,0
+THE BED STORE UK @ United Kingdom,THE BED STORE UK,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,0,2026-10-20,2026-12-04,14,223,8,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Tangled Hearts @ Canada,Tangled Hearts,Canada,False,core,0,,,8,8,8,8,100.0,0,0,2026-03-31,2026-05-16,4,93,7,0,,0,,0,False,0
+Vibe & Variety @ United Arab Emirates,Vibe & Variety,United Arab Emirates,False,core,0,,,8,8,7,8,100.0,0,0,2026-08-25,2026-12-01,9,234,7,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;back_to_back_app,2,True,0
+Vollks @ Australia,Vollks,Australia,False,core,0,,,8,8,8,8,100.0,0,0,2025-07-28,2025-10-19,5,139,7,0,,1,rapid_multi_dev,1,False,0
+Wizard Trees Genetics @ United States,Wizard Trees Genetics,United States,False,core,0,,,8,8,8,7,87.5,0,0,2026-10-26,2026-12-04,10,214,8,0,,2,back_to_back_app;off_hours_us,2,False,0
+ZEHVARA @ United Arab Emirates,ZEHVARA,United Arab Emirates,False,core,0,,,8,8,8,8,100.0,0,0,2026-09-27,2026-11-23,16,159,8,0,,1,back_to_back_app,1,False,0
+Zivvii Shop @ United States,Zivvii Shop,United States,False,core,0,,,8,8,6,8,100.0,0,0,2026-06-18,2026-07-08,9,159,6,0,,0,,0,False,0
+chokbox @ United Kingdom,chokbox,United Kingdom,False,core,0,,,8,8,8,8,100.0,0,0,2025-11-26,2026-05-28,4,62,8,0,,0,,0,False,0
+Aiko Belle @ Japan,Aiko Belle,Japan,False,core,0,,,7,7,7,7,100.0,0,0,2026-10-08,2026-10-16,6,175,7,0,,0,,0,False,0
+Al Aba'ati @ Pakistan,Al Aba'ati,Pakistan,False,core,0,,,7,7,7,7,100.0,0,0,2026-05-24,2026-06-02,14,219,7,0,,1,back_to_back_app,1,False,0
+Amirah Boutique @ United Kingdom,Amirah Boutique,United Kingdom,False,core,0,,,7,7,7,7,100.0,0,0,2025-11-26,2026-04-28,2,53,7,0,,1,rapid_multi_dev,1,False,0
+Azvaar Shop @ United States,Azvaar Shop,United States,False,core,0,,,7,7,7,7,100.0,0,0,2026-08-01,2026-11-11,5,111,7,0,,1,rapid_multi_dev,1,False,0
+Bloomora @ Canada,Bloomora,Canada,False,core,0,,,7,7,7,7,100.0,0,0,2026-11-24,2026-12-04,7,148,7,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,2
+Chawla Fabrics @ Pakistan,Chawla Fabrics,Pakistan,False,core,0,,,7,7,6,7,100.0,0,0,2025-10-09,2026-06-06,2,205,6,0,,1,rapid_multi_dev,1,False,0
+Chozn Society @ United States,Chozn Society,United States,False,core,0,,,7,7,7,7,100.0,0,0,2026-09-23,2026-10-02,14,213,7,0,,1,off_hours_us,1,False,0
+Dewly @ Pakistan,Dewly,Pakistan,False,core,0,,,7,7,7,7,100.0,0,0,2026-09-03,2026-10-28,8,13,6,0,,0,,0,False,0
+Diamond Blue @ Pakistan,Diamond Blue,Pakistan,False,core,0,,,7,7,6,7,100.0,0,0,2026-08-29,2026-12-02,17,125,6,0,,1,back_to_back_app,1,False,0
+Dietician Muntaha @ Pakistan,Dietician Muntaha,Pakistan,False,core,0,,,7,7,6,7,100.0,0,0,2026-07-02,2026-07-25,2,187,5,0,,0,,0,False,0
+Everything Tall Girl @ United States,Everything Tall Girl,United States,False,core,0,,,7,7,7,7,100.0,0,0,2025-11-06,2026-04-02,3,180,7,0,,1,back_to_back_app,1,False,0
+HN Future Beds @ United Kingdom,HN Future Beds,United Kingdom,False,core,0,,,7,7,7,7,100.0,0,0,2025-12-01,2026-11-05,4,114,7,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Haul Junction @ Pakistan,Haul Junction,Pakistan,False,core,0,,,7,7,7,7,100.0,0,0,2026-04-22,2026-08-24,4,180,7,0,,0,,0,False,0
+Havenly Lux @ United States,Havenly Lux,United States,False,core,0,,,7,7,5,7,100.0,0,0,2026-07-09,2026-09-03,2,73,5,0,,1,rapid_multi_dev,1,False,0
+High Society 420 @ United States,High Society 420,United States,False,core,0,,,7,7,6,7,100.0,0,0,2026-06-09,2026-09-08,2,180,4,0,,0,,0,False,0
+Jesco Pakistan @ Pakistan,Jesco Pakistan,Pakistan,False,core,0,,,7,7,7,7,100.0,0,0,2025-04-12,2025-07-12,2,31,5,0,,1,rapid_multi_dev,1,False,0
+Ladyfingercosmetics.com @ United States,Ladyfingercosmetics.com,United States,False,core,0,,,7,7,7,7,100.0,0,0,2025-08-03,2025-10-07,2,127,5,0,,0,,0,False,0
+Luxora Wall Decor @ United Kingdom,Luxora Wall Decor,United Kingdom,False,core,0,,,7,7,7,7,100.0,0,0,2026-11-22,2026-12-04,6,147,7,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+MAIDE APPAREL @ United States,MAIDE APPAREL,United States,False,core,0,,,7,7,6,7,100.0,0,0,2026-11-02,2026-11-19,3,108,6,0,,0,,0,False,0
+Modebeauteparis @ France,Modebeauteparis,France,False,core,0,,,7,7,7,7,100.0,0,0,2026-11-06,2026-11-27,10,80,7,0,,0,,0,False,0
+Nuvex Store @ United States,Nuvex Store,United States,False,core,0,,,7,7,7,7,100.0,0,1,2026-10-19,2026-11-23,6,131,7,0,,1,rapid_multi_dev,1,False,0
+Pack & Port @ Poland,Pack & Port,Poland,False,core,0,,,7,7,7,7,100.0,0,0,2026-10-15,2026-10-29,5,84,7,0,,0,,0,False,0
+Rahilo Store @ United States,Rahilo Store,United States,False,core,0,,,7,7,7,7,100.0,0,0,2026-10-03,2026-10-27,3,161,7,0,,1,rapid_multi_dev,1,False,0
+Reflections @ Pakistan,Reflections,Pakistan,False,core,0,,,7,7,7,7,100.0,0,0,2026-01-28,2026-06-12,2,51,5,0,,0,,0,False,0
+RichMan @ United Arab Emirates,RichMan,United Arab Emirates,False,core,0,,,7,7,6,6,85.7,0,0,2025-11-05,2026-10-23,2,176,5,0,,1,rapid_multi_dev,1,False,0
+SFYLabs+ @ United States,SFYLabs+,United States,False,core,0,,,7,7,6,7,100.0,0,0,2026-10-29,2026-11-28,9,172,6,0,,0,,0,False,0
+Saunamo @ Portugal,Saunamo,Portugal,False,core,0,,,7,7,7,6,85.7,1,0,2025-05-15,2025-11-06,3,37,6,0,,1,rapid_multi_dev,1,False,0
+Simply Ginas Boutique @ United States,Simply Ginas Boutique,United States,False,core,0,,,7,7,6,7,100.0,0,0,2026-07-15,2026-09-01,17,125,6,0,,0,,0,False,0
+THE BED BOSS @ United Kingdom,THE BED BOSS,United Kingdom,False,core,0,,,7,7,7,7,100.0,0,0,2026-01-16,2026-04-11,3,208,6,0,,1,rapid_multi_dev,1,False,0
+Tiny Bundled @ United States,Tiny Bundled,United States,False,core,0,,,7,7,6,7,100.0,0,0,2026-10-29,2026-12-04,4,74,6,1,cofiring_pair,1,cofiring_pair,1,True,2
+Zainexa @ United States,Zainexa,United States,False,core,0,,,7,7,7,6,85.7,0,0,2026-07-18,2026-11-16,10,216,6,0,,1,rapid_multi_dev,1,False,0
+minimap.co @ United States,minimap.co,United States,False,core,0,,,7,7,7,7,100.0,0,0,2026-10-03,2026-10-06,10,250,7,0,,0,,0,False,0
+sorbos-cz @ Czechia,sorbos-cz,Czechia,False,core,0,,,7,7,5,7,100.0,0,0,2026-02-13,2026-08-01,3,47,5,0,,1,rapid_multi_dev,1,False,0
+Alexia-The-label @ Netherlands,Alexia-The-label,Netherlands,False,core,0,,,6,6,5,6,100.0,0,0,2026-10-28,2026-11-10,2,79,5,0,,0,,0,False,0
+Andreamaack.com @ Iceland,Andreamaack.com,Iceland,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-23,2026-12-04,9,151,6,0,,1,back_to_back_app,1,False,0
+Antiquecut @ United States,Antiquecut,United States,False,core,0,,,6,6,5,5,83.3,1,0,2025-07-04,2026-10-28,2,25,4,0,,0,,0,False,0
+BWY Fragrances @ Pakistan,BWY Fragrances,Pakistan,False,core,0,,,6,6,6,6,100.0,0,1,2026-06-01,2026-08-28,7,95,6,0,,0,,0,False,0
+Bin Sultan Deco @ United Arab Emirates,Bin Sultan Deco,United Arab Emirates,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-06,2026-10-20,13,138,6,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Bowlz @ United States,Bowlz,United States,False,core,0,,,6,6,6,6,100.0,0,1,2026-10-05,2026-11-10,7,172,6,1,confession,1,confession,1,True,0
+Decor Town @ Pakistan,Decor Town,Pakistan,False,core,0,,,6,6,6,6,100.0,0,0,2026-02-05,2026-06-03,5,200,6,0,,1,back_to_back_app,1,False,0
+Elysium Skin Sciences @ Pakistan,Elysium Skin Sciences,Pakistan,False,core,0,,,6,6,5,6,100.0,0,0,2026-03-25,2026-08-24,4,54,5,0,,1,rapid_multi_dev,1,False,0
+Evry Jewels Store @ United Kingdom,Evry Jewels Store,United Kingdom,False,core,0,,,6,6,5,6,100.0,0,0,2025-12-03,2026-05-22,6,59,4,0,,1,back_to_back_app,1,False,0
+Ghar Wali Shop GWS @ Pakistan,Ghar Wali Shop GWS,Pakistan,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-17,2026-11-26,8,145,6,0,,0,,0,False,0
+Glowvia @ Austria,Glowvia,Austria,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-24,2026-12-04,4,126,5,1,cofiring_pair,2,cofiring_pair;rapid_multi_dev,1,True,2
+HTH Signs @ United States,HTH Signs,United States,False,core,0,,,6,6,6,6,100.0,0,0,2025-07-04,2026-04-07,1,162,3,0,,0,,0,False,0
+HTT Mobiles @ United Kingdom,HTT Mobiles,United Kingdom,False,core,0,,,6,6,5,6,100.0,0,0,2026-01-26,2026-06-05,2,147,4,0,,0,,0,False,0
+Homistics.pk @ Pakistan,Homistics.pk,Pakistan,False,core,0,,,6,6,6,6,100.0,0,0,2026-02-04,2026-06-13,4,118,6,0,,0,,0,False,0
+Invitation House @ United States,Invitation House,United States,False,core,0,,,6,6,6,6,100.0,0,0,2025-08-23,2025-09-08,5,185,6,0,,3,rapid_multi_dev;back_to_back_app;off_hours_us,2,False,0
+Jellawry Studio @ United States,Jellawry Studio,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-15,2026-11-13,6,130,6,0,,0,,0,False,0
+LegitRetro @ United States,LegitRetro,United States,False,core,0,,,6,6,4,6,100.0,0,0,2026-02-06,2026-03-14,5,139,4,0,,1,rapid_multi_dev,1,False,0
+Little Boutique @ United States,Little Boutique,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-10,2026-10-15,6,94,6,0,,0,,0,False,0
+Lumivelle @ United Kingdom,Lumivelle,United Kingdom,False,core,0,,,6,6,5,6,100.0,0,1,2026-10-20,2026-11-24,8,94,4,0,,0,,0,False,0
+Luxeora @ Australia,Luxeora,Australia,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-22,2026-12-04,6,144,6,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Luxurify Jewellery @ India,Luxurify Jewellery,India,False,core,0,,,6,6,6,6,100.0,0,0,2025-10-18,2025-11-29,3,97,6,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+MYK DEALS @ Pakistan,MYK DEALS,Pakistan,False,core,0,,,6,6,5,6,100.0,0,1,2025-12-07,2026-09-28,2,66,5,0,,0,,0,False,0
+Marwar Ki Rasoi @ India,Marwar Ki Rasoi,India,False,core,0,,,6,6,6,6,100.0,0,0,2026-09-07,2026-11-30,10,242,6,0,,1,back_to_back_app,1,False,0
+Mr. Barber Supply @ Canada,Mr. Barber Supply,Canada,False,core,0,,,6,6,6,6,100.0,0,0,2026-09-28,2026-11-27,5,89,6,0,,1,back_to_back_app,1,False,0
+NK Accessoires @ Germany,NK Accessoires,Germany,False,core,0,,,6,6,4,6,100.0,0,0,2025-10-19,2026-05-15,1,45,4,0,,0,,0,False,0
+Nexa Cart Hub @ United Kingdom,Nexa Cart Hub,United Kingdom,False,core,0,,,6,6,6,6,100.0,0,0,2026-09-17,2026-09-26,7,104,5,0,,0,,0,False,0
+PAMU 8 @ United States,PAMU 8,United States,False,core,0,,,6,6,4,6,100.0,0,0,2026-01-04,2026-03-18,1,92,3,0,,1,rapid_multi_dev,1,False,0
+PHOTON MART @ Australia,PHOTON MART,Australia,False,core,0,,,6,6,4,6,100.0,0,0,2026-09-01,2026-09-12,6,127,3,0,,0,,0,False,0
+Perfumeium @ United States,Perfumeium,United States,False,core,0,,,6,6,5,6,100.0,0,0,2026-05-28,2026-06-07,2,169,5,0,,0,,0,False,0
+Pesach Care @ United States,Pesach Care,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-07-03,2026-07-21,2,101,5,0,,0,,0,False,0
+Polène @ France,Polène,France,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-06,2026-11-16,10,180,6,0,,0,,0,False,0
+Popus @ Pakistan,Popus,Pakistan,False,core,0,,,6,6,5,6,100.0,0,0,2026-09-06,2026-11-01,9,55,5,0,,1,rapid_multi_dev,1,False,0
+Precious Tots @ United States,Precious Tots,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-22,2026-11-09,16,190,6,0,,0,,0,False,0
+Prime Aluminum Kuwait @ Kuwait,Prime Aluminum Kuwait,Kuwait,False,core,0,,,6,6,6,5,83.3,1,0,2026-06-26,2026-09-28,1,109,6,0,,0,,0,False,0
+Pylon Tech @ Germany,Pylon Tech,Germany,False,core,0,,,6,6,6,6,100.0,0,0,2026-04-18,2026-07-21,6,181,6,0,,1,rapid_multi_dev,1,False,0
+Red Dress Boutique @ Pakistan,Red Dress Boutique,Pakistan,False,core,0,,,6,6,4,6,100.0,0,0,2026-10-26,2026-11-05,8,42,4,0,,0,,0,False,0
+Ruby's Kitchen @ United States,Ruby's Kitchen,United States,False,core,0,,,6,6,6,6,100.0,0,0,2025-09-06,2026-07-14,3,200,6,0,,0,,0,False,0
+SabrosoSauce @ United States,SabrosoSauce,United States,False,core,0,,,6,6,6,5,83.3,1,0,2026-04-01,2026-06-26,2,29,5,0,,1,back_to_back_app,1,False,0
+Sevestron @ United States,Sevestron,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-23,2026-12-01,6,82,6,0,,0,,0,False,0
+Stylewar @ United Kingdom,Stylewar,United Kingdom,False,core,0,,,6,6,6,6,100.0,0,0,2026-03-15,2026-03-30,1,188,6,0,,1,rapid_multi_dev,1,False,0
+Stylzly @ United States,Stylzly,United States,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-10,2026-11-27,22,152,6,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+Sufian Store @ United Kingdom,Sufian Store,United Kingdom,False,core,0,,,6,6,6,6,100.0,0,0,2026-10-16,2026-11-05,12,167,6,0,,0,,0,False,0
+Teens With Vision @ Germany,Teens With Vision,Germany,False,core,0,,,6,6,6,6,100.0,0,0,2026-01-09,2026-02-04,7,215,5,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+TheMatchaTokyo @ Canada,TheMatchaTokyo,Canada,False,core,0,,,6,6,6,6,100.0,0,0,2026-02-20,2026-03-03,4,186,6,0,,0,,0,False,0
+Venlu @ Germany,Venlu,Germany,False,core,0,,,6,6,6,6,100.0,0,0,2026-02-26,2026-03-11,3,90,5,0,,1,rapid_multi_dev,1,False,0
+Waxlify @ Pakistan,Waxlify,Pakistan,False,core,0,,,6,6,6,6,100.0,0,0,2026-11-06,2026-12-01,7,103,6,0,,0,,0,False,0
+Wurtzite Nanotechnology @ Australia,Wurtzite Nanotechnology,Australia,False,core,0,,,6,6,5,6,100.0,0,0,2026-05-05,2026-05-12,1,97,5,0,,1,rapid_multi_dev,1,False,0
+5 Bottles @ United States,5 Bottles,United States,False,core,0,,,5,5,4,4,80.0,1,0,2025-12-09,2025-12-27,1,62,3,0,,0,,0,False,0
+ABRA Malta @ Malta,ABRA Malta,Malta,False,core,0,,,5,5,5,5,100.0,0,0,2026-01-08,2026-01-13,3,168,5,0,,1,back_to_back_app,1,False,0
+Adam Afro Foods @ United Kingdom,Adam Afro Foods,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-15,2026-10-24,8,85,5,0,,1,back_to_back_app,1,False,0
+Algérie Adresse @ United States,Algérie Adresse,United States,False,core,0,,,5,5,3,5,100.0,0,0,2026-05-19,2026-05-20,6,58,3,0,,1,rapid_multi_dev,1,False,0
+Apna dealz old @ United Kingdom,Apna dealz old,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2026-11-20,2026-11-30,4,62,5,0,,1,back_to_back_app,1,False,0
+Arvella @ United States,Arvella,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-09,2026-10-15,6,39,5,0,,0,,0,False,0
+Asra Luxury @ United Arab Emirates,Asra Luxury,United Arab Emirates,False,core,0,,,5,5,5,4,80.0,0,0,2026-02-11,2026-02-24,2,28,5,0,,0,,0,False,0
+Atharbloom @ Saudi Arabia,Atharbloom,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-07-16,2026-07-22,2,109,5,0,,0,,0,False,0
+Aurelisse @ United States,Aurelisse,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-11-07,9,70,5,0,,0,,0,False,0
+Ayeli Shop @ United States,Ayeli Shop,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-11-02,2026-11-10,6,86,5,0,,1,rapid_multi_dev,1,False,0
+BEJOU @ United States,BEJOU,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-02-17,2026-03-04,4,186,5,0,,0,,0,False,0
+BURI @ Bangladesh,BURI,Bangladesh,False,core,0,,,5,5,5,5,100.0,0,0,2025-12-28,2026-02-15,1,115,5,0,,1,rapid_multi_dev,1,False,0
+BellaVogue @ United States,BellaVogue,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-14,2026-10-20,7,44,5,0,,0,,0,False,0
+BesLife4U @ United States,BesLife4U,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-06-08,2026-11-09,6,119,4,0,,0,,0,False,0
+Blue Rose Jewelers @ United States,Blue Rose Jewelers,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-01-02,2026-01-22,1,167,5,0,,0,,0,False,0
+BuyLoom @ United States,BuyLoom,United States,False,core,0,,,5,5,3,5,100.0,0,0,2026-10-08,2026-10-08,4,40,3,0,,1,rapid_multi_dev,1,False,0
+CTA Gear @ United States,CTA Gear,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-04-26,2026-05-20,7,172,4,0,,0,,0,False,0
+Captain's Cut @ Malta,Captain's Cut,Malta,False,core,0,,,5,5,5,5,100.0,0,0,2026-01-22,2026-01-23,8,222,4,0,,1,rapid_multi_dev,1,False,0
+Charmelle @ United States,Charmelle,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-10-17,7,41,5,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Crystal Bloom @ United States,Crystal Bloom,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-09,2026-10-22,12,138,5,0,,1,rapid_multi_dev,1,False,0
+DSKK BLADE @ United States,DSKK BLADE,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-07-07,2026-07-14,6,112,5,0,,1,back_to_back_app,1,False,0
+Desertora @ Saudi Arabia,Desertora,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-15,2026-08-17,8,102,5,0,,0,,0,False,0
+DogePeak @ United States,DogePeak,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-11-12,15,190,5,0,,0,,0,False,0
+Evercres @ Canada,Evercres,Canada,False,core,0,,,5,5,5,5,100.0,0,1,2026-10-30,2026-11-14,5,127,5,0,,1,back_to_back_app,1,False,0
+Everform @ United Kingdom,Everform,United Kingdom,False,core,0,,,5,5,5,4,80.0,1,0,2025-10-09,2025-11-17,1,45,5,0,,0,,0,False,0
+FreshLoft @ United States,FreshLoft,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-01,2026-10-05,10,197,5,0,,1,back_to_back_app,1,False,0
+GUGII @ Pakistan,GUGII,Pakistan,False,core,0,,,5,5,3,5,100.0,0,0,2026-09-18,2026-10-02,4,119,3,0,,1,rapid_multi_dev,1,False,0
+Genovix @ United States,Genovix,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-06-04,2026-07-21,2,175,5,1,verbatim_copy,1,verbatim_copy,1,True,0
+Global cup kits @ United States,Global cup kits,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-04-09,2026-09-22,3,146,5,0,,0,,0,False,0
+Glow Stride @ United States,Glow Stride,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-23,2026-10-02,18,224,5,0,,0,,0,False,0
+Glow&Giggles @ United States,Glow&Giggles,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-16,2026-10-19,8,55,5,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Golden Hour KSA @ Saudi Arabia,Golden Hour KSA,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-07,2026-10-22,11,128,5,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+GymHook @ United Kingdom,GymHook,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,2,2026-11-11,2026-11-14,2,103,5,0,,0,,0,False,0
+HNA MARTT @ United States,HNA MARTT,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-01,2026-08-23,14,125,5,0,,0,,0,False,0
+Haleeema store @ United Kingdom,Haleeema store,United Kingdom,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-09,2026-10-29,1,51,4,0,,0,,0,False,0
+HappyTots @ United States,HappyTots,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-11-06,17,107,5,0,,0,,0,False,0
+Hub Mart @ United States,Hub Mart,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-28,2026-09-18,1,39,5,0,,0,,0,False,0
+IUHUIHIHUIHUI @ Italy,IUHUIHIHUIHUI,Italy,False,core,0,,,5,5,5,5,100.0,0,0,2026-11-03,2026-11-12,2,183,5,0,,1,back_to_back_app,1,False,0
+Jelly cat @ United States,Jelly cat,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-05-15,2026-05-21,7,59,4,0,,2,back_to_back_app;off_hours_us,2,False,0
+KWC Watches @ United States,KWC Watches,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-25,2026-11-12,8,67,4,0,,1,rapid_multi_dev,1,False,0
+LUMANIA @ Poland,LUMANIA,Poland,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-20,2026-09-26,3,191,5,0,,0,,0,False,0
+Lavique @ United States,Lavique,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-11-13,4,130,5,0,,1,back_to_back_app,1,False,0
+Little Royal @ United States,Little Royal,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-11-09,16,193,5,0,,0,,0,False,0
+Los Angeles Hat Co @ United States,Los Angeles Hat Co,United States,False,core,0,,,5,5,4,4,80.0,1,0,2026-04-17,2026-04-23,2,98,3,0,,0,,0,False,0
+Lucky Engineering @ Pakistan,Lucky Engineering,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2025-04-24,2025-10-16,3,10,5,0,,1,rapid_multi_dev,1,False,0
+Luxescartel @ Saudi Arabia,Luxescartel,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-20,2026-09-22,12,145,5,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Luxivio @ Canada,Luxivio,Canada,False,core,0,,,5,5,5,5,100.0,0,0,2026-06-17,2026-07-20,3,62,5,0,,0,,0,False,0
+MM LONDON @ United Kingdom,MM LONDON,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2025-11-10,2025-11-12,3,179,5,0,,1,rapid_multi_dev,1,False,0
+Madi International @ United Kingdom,Madi International,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2026-07-06,2026-07-15,2,102,5,0,,1,back_to_back_app,1,False,0
+Mahhi @ Qatar,Mahhi,Qatar,False,core,0,,,5,5,5,5,100.0,0,0,2026-05-13,2026-05-14,3,67,5,0,,0,,0,False,0
+MeltMe® @ United States,MeltMe®,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-25,2026-11-15,9,151,4,0,,0,,0,False,0
+Melvina A. Smith @ United States,Melvina A. Smith,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-05-02,2026-06-18,2,15,5,0,,1,back_to_back_app,1,False,0
+ModaSphere @ United States,ModaSphere,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-04,2026-10-12,2,91,5,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Modren Style @ Italy,Modren Style,Italy,False,core,0,,,5,5,5,5,100.0,0,0,2026-11-03,2026-11-14,2,183,5,0,,1,back_to_back_app,1,False,0
+Morra&Beauty @ United States,Morra&Beauty,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-09-28,2026-09-29,11,197,4,0,,1,rapid_multi_dev,1,False,0
+National Gold Pakistan @ Pakistan,National Gold Pakistan,Pakistan,False,core,0,,,5,5,4,5,100.0,0,0,2026-09-01,2026-10-09,7,84,4,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Naura Skin Essentials @ Pakistan,Naura Skin Essentials,Pakistan,False,core,0,,,5,5,4,5,100.0,0,0,2026-03-17,2026-03-20,8,77,4,0,,0,,0,False,0
+Net and Nine @ United States,Net and Nine,United States,False,core,0,,,5,5,5,4,80.0,1,0,2026-04-07,2026-09-18,3,105,5,1,confession,1,confession,1,True,0
+Noor lux @ United States,Noor lux,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-15,2026-11-10,4,139,5,0,,1,back_to_back_app,1,False,0
+Nusqah.pk @ Pakistan,Nusqah.pk,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-04,2026-10-05,2,191,5,1,verbatim_copy,1,verbatim_copy,1,True,0
+One Street Shop @ Pakistan,One Street Shop,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2026-07-27,2026-09-26,1,157,4,1,verbatim_copy,1,verbatim_copy,1,True,0
+Opalsouq @ Saudi Arabia,Opalsouq,Saudi Arabia,False,core,0,,,5,5,4,5,100.0,0,1,2026-09-06,2026-11-29,8,40,4,0,,1,rapid_multi_dev,1,False,0
+Perfume Plus @ Pakistan,Perfume Plus,Pakistan,False,core,0,,,5,5,4,5,100.0,0,0,2026-08-17,2026-08-21,8,143,4,0,,0,,0,False,0
+Qamar Tea @ Pakistan,Qamar Tea,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2025-10-11,2026-05-23,2,173,4,0,,1,rapid_multi_dev,1,False,0
+Rehman wardrobe @ Germany,Rehman wardrobe,Germany,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-29,2026-11-21,4,71,4,0,,1,rapid_multi_dev,1,False,0
+Rogue Theory @ United States,Rogue Theory,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-22,2026-11-08,8,42,4,0,,0,,0,False,0
+Royal vila @ United States,Royal vila,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-18,2026-11-10,16,170,5,0,,0,,0,False,0
+SHOP CHILL CHEFS @ United States,SHOP CHILL CHEFS,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-03-10,2026-03-14,5,35,3,0,,1,off_hours_us,1,False,0
+SOLINA @ United States,SOLINA,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-16,2026-10-19,7,41,5,1,cofiring_pair,3,cofiring_pair;rapid_multi_dev;back_to_back_app,1,True,1
+Sadeem @ Saudi Arabia,Sadeem,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-07-05,2026-07-14,1,61,5,0,,0,,0,False,0
+Screedex @ Australia,Screedex,Australia,False,core,0,,,5,5,5,5,100.0,0,0,2025-08-29,2025-09-08,7,186,5,0,,1,back_to_back_app,1,False,0
+Sephora @ United States,Sephora,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-24,2026-10-31,10,68,5,0,,1,rapid_multi_dev,1,False,0
+Shopi Mart @ United Arab Emirates,Shopi Mart,United Arab Emirates,False,core,0,,,5,5,5,4,80.0,0,0,2026-08-26,2026-10-02,2,73,5,0,,1,back_to_back_app,1,False,0
+Soeurs Wellness @ United States,Soeurs Wellness,United States,False,core,0,,,5,5,5,5,100.0,0,0,2025-10-21,2025-10-22,3,164,4,0,,1,rapid_multi_dev,1,False,0
+SolaMAX @ Canada,SolaMAX,Canada,False,core,0,,,5,5,5,5,100.0,0,0,2025-09-01,2025-09-03,4,133,4,0,,1,rapid_multi_dev,1,False,0
+Stacy Claude Design @ United States,Stacy Claude Design,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-02-07,2026-03-20,1,23,4,0,,1,off_hours_us,1,False,0
+Tech 14 @ United States,Tech 14,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-05-29,2026-06-05,3,185,5,1,verbatim_copy,1,verbatim_copy,1,True,0
+The Athletic Side Of Us- TASOU @ United States,The Athletic Side Of Us- TASOU,United States,False,core,0,,,5,5,5,5,100.0,0,0,2025-03-13,2025-04-02,2,112,4,0,,1,rapid_multi_dev,1,False,0
+Theia Systems @ United States,Theia Systems,United States,False,core,0,,,5,5,5,5,100.0,0,0,2025-12-22,2025-12-26,9,211,5,0,,0,,0,False,0
+TinyTrend @ United States,TinyTrend,United States,False,core,0,,,5,5,5,5,100.0,0,1,2026-10-05,2026-10-09,2,174,5,0,,0,,0,False,0
+Top 4 Less @ United States,Top 4 Less,United States,False,core,0,,,5,5,5,5,100.0,0,0,2025-08-08,2026-06-01,3,111,4,0,,1,back_to_back_app,1,False,0
+Trevix @ United States,Trevix,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-14,2026-10-18,9,43,5,0,,0,,0,False,0
+Urban Kicks @ United Arab Emirates,Urban Kicks,United Arab Emirates,False,core,0,,,5,5,4,5,100.0,0,0,2026-09-27,2026-10-02,5,160,4,0,,0,,0,False,0
+Velmique Mart @ United States,Velmique Mart,United States,False,core,0,,,5,5,5,4,80.0,0,0,2026-10-14,2026-10-27,4,96,5,0,,1,rapid_multi_dev,1,False,0
+WB Catalogue @ United Arab Emirates,WB Catalogue,United Arab Emirates,False,core,0,,,5,5,5,5,100.0,0,0,2026-06-03,2026-06-17,2,51,5,0,,0,,0,False,0
+Wajha Hub @ Saudi Arabia,Wajha Hub,Saudi Arabia,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-18,2026-08-29,1,132,5,0,,0,,0,False,0
+Wall Mart @ United Kingdom,Wall Mart,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2025-10-31,2025-11-02,6,173,5,0,,0,,0,False,0
+Wazeer Begum Bicycles @ United Arab Emirates,Wazeer Begum Bicycles,United Arab Emirates,False,core,0,,,5,5,5,5,100.0,0,0,2026-06-07,2026-06-15,2,51,5,0,,0,,0,False,0
+WearNova @ United States,WearNova,United States,False,core,0,,,5,5,4,5,100.0,0,0,2026-10-15,2026-10-17,5,43,4,0,,1,back_to_back_app,1,False,0
+Wearlux @ United States,Wearlux,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-22,2026-11-06,10,43,5,0,,0,,0,False,0
+Westbrook @ Switzerland,Westbrook,Switzerland,False,core,0,,,5,5,5,5,100.0,0,1,2026-10-29,2026-11-15,5,127,5,0,,1,back_to_back_app,1,False,0
+XIXA UK @ United Kingdom,XIXA UK,United Kingdom,False,core,0,,,5,5,5,5,100.0,0,0,2026-01-30,2026-02-16,1,52,5,0,,0,,0,False,0
+Zaid Cart @ United Arab Emirates,Zaid Cart,United Arab Emirates,False,core,0,,,5,5,5,5,100.0,0,0,2026-09-22,2026-10-07,2,131,5,0,,1,back_to_back_app,1,False,0
+ZeeBrain Toys @ Pakistan,ZeeBrain Toys,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-27,2026-10-15,6,121,5,1,cofiring_pair,2,cofiring_pair;back_to_back_app,1,True,1
+luxeglowoffical @ Pakistan,luxeglowoffical,Pakistan,False,core,0,,,5,5,5,5,100.0,0,0,2026-08-24,2026-12-04,12,40,4,0,,1,rapid_multi_dev,1,False,0
+maxwellorganics @ Canada,maxwellorganics,Canada,False,core,0,,,5,5,5,5,100.0,0,0,2025-11-27,2025-12-06,1,48,5,0,,0,,0,False,0
+princesshub @ United States,princesshub,United States,False,core,0,,,5,5,5,5,100.0,0,0,2026-10-06,2026-10-14,9,153,5,0,,0,,0,False,0
+sorbos-bg @ Czechia,sorbos-bg,Czechia,False,core,0,,,5,5,4,5,100.0,0,0,2026-02-08,2026-03-16,5,36,4,0,,1,rapid_multi_dev,1,False,0
+Almiftah @ United Arab Emirates,Almiftah,United Arab Emirates,False,core,0,,,4,4,4,4,100.0,0,0,2026-06-19,2026-07-13,7,103,4,0,,0,,0,False,0
+Angelia Luxe @ United States,Angelia Luxe,United States,False,core,0,,,4,4,4,3,75.0,1,0,2026-11-02,2026-11-23,1,79,4,0,,0,,0,False,0
+Apna dealz @ United Kingdom,Apna dealz,United Kingdom,False,core,0,,,4,4,3,4,100.0,0,0,2026-10-21,2026-10-27,2,39,3,0,,0,,0,False,0
+BREAK YA NECK @ Martinique,BREAK YA NECK,Martinique,False,core,0,,,4,4,4,4,100.0,0,0,2026-03-29,2026-08-14,1,69,4,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+BS Khalis Desi Ghee @ Pakistan,BS Khalis Desi Ghee,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-10,2026-11-20,2,49,4,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+BrightHaven @ United Kingdom,BrightHaven,United Kingdom,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-20,2026-10-27,15,107,4,0,,0,,0,False,0
+CarKit @ Pakistan,CarKit,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-22,2026-11-26,4,125,4,0,,1,rapid_multi_dev,1,False,0
+Centelleo @ Pakistan,Centelleo,Pakistan,False,core,0,,,4,4,3,4,100.0,0,0,2026-08-25,2026-09-27,1,86,3,0,,1,back_to_back_app,1,False,0
+Chronelle @ United States,Chronelle,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-23,2026-11-13,13,159,4,0,,1,back_to_back_app,1,False,0
+Cinema Promo @ United States,Cinema Promo,United States,False,core,0,,,4,4,4,4,100.0,0,0,2025-12-15,2025-12-27,6,202,3,0,,1,rapid_multi_dev,1,False,0
+Cult Beauty @ United Kingdom,Cult Beauty,United Kingdom,False,core,0,,,4,4,3,4,100.0,0,0,2026-10-26,2026-11-03,4,37,3,0,,0,,0,False,0
+Elitesouq @ United Arab Emirates,Elitesouq,United Arab Emirates,False,core,0,,,4,4,4,3,75.0,1,0,2026-08-10,2026-12-03,5,119,4,1,confession,2,confession;back_to_back_app,2,True,0
+Esra's @ United Kingdom,Esra's,United Kingdom,False,core,0,,,4,4,4,4,100.0,0,0,2026-09-20,2026-09-23,2,137,4,0,,0,,0,False,0
+Fitifyy @ United States,Fitifyy,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-07-22,2026-07-28,2,89,4,0,,0,,0,False,0
+Furniture City (Lahore) @ Pakistan,Furniture City (Lahore),Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2025-09-01,2026-10-14,1,69,4,0,,0,,0,False,0
+GANGAANI LLC @ United States,GANGAANI LLC,United States,False,core,0,,,4,4,4,4,100.0,0,0,2025-10-13,2025-10-21,6,165,4,0,,0,,0,False,0
+Glow Troupe @ United Arab Emirates,Glow Troupe,United Arab Emirates,False,core,0,,,4,4,4,4,100.0,0,0,2026-09-23,2026-10-04,2,99,4,0,,0,,0,False,0
+Goowa collection @ United States,Goowa collection,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-09-03,2026-09-05,3,168,4,0,,1,rapid_multi_dev,1,False,0
+HAUS VNTG @ United States,HAUS VNTG,United States,False,core,0,,,4,4,4,4,100.0,0,0,2025-08-09,2025-09-05,2,127,4,0,,0,,0,False,0
+HerboGate @ Pakistan,HerboGate,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2025-11-06,2025-11-08,9,210,4,0,,1,rapid_multi_dev,1,False,0
+Herbymed @ Pakistan,Herbymed,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-08-19,2026-09-08,2,187,4,0,,0,,0,False,0
+HomeStop @ Pakistan,HomeStop,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-07-25,2026-09-01,2,173,4,0,,0,,0,False,0
+HondaKing.pk @ Pakistan,HondaKing.pk,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-08-22,2026-09-08,8,198,4,0,,0,,0,False,0
+ILuvGym @ Australia,ILuvGym,Australia,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-29,2026-12-01,2,83,4,0,,0,,0,False,0
+Ikram Fabrics @ United Kingdom,Ikram Fabrics,United Kingdom,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-10,2026-11-16,1,71,4,0,,1,rapid_multi_dev,1,False,0
+Jimmy Choo @ United States,Jimmy Choo,United States,False,core,0,,,4,4,4,4,100.0,0,2,2026-09-07,2026-09-21,2,197,4,0,,0,,0,False,0
+Khaleej Treasure @ United Arab Emirates,Khaleej Treasure,United Arab Emirates,False,core,0,,,4,4,4,4,100.0,0,0,2025-10-07,2025-10-09,2,81,4,0,,1,rapid_multi_dev,1,False,0
+Lara Official @ United States,Lara Official,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-09-29,2026-10-03,6,56,4,0,,0,,0,False,0
+Little Layers @ United States,Little Layers,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-25,2026-10-28,15,107,4,0,,1,rapid_multi_dev,1,False,0
+Luna's Collection @ New Zealand,Luna's Collection,New Zealand,False,core,0,,,4,4,4,4,100.0,0,0,2026-06-17,2026-08-18,3,144,4,0,,0,,0,False,0
+MEMOOZA WEAR @ United Arab Emirates,MEMOOZA WEAR,United Arab Emirates,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-17,2026-11-30,5,76,4,0,,1,back_to_back_app,1,False,0
+MYWAY Unlimited @ United States,MYWAY Unlimited,United States,False,core,0,,,4,4,4,3,75.0,1,0,2026-08-14,2026-08-16,2,56,4,0,,1,rapid_multi_dev,1,False,0
+Majestic Mart @ United Arab Emirates,Majestic Mart,United Arab Emirates,False,core,0,,,4,4,4,4,100.0,0,0,2026-06-30,2026-07-05,1,57,4,0,,0,,0,False,0
+Mr. Barber Franchisees @ Canada,Mr. Barber Franchisees,Canada,False,core,0,,,4,4,4,4,100.0,0,0,2026-09-28,2026-10-16,4,85,4,0,,1,back_to_back_app,1,False,0
+Net Deals Online @ United States,Net Deals Online,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-07-10,2026-07-15,2,76,4,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Northvale @ Australia,Northvale,Australia,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-22,2026-10-28,15,107,4,0,,0,,0,False,0
+Nyana Store @ Pakistan,Nyana Store,Pakistan,False,core,0,,,4,4,3,4,100.0,0,0,2026-09-22,2026-10-06,1,71,3,0,,0,,0,False,0
+Oak & Main @ United States,Oak & Main,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-31,2026-11-08,2,156,4,0,,1,off_hours_us,1,False,0
+Oblivion Beauty @ Pakistan,Oblivion Beauty,Pakistan,False,core,0,,,4,4,3,4,100.0,0,0,2026-07-21,2026-07-27,7,91,3,0,,0,,0,False,0
+OrderECM @ United Kingdom,OrderECM,United Kingdom,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-07,2026-10-10,9,98,4,0,,1,rapid_multi_dev,1,False,0
+Pax & Beneficia @ United States,Pax & Beneficia,United States,False,core,0,,,4,4,3,4,100.0,0,0,2026-05-14,2026-07-27,1,6,3,0,,0,,0,False,0
+Phantom Decor Co. @ United States,Phantom Decor Co.,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-08,2026-10-10,6,188,4,0,,1,rapid_multi_dev,1,False,0
+Premier Pick Shop @ Canada,Premier Pick Shop,Canada,False,core,0,,,4,4,4,4,100.0,0,0,2026-05-17,2026-06-15,2,168,3,0,,0,,0,False,0
+Pretty Glitterfic @ United Kingdom,Pretty Glitterfic,United Kingdom,False,core,0,,,4,4,3,4,100.0,0,1,2026-07-22,2026-07-22,6,58,3,0,,1,rapid_multi_dev,1,False,0
+Rehuzi @ United States,Rehuzi,United States,False,core,0,,,4,4,3,4,100.0,0,0,2025-04-07,2025-08-22,1,47,3,0,,0,,0,False,0
+Retro Rifle Tactical @ United States,Retro Rifle Tactical,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-30,2026-11-11,10,176,4,0,,0,,0,False,0
+Seikis @ Germany,Seikis,Germany,False,core,0,,,4,4,4,4,100.0,0,0,2026-02-24,2026-03-02,3,186,4,0,,0,,0,False,0
+Tenso Mart @ Pakistan,Tenso Mart,Pakistan,False,core,0,,,4,4,3,4,100.0,0,0,2026-10-30,2026-11-14,2,97,3,0,,1,back_to_back_app,1,False,0
+Top Lucks @ Pakistan,Top Lucks,Pakistan,False,core,0,,,4,4,3,4,100.0,0,0,2026-09-25,2026-11-04,1,58,3,0,,0,,0,False,0
+Trendora @ Australia,Trendora,Australia,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-03,2026-10-05,3,99,4,0,,1,back_to_back_app,1,False,0
+Velora Market @ United States,Velora Market,United States,False,core,0,,,4,4,4,4,100.0,0,0,2026-10-07,2026-10-08,6,188,4,0,,2,rapid_multi_dev;back_to_back_app,1,False,0
+Whiz Biz Shop @ United States,Whiz Biz Shop,United States,False,core,0,,,4,4,4,4,100.0,0,0,2025-11-06,2026-01-07,1,164,4,0,,1,back_to_back_app,1,False,0
+Willow & Bloom Coffee @ United States,Willow & Bloom Coffee,United States,False,core,0,,,4,4,4,4,100.0,0,0,2025-03-16,2025-03-31,2,112,4,0,,1,rapid_multi_dev,1,False,0
+Zunah store @ Pakistan,Zunah store,Pakistan,False,core,0,,,4,4,4,4,100.0,0,0,2026-11-01,2026-11-27,12,91,4,0,,1,back_to_back_app,1,False,0
+ayurdoré @ France,ayurdoré,France,False,core,0,,,4,4,4,4,100.0,0,0,2025-12-24,2025-12-24,7,206,4,0,,1,rapid_multi_dev,1,False,0
+rsapurchasemart @ United Kingdom,rsapurchasemart,United Kingdom,False,core,0,,,4,4,3,4,100.0,0,0,2026-09-14,2026-09-15,4,119,3,0,,0,,0,False,0
+the cloud bag @ Saudi Arabia,the cloud bag,Saudi Arabia,False,core,0,,,4,4,4,4,100.0,0,0,2026-08-26,2026-08-28,3,70,4,0,,0,,0,False,0
+zingostores @ United Arab Emirates,zingostores,United Arab Emirates,False,core,0,,,4,4,3,4,100.0,0,0,2026-09-04,2026-11-04,2,37,3,0,,0,,0,False,0
+بيبي بلوم @ Kuwait,بيبي بلوم,Kuwait,False,core,0,,,4,4,4,4,100.0,0,0,2025-12-25,2026-04-03,6,88,4,0,,0,,0,False,0
+A1 Mega Mart @ United States,A1 Mega Mart,United States,False,core,0,,,3,3,3,3,100.0,0,0,2026-05-26,2026-06-01,3,108,3,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+AVAZONE @ United Kingdom,AVAZONE,United Kingdom,False,core,0,,,3,3,3,3,100.0,0,0,2026-08-09,2026-08-13,3,35,3,0,,0,,0,False,0
+Awfa Intense @ Pakistan,Awfa Intense,Pakistan,False,core,0,,,3,3,3,3,100.0,0,0,2026-07-07,2026-07-10,1,98,3,0,,0,,0,False,0
+Comfora™ @ United States,Comfora™,United States,False,core,0,,,3,3,3,3,100.0,0,0,2026-11-17,2026-11-18,1,73,3,0,,1,back_to_back_app,1,False,0
+DEBNQRK @ United Kingdom,DEBNQRK,United Kingdom,False,core,0,,,3,3,3,2,66.7,0,0,2026-10-11,2026-10-13,3,90,3,0,,1,rapid_multi_dev,1,False,0
+GeneralGoods Direct @ United Kingdom,GeneralGoods Direct,United Kingdom,False,core,0,,,3,3,3,3,100.0,0,0,2026-11-16,2026-11-24,1,51,3,0,,1,rapid_multi_dev,1,False,0
+Houseoffasshion @ Pakistan,Houseoffasshion,Pakistan,False,core,0,,,3,3,3,3,100.0,0,0,2026-10-28,2026-11-03,2,77,3,0,,0,,0,False,0
+JA Marketplace GULF @ United Arab Emirates,JA Marketplace GULF,United Arab Emirates,False,core,0,,,3,3,3,3,100.0,0,1,2026-11-18,2026-12-04,2,35,3,0,,1,back_to_back_app,1,False,0
+Korean Glow Pk @ Pakistan,Korean Glow Pk,Pakistan,False,core,0,,,3,3,3,3,100.0,0,0,2026-11-01,2026-11-13,4,86,3,0,,1,back_to_back_app,1,False,0
+PlufiQ @ Germany,PlufiQ,Germany,False,core,0,,,3,3,3,3,100.0,0,0,2026-08-14,2026-08-15,1,70,3,0,,0,,0,False,0
+ShopVerse @ United Arab Emirates,ShopVerse,United Arab Emirates,False,core,0,,,3,3,3,3,100.0,0,1,2026-11-13,2026-11-19,1,75,3,0,,0,,0,False,0
+Soft Apparel @ Pakistan,Soft Apparel,Pakistan,False,core,0,,,3,3,3,3,100.0,0,0,2026-11-16,2026-12-04,2,35,3,0,,1,back_to_back_app,1,False,0
+T.FOOTWEAR @ United Arab Emirates,T.FOOTWEAR,United Arab Emirates,False,core,0,,,3,3,3,3,100.0,0,0,2026-09-17,2026-09-22,4,119,3,0,,0,,0,False,0
+Urban Finds @ Pakistan,Urban Finds,Pakistan,False,core,0,,,3,3,3,2,66.7,1,0,2026-11-26,2026-12-04,1,109,3,0,,0,,0,False,0
+ViXELZ @ Germany,ViXELZ,Germany,False,core,0,,,3,3,3,3,100.0,0,0,2026-08-24,2026-09-15,2,8,3,0,,0,,0,False,0
+WilliWatches® @ Pakistan,WilliWatches®,Pakistan,False,core,0,,,3,3,3,3,100.0,0,0,2026-09-12,2026-10-14,2,77,3,0,,0,,0,False,0
+Zayvoro @ Pakistan,Zayvoro,Pakistan,False,core,0,,,3,3,3,3,100.0,0,1,2026-10-27,2026-10-31,1,29,3,0,,0,,0,False,0
+Zingo Stores @ United Arab Emirates,Zingo Stores,United Arab Emirates,False,core,0,,,3,3,3,3,100.0,0,0,2026-02-05,2026-02-15,1,84,3,0,,0,,0,False,0
+Wrapfield Shop @ United States,Wrapfield Shop,United States,False,core,1,,,12,12,8,12,100.0,0,0,2026-07-27,2026-08-23,17,65,4,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+Deskline Online @ United States,Deskline Online,United States,False,core,1,,,11,11,7,11,100.0,0,0,2026-07-10,2026-08-04,6,65,4,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Kilnclay Shop @ United States,Kilnclay Shop,United States,False,core,1,,,11,11,7,11,100.0,0,0,2026-07-30,2026-08-26,25,65,4,1,verbatim_copy,4,verbatim_copy;cofiring_pair;rapid_multi_dev;off_hours_us,3,True,1
+Originoak Fit @ United States,Originoak Fit,United States,False,core,1,,,11,11,7,11,100.0,0,0,2026-07-14,2026-08-06,25,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Foliage Lane @ United States,Foliage Lane,United States,False,core,1,,,10,10,7,10,100.0,0,0,2026-07-19,2026-08-14,7,65,3,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;off_hours_us,3,True,0
+Hourfield @ United States,Hourfield,United States,False,core,1,,,10,10,7,10,100.0,0,0,2026-07-21,2026-08-14,26,65,5,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;off_hours_us,3,True,0
+NestNook Online @ United States,NestNook Online,United States,False,core,1,,,10,10,8,10,100.0,0,0,2026-09-05,2026-11-24,19,65,3,0,,1,rapid_multi_dev,1,False,0
+Rootbound Shop @ United States,Rootbound Shop,United States,False,core,1,,,10,10,7,10,100.0,0,0,2026-08-17,2026-09-21,25,65,5,0,,2,cofiring_pair;rapid_multi_dev,1,False,1
+Clear Sight Co @ United States,Clear Sight Co,United States,False,core,1,,,9,9,6,9,100.0,0,0,2026-08-01,2026-08-27,26,65,5,1,verbatim_copy,4,verbatim_copy;cofiring_pair;rapid_multi_dev;off_hours_us,3,True,1
+Coreline Health @ United States,Coreline Health,United States,False,core,1,,,9,9,5,9,100.0,0,0,2026-07-30,2026-08-26,1,65,3,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+Pocketforge Online @ United States,Pocketforge Online,United States,False,core,1,,,9,9,7,9,100.0,0,0,2026-08-17,2026-09-16,59,65,6,0,,3,cofiring_pair;rapid_multi_dev;off_hours_us,2,False,1
+Prepstack Store @ United States,Prepstack Store,United States,False,core,1,,,9,9,7,9,100.0,0,0,2026-08-07,2026-10-16,47,65,6,0,,1,off_hours_us,1,False,0
+Velocraft Online @ United States,Velocraft Online,United States,False,core,1,,,9,9,7,9,100.0,0,0,2026-09-05,2026-10-19,47,65,6,0,,2,cofiring_pair;rapid_multi_dev,1,False,1
+Velvetritual Health @ United States,Velvetritual Health,United States,False,core,1,,,9,9,7,9,100.0,0,0,2026-09-05,2026-10-06,47,65,4,0,,1,rapid_multi_dev,1,False,0
+Verdant Table Store @ United States,Verdant Table Store,United States,False,core,1,,,9,9,6,9,100.0,0,0,2026-07-22,2026-08-17,7,65,4,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;off_hours_us,3,True,0
+threadnoble.com @ United States,threadnoble.com,United States,False,core,1,,,9,9,7,9,100.0,0,0,2026-09-02,2026-10-08,48,65,5,0,,3,cofiring_pair;rapid_multi_dev;off_hours_us,2,False,1
+Bloom Fort Kids Biz @ United States,Bloom Fort Kids Biz,United States,False,core,1,,,8,8,6,8,100.0,0,0,2026-01-03,2026-01-06,7,65,3,0,,1,rapid_multi_dev,1,False,0
+Emberkitchen Design @ United States,Emberkitchen Design,United States,False,core,1,,,8,8,4,8,100.0,0,0,2026-09-03,2026-10-19,1,65,3,0,,3,cofiring_pair;rapid_multi_dev;off_hours_us,2,False,1
+Emberlane Health @ United States,Emberlane Health,United States,False,core,1,,,8,8,7,8,100.0,0,0,2026-08-13,2026-09-03,38,65,5,0,,2,rapid_multi_dev;off_hours_us,2,False,0
+Foragefuel Energy @ United States,Foragefuel Energy,United States,False,core,1,,,8,8,4,8,100.0,0,0,2026-09-13,2026-10-14,25,65,4,1,verbatim_copy,3,verbatim_copy;rapid_multi_dev;off_hours_us,3,True,0
+Grainhaus Store @ United States,Grainhaus Store,United States,False,core,1,,,8,8,6,8,100.0,0,0,2026-08-23,2026-10-16,49,65,5,1,verbatim_copy,3,verbatim_copy;cofiring_pair;rapid_multi_dev,2,True,1
+Sablesteam Energy @ United States,Sablesteam Energy,United States,False,core,1,,,8,8,6,8,100.0,0,0,2026-08-19,2026-09-17,6,65,3,0,,1,rapid_multi_dev,1,False,0
+Solestice Health @ United States,Solestice Health,United States,False,core,1,,,8,8,4,8,100.0,0,0,2026-09-25,2026-10-30,6,65,3,1,verbatim_copy,4,verbatim_copy;cofiring_pair;rapid_multi_dev;off_hours_us,3,True,1
+Tidepoolkids Online @ United States,Tidepoolkids Online,United States,False,core,1,,,8,8,6,8,100.0,0,0,2026-08-23,2026-10-16,4,65,4,0,,3,cofiring_pair;rapid_multi_dev;off_hours_us,2,False,1
+Trailmark Design @ United States,Trailmark Design,United States,False,core,1,,,8,8,5,8,100.0,0,4,2026-09-05,2026-11-30,25,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Bloomthread @ United States,Bloomthread,United States,False,core,1,,,7,7,5,7,100.0,0,0,2026-09-21,2026-11-04,26,65,4,0,,2,cofiring_pair;rapid_multi_dev,1,False,1
+Packridge Best @ United States,Packridge Best,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-08-13,2026-09-10,7,65,3,0,,1,off_hours_us,1,False,0
+Platinum Spaces @ United States,Platinum Spaces,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-06-16,2026-07-15,19,65,3,0,,1,rapid_multi_dev,1,False,0
+Ridgeline Basecamp Design @ United States,Ridgeline Basecamp Design,United States,False,core,1,,,7,7,4,7,100.0,0,7,2026-11-18,2026-11-18,49,65,4,0,,1,rapid_multi_dev,1,False,0
+Roamready @ United States,Roamready,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-11-30,2026-11-30,28,65,4,0,,1,rapid_multi_dev,1,False,0
+Saltedwave Shop @ United States,Saltedwave Shop,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-09-03,2026-10-08,7,65,4,0,,3,cofiring_pair;rapid_multi_dev;off_hours_us,2,False,1
+Sole Mates @ United States,Sole Mates,United States,False,core,1,,,7,7,5,7,100.0,0,0,2026-06-10,2026-07-10,1,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Stonevault Art @ United States,Stonevault Art,United States,False,core,1,,,7,7,5,7,100.0,0,0,2026-09-22,2026-10-26,49,65,4,0,,0,,0,False,0
+Tenderfield Land @ United States,Tenderfield Land,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-08-02,2026-08-27,25,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Tendling Shop @ United States,Tendling Shop,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-06-22,2026-06-26,7,65,3,0,,1,rapid_multi_dev,1,False,0
+coilhouse.shop @ United States,coilhouse.shop,United States,False,core,1,,,7,7,4,7,100.0,0,0,2026-10-01,2026-11-10,49,65,4,0,,1,off_hours_us,1,False,0
+thirdrailcoffeeco.club @ United States,thirdrailcoffeeco.club,United States,False,core,1,,,7,7,3,7,100.0,0,0,2026-09-24,2026-10-25,1,65,3,0,,1,rapid_multi_dev,1,False,0
+Fur Real Tech @ United States,Fur Real Tech,United States,False,core,1,,,6,6,5,6,100.0,0,0,2026-04-05,2026-04-07,26,65,4,0,,1,rapid_multi_dev,1,False,0
+Glowlittles @ United States,Glowlittles,United States,False,core,1,,,6,6,5,6,100.0,0,0,2026-09-08,2026-11-02,49,65,5,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Lumenclay.com @ United States,Lumenclay.com,United States,False,core,1,,,6,6,3,6,100.0,0,0,2026-09-21,2026-11-21,26,65,3,0,,1,cofiring_pair,1,False,1
+fairwaystandard.shop @ United States,fairwaystandard.shop,United States,False,core,1,,,6,6,3,6,100.0,0,0,2026-10-14,2026-11-28,19,65,3,0,,0,,0,False,0
+happytailsco.world @ United States,happytailsco.world,United States,False,core,1,,,6,6,4,6,100.0,0,0,2026-10-30,2026-12-04,49,65,4,0,,0,,0,False,0
+secondseason.design @ United States,secondseason.design,United States,False,core,1,,,6,6,3,6,100.0,0,0,2026-10-06,2026-11-18,25,65,3,0,,0,,0,False,0
+willowweft.com @ United States,willowweft.com,United States,False,core,1,,,6,6,4,6,100.0,0,0,2026-09-28,2026-11-11,26,65,4,0,,2,cofiring_pair;rapid_multi_dev,1,False,1
+BabyHugy @ Morocco,BabyHugy,Morocco,False,core,1,,,5,5,4,5,100.0,0,0,2026-08-19,2026-09-06,20,65,4,0,,1,rapid_multi_dev,1,False,0
+Loopleaf Tech @ United States,Loopleaf Tech,United States,False,core,1,,,5,5,4,5,100.0,0,0,2025-11-12,2026-07-17,27,65,4,0,,1,rapid_multi_dev,1,False,0
+Pixel Porch @ United States,Pixel Porch,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-05-03,2026-06-11,19,65,3,0,,0,,0,False,0
+Plantopia Corner @ United States,Plantopia Corner,United States,False,core,1,,,5,5,5,5,100.0,0,0,2026-06-12,2026-07-24,19,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Tinycompass Store @ United States,Tinycompass Store,United States,False,core,1,,,5,5,4,5,100.0,0,3,2026-12-01,2026-12-01,49,65,4,0,,1,rapid_multi_dev,1,False,0
+fuelfield.online @ United States,fuelfield.online,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-11-08,2026-11-25,19,65,3,1,verbatim_copy,1,verbatim_copy,1,True,0
+gritgable.com @ United States,gritgable.com,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-10-05,2026-11-03,3,65,3,0,,1,off_hours_us,1,False,0
+relicrow.online @ United States,relicrow.online,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-10-22,2026-12-01,25,65,3,1,verbatim_copy,2,verbatim_copy;off_hours_us,2,True,0
+saltmark swim @ United States,saltmark swim,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-10-20,2026-12-04,26,65,3,0,,0,,0,False,0
+vitalinklabs.com @ United States,vitalinklabs.com,United States,False,core,1,,,5,5,3,5,100.0,0,0,2026-09-24,2026-10-26,26,65,3,1,verbatim_copy,1,verbatim_copy,1,True,0
+Casual Wear Corner Online @ United States,Casual Wear Corner Online,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-05-11,2026-05-12,7,65,3,0,,1,rapid_multi_dev,1,False,0
+Foldecx @ United States,Foldecx,United States,False,core,1,,,4,4,4,4,100.0,0,0,2026-08-20,2026-09-02,25,65,3,0,,1,rapid_multi_dev,1,False,0
+Inspire art @ United States,Inspire art,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-06-17,2026-07-20,25,65,3,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+Satin Boudoir @ United States,Satin Boudoir,United States,False,core,1,,,4,4,4,4,100.0,0,0,2026-08-20,2026-09-16,14,65,4,0,,0,,0,False,0
+crisptheory.shop @ United States,crisptheory.shop,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-09-30,2026-11-04,25,65,3,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+glowtheory.one @ United States,glowtheory.one,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-10-26,2026-11-29,26,65,3,0,,1,back_to_back_app,1,False,0
+ironcrestkitchen.com @ United States,ironcrestkitchen.com,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-09-28,2026-11-15,26,65,3,0,,0,,0,False,0
+portsidetech.wine @ United States,portsidetech.wine,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-10-22,2026-11-28,26,65,3,0,,0,,0,False,0
+stridesupply.ink @ United States,stridesupply.ink,United States,False,core,1,,,4,4,3,4,100.0,0,0,2026-10-30,2026-12-01,25,65,3,0,,1,back_to_back_app,1,False,0
+fielddayoutfitters.com @ United States,fielddayoutfitters.com,United States,False,core,1,,,3,3,3,3,100.0,0,0,2026-11-24,2026-12-02,25,65,3,1,verbatim_copy,1,verbatim_copy,1,True,0
+firstwatchco.watch @ United States,firstwatchco.watch,United States,False,core,1,,,3,3,3,3,100.0,0,0,2026-11-25,2026-12-02,19,65,3,1,verbatim_copy,1,verbatim_copy,1,True,0
+paperkitestudio.app @ United States,paperkitestudio.app,United States,False,core,1,,,3,3,3,3,100.0,0,0,2026-11-12,2026-11-24,25,65,3,1,verbatim_copy,1,verbatim_copy,1,True,0
+Shrike @ United States,Shrike,United States,False,synced,,0,7.289,21,21,14,21,100.0,0,0,2026-03-30,2026-09-07,0,35,8,0,,1,off_hours_us,1,False,0
+Aries x Rose @ Australia,Aries x Rose,Australia,False,synced,,0,7.241,11,11,8,11,100.0,0,0,2025-05-22,2026-11-01,0,48,6,0,,0,,0,False,0
+Beauty Queens Cosmetics @ United Kingdom,Beauty Queens Cosmetics,United Kingdom,False,synced,,0,10.787,8,8,6,8,100.0,0,0,2026-03-31,2026-04-06,0,159,6,0,,1,rapid_multi_dev,1,False,0
+Hair Sweden @ Sweden,Hair Sweden,Sweden,False,synced,,0,7.969,7,7,7,7,100.0,0,0,2026-05-26,2026-08-05,0,199,5,0,,1,rapid_multi_dev,1,False,0
+Crystal Healing Vibe @ United Kingdom,Crystal Healing Vibe,United Kingdom,False,synced,,0,7.231,6,6,6,6,100.0,0,0,2025-08-20,2026-06-15,0,46,6,0,,0,,0,False,0
+Ringova.pk @ Pakistan,Ringova.pk,Pakistan,False,synced,,0,6.94,6,6,6,6,100.0,0,0,2026-07-08,2026-07-25,0,129,4,0,,1,rapid_multi_dev,1,False,0
+Sheesham Furnishers @ Pakistan,Sheesham Furnishers,Pakistan,False,synced,,0,6.257,6,6,6,6,100.0,0,0,2025-11-04,2026-02-10,0,135,5,0,,0,,0,False,0
+Tasty Fruits @ Denmark,Tasty Fruits,Denmark,False,synced,,0,9.462,6,6,6,6,100.0,0,0,2026-03-06,2026-05-22,0,59,5,0,,1,rapid_multi_dev,1,False,0
+Don’t Get Comfy Apparel @ United Kingdom,Don’t Get Comfy Apparel,United Kingdom,False,synced,,0,6.122,5,5,4,5,100.0,0,0,2026-05-08,2026-05-08,0,28,4,0,,1,rapid_multi_dev,1,False,0
+GUGII GLOW @ Pakistan,GUGII GLOW,Pakistan,False,synced,,0,6.671,5,5,5,4,80.0,0,0,2026-03-24,2026-06-30,0,135,5,0,,0,,0,False,0
+Nature Pure Remedies @ United States,Nature Pure Remedies,United States,False,synced,,0,9.351,5,5,5,5,100.0,0,0,2026-06-01,2026-06-06,0,144,5,0,,0,,0,False,0
+P&G VAN BODY PARTS @ United Kingdom,P&G VAN BODY PARTS,United Kingdom,False,synced,,0,6.734,5,5,5,5,100.0,0,0,2025-05-26,2026-06-09,0,188,5,0,,0,,0,False,0
+Shopixo Mart @ United States,Shopixo Mart,United States,False,synced,,0,7.013,5,5,5,5,100.0,0,0,2026-10-08,2026-10-29,0,86,5,0,,0,,0,False,0
+Snapcart.pk @ Pakistan,Snapcart.pk,Pakistan,False,synced,,0,7.263,5,5,5,5,100.0,0,0,2026-01-05,2026-05-13,0,108,4,0,,1,rapid_multi_dev,1,False,0
+Divine Aura @ Pakistan,Divine Aura,Pakistan,False,synced,,0,8.301,4,4,4,4,100.0,0,0,2026-06-25,2026-08-26,0,79,4,0,,0,,0,False,0
+Elite Soles @ United States,Elite Soles,United States,False,synced,,0,8.116,4,4,4,4,100.0,0,0,2026-10-18,2026-11-12,0,112,4,0,,0,,0,False,0
+FitSlim Store @ Australia,FitSlim Store,Australia,False,synced,,0,7.481,4,4,4,4,100.0,0,0,2026-07-08,2026-07-16,0,97,4,0,,0,,0,False,0
+Japan Auto Parts Store @ United States,Japan Auto Parts Store,United States,False,synced,,0,7.481,4,4,4,4,100.0,0,0,2026-06-23,2026-06-29,0,84,4,0,,0,,0,False,0
+Just Be Creative by Ateljee @ Belgium,Just Be Creative by Ateljee,Belgium,False,synced,,0,7.481,4,4,4,4,100.0,0,0,2026-03-10,2026-05-16,0,108,4,0,,0,,0,False,0
+NEWY Supps @ United States,NEWY Supps,United States,False,synced,,0,8.301,4,4,4,4,100.0,0,0,2026-09-02,2026-09-17,0,60,4,1,verbatim_copy,1,verbatim_copy,1,True,0
+PrettyTick @ United States,PrettyTick,United States,False,synced,,0,7.802,4,4,4,4,100.0,0,1,2026-10-08,2026-10-14,0,72,4,0,,0,,0,False,0
+The Handworker @ Germany,The Handworker,Germany,False,synced,,0,6.144,4,4,3,4,100.0,0,0,2026-06-01,2026-07-04,0,58,3,0,,0,,0,False,0
+jaymedlifesciences @ Pakistan,jaymedlifesciences,Pakistan,False,synced,,0,6.122,4,4,4,4,100.0,0,0,2026-04-14,2026-04-16,0,53,3,0,,0,,0,False,0
+pavortyy @ United Kingdom,pavortyy,United Kingdom,False,synced,,0,7.057,4,4,4,4,100.0,0,0,2026-10-27,2026-10-30,0,108,4,0,,0,,0,False,0
+usclothing @ United Kingdom,usclothing,United Kingdom,False,synced,,0,7.481,4,4,4,4,100.0,0,0,2026-05-23,2026-07-06,0,107,4,0,,0,,0,False,0
+Clavix @ United Kingdom,Clavix,United Kingdom,False,synced,,0,6.199,3,3,3,3,100.0,0,0,2026-08-24,2026-09-09,0,64,3,0,,1,rapid_multi_dev,1,False,0
+Faith and Happiness Store @ United States,Faith and Happiness Store,United States,False,synced,,0,6.724,3,3,3,3,100.0,0,0,2026-04-27,2026-05-05,0,46,3,0,,0,,0,False,0
+GLAMMSNAP @ Pakistan,GLAMMSNAP,Pakistan,False,synced,,0,6.172,3,3,3,3,100.0,0,0,2025-10-29,2025-11-26,0,28,3,0,,1,rapid_multi_dev,1,False,0
+"Kids Toys, Adult Issues @ United States","Kids Toys, Adult Issues",United States,False,synced,,0,6.172,3,3,3,3,100.0,0,0,2025-10-01,2025-10-03,0,21,3,0,,0,,0,False,0
+Kuratd Studio @ United Kingdom,Kuratd Studio,United Kingdom,False,synced,,0,6.057,3,3,3,3,100.0,0,0,2025-09-28,2025-10-06,0,102,3,0,,0,,0,False,0
+Loris Healthcare @ Pakistan,Loris Healthcare,Pakistan,False,synced,,0,6.253,3,3,3,3,100.0,0,0,2026-03-03,2026-03-05,0,70,3,0,,0,,0,False,0
+Silhouette & Silk @ United Kingdom,Silhouette & Silk,United Kingdom,False,synced,,0,6.087,3,3,3,3,100.0,0,0,2026-11-04,2026-11-15,0,105,3,0,,1,back_to_back_app,1,False,0
+Zabi Drops @ United Kingdom,Zabi Drops,United Kingdom,False,synced,,0,6.724,3,3,3,3,100.0,0,0,2026-08-11,2026-08-17,0,45,3,0,,0,,0,False,0
+Clean Living Shop @ United States,Clean Living Shop,United States,False,synced,,1,6.37,5,5,2,5,100.0,0,0,2026-05-18,2026-05-21,0,66,2,0,,1,rapid_multi_dev,1,False,0
+brewbarrel.coffee @ United States,brewbarrel.coffee,United States,False,synced,,1,6.37,5,5,2,5,100.0,0,0,2026-11-04,2026-12-04,0,66,2,1,verbatim_copy,1,verbatim_copy,1,True,0
+heritagethread.ink @ United States,heritagethread.ink,United States,False,synced,,1,6.37,5,5,2,5,100.0,0,0,2026-11-03,2026-12-04,0,66,2,1,verbatim_copy,1,verbatim_copy,1,True,0
+Glowgrove US @ United States,Glowgrove US,United States,False,synced,,1,6.37,4,4,2,4,100.0,0,0,2026-06-04,2026-06-10,0,66,2,0,,0,,0,False,0
+Inkdesk VIP @ United States,Inkdesk VIP,United States,False,synced,,1,6.37,4,4,2,4,100.0,0,0,2026-11-30,2026-11-30,0,66,2,0,,1,rapid_multi_dev,1,False,0
+duskwell.ink @ United States,duskwell.ink,United States,False,synced,,1,6.37,4,4,2,4,100.0,0,0,2026-10-22,2026-12-04,0,66,2,0,,0,,0,False,0
+marginnotes.shop @ United States,marginnotes.shop,United States,False,synced,,1,6.37,4,4,2,4,100.0,0,0,2026-10-10,2026-11-18,0,66,2,0,,0,,0,False,0
+pinemossplay.com @ United States,pinemossplay.com,United States,False,synced,,1,6.37,4,4,2,4,100.0,0,0,2026-10-06,2026-11-21,0,66,2,0,,0,,0,False,0
+EyewearMix.com @ United States,EyewearMix.com,United States,False,synced,,1,6.261,3,3,3,3,100.0,0,0,2026-07-06,2026-07-06,0,59,2,0,,1,rapid_multi_dev,1,False,0
+Green Porch Co. @ United States,Green Porch Co.,United States,False,synced,,1,6.37,3,3,2,3,100.0,0,0,2026-10-25,2026-11-29,0,66,2,0,,0,,0,False,0
+emberhollow.shop @ United States,emberhollow.shop,United States,False,synced,,1,6.37,3,3,2,3,100.0,0,0,2026-10-06,2026-10-28,0,66,2,1,verbatim_copy,2,verbatim_copy;back_to_back_app,2,True,0
+saddlestitch.online @ United States,saddlestitch.online,United States,False,synced,,1,6.37,3,3,2,3,100.0,0,0,2026-10-25,2026-11-29,0,66,2,0,,0,,0,False,0
+secondskinathletics.com @ United States,secondskinathletics.com,United States,False,synced,,1,6.37,3,3,2,3,100.0,0,0,2026-11-29,2026-12-02,0,66,2,1,verbatim_copy,2,verbatim_copy;rapid_multi_dev,2,True,0
+trailheadoutfitters.fit @ United States,trailheadoutfitters.fit,United States,False,synced,,1,6.37,3,3,2,3,100.0,0,0,2026-11-12,2026-11-24,0,66,2,0,,0,,0,False,0
+Fitness Tech Zone (Password: 1) @ United States,Fitness Tech Zone (Password: 1),United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-08-19,2026-08-27,0,66,2,0,,0,,0,False,0
+Notivio Ink @ United States,Notivio Ink,United States,False,synced,,1,6.738,2,2,2,2,100.0,0,0,2025-09-29,2025-09-29,0,59,2,0,,0,,0,False,0
+Pocket Tech Co. @ United States,Pocket Tech Co.,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-08,2026-11-17,0,66,2,0,,0,,0,False,0
+The Bookworm Shack @ United States,The Bookworm Shack,United States,False,synced,,1,6.738,2,2,2,2,100.0,0,0,2026-06-17,2026-06-17,0,59,2,0,,1,rapid_multi_dev,1,False,0
+brassbloom.club @ United States,brassbloom.club,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-22,2026-12-02,0,66,2,0,,0,,0,False,0
+brightlittleminds.world @ United States,brightlittleminds.world,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-17,2026-11-21,0,66,2,0,,0,,0,False,0
+calmharbor.design @ United States,calmharbor.design,United States,False,synced,,1,6.738,2,2,2,2,100.0,0,0,2026-11-10,2026-11-18,0,59,2,0,,0,,0,False,0
+castreel.shop @ United States,castreel.shop,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-21,2026-11-25,0,66,2,0,,0,,0,False,0
+evergreengoods.design @ United States,evergreengoods.design,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-15,2026-11-24,0,66,2,0,,0,,0,False,0
+littleharborkids.com @ United States,littleharborkids.com,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-10-21,2026-11-15,0,66,2,0,,0,,0,False,0
+manestreet.online @ United States,manestreet.online,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-17,2026-11-24,0,66,2,1,verbatim_copy,1,verbatim_copy,1,True,0
+spicetrailpantry.kitchen @ United States,spicetrailpantry.kitchen,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-02,2026-11-25,0,66,2,0,,0,,0,False,0
+steepfoldtea.com @ United States,steepfoldtea.com,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-10,2026-12-01,0,66,2,0,,0,,0,False,0
+summitsupplyco.design @ United States,summitsupplyco.design,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-17,2026-11-21,0,66,2,0,,0,,0,False,0
+trailtreatsco.com @ United States,trailtreatsco.com,United States,False,synced,,1,6.37,2,2,2,2,100.0,0,0,2026-11-29,2026-12-02,0,66,2,0,,0,,0,False,0
